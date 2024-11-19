@@ -2,14 +2,10 @@ import UnderConstruction from '@/components/customs/UnderConstruction/UnderConst
 import MainpageLayout from '@/layouts/MainpageLayout';
 import {
   AccountSettings,
-  Chat,
-  ChatDashboard,
-  ChatHomepage,
   Home,
   PrivacyPolicy,
   TermsOfService,
 } from '@/pages/mainpages';
-import ViewCollection from '@/pages/mainpages/ViewCollection';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { PUBLIC_ROUTES } from '@/routings/publicRoutes';
 import { Navigate, Route, Routes } from 'react-router-dom';
@@ -20,13 +16,6 @@ const PrivateRoutes = () => {
       <Routes>
         <Route path="/*" element={<Navigate to={MAIN_ROUTES.HOME} />} />
         <Route path={MAIN_ROUTES.HOME} element={<Home />} />
-
-        <Route path={MAIN_ROUTES.CHAT} element={<Chat />} />
-
-        <Route path={MAIN_ROUTES.CHAT_HOMEPAGE} element={<ChatHomepage />}>
-          <Route path={MAIN_ROUTES.CHAT_HOMEPAGE} element={<ChatDashboard />} />
-          <Route path=":collection" element={<ViewCollection />} />
-        </Route>
 
         <Route
           path={MAIN_ROUTES.ACCOUNT_SETTINGS}

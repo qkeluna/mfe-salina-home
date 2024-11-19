@@ -157,7 +157,6 @@ const InstructBotModal = ({ agent }: Props) => {
   };
 
   useEffect(() => {
-    // set prompts and input values whenever inputs change
     setPrompts(inputs);
     setInputValues(inputs.map(() => ''));
   }, [inputs]);

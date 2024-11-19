@@ -1,23 +1,14 @@
-import {
-  AccountVerify,
-  ChangePassword,
-  ForgotPassword,
-  Login,
-  Register,
-  Verify,
-} from '@/pages/auths';
-import OAuth from '@/pages/auths/OAuth';
-import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/routings/publicRoutes';
+import { PUBLIC_ROUTES } from '@/routings/publicRoutes';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import PublicLayout from '@/layouts/PublicLayout';
-import { TermsOfService, PrivacyPolicy, ShareChat } from '@/pages/mainpages';
+import { TermsOfService, PrivacyPolicy } from '@/pages/mainpages';
+import { MAIN_ROUTES } from '@/routings/mainRoutes';
 
 const PublicRoutes = () => {
   return (
     <PublicLayout>
       <Routes>
         {/* Public routes */}
-        <Route path={PUBLIC_ROUTES.SHARED_CHAT} element={<ShareChat />} />
         {/* <Route
           path={PUBLIC_ROUTES.AGENTS_MESSAGES}
           element={<ShareMessages />}
@@ -31,14 +22,7 @@ const PublicRoutes = () => {
           element={<TermsOfService />}
         />
         {/* Auth routes */}
-        <Route path={AUTH_ROUTES.LOGIN} element={<Login />} />
-        <Route path={AUTH_ROUTES.OATH} element={<OAuth />} />
-        <Route path={AUTH_ROUTES.REGISTER} element={<Register />} />
-        <Route path={AUTH_ROUTES.VERIFY} element={<Verify />} />
-        <Route path={AUTH_ROUTES.ACCOUNT_VERIFY} element={<AccountVerify />} />
-        <Route path={AUTH_ROUTES.FORGOT} element={<ForgotPassword />} />
-        <Route path={AUTH_ROUTES.CHANGE} element={<ChangePassword />} />
-        <Route path="/*" element={<Navigate to={AUTH_ROUTES.LOGIN} />} />
+        <Route path="/*" element={<Navigate to={MAIN_ROUTES.HOME} />} />
       </Routes>
     </PublicLayout>
   );

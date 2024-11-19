@@ -81,7 +81,6 @@ const InstructBotObjectives = ({
   }, [objectiveInput]);
 
   useEffect(() => {
-    // set prompts and clear prompts whenever inputs change
     setPrompts(objectiveInput);
     clearPrompts();
   }, []);
@@ -187,7 +186,7 @@ const InstructBotObjectives = ({
                   placeholder="Enter input"
                   className={cn(
                     'min-h-0 h-10 pr-10 resize-none overflow-y-hidden bg-background-main border-stroke-card text-text-paragraph',
-                    isEmbed && 'focus-visible:ring-0',
+                    isEmbed && 'focus-visible:ring-0'
                   )}
                   // isAgent
                   inputs={inputValues[index]?.length || 0}
@@ -253,7 +252,7 @@ const InstructBotObjectives = ({
                   placeholder="Enter input"
                   className={cn(
                     'min-h-0 h-10 pr-10 resize-none overflow-y-hidden bg-background-main border-stroke-card text-text-paragraph',
-                    isEmbed && 'focus-visible:ring-0',
+                    isEmbed && 'focus-visible:ring-0'
                   )}
                   // isAgent
                   inputs={inputValues[index]?.length || 0}

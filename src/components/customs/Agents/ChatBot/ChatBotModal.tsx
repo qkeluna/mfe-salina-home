@@ -49,7 +49,7 @@ const ChatBotModal = ({ agent }: Props) => {
   const chatRef = useRef<HTMLDivElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const [scrollDirection, setScrollDirection] = useState<'up' | 'down' | null>(
-    null,
+    null
   );
   const [clientHeight, setClientHeight] = useState(0);
   const { ref: topRef, inView: topInview } = useInView({
@@ -96,7 +96,6 @@ const ChatBotModal = ({ agent }: Props) => {
 
   const isPortrait = useMediaQuery('(orientation: portrait');
 
-  // fetch file progress data
   const {
     data: progressData,
     // isError: progressError,
@@ -128,7 +127,6 @@ const ChatBotModal = ({ agent }: Props) => {
     sort: 'date-created-desc',
   });
 
-  // memoize agents data to prevent re-rendering
   const agentsDataMemo = useMemo(() => {
     if (agents) {
       return agents.pages.flatMap((page) => page.data);
@@ -165,7 +163,7 @@ const ChatBotModal = ({ agent }: Props) => {
       }
     } else if (selectedChatIds && !checked) {
       const filteredArray = selectedChatIds.filter(
-        (item) => item !== chatData?._id,
+        (item) => item !== chatData?._id
       );
       setSelectedChatIds(filteredArray);
     } else {
@@ -174,7 +172,7 @@ const ChatBotModal = ({ agent }: Props) => {
   };
 
   const handleScroll: React.UIEventHandler<HTMLDivElement> | undefined = (
-    e: any,
+    e: any
   ) => {
     if (!chatRef.current) return;
     const target = e;
@@ -244,7 +242,6 @@ const ChatBotModal = ({ agent }: Props) => {
     setIsBotTyping(chat.botIsTyping);
   }, [chat.botIsTyping]);
 
-  // show user chat initial when query is sent
   const showUserChatInitial = useMemo(() => {
     return (
       isBotTyping &&
@@ -258,7 +255,6 @@ const ChatBotModal = ({ agent }: Props) => {
     isBotTyping,
   ]);
 
-  // show agent chat initial when agent is typing and query is sent
   const showAgentChatInitial = useMemo(() => {
     return (
       (chat.botIsTyping &&
@@ -376,7 +372,6 @@ const ChatBotModal = ({ agent }: Props) => {
     });
   }, [messageThreadMemo]);
 
-  // summarize file when progress is done
   useEffect(() => {
     if (
       progressData &&
@@ -419,7 +414,7 @@ const ChatBotModal = ({ agent }: Props) => {
             const response = await getChatHistoryRefetch();
             if (response.data) {
               const historyData = response.data.pages.flatMap(
-                (queryPage) => queryPage.data,
+                (queryPage) => queryPage.data
               );
 
               if (historyData.length > 0) {
@@ -439,12 +434,11 @@ const ChatBotModal = ({ agent }: Props) => {
             setChatBotFile({ currentFileId: '' });
             setIsRefetch(false);
           },
-        },
+        }
       );
     }
   }, [progressData, chatBotFile, chat, isRefetch, messageThread]);
 
-  // create chat thread when chat thread id is null or empty
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -476,7 +470,6 @@ const ChatBotModal = ({ agent }: Props) => {
   }, []);
 
   useEffect(() => {
-    // abort xhr request whenever component unmounts
     abortControllerRef.current = new AbortController();
 
     return () => {
@@ -497,7 +490,7 @@ const ChatBotModal = ({ agent }: Props) => {
           onScroll={handleScroll}
           className={cn(
             'w-full h-full flex flex-col-reverse items-center justify-start relative overflow-y-auto scrollbar pt-4',
-            isPortrait && 'flex-col justify-end overflow-hidden',
+            isPortrait && 'flex-col justify-end overflow-hidden'
           )}
           style={{ paddingBottom: `${isPortrait ? 0 : clientHeight + 140}px` }}
         >
@@ -508,7 +501,7 @@ const ChatBotModal = ({ agent }: Props) => {
             className={cn(
               'w-full pl-3 pr-5 relative',
               !messageThreadMemo.length && 'h-full',
-              isPortrait && 'pl-0 pr-0',
+              isPortrait && 'pl-0 pr-0'
             )}
           >
             <Flex variant="centered" className="relative h-full">
@@ -652,7 +645,7 @@ const ChatBotModal = ({ agent }: Props) => {
             className={cn(
               'lg:fixed sticky bottom-14 mx-5 max-w-[560px] justify-center w-full',
               share.isShareMode && 'ml-5',
-              isPortrait && 'bottom-2 ml-6',
+              isPortrait && 'bottom-2 ml-6'
             )}
           >
             {share.isShareMode ? (
