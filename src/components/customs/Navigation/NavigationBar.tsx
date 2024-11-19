@@ -47,7 +47,7 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const {
-    setIsInactiveModalOpen,
+    // setIsInactiveModalOpen,
     resetMainStore,
     setShowPdfViewer,
     setActivePdfID,
