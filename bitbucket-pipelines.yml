@@ -45,7 +45,7 @@ pipelines:
           script:
             - IMAGE_NAME=$BITBUCKET_REPO_SLUG
             - docker load --input "${IMAGE_NAME}.tar"
-            - pipe: docker://wollomatic/trivy-pipe:v0.57.0
+            - pipe: docker://wollomatic/trivy-pipe:v0.57.1
               variables:
                 imageRef: "${IMAGE_NAME}"
                 # format: "table"
