@@ -106,7 +106,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Worker for cross-origin isolation checking
   const crossOriginIsolationCheckerWorker = useMemo(
-    () => new Worker('/chat/app.worker.js'),
+    () => new Worker('/home/app.worker.js'),
     [],
   );
 
@@ -130,9 +130,12 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     // toBlobURL is used to bypass CORS issue, urls with the same
     // domain can be used directly.
     await ffmpeg.load({
-      coreURL: await toBlobURL(`/ffmpeg-core.js`, 'text/javascript'),
-      wasmURL: await toBlobURL(`/ffmpeg-core.wasm`, 'application/wasm'),
-      workerURL: await toBlobURL(`/ffmpeg-core.worker.js`, 'text/javascript'),
+      coreURL: await toBlobURL(`/home/ffmpeg-core.js`, 'text/javascript'),
+      wasmURL: await toBlobURL(`/home/ffmpeg-core.wasm`, 'application/wasm'),
+      workerURL: await toBlobURL(
+        `/home/ffmpeg-core.worker.js`,
+        'text/javascript',
+      ),
     });
     setLoaded(true);
   };
