@@ -165,7 +165,7 @@ const Home = () => {
             text="Explore and chat with our agents"
             action={() => {
               // navigate(`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`);
-              window.location.href = `${window.location.origin}/agents?sort=top_all_time`;
+              window.location.href = `${window.location.origin}/my-agents/agents?sort=top_all_time`;
             }}
           />
         </div>
