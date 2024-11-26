@@ -107,7 +107,7 @@ const HomeSearchBar = () => {
     // * New Workflow: redirect automatically to transcoder without opening modal
     const signedToken = sign(
       { access_token: user.token },
-      CONFIG.ACCESS_SECRET
+      CONFIG.ACCESS_SECRET,
     );
 
     if (CONFIG.SALINA_TRANSCODER_URL) {
