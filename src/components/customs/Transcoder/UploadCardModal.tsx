@@ -536,7 +536,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                   callBackFunc();
                 }
               } else {
-                window.location.href = `${window.location.origin}/video/transcription?processId=${processId}`;
+                window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
               }
             }, 2000);
           });
