@@ -182,13 +182,14 @@ const FromComputer = ({
         setUploadToApp({
           UploadedFiles: files,
         });
-        navigate(
-          `${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.files[0].file_id}&rid=${roomId}`,
-          {
-            replace: true,
-            // state: { prevPath: pathname, prevPathName: pathname },
-          },
-        );
+        // navigate(
+        //   `${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.files[0].file_id}&rid=${roomId}`,
+        //   {
+        //     replace: true,
+        //     // state: { prevPath: pathname, prevPathName: pathname },
+        //   },
+        // );
+        window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.files[0].file_id}&rid=${roomId}`;
         closeModal();
         setVideoLink('');
       } catch (err) {
