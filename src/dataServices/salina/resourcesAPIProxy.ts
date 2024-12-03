@@ -7,11 +7,13 @@ const resourcesAPIProxyService = async (url: string) => {
     ? 'https://mfe-staging.salina.app/resources/u/r/load/?url='
     : `${window.location.origin}/resources/u/r/load/?url=`;
 
-  const response = await GET({
+  const response: any = await GET({
     url: `${apiProxy}${url}`,
+    responseType: 'arraybuffer',
   });
 
-  return response.data;
+  const base64 = btoa(String.fromCharCode(...new Uint8Array(response.data)));
+  return `data:image/jpeg;base64,${base64}`;
 };
 
 export default resourcesAPIProxyService;
