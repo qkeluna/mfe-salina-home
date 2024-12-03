@@ -11,7 +11,7 @@ const resourcesAPIProxyService = async (url: string) => {
     url: `${apiProxy}${url}`,
   });
 
-  return response;
+  return response.data;
 };
 
 export default resourcesAPIProxyService;
