@@ -72,12 +72,8 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
       encodeURIComponent(avatar),
     );
 
-    console.log(newAvatar, 'BLOB');
-
     setavatarImg(newAvatar);
   };
-
-  console.log(avatarImg, 'STATE BLOB');
 
   useEffect(() => {
     if (items.avatar) {
