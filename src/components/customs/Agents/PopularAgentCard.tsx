@@ -1,3 +1,4 @@
+/* eslint-disable import/no-useless-path-segments */
 /* eslint-disable no-underscore-dangle */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable jsx-a11y/no-static-element-interactions */
@@ -24,9 +25,10 @@ import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { Icon } from '@iconify/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LuUser2 } from 'react-icons/lu';
 import { useMutation } from 'react-query';
+import resourcesAPIProxyService from '@/dataServices/salina/resourcesAPIProxy';
 import BotModal from '../Agents/BotModal';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
@@ -63,6 +65,21 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
 
   const [isCheckingList, setIsCheckingList] = useState(false);
   const [inMyAgents, setInMyAgents] = useState<boolean | undefined>(undefined);
+  const [avatarImg, setavatarImg] = useState<any>(null);
+
+  const getAvatar = async (avatar: string) => {
+    const newAvatar = await resourcesAPIProxyService(
+      encodeURIComponent(avatar),
+    );
+
+    setavatarImg(newAvatar);
+  };
+
+  useEffect(() => {
+    if (items.avatar) {
+      getAvatar(items.avatar);
+    }
+  }, [items.avatar]);
 
   const { mutateAsync: addAgentMutation } = useMutation(addAgent);
 
@@ -136,7 +153,9 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
         <div className="">
           <Avatar className="h-10 w-10 ">
             <span className="inner-shadow-avatar">
-              <AvatarImage src={items.avatar || defaultAvatar} />
+              <AvatarImage
+                src={items.avatar && avatarImg ? avatarImg : defaultAvatar}
+              />
             </span>
             <AvatarFallback className="flex items-center justify-center bg-background-main w-full border border-black/30">
               <Icon icon="svg-spinners:3-dots-fade" />
