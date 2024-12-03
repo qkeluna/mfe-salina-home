@@ -12,8 +12,17 @@ const resourcesAPIProxyService = async (url: string) => {
     responseType: 'arraybuffer',
   });
 
-  const base64 = btoa(String.fromCharCode(...new Uint8Array(response.data)));
-  return `data:image/jpeg;base64,${base64}`;
+  const contentType =
+    response.headers['content-type'] || 'application/octet-stream';
+
+  const uint8Array = new Uint8Array(response.data);
+  let binary = '';
+  for (let i = 0; i < uint8Array.length; i += 1024) {
+    binary += String.fromCharCode(...uint8Array.slice(i, i + 1024));
+  }
+  const base64 = btoa(binary);
+
+  return `data:${contentType};base64,${base64}`;
 };
 
 export default resourcesAPIProxyService;
