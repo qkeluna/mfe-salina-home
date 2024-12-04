@@ -49,6 +49,7 @@ const ChatCard = ({
   const { chat: chatDetails } = useChatStore(['chat']);
   // const { fileList, setFileList } = useFileStore();
   const { user } = useAuthStore();
+  const { salinaToken } = useAuthStore.getState();
   const { pathname } = useLocation();
   const sharedMessages = pathname.includes('/messages');
 
@@ -63,8 +64,8 @@ const ChatCard = ({
   const cardName = custom?.name
     ? custom.name
     : isUser
-    ? ellipseText(user?.username || '', 20)
-    : chat?.agent?.agent_name || 'Assistant';
+      ? ellipseText(user?.username || '', 20)
+      : chat?.agent?.agent_name || 'Assistant';
 
   const handleDownload = (url: string) => {
     const a = document.createElement('a');
@@ -95,7 +96,11 @@ const ChatCard = ({
           <Avatar className="w-8 h-8">
             <span className="inner-shadow-avatar">
               <AvatarImage
-                src={custom?.avatar ? custom?.avatar : defaultAvatar}
+                src={
+                  custom?.avatar
+                    ? `${window.location.origin}/resources/u/r/load/?url=${encodeURIComponent(custom?.avatar)}&token=${salinaToken.access_token}`
+                    : defaultAvatar
+                }
               />
             </span>
             <AvatarFallback className="flex items-center justify-center w-full bg-white border border-black/30">
@@ -109,7 +114,10 @@ const ChatCard = ({
         {isUser && (
           <Avatar className="!border-0 w-10 h-10">
             <AvatarImage
-              src={`${CONFIG.API_URL}${user?.profile_image}` || ''}
+              src={
+                `${window.location.origin}/resources/u/r/load/?url=${encodeURIComponent(`${CONFIG.API_URL}${user?.profile_image}`)}&token=${salinaToken.access_token}` ||
+                ''
+              }
               alt="user"
             />
             <AvatarFallback>
@@ -126,7 +134,7 @@ const ChatCard = ({
               ? file
                 ? 'items-end self-end bg-transparent ml-10'
                 : 'items-end self-end bg-user-chat ml-10'
-              : 'items-start self-start mr-10'
+              : 'items-start self-start mr-10',
           )}
         >
           {message === '' && !isUser && (
