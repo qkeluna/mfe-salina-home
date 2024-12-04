@@ -157,7 +157,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
               <AvatarImage
                 src={
                   items.avatar
-                    ? `${window.location.origin}/resources/u/r/load/?url=${items.avatar}&token=${salinaToken.access_token}`
+                    ? `${window.location.origin}/resources/u/r/load/?url=${encodeURIComponent(items.avatar)}&token=${salinaToken.access_token}`
                     : defaultAvatar
                 }
               />
