@@ -54,6 +54,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
   // const [, setIsAgentClicked] = useState(false);
   // const queryClient = useQueryClient();
   const { user } = useAuthStore();
+  const { salinaToken } = useAuthStore.getState();
   const { setModalConfig } = useMainStore(['setModalConfig']);
   const { handleClickView } = useChatHooks();
   const { addAgent, getAgentsList } = agentServices();
@@ -156,7 +157,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
               <AvatarImage
                 src={
                   items.avatar
-                    ? `${window.location.origin}/resources/u/r/load/?url=${items.avatar}&token=${user.access_token}`
+                    ? `${window.location.origin}/resources/u/r/load/?url=${items.avatar}&token=${salinaToken.access_token}`
                     : defaultAvatar
                 }
               />
