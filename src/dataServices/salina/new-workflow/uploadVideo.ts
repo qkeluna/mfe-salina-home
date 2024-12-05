@@ -13,12 +13,38 @@ import {
   IProcessVideoRequestPayload,
   IProcessVideoResponse,
 } from '@/lib/typings/ISalina';
-import { SALINA } from '@/shared/endpoints/endpoints';
+import { BEBOT, SALINA } from '@/shared/endpoints/endpoints';
 import { IWaveform } from '@/zustand/stores/videoStore';
-import { useQuery } from 'react-query';
+import { useMutation, useQuery } from 'react-query';
 import axios from 'axios';
 
+type PushJobPayload = {
+  process_id: string;
+  url: string;
+  file_id: string;
+};
+
+type UploadVideoFilePayload = {
+  transcription_id: string;
+  file_size: number;
+  platform: string;
+  file: {
+    type: string;
+    transcription_name: string;
+  };
+};
+
+type UploadVideoFileResponse = {
+  data: {
+    file_id: string;
+    chat_room_id: string;
+  };
+  server_response: string;
+  success: boolean;
+};
+
 const { GET, POST, DELETE } = useAxios();
+
 export const useUploadVideo = () => {
   const createProcessId = async (payload: ICreateProcessIdRequestPayload) => {
     const transformedPayload = transformPayload(payload);
@@ -124,20 +150,28 @@ export const useUploadVideo = () => {
     return response.data;
   };
 
-  const pushAudioToSieve = async (file_url: string, process_id: string) => {
-    const transformedPayload = transformPayload({
-      url: file_url,
-      process_id,
-    });
+  const pushAudioToSieve = async (payload: PushJobPayload) => {
+    // const transformedPayload = transformPayload({
+    //   url: file_url,
+    //   process_id,
+    // });
 
-    const formData = new FormData();
-    formData.append('token', transformedPayload);
+    // const formData = new FormData();
+    // formData.append('token', transformedPayload);
+
+    const updatedPayload = {
+      ...payload,
+      transcriber: 'assemblyai',
+      diarized: false,
+    };
 
     const response = await POST<any>({
-      url: SALINA.NEW_WORKFLOW.SIEVE,
-      params: {
-        token: transformedPayload,
-      },
+      url: SALINA.NEW_WORKFLOW.PUSH,
+      // params: {
+      //   token: transformedPayload,
+      // },
+
+      data: updatedPayload,
     });
 
     return response.data;
@@ -154,6 +188,25 @@ export const useUploadVideo = () => {
     return response.data;
   };
 
+  const uploadVideoFile = async (payload: UploadVideoFilePayload) => {
+    // const transformedPayload = transformPayload(payload);
+
+    const response = await POST<UploadVideoFileResponse>({
+      url: BEBOT.UPLOAD.VIDEO_FILES,
+      data: payload,
+    });
+
+    return response.data;
+  };
+
+  const uploadVideoFileMutaion = () => {
+    const mutation = useMutation({
+      mutationFn: uploadVideoFile,
+    });
+
+    return mutation;
+  };
+
   return {
     getVideoLinksDao,
     createProcessId,
@@ -165,5 +218,6 @@ export const useUploadVideo = () => {
     processVideoRequest,
     promisedUploadRequest,
     abortUpload,
+    uploadVideoFileMutaion,
   };
 };

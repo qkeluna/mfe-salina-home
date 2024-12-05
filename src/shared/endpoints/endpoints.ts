@@ -109,6 +109,8 @@ export const BEBOT = {
     PROCESS_REFERENCE: `${CONFIG.BEBOT_API_URL}/queue/process_reference`,
     UPDATE_REFERENCE: `${CONFIG.BEBOT_API_URL}/queue/update_reference`,
     PROGRESS_REFERENCE: `${CONFIG.BEBOT_API_URL}/queue/progress`,
+
+    VIDEO_FILES: `${CONFIG.BEBOT_API_URL_V2}/upload/transcription/create`,
   },
   CHATROOM: {
     CREATE: `${CONFIG.BEBOT_API_URL}/chatroom/create`,
@@ -305,6 +307,7 @@ export const SALINA = {
     GET_JSON_WAVEFORM: `${CONFIG.API_URL}/api-services/waveform/json`,
     WS_PROGRESSIVE_RESPONSE: `${CONFIG.API_URL}/ws`,
     SIEVE: `${CONFIG.API_URL}/sieve/job/push`,
+    PUSH: `${CONFIG.SALINA_API_URL_V1}/transcribe/sieve/job/push`,
     GENERATE_SUMMARY: `${CONFIG.BEBOT_LLM_API_URL}/utils/summarization`,
     SYNC_TRANSCRIPTION: `${CONFIG.API_URL}/sync/transcript`,
   },

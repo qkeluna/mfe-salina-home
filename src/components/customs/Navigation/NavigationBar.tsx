@@ -125,29 +125,29 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
       //   <UserOutlined className=" text-base hover:text-primary-500 hover:bg-transparent" />
       // ),
     },
-    {
-      key: '6',
-      label: 'Credits',
-      className: cn(
-        'hover:bg-slate-100 p-2 cursor-pointer',
-        theme !== 'light' && 'hover:bg-card-main',
-      ),
-      onClick: () => {
-        // window.location.href = MAIN_ROUTES.CREDITS;
-        resetMainStore();
-        reset();
-        resetChatroom();
-        resetFiles();
-        setIsVideoAttaching(false);
-        setVideoDetails(undefined);
-        setShowPdfViewer(false);
-        setActivePdfID(undefined);
-        navigate(MAIN_ROUTES.CREDITS);
-      },
-      // icon: (
-      //   <UserOutlined className=" text-base hover:text-primary-500 hover:bg-transparent" />
-      // ),
-    },
+    // {
+    //   key: '6',
+    //   label: 'Credits',
+    //   className: cn(
+    //     'hover:bg-slate-100 p-2 cursor-pointer',
+    //     theme !== 'light' && 'hover:bg-card-main',
+    //   ),
+    //   onClick: () => {
+    //     // window.location.href = MAIN_ROUTES.CREDITS;
+    //     resetMainStore();
+    //     reset();
+    //     resetChatroom();
+    //     resetFiles();
+    //     setIsVideoAttaching(false);
+    //     setVideoDetails(undefined);
+    //     setShowPdfViewer(false);
+    //     setActivePdfID(undefined);
+    //     navigate(MAIN_ROUTES.CREDITS);
+    //   },
+    //   // icon: (
+    //   //   <UserOutlined className=" text-base hover:text-primary-500 hover:bg-transparent" />
+    //   // ),
+    // },
     {
       key: '3',
       label: 'Release Notes',

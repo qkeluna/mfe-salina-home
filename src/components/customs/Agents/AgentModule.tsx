@@ -71,6 +71,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
   ]);
   const { setChatBotFile } = useChatBotResponseStore();
   const { user } = useAuthStore();
+  const { salinaToken } = useAuthStore.getState();
   const { theme } = useTheme();
 
   const queryClient = useQueryClient();
@@ -225,7 +226,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   <AvatarImage
                     src={
                       agents.length > 0 && agents[0].avatar
-                        ? (agents[0].avatar as string)
+                        ? `${window.location.origin}/resources/u/r/load/?url=${encodeURIComponent(agents[0].avatar as string)}&token=${salinaToken.access_token}`
                         : defaultAvatar
                     }
                     className="rounded-full"

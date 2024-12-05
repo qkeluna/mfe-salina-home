@@ -3,40 +3,41 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import { modalLang } from '@/lib/lang/modalLang';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from '@/providers/ThemeProvider';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { UploadedFileProps } from '@/lib/typings/IUpload';
-import { useStopwatch } from 'react-timer-hook';
-import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
-import { useSearchParams } from 'react-router-dom';
-import { useVideoChunk } from '@/hooks/useChunkVideo';
-import { IPart } from '@/lib/typings/ISalina';
 import UploadCircle from '@/assets/icons/UploadCircle';
-import { cn } from '@/lib/utils';
-import { motion } from 'framer-motion';
-import { IVid } from '@/lib/typings/ILinkUpload';
-import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { Button } from '@/components/ui';
-import { ClockIcon } from '@radix-ui/react-icons';
-import {
-  secondsToDuration,
-  videoFileTypeChecker,
-} from '@/lib/helpers/stringHelpers';
-import { useAuthStore } from '@/zustand/stores/authStore';
-import { useMutation } from 'react-query';
+import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
+import { useVideoChunk } from '@/hooks/useChunkVideo';
+import blobToBase64 from '@/lib/helpers/blobToBase64';
 import {
   persistAudioBase64IDB,
   persistVideoBase64IDB,
   persistVideoDataIDB,
 } from '@/lib/helpers/localforagehelper';
-import blobToBase64 from '@/lib/helpers/blobToBase64';
+import {
+  secondsToDuration,
+  uploadFileTypeChecker,
+  videoFileTypeChecker,
+} from '@/lib/helpers/stringHelpers';
+import { IVid } from '@/lib/typings/ILinkUpload';
+import { IPart } from '@/lib/typings/ISalina';
+import { UploadedFileProps } from '@/lib/typings/IUpload';
+import { cn } from '@/lib/utils';
 import { IVideo } from '@/schema/video';
+import { useAuthStore } from '@/zustand/stores/authStore';
+import { FFmpeg } from '@ffmpeg/ffmpeg';
+import { fetchFile, toBlobURL } from '@ffmpeg/util';
+import { ClockIcon } from '@radix-ui/react-icons';
+import { motion } from 'framer-motion';
 import { LuLoader2 } from 'react-icons/lu';
+import { useMutation } from 'react-query';
+import { useSearchParams } from 'react-router-dom';
+import { useStopwatch } from 'react-timer-hook';
+import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
-import BodyText from '../Typography/BodyText';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
 
 // Define component props
@@ -100,6 +101,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     promisedUploadRequest,
     getVideoLinksDao,
     pushAudioToSieve,
+    uploadVideoFileMutaion,
   } = useUploadVideo();
 
   const { user } = useAuthStore();
@@ -112,6 +114,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Mutation hook for getting video links
   const { mutateAsync: getVideoLinksMutation } = useMutation(getVideoLinksDao);
+
+  const { mutateAsync: uploadVideoFileMutation } = uploadVideoFileMutaion();
 
   // Function to load FFmpeg
   const load = async () => {
@@ -508,8 +512,20 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   };
 
   // Function to push audio to sieve
-  const PushToSieveProcess = async (presigned_url: string) => {
-    await pushAudioToSieve(presigned_url, processId!)
+  const PushToSieveProcess = async ({
+    presigned_url,
+    fileId,
+    processId: process_id,
+  }: {
+    presigned_url: string;
+    processId: string;
+    fileId: string;
+  }) => {
+    await pushAudioToSieve({
+      process_id,
+      url: presigned_url,
+      file_id: fileId,
+    })
       .then(async () => {
         if (videoBase64 && audioBase64) {
           const videoUrl = URL.createObjectURL(videoBase64 as Blob);
@@ -548,7 +564,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   };
 
   // Function to get file URL process
-  const GetFileURLProcess = () => {
+  const GetFileURLProcess = ({ fileId }: { fileId: string }) => {
     getVideoLinksMutation(
       {
         process_id: processId!,
@@ -557,7 +573,12 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       {
         onSuccess: async (response) => {
           if (response.data) {
-            PushToSieveProcess(response.data.presigned_url.converted);
+            // PushToSieveProcess(response.data.presigned_url.converted);
+            PushToSieveProcess({
+              presigned_url: response.data.presigned_url.converted,
+              processId: processId!,
+              fileId,
+            });
           }
         },
         onError: async (err: any) => {
@@ -576,7 +597,26 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     })
       .then((response) => {
         if (response.success === true) {
-          GetFileURLProcess();
+          if (files[0].type === 'video') {
+            uploadVideoFileMutation(
+              {
+                transcription_id: processId!,
+                file_size: files[0].file?.size || 0,
+                platform: 'unified',
+                file: {
+                  type: uploadFileTypeChecker(files[0].file?.name || ''),
+                  transcription_name: files[0].file?.name || 'input.mp4',
+                },
+              },
+              {
+                onSuccess: (videoResponse) => {
+                  GetFileURLProcess({
+                    fileId: videoResponse.data.file_id,
+                  });
+                },
+              },
+            );
+          }
         }
       })
       .catch(async (err) => {
