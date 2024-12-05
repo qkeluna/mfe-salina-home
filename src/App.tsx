@@ -16,7 +16,7 @@ import ChatScrapedLinksModal from '@/components/customs/Agents/ChatBot/ChatScrap
 import { Modal } from '@/components/customs/Wrappers';
 import { Button } from '@/components/ui';
 import { useTheme } from '@/providers/ThemeProvider';
-import { PrivateRoutes, PublicRoutes } from '@/routes';
+import { PrivateRoutes } from '@/routes';
 import { copyText } from './lib/helpers/copyText';
 import { chatLang } from './lib/lang/chatLang';
 import { IIPInfoResponse } from './lib/typings/IGeolocation';
@@ -27,6 +27,7 @@ import { useAuthStore } from './zustand/stores/authStore';
 import { useLogStore } from './zustand/stores/logStore';
 import { useMainStore } from './zustand/stores/mainStore';
 import { shareStore } from './zustand/stores/shareStore';
+import { AUTH_ROUTES } from './routings/publicRoutes';
 
 const App = () => {
   const { modalConfig, closeModal, share, setShare, openSourceModal } =
@@ -48,7 +49,8 @@ const App = () => {
 
   const renderRoutes = () => {
     if (!user?.token) {
-      return <PublicRoutes />;
+      window.location.href = window.location.origin + AUTH_ROUTES.LOGIN;
+      // return <PublicRoutes />;
     }
 
     if (window.opener && !fileID) {
