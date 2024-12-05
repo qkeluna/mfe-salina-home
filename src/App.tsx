@@ -50,6 +50,7 @@ const App = () => {
   const renderRoutes = () => {
     if (!user?.token) {
       window.location.href = window.location.origin + AUTH_ROUTES.LOGIN;
+      return true;
       // return <PublicRoutes />;
     }
 
