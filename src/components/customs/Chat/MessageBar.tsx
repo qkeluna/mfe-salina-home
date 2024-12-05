@@ -151,7 +151,7 @@ const MessageBar = ({
     pathname.includes(MAIN_ROUTES.DOCUMENT.TRANSLATE) ||
     pathname.includes(MAIN_ROUTES.DOCUMENT.MAKE_WITH_AI);
 
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const chatroomIdFromParams = searchParams.get('rid');
   const fileIdFromParams = searchParams.get('fileId');
 
@@ -1370,6 +1370,19 @@ const MessageBar = ({
                               onCheckedChange={(checked) => {
                                 setGenerateImage(checked);
                                 setUseImageGenerator(checked);
+
+                                if (searchParams.has('mode') && !checked) {
+                                  searchParams.delete('mode');
+                                  setSearchParams(searchParams);
+                                } else {
+                                  setSearchParams(
+                                    (prev) => {
+                                      prev.set('mode', 'image');
+                                      return prev;
+                                    },
+                                    { replace: true },
+                                  );
+                                }
                               }}
                               disabled={
                                 isBotTyping ||
