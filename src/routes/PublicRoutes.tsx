@@ -13,6 +13,7 @@ const PublicRoutes = () => {
           path={PUBLIC_ROUTES.AGENTS_MESSAGES}
           element={<ShareMessages />}
         /> */}
+        <Route path="/login" element={<Navigate to={MAIN_ROUTES.HOME} />} />
         <Route
           path={PUBLIC_ROUTES.PRIVACY_POLICY}
           element={<PrivacyPolicy />}
