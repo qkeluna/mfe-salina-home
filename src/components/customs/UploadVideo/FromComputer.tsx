@@ -147,13 +147,13 @@ const FromComputer = ({
           : undefined,
       });
 
-      if (response.files.length > 1) {
-        const fileIds = response.files.map((f) => f.file_id);
+      if (response.data.files.length > 1) {
+        const fileIds = response.data.files.map((f) => f.file_id);
         const fileIdsString = `[${fileIds.join(', ')}]`;
         setMultipleFileId(fileIdsString);
         setShowFilesSidebar(true);
       }
-      setCurrentFileId(response.files[0].file_id);
+      setCurrentFileId(response.data.files[0].file_id);
       setCurrentRoomId(response.chat_room_id);
       setSelectedPlatform('bebot');
       setShowFilesSidebar(false);
@@ -166,7 +166,7 @@ const FromComputer = ({
       // );
 
       const payload = {
-        file_id: response.files[0].file_id,
+        file_id: response.data.files[0].file_id,
       };
 
       try {
@@ -189,7 +189,7 @@ const FromComputer = ({
         //     // state: { prevPath: pathname, prevPathName: pathname },
         //   },
         // );
-        window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.files[0].file_id}&rid=${roomId}`;
+        window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.data.files[0].file_id}&rid=${roomId}`;
         closeModal();
         setVideoLink('');
       } catch (err) {

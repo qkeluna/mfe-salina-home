@@ -69,7 +69,7 @@ const PdfViewer = ({ width }: PdfViewerProps) => {
 
   const handleGetDocumentUrl = async () => {
     try {
-      const response = await getURL({ file_id: [fileIdFromParams!] });
+      const response = await getURL({ file_id: fileIdFromParams! });
 
       if (response.data.length === 0) {
         setShowPdfViewer(false);
@@ -211,7 +211,7 @@ const PdfViewer = ({ width }: PdfViewerProps) => {
         (isPortrait || !isDesktopView) &&
           'z-10 absolute right-0 h-full bg-background-main',
         isInDocument && 'h-full right-0',
-        !isDesktopView && isInDocument && 'w-[85%]'
+        !isDesktopView && isInDocument && 'w-[85%]',
       )}
       initial={{ x: '100%' }}
       animate={{ x: 0 }}
@@ -248,7 +248,7 @@ const PdfViewer = ({ width }: PdfViewerProps) => {
           title="PDF Viewer"
           ref={pdfRef}
           src={`/pdfjs-3.7.107-dist/web/viewer.html?file=${encodeURIComponent(
-            activePdfID?.file?.url
+            activePdfID?.file?.url,
           )}#page=${activePdfID?.page}`}
         />
       </>

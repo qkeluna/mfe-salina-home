@@ -118,7 +118,7 @@ const AgentSidebar = ({
       page: 1,
       folder_sort: 'date-created-desc',
     },
-    true
+    true,
   );
 
   const folderData = useMemo(() => {
@@ -136,9 +136,9 @@ const AgentSidebar = ({
   }, [getAllFolders]);
 
   const getNextFolderNumber = useMemo(() => {
-    const total = getAllFolders?.pages[0].meta.pagination.total;
+    const total = getAllFolders?.pages[0].metadata.total;
     const currentCount = folderData.length;
-    const perPage = getAllFolders?.pages[0].meta.pagination.per_page;
+    const perPage = getAllFolders?.pages[0].metadata.per_page;
 
     if (!total || !currentCount || !perPage) return 0;
 
@@ -159,7 +159,7 @@ const AgentSidebar = ({
       limit: 20,
       folder_type: 'agent',
     },
-    !!folderId
+    !!folderId,
   );
 
   const { data: agentsData, isLoading: isAgentsLoading } = getAgents({
@@ -210,14 +210,14 @@ const AgentSidebar = ({
 
   const instructBotAgents = useMemo(() => {
     const filteredAgents = agentsDataMemo.filter((agent) =>
-      agent.agent_type.includes('instruct')
+      agent.agent_type.includes('instruct'),
     );
     return filteredAgents;
   }, [agentsDataMemo]);
 
   const chatBotAgents = useMemo(() => {
     const filteredAgents = agentsDataMemo.filter((agent) =>
-      agent.agent_type.includes('chat')
+      agent.agent_type.includes('chat'),
     );
     return filteredAgents;
   }, [agentsDataMemo]);
@@ -267,7 +267,7 @@ const AgentSidebar = ({
               width ? `w-[${width}]` : 'w-full'
             } border-stroke-main border-0 border-l right-auto relative text-text-paragraph`,
             parentClassname,
-            (isPortrait || !isDesktopView) && 'absolute z-10 right-0'
+            (isPortrait || !isDesktopView) && 'absolute z-10 right-0',
           )}
           initial={{ opacity: 0, x: '100%' }}
           animate={{ opacity: 1, x: '0%' }}
@@ -286,7 +286,7 @@ const AgentSidebar = ({
                   ? `min-w-[${width}] max-w-[${width}] w-[${width}]`
                   : 'w-full'
               }`,
-              asideClassname
+              asideClassname,
             )}
           >
             <div className="flex items-center justify-between w-full px-3 pt-3">
@@ -425,7 +425,7 @@ const AgentSidebar = ({
                             key={`skeleton-${index}`}
                             className="w-full h-8 rounded-full"
                           />
-                        )
+                        ),
                       )}
                     </div>
                   ) : (
@@ -524,7 +524,7 @@ const AgentSidebar = ({
                                 key={`skeleton-${index}`}
                                 className="w-full h-8 rounded-full"
                               />
-                            )
+                            ),
                           )}
                         </div>
                       )}

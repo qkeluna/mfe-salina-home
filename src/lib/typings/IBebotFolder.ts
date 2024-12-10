@@ -1,5 +1,5 @@
 import { chatroomSchema } from '@/schema/bebot';
-import { ResponseMetaSchema } from '@/schema/common';
+import { ResponseMetaPaginationSchema } from '@/schema/common';
 import { z } from 'zod';
 import { IAgent } from './IAgentHomepage';
 
@@ -57,7 +57,7 @@ export interface IFolderRequestPayload {
 export interface IFolderResponsePayload {
   success: boolean;
   data: IFolder[];
-  meta: z.infer<typeof ResponseMetaSchema>;
+  metadata: z.infer<typeof ResponseMetaPaginationSchema>;
 }
 
 export interface IAddFolderRequestPayload {

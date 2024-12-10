@@ -1,5 +1,4 @@
 import { useAxios } from '@/hooks/useAxios';
-import { transformPayload } from '@/lib/transformPayload';
 import {
   GetFilesPayload,
   IFilesResponse,
@@ -12,12 +11,9 @@ const { GET, POST, DELETE } = useAxios();
 
 export const useFileServices = () => {
   const getFiles = async (payload?: GetFilesPayload) => {
-    const transformedPayload = transformPayload(payload);
     const response = await GET<IFilesResponse>({
       url: BEBOT.UPLOAD.FILES,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
 
     return response.data;
@@ -36,7 +32,7 @@ export const useFileServices = () => {
   }) => {
     return useInfiniteQuery({
       queryKey: [`${keyName}`, payload],
-      queryFn: async ({ pageParam }: any) => {
+      queryFn: async ({ pageParam = 1 }: any) => {
         const pagePayload = {
           ...payload,
           page: pageParam,
@@ -49,8 +45,8 @@ export const useFileServices = () => {
       enabled: isEnabled,
 
       getNextPageParam: (lastPage: IFilesResponse) => {
-        const nextPage = (lastPage.meta.pagination.current_page || 0) + 1;
-        return nextPage <= lastPage.meta.pagination.total_pages
+        const nextPage = (lastPage.metadata.pagination.current_page || 0) + 1;
+        return nextPage <= lastPage.metadata.pagination.total_pages
           ? nextPage
           : null;
       },
@@ -61,30 +57,22 @@ export const useFileServices = () => {
   };
 
   const updateFile = async (payload: UpadateFilePayload) => {
-    const transformedPayload = transformPayload(payload);
-
     const response = await POST({
       url: BEBOT.UPLOAD.UPDATE,
-      params: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
 
     return response.data;
   };
 
-  type DeleteFilePayload = {
-    file_id: string[];
-  };
+  // type DeleteFilePayload = {
+  //   file_id: string[];
+  // };
 
-  const deleteFile = async (payload: DeleteFilePayload) => {
-    const transformedPayload = transformPayload(payload);
-
+  const deleteFile = async (payload: string[]) => {
     const response = await DELETE({
       url: BEBOT.UPLOAD.DELETE,
-      params: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
 
     return response.data;
