@@ -43,7 +43,7 @@ const FolderView = () => {
     isLoading: isFolderDataLoading,
   } = getFolders(
     {
-      folder_id: fid!,
+      _id: fid!,
       limit: 1,
     },
     !!fid,
@@ -60,7 +60,7 @@ const FolderView = () => {
   } = getInifiniteFiles({
     keyName: 'single_folder_files',
     payload: {
-      folder_id: foldersData?.data[0]._id,
+      folder_id: fid!,
       page: 1,
       limit: 10,
       sort: activeSort || 'date-created-desc',
@@ -113,7 +113,9 @@ const FolderView = () => {
   }, [getFilesData]);
 
   useEffect(() => {
-    setFolder({ folderName: foldersData?.data[0].folder_name! });
+    if (!folder.folderName && foldersData?.data[0]?.folder_name) {
+      setFolder({ folderName: foldersData.data[0].folder_name });
+    }
   }, [
     modalConfig.modalOpen,
     foldersData,

@@ -48,7 +48,7 @@ const AllFolders = ({ folderType, isModal }: AllFoldersType) => {
       limit: FOLDERS_LIMIT,
       folder_name: activeSortType! === 'folders' ? query! : '',
       page: 1,
-      folder_sort:
+      sort:
         ((activeSort?.includes('name')
           ? `folder-${activeSort}`
           : activeSort) as FoldersSort) || 'date-created-desc',

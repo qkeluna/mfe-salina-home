@@ -63,7 +63,7 @@ const MoveToCollectionModal = ({
   } = getInfiniteFolders(
     {
       folder_type: 'chat_room',
-      folder_sort: 'date-created-desc',
+      sort: 'date-created-desc',
       folder_name: folderName,
     },
     true,

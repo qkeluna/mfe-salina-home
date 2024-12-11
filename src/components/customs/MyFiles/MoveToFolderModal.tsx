@@ -77,12 +77,12 @@ const MoveToFolderModal = ({
       limit: 10,
       page: 1,
       folder_name: filterFolder,
-      folder_sort: sort as FoldersSort, // date-created-desc
+      sort: sort as FoldersSort, // date-created-desc
       folder_type: folderType!,
     },
     true,
     'myFiles_infiniteFolders_fromModal',
-    0
+    0,
   );
 
   const { ref: bottomRef, inView: bottomInview } = useInView({
@@ -202,7 +202,7 @@ const MoveToFolderModal = ({
 
       setFilterFolder(value);
     },
-    []
+    [],
   );
 
   const debounceHandler = useCallback(_.debounce(handleInputChange, 500), [
@@ -283,7 +283,7 @@ const MoveToFolderModal = ({
                 'cursor-pointer rounded-md',
                 selectedFolder === folderItem._id && 'bg-home-card',
                 (fromFolder || folderIdPath) === folderItem._id &&
-                  'pointer-events-none bg-home-card opacity-50'
+                  'pointer-events-none bg-home-card opacity-50',
               )}
               onClick={() => setSelectedFolder(folderItem._id)}
             >

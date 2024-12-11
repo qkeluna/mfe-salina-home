@@ -116,7 +116,7 @@ const AgentSidebar = ({
       folder_type: 'agent',
       limit: 15,
       page: 1,
-      folder_sort: 'date-created-desc',
+      sort: 'date-created-desc',
     },
     true,
   );
@@ -155,7 +155,7 @@ const AgentSidebar = ({
 
   const { data: foldersData, isLoading: isFolderLoading } = getFolders(
     {
-      folder_id: folderId,
+      _id: folderId,
       limit: 20,
       folder_type: 'agent',
     },
