@@ -11,18 +11,20 @@ export const uploadSchema = z.object({
 export const uploadResponseSchema = z.object({
   success: z.boolean(),
   server_response: z.string(),
-  files: z.array(uploadSchema),
+  data: z.object({
+    files: z.array(uploadSchema),
+  }),
   chat_room_id: z.string(),
 });
 
 export const uploadProgressResponseSchema = z.object({
   success: z.boolean(),
   server_response: z.string(),
-  data: z.number(),
-  // status: z.enum(['Processing', 'Done', 'Error']),
-  status: z.string(),
-  message: z.string(),
-  file_url: z.string(),
+  data: z.object({
+    progress: z.number(),
+    status: z.string(),
+    message: z.string(),
+  }),
 });
 
 export const activityMetadataSchema = z.object({
@@ -36,10 +38,10 @@ export const activityMetadataSchema = z.object({
         z.object({
           url: z.string(),
           website_name: z.string(),
-        })
+        }),
       ),
       queries: z.array(z.array(z.string())),
-    })
+    }),
   ),
 });
 
@@ -51,7 +53,7 @@ export const chatroomSchema = z.object({
       z.object({
         file_id: z.string(),
         is_used: z.boolean(),
-      })
+      }),
     )
     .or(z.string())
     .optional(),
@@ -130,7 +132,7 @@ export const chatHistorySchema = z.object({
         image_link: z.string().optional(),
         transcription_id: z.string().optional(),
         video_source: z.string().optional(),
-      })
+      }),
     )
     .optional(),
   agent: z.any(),
@@ -315,9 +317,9 @@ export const fileSchema = z.object({
 
 export const getfileResponseSchema = z.object({
   success: z.string(),
-  data_response: z.string(),
+  server_response: z.string(),
   data: z.array(fileSchema),
-  meta: z.object({ pagination: ResponseMetaPaginationSchema }),
+  metadata: z.object({ pagination: ResponseMetaPaginationSchema }),
 });
 
 export const continueChatSchema = z.object({
@@ -333,7 +335,6 @@ export const addNotesToChatSchema = z.object({
 export const translateDocsRequestSchema = z.object({
   _id: z.string(),
   language_translation_iso_code: z.string(),
-  created_by: z.string(),
 });
 
 export const translateDocsResponseSchema = z.object({
@@ -375,7 +376,7 @@ export const UpdatedTranslatedMarkdownTextSchema = z.array(
   z.object({
     position_id: z.number(),
     sentences: z.string(),
-  })
+  }),
 );
 
 export const translateProgressResponseSchema = z.object({
@@ -393,9 +394,8 @@ export const translateProgressResponseSchema = z.object({
 export const paginatedTranslateDocsRequestSchema = z.object({
   file_id: z.string(),
   target_translation_iso_code: z.string(),
-  page_number: z.number(),
-  paragraphs_per_page: z.number(),
-  created_by: z.string(),
+  page: z.number(),
+  limit: z.number(),
 });
 
 export const paginatedTranslateDocsResponseSchema = z.object({
@@ -415,7 +415,6 @@ export const paginatedTranslateDocsResponseSchema = z.object({
 
 const downloadDocsRequestSchema = z.object({
   document_id: z.string(),
-  created_by: z.string(),
 });
 
 // Reusable response schema

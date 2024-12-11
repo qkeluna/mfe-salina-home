@@ -36,16 +36,20 @@ export type IFilesResponse = z.infer<typeof getfileResponseSchema>;
 
 export type GetFilesPayload = {
   sort?:
-    | 'date-created-desc'
     | 'date-created-asc'
+    | 'date-created-desc'
     | 'file-name-asc'
-    | 'file-name-desc';
+    | 'file-name-desc'
+    | 'page-number-asc'
+    | 'page-number-desc';
   page: number;
   limit?: number;
   platform?: string;
   file_name?: string;
   file_type?: string;
+  file_id?: string;
   folder_id?: string;
+  status?: string;
 };
 
 export type UpadateFilePayload = {

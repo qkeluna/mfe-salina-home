@@ -29,9 +29,9 @@ import { CheckCircle2Icon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import useAudioRecorder from '@/hooks/useAudioRecorder';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
 import BodyText from '../Typography/BodyText';
-import useAudioRecorder from '@/hooks/useAudioRecorder';
 import MicButton from '../Mic/MicButton';
 
 interface Props {
@@ -204,19 +204,19 @@ const CustomTextArea = ({
           : undefined,
       });
 
-      if (response.files.length > 1) {
-        const fileIds = response.files.map((f) => f.file_id);
+      if (response.data.files.length > 1) {
+        const fileIds = response.data.files.map((f) => f.file_id);
         const fileIdsString = `[${fileIds.join(', ')}]`;
         setMultipleFileId(fileIdsString);
       }
-      setCurrentFileId(response.files[0].file_id);
+      setCurrentFileId(response.data.files[0].file_id);
       setCurrentRoomId(response.chat_room_id);
       setSelectedPlatform('bebot');
       setShowFilesSidebar(false);
       setIsFileUploadLoading(false);
       if (query !== '') {
         window.location.href = `${window.location.origin}${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
-          response.files[0].file_name,
+          response.data.files[0].file_name,
         )}&query=${encodeURIComponent(query)}&rid=${response.chat_room_id}`;
         // navigate(
         //   `${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
@@ -225,7 +225,7 @@ const CustomTextArea = ({
         // );
       } else {
         window.location.href = `${window.location.origin}${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
-          response.files[0].file_name,
+          response.data.files[0].file_name,
         )}&rid=${response.chat_room_id}`;
         // navigate(
         //   `${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(

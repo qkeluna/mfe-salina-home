@@ -83,7 +83,7 @@ const useUploadFile = () => {
   } = useUploadStore();
 
   const { setVideoLink, setVideoDetails, setAudioStreamLink } = transcribeStore(
-    ['setVideoLink', 'setVideoDetails', 'setAudioStreamLink']
+    ['setVideoLink', 'setVideoDetails', 'setAudioStreamLink'],
   );
   const { audioStream } = useAudioStreamService();
   const { userVideoInfo } = userVideoInfoService();
@@ -201,13 +201,16 @@ const useUploadFile = () => {
         file_id: fileId,
       });
 
-      setCurrentStateInWords(responseProgress.status);
-      setUploadedTranscriptPercentage(responseProgress.data);
+      setCurrentStateInWords(responseProgress.data.status);
+      setUploadedTranscriptPercentage(responseProgress.data.progress);
 
-      if (responseProgress.data !== 100 && responseProgress.status !== 'Done') {
+      if (
+        responseProgress.data.progress !== 100 &&
+        responseProgress.data.status !== 'Done'
+      ) {
         setTimeout(
           () => getUploadedProgess({ fileId, roomId, processId, fileType }),
-          700
+          700,
         );
 
         return;
@@ -222,7 +225,7 @@ const useUploadFile = () => {
             prevParams.set('roomId', roomId!);
             return prevParams;
           },
-          { replace: true }
+          { replace: true },
         );
       }
 
@@ -230,7 +233,7 @@ const useUploadFile = () => {
         setOpenUploadVideoModal(false);
         navigate(
           `${MAIN_ROUTES.TRANSCRIPTION}?processId=${processId}&fileId=${fileId}&type=${fileType}`,
-          { replace: true }
+          { replace: true },
         );
       }
 
