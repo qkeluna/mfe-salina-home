@@ -150,14 +150,17 @@ const UploadCard = ({
         file_id: fileId,
       });
 
-      setDisplayCurrentStatus(responseProgress.status);
+      setDisplayCurrentStatus(responseProgress.data.status);
 
       setProgressBar((prev) => ({
         ...prev,
-        transcriptProgress: responseProgress.data,
+        transcriptProgress: responseProgress.data.progress,
       }));
 
-      if (responseProgress.data !== 100 || responseProgress.status !== 'Done') {
+      if (
+        responseProgress.data.progress !== 100 ||
+        responseProgress.data.status !== 'Done'
+      ) {
         setTimeout(() => getUploadedProgess({ fileId }), 700);
 
         return;
@@ -229,11 +232,11 @@ const UploadCard = ({
     try {
       const response = await uploadMutation(commonPayload);
 
-      getUploadedProgess({ fileId: response.files[0].file_id });
+      getUploadedProgess({ fileId: response.data.files[0].file_id });
 
       setCurrentStatus({
         status: 'inTranscript',
-        fileId: response.files[0].file_id,
+        fileId: response.data.files[0].file_id,
       });
     } catch (error) {
       // const update = uploadToApp.UploadedFiles.filter(

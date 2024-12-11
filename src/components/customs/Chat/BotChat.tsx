@@ -668,7 +668,7 @@ const BotChat = ({
                           ).get('reference');
 
                           const params = {
-                            file_id: [documentId!],
+                            file_id: documentId!,
                           };
 
                           setIsReferenceClicked(true);

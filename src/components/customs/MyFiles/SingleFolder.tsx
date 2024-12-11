@@ -26,7 +26,7 @@ const SingleFolder = ({
   const { addMyFilesModalOpen } = useMyFilesStore();
 
   const handleViewFolder = () => {
-    setFolder({ folderName: '' });
+    setFolder({ folderName: folder_name, folderId: _id });
     if (folder_type === 'notes' || folderType === 'notes') {
       navigate(`${pathname}/folders/${_id}`);
       setNotes([]);
@@ -39,7 +39,7 @@ const SingleFolder = ({
     <div
       className={cn(
         'flex items-center justify-between py-1 pl-4 duration-300 rounded-md cursor-pointer bg-single-folder hover:bg-hover-dropdown',
-        addMyFilesModalOpen && 'py-2.5'
+        addMyFilesModalOpen && 'py-2.5',
       )}
       onClick={() => {
         if (addMyFilesModalOpen) {
@@ -48,7 +48,7 @@ const SingleFolder = ({
               prev.set('fid', _id);
               return prev;
             },
-            { replace: true }
+            { replace: true },
           );
         } else {
           handleViewFolder();
@@ -72,7 +72,7 @@ const SingleFolder = ({
         }
         buttonClassName={cn(
           'border-none shadow-none focus-visible:ring-slate-950/0 ml-auto bg-transparent hover:bg-transparent',
-          addMyFilesModalOpen && 'hidden'
+          addMyFilesModalOpen && 'hidden',
         )}
       />
     </div>

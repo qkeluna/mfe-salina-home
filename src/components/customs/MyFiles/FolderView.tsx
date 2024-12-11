@@ -43,10 +43,10 @@ const FolderView = () => {
     isLoading: isFolderDataLoading,
   } = getFolders(
     {
-      folder_id: fid!,
+      _id: fid!,
       limit: 1,
     },
-    !!fid
+    !!fid,
   );
 
   const {
@@ -60,7 +60,7 @@ const FolderView = () => {
   } = getInifiniteFiles({
     keyName: 'single_folder_files',
     payload: {
-      folder_id: foldersData?.data[0]._id,
+      folder_id: fid!,
       page: 1,
       limit: 10,
       sort: activeSort || 'date-created-desc',
@@ -81,9 +81,9 @@ const FolderView = () => {
   }, [infiniteFiles]);
 
   const getNextFiles = useMemo(() => {
-    const total = infiniteFiles?.pages[0].meta.pagination.total;
+    const total = infiniteFiles?.pages[0].metadata.pagination.total;
     const currentCount = getFilesData?.length;
-    const perPage = infiniteFiles?.pages[0].meta.pagination.per_page;
+    const perPage = infiniteFiles?.pages[0].metadata.pagination.per_page;
 
     if (!total || !currentCount || !perPage) return 0;
 
@@ -113,7 +113,9 @@ const FolderView = () => {
   }, [getFilesData]);
 
   useEffect(() => {
-    setFolder({ folderName: foldersData?.data[0].folder_name! });
+    if (!folder.folderName && foldersData?.data[0]?.folder_name) {
+      setFolder({ folderName: foldersData.data[0].folder_name });
+    }
   }, [
     modalConfig.modalOpen,
     foldersData,
@@ -213,7 +215,7 @@ const FolderView = () => {
                   className={cn(
                     'w-[100%]',
                     // flex-[1_1_auto] max-w-[20rem]
-                    isListLayout && 'w-full'
+                    isListLayout && 'w-full',
                   )}
                   // className="w-full"
                 >
