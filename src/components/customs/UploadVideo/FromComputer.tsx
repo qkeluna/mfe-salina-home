@@ -154,7 +154,7 @@ const FromComputer = ({
         setShowFilesSidebar(true);
       }
       setCurrentFileId(response.data.files[0].file_id);
-      setCurrentRoomId(response.chat_room_id);
+      setCurrentRoomId(response.data.chat_room_id);
       setSelectedPlatform('bebot');
       setShowFilesSidebar(false);
       setIsFileUploadLoading(false);
