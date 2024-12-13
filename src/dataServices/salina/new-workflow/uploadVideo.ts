@@ -72,7 +72,7 @@ export const useUploadVideo = () => {
     const transformedPayload = transformPayload(payload);
     const response = await POST<ICompleteUploadResponse>({
       url: SALINA.NEW_WORKFLOW.COMPLETE_UPLOAD,
-      data: {
+      params: {
         token: transformedPayload,
       },
     });
@@ -108,6 +108,8 @@ export const useUploadVideo = () => {
   };
 
   const getVideoLinksDao = async (payload: IGetLinks) => {
+    // const transformedPayload = transformPayload(payload);
+
     const response = await GET<IGetLinksResponse>({
       url: SALINA.NEW_WORKFLOW.GET_FILE_URL,
       params: payload,
@@ -172,9 +174,12 @@ export const useUploadVideo = () => {
   };
 
   const abortUpload = async (payload: IAbortUploadRequestPayload) => {
+    const transformedPayload = transformPayload(payload);
     const response = await DELETE({
       url: SALINA.NEW_WORKFLOW.ABORT_UPLOAD,
-      params: payload,
+      params: {
+        token: transformedPayload,
+      },
     });
     return response.data;
   };
