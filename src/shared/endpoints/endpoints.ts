@@ -304,12 +304,15 @@ export const SALINA = {
   },
 
   NEW_WORKFLOW: {
-    CREATE_PROCESS_ID: `${CONFIG.API_URL}/transcribed/process_id`,
+    CREATE_PROCESS_ID: `${CONFIG.SALINA_API_URL_V1}/transcribe/process_id`,
+    // CREATE_PROCESS_ID: `${CONFIG.API_URL}/transcribed/process_id`,
     UPLOAD_VIDEO: `${CONFIG.API_URL}/transcribed/upload_file`,
+    // UPLOAD_VIDEO: `${CONFIG.SALINA_API_URL_V1}/transcribe/upload_file`,
     COMPLETE_UPLOAD: `${CONFIG.API_URL}/transcribed/complete_upload`,
+    // COMPLETE_UPLOAD: `${CONFIG.SALINA_API_URL_V1}/transcribe/complete_upload`,
     PROCESS_VIDEO: `${CONFIG.API_URL}/transcribed/process_video`,
-    GET_FILE_URL: `${CONFIG.API_URL}/transcribed/get_file_url`,
-    ABORT_UPLOAD: `${CONFIG.API_URL}/transcribed/abort_upload`,
+    GET_FILE_URL: `${CONFIG.SALINA_API_URL_V1}/transcribe/get_file_url`,
+    ABORT_UPLOAD: `${CONFIG.SALINA_API_URL_V1}/transcribe/abort_upload`,
     GET_JSON_WAVEFORM: `${CONFIG.API_URL}/api-services/waveform/json`,
     WS_PROGRESSIVE_RESPONSE: `${CONFIG.API_URL}/ws`,
     SIEVE: `${CONFIG.API_URL}/sieve/job/push`,

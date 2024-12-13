@@ -47,12 +47,10 @@ const { GET, POST, DELETE } = useAxios();
 
 export const useUploadVideo = () => {
   const createProcessId = async (payload: ICreateProcessIdRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
     const response = await POST<ICreateProcessIdResponsePayload>({
       url: SALINA.NEW_WORKFLOW.CREATE_PROCESS_ID,
-      params: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
     return response.data;
   };
@@ -110,13 +108,11 @@ export const useUploadVideo = () => {
   };
 
   const getVideoLinksDao = async (payload: IGetLinks) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await GET<IGetLinksResponse>({
       url: SALINA.NEW_WORKFLOW.GET_FILE_URL,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };

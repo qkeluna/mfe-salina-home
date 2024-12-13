@@ -166,7 +166,7 @@ const useUploadFile = () => {
         setShowPip(true);
       }
 
-      setVideoLink(videoLinkResponse.data.presigned_url.raw);
+      setVideoLink(videoLinkResponse.data.presigned_urls.raw);
     } catch (error) {
       const { message } = extractServerErrorMessage(error);
 

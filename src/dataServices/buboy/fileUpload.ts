@@ -28,7 +28,7 @@ export const buboyFileUploadService = () => {
   };
 
   const completeUpload = async (
-    payload?: IBuboyCompleteUploadRequestPayload
+    payload?: IBuboyCompleteUploadRequestPayload,
   ) => {
     const transformedPayload = transformPayload(payload);
     const response = await POST<IBuboyCompleteUploadResponsePayload>({
