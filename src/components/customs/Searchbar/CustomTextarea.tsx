@@ -87,6 +87,7 @@ const CustomTextArea = ({
   const { clearContext } = useContextClearService();
   const { messageId } = useChatStore(['messageId']);
   const threadId = searchParams.get('thread');
+  const fileName = searchParams.get('file');
   const { theme } = useTheme();
 
   const { upload } = bebotUploadService();
@@ -175,6 +176,7 @@ const CustomTextArea = ({
         //     query,
         //   )}&search=true&rid=${response.chat_room_id}`,
         // );
+
         window.location.href = `${
           window.location.origin
         }${baseUrl}${selectedSearchSource ? `&source=${selectedSearchSource.key}` : ''}${generateImage ? `&mode=image` : ''}`;
@@ -210,14 +212,16 @@ const CustomTextArea = ({
         setMultipleFileId(fileIdsString);
       }
       setCurrentFileId(response.data.files[0].file_id);
-      setCurrentRoomId(response.chat_room_id);
+      setCurrentRoomId(response.data.chat_room_id);
       setSelectedPlatform('bebot');
       setShowFilesSidebar(false);
       setIsFileUploadLoading(false);
+
       if (query !== '') {
         window.location.href = `${window.location.origin}${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
           response.data.files[0].file_name,
-        )}&query=${encodeURIComponent(query)}&rid=${response.chat_room_id}`;
+        )}&query=${encodeURIComponent(query)}&rid=${response.data.chat_room_id}`;
+
         // navigate(
         //   `${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
         //     response.files[0].file_name,
@@ -226,7 +230,8 @@ const CustomTextArea = ({
       } else {
         window.location.href = `${window.location.origin}${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
           response.data.files[0].file_name,
-        )}&rid=${response.chat_room_id}`;
+        )}&rid=${response.data.chat_room_id}`;
+
         // navigate(
         //   `${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
         //     response.files[0].file_name,
@@ -264,11 +269,15 @@ const CustomTextArea = ({
       ]);
       setSelectedPlatform('bebot');
       handleChat(query);
-    } else if (fileList.length > 0) {
+    } else if (fileList.length > 0 || fileName) {
       setVideoLink('');
       setIsFileUploadLoading(true);
       handleUpload(fileList);
-    } else if (query.trim() !== '' && !isAgentChat && fileList.length === 0) {
+    } else if (
+      query.trim() !== '' &&
+      !isAgentChat &&
+      (fileList.length === 0 || !fileName)
+    ) {
       setVideoLink('');
       if (currentRoomId) {
         setCurrentRoomId(undefined);
