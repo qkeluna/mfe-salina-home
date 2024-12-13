@@ -320,8 +320,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         file_size: params.videoBlob.size,
       });
 
-      console.log({ response });
-
       if (response.upload_id !== null) {
         setSearchParams(
           (prev) => {
@@ -552,7 +550,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                   callBackFunc();
                 }
               } else {
-                window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
+                // window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
+                window.location.href = `http://localhost:5173/transcriptions/transcription?processId=${processId}`;
               }
             }, 2000);
           });
@@ -573,9 +572,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       {
         onSuccess: async (response) => {
           if (response.data) {
-            // PushToSieveProcess(response.data.presigned_url.converted);
             PushToSieveProcess({
-              presigned_url: response.data.presigned_url.converted,
+              presigned_url: response.data.presigned_urls.converted,
               processId: processId!,
               fileId,
             });
