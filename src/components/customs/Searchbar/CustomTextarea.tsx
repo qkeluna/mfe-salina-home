@@ -150,7 +150,7 @@ const CustomTextArea = ({
       if (url) {
         setIsUploadingFile(true);
 
-        navigate(`${MAIN_ROUTES.CHAT}?rid=${response.chat_room_id}`, {
+        navigate(`${MAIN_ROUTES.CHAT}?rid=${response.data}`, {
           state: { link: url, type: 'link' },
           replace: true,
         });
@@ -165,17 +165,20 @@ const CustomTextArea = ({
 
         setUploadToApp({
           UploadedFiles: [videoLink],
-          currentChatRoomId: response.chat_room_id,
+          currentChatRoomId: response.data,
         });
       } else {
         const baseUrl = `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
           query,
-        )}&search=true&rid=${response.chat_room_id}`;
+        )}&search=true&rid=${response.data}`;
         // navigate(
         //   `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
         //     query,
         //   )}&search=true&rid=${response.chat_room_id}`,
         // );
+
+        // local testing
+        // window.location.href = `http://localhost:3001${baseUrl}${selectedSearchSource ? `&source=${selectedSearchSource.key}` : ''}${generateImage ? `&mode=image` : ''}`;
 
         window.location.href = `${
           window.location.origin
@@ -232,11 +235,10 @@ const CustomTextArea = ({
           response.data.files[0].file_name,
         )}&rid=${response.data.chat_room_id}`;
 
-        // navigate(
-        //   `${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
-        //     response.files[0].file_name,
-        //   )}&rid=${response.chat_room_id}`,
-        // );
+        // local testing
+        // window.location.href = `http://localhost:3001/chats/chat?file=${encodeURIComponent(
+        //   response.data.files[0].file_name,
+        // )}&rid=${response.data.chat_room_id}`;
       }
     } catch (error) {
       console.error(error);
