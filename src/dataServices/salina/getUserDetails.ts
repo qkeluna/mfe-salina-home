@@ -11,16 +11,13 @@ const { GET } = useAxios();
 
 const getUserDetails = () => {
   const userDetails = async () => {
-    const transformedPayload = transformPayload();
+    // const transformedPayload = transformPayload();
 
-    const data = new FormData();
-    data.append('access_token', transformedPayload);
+    // const data = new FormData();
+    // data.append('access_token', transformedPayload);
 
     const response = await GET<UserDetailsResponse<UserData>>({
       url: SALINA.GET_USER_DETAILS,
-      params: {
-        token: transformedPayload,
-      },
     });
     return response.data;
   };

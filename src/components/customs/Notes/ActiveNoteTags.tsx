@@ -58,7 +58,7 @@ const ActiveNoteTags = () => {
 
   const handleDeleteTag = (
     tag: string,
-    setisDeletingTag: Dispatch<SetStateAction<boolean>>
+    setisDeletingTag: Dispatch<SetStateAction<boolean>>,
   ) => {
     const filteredTags = selectedNote?.tags.filter((item: any) => item !== tag);
     const params = {

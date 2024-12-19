@@ -66,7 +66,7 @@ const TagsModal = ({ handleDeleteTag, close }: any) => {
             onError: (err) => {
               console.log(err);
             },
-          }
+          },
         );
       } else {
         const newFilteredTags = [...filteredTags, tagValue];
@@ -93,7 +93,7 @@ const TagsModal = ({ handleDeleteTag, close }: any) => {
             onError: (err) => {
               console.log(err);
             },
-          }
+          },
         );
       }
     }
@@ -145,7 +145,7 @@ const TagsModal = ({ handleDeleteTag, close }: any) => {
                   <div
                     onClick={() => {
                       setFilteredTags(
-                        filteredTags.filter((tag: any) => tag !== item)
+                        filteredTags.filter((tag: any) => tag !== item),
                       );
                       handleDeleteTag(item);
                     }}
