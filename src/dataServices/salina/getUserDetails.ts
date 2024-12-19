@@ -1,11 +1,10 @@
 import { useAxios } from '@/hooks/useAxios';
-import { transformPayload } from '@/lib/transformPayload';
+import {
+  UserData,
+  UserDetailsResponse,
+} from '@/lib/typings/IUserDetailsResponse';
 import { SALINA } from '@/shared/endpoints/endpoints';
 import { useQuery } from 'react-query';
-import {
-  UserDetailsResponse,
-  UserData,
-} from '@/lib/typings/IUserDetailsResponse';
 
 const { GET } = useAxios();
 
