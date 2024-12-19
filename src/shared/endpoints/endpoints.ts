@@ -187,7 +187,8 @@ export const BEBOT = {
 };
 
 export const SALINA = {
-  GET_USER_DETAILS: `${CONFIG.API_URL}/user/me`,
+  // GET_USER_DETAILS: `${CONFIG.API_URL}/auth/v1/auth/me`,
+  GET_USER_DETAILS: `${CONFIG.AUTH_API_URL_V1}/auth/me`,
 
   GET_LINK_METADATA: `${CONFIG.API_URL}/api-services/youtube/extract_info`,
   ON_DEMAND_TRANSLATE: `${CONFIG.API_URL}/api-services/translate`,
@@ -306,10 +307,10 @@ export const SALINA = {
   NEW_WORKFLOW: {
     CREATE_PROCESS_ID: `${CONFIG.SALINA_API_URL_V1}/transcribe/process_id`,
     // CREATE_PROCESS_ID: `${CONFIG.API_URL}/transcribed/process_id`,
-    UPLOAD_VIDEO: `${CONFIG.API_URL}/transcribed/upload_file`,
-    // UPLOAD_VIDEO: `${CONFIG.SALINA_API_URL_V1}/transcribe/upload_file`,
-    COMPLETE_UPLOAD: `${CONFIG.API_URL}/transcribed/complete_upload`,
-    // COMPLETE_UPLOAD: `${CONFIG.SALINA_API_URL_V1}/transcribe/complete_upload`,
+    // UPLOAD_VIDEO: `${CONFIG.API_URL}/transcribed/upload_file`,
+    UPLOAD_VIDEO: `${CONFIG.SALINA_API_URL_V1}/transcribe/upload_file`,
+    // COMPLETE_UPLOAD: `${CONFIG.API_URL}/transcribed/complete_upload`,
+    COMPLETE_UPLOAD: `${CONFIG.SALINA_API_URL_V1}/transcribe/complete_upload`,
     PROCESS_VIDEO: `${CONFIG.API_URL}/transcribed/process_video`,
     GET_FILE_URL: `${CONFIG.SALINA_API_URL_V1}/transcribe/get_file_url`,
     ABORT_UPLOAD: `${CONFIG.SALINA_API_URL_V1}/transcribe/abort_upload`,
