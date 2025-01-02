@@ -56,12 +56,9 @@ export const useUploadVideo = () => {
   };
 
   const getUploadLinks = async (payload: ICreateUploadLinksRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
     const response = await GET<ICreateUploadLinksResponsePayload>({
       url: SALINA.NEW_WORKFLOW.UPLOAD_VIDEO,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };
@@ -69,12 +66,10 @@ export const useUploadVideo = () => {
   const completeUploadRequest = async (
     payload: ICompleteUploadRequestPayload,
   ) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
     const response = await POST<ICompleteUploadResponse>({
       url: SALINA.NEW_WORKFLOW.COMPLETE_UPLOAD,
-      params: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
     return response.data;
   };

@@ -3,6 +3,7 @@ export const CONFIG = {
   SALINA_API_URL: import.meta.env.VITE_SALINA_API_URL || '',
   SALINA_API_URL_V1: import.meta.env.VITE_API_URL_V1 || '',
   AUTH_API_URL: import.meta.env.VITE_AUTH_API_URL || '',
+  AUTH_API_URL_V1: import.meta.env.VITE_AUTH_API_URL_V1 || '',
   isDevelopment: import.meta.env.MODE === 'development',
   SALINA_TRANSCODER_URL: import.meta.env.VITE_SALINA_TRANSCODER_URL,
   ACCESS_SECRET: import.meta.env.VITE_APP_API_ACCESS_TOKEN_SECRET || '',

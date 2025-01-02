@@ -2,7 +2,7 @@
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import Menu from '@/assets/icons/Menu';
-import { cn } from '@/lib/utils';
+import { cn, getNewImageUrl } from '@/lib/utils';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 // import LogoWord from '@/assets/New Salina Logo Words.svg';
 import { ProfileAvatar } from '@/assets/icons';
@@ -35,6 +35,7 @@ import { useMainStore } from '@/zustand/stores/mainStore';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { PlusIcon } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import ChatIconSection from './ChatIconSection';
 import ListItem from './ListItem';
 
@@ -62,8 +63,15 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
   const { resetValues: resetFiles } = useFileStore();
   const { reset } = useAppEvents(['reset']);
   const { setIsVideoAttaching } = useChatStore(['setIsVideoAttaching']);
-  const { user, removeUser, removeSalinaToken } = useAuthStore();
+  const { user, removeUser, removeSalinaToken, salinaToken } = useAuthStore();
   const { theme } = useTheme();
+
+  const [avatar] = useState(() =>
+    getNewImageUrl({
+      token: salinaToken.access_token || '',
+      imageUrl: `${CONFIG.API_URL}${user.profile_image}` || '',
+    }),
+  );
 
   const isInChat =
     pathname.includes('/chat') &&
@@ -300,13 +308,7 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
                 <ImageAvatar className="h-7 w-7 !border-0">
                   <AvatarImage
                     className="object-cover"
-                    src={
-                      user &&
-                      user.profile_image &&
-                      user.profile_image.includes('http')
-                        ? user.profile_image
-                        : `${CONFIG.API_URL}${user.profile_image}` || ''
-                    }
+                    src={avatar}
                     alt="user"
                   />
                   <AvatarFallback>

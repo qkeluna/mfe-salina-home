@@ -75,12 +75,19 @@ export const useAxios = () => {
       return response;
     },
     async (error) => {
+      const tokenErrors = [
+        'Token expired',
+        'Token not provided',
+        'Invalid token signature',
+        'Token invalid',
+      ];
+
+      const credentialError = ['Could not validate credentials'];
+
       if (
         error.response?.status === 401 &&
-        (error.response?.data?.error === 'Token expired' ||
-          error.response?.data?.error === 'Token not provided' ||
-          error.response?.data?.error === 'Invalid token signature' ||
-          error.response?.data?.error === 'Token invalid')
+        (tokenErrors.includes(error.response?.data?.error) ||
+          credentialError.includes(error.response?.data?.detail))
       ) {
         try {
           const newToken = await newTokenService().getNewToken();

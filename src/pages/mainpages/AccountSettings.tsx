@@ -20,6 +20,7 @@ import { isObjectTrue, isSomeObjectTrue } from '@/lib/helpers/stringHelpers';
 import { ACCOUNT_SETTINGS } from '@/lib/lang/accountSettingsLang';
 import { errorLang } from '@/lib/lang/errorLang';
 import { toastLang } from '@/lib/lang/toastLang';
+import { getNewImageUrl } from '@/lib/utils';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import _ from 'lodash';
 import { Eye, EyeOff } from 'lucide-react';
@@ -28,7 +29,7 @@ import { useMutation } from 'react-query';
 
 const AccountSettings = () => {
   // Retrieve user data and setter from the auth store
-  const { user, setUser } = useAuthStore();
+  const { user, setUser, salinaToken } = useAuthStore();
   const formRef = useRef<any>(null);
 
   // State hooks for managing component state
@@ -39,11 +40,17 @@ const AccountSettings = () => {
 
   // State for avatar image URL
   const [avatar, setAvatar] = useState(
-    `${
-      user && user.profile_image && user.profile_image.includes('http')
-        ? user.profile_image
-        : `${CONFIG.API_URL}${user.profile_image}` || ''
-    }`,
+    // `${
+    //   user && user.profile_image && user.profile_image.includes('http')
+    //     ? user.profile_image
+    //     : `${CONFIG.API_URL}${user.profile_image}` || ''
+    // }`,
+
+    () =>
+      getNewImageUrl({
+        token: salinaToken.access_token || '',
+        imageUrl: `${CONFIG.API_URL}${user.profile_image}` || '',
+      }),
   );
 
   // Fetch user details
