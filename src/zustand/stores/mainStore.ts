@@ -221,7 +221,7 @@ const mainStore = create<MainStoreState>()(
     partialize: (state) => ({
       selectedModel: state.selectedModel,
     }),
-  })
+  }),
 );
 
 export const useMainStore = createStoreWithSelectors(mainStore);

@@ -8,15 +8,9 @@ const { POST } = useAxios();
 
 export const forgotPasswordService = () => {
   const forgotPassword = async (payload: IForgotPassword) => {
-    const transformedPayload = transformPayload(payload);
-
-    const data = new FormData();
-    data.append('token', transformedPayload);
-
     const response = await POST<IResponse>({
       url: AUTH.FORGOT_PASSWORD,
-      data,
-      // @ts-ignore
+      data: payload,
       headers: {
         'Content-Type': 'multipart/form-data',
       },

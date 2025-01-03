@@ -15,6 +15,7 @@ export const CONFIG = {
   DATE_ADD_HOUR: 8,
   APP_VERSION: import.meta.env.VITE_APP_VERSION || '',
   BUBOY_API_URL: import.meta.env.VITE_AGENT_BUBOY_API_URL || '',
+  BUBOY_API_URL_V2: import.meta.env.VITE_AGENT_BUBOY_API_URL_V2 || '',
   BEBOT_API_URL: import.meta.env.VITE_BEBOT_API_URL || '',
   BEBOT_API_URL_V2: import.meta.env.VITE_BEBOT_API_URL_V2 || '',
   BEBOT_LLM_API_URL: import.meta.env.VITE_BEBOT_LLM_API_URL || '',

@@ -16,7 +16,7 @@ const getUserDetails = () => {
     // data.append('access_token', transformedPayload);
 
     const response = await GET<UserDetailsResponse<UserData>>({
-      url: SALINA.GET_USER_DETAILS,
+      url: SALINA.AUTHENTICATE_USER,
     });
     return response.data;
   };

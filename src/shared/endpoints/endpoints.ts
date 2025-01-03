@@ -2,10 +2,10 @@ import { CONFIG } from '@/config/config';
 
 export const AUTH = {
   CAPTCHA: `${CONFIG.API_URL}/auth/captcha`,
-  LOGIN: `${CONFIG.API_URL}/auth/v1/auth/login`,
-  REGISTER: `${CONFIG.API_URL}/auth/v1/user/register`,
-  VERIFY: `${CONFIG.API_URL}/auth/verify`,
-  FORGOT_PASSWORD: `${CONFIG.API_URL}/auth/forgot_password`,
+  LOGIN: `${CONFIG.AUTH_API_URL_V1}/auth/login`,
+  REGISTER: `${CONFIG.AUTH_API_URL_V1}/user/register`,
+  VERIFY: `${CONFIG.AUTH_API_URL_V1}/auth/verify`,
+  FORGOT_PASSWORD: `${CONFIG.AUTH_API_URL_V1}/auth/forgot_password`,
   CHANGE_PASSWORD: `${CONFIG.API_URL}/auth/change_password`,
   LOGOUT: `${CONFIG.API_URL}/auth/logout`,
   UPDATE: `${CONFIG.API_URL}/user/update`,
@@ -23,7 +23,7 @@ export const BUBOY = {
   },
 
   AGENTS: {
-    HOMEPAGE: `${CONFIG.BUBOY_API_URL}/agents/homepage`,
+    HOMEPAGE: `${CONFIG.BUBOY_API_URL_V2}/buboy/homepage`,
     LEARN: `${CONFIG.BUBOY_API_URL}/agents/unified_agents`,
     TAGS: `${CONFIG.BUBOY_API_URL}/agents/tags`,
     TAG: `${CONFIG.BUBOY_API_URL}/agents/agent-tags`,
@@ -188,7 +188,8 @@ export const BEBOT = {
 
 export const SALINA = {
   // GET_USER_DETAILS: `${CONFIG.API_URL}/auth/v1/auth/me`,
-  GET_USER_DETAILS: `${CONFIG.AUTH_API_URL_V1}/auth/me`,
+  GET_USER_DETAILS: `${CONFIG.AUTH_API_URL_V1}/user/me`,
+  AUTHENTICATE_USER: `${CONFIG.AUTH_API_URL_V1}/auth/me`,
 
   GET_LINK_METADATA: `${CONFIG.API_URL}/api-services/youtube/extract_info`,
   ON_DEMAND_TRANSLATE: `${CONFIG.API_URL}/api-services/translate`,

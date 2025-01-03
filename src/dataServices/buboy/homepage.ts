@@ -12,13 +12,14 @@ const { GET } = useAxios();
 
 export const homePageService = () => {
   const getAgents = async (payload: IAgentHompageRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await GET<IAgentHomepageResponsePayload>({
       url: BUBOY.AGENTS.HOMEPAGE,
-      params: {
-        token: transformedPayload,
-      },
+      // params: {
+      //   token: transformedPayload,
+      // },
+      params: payload,
     });
     return response.data;
   };
@@ -30,13 +31,13 @@ export const homePageService = () => {
       {
         enabled: !!payload,
         staleTime: Infinity,
-      }
+      },
     );
   };
 
   const getInfiniteAgents = (
     initialPayload: IAgentHompageRequestPayload,
-    enabled?: boolean
+    enabled?: boolean,
   ) => {
     return useInfiniteQuery<IAgentHomepageResponsePayload, Error>(
       ['agents_home_all', initialPayload],
@@ -50,16 +51,14 @@ export const homePageService = () => {
       },
       {
         getNextPageParam: (lastPage) => {
-          const nextPage = lastPage.meta.pagination.current_page + 1;
-          return nextPage <= lastPage.meta.pagination.total_pages
-            ? nextPage
-            : undefined;
+          const nextPage = lastPage.meta.page + 1;
+          return nextPage <= lastPage.meta.total_pages ? nextPage : undefined;
         },
         enabled,
         keepPreviousData: true,
         // TO NOT REFETCH THE API CALL ON FOCUS OUT
         staleTime: Infinity,
-      }
+      },
     );
   };
 

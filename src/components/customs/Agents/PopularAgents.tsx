@@ -44,7 +44,7 @@ const PopularAgents = ({ sort }: Props) => {
       limit: 10,
       agent_sort: sort,
     },
-    true
+    true,
   );
 
   const agentsDataMemo = useMemo(() => {
@@ -76,7 +76,7 @@ const PopularAgents = ({ sort }: Props) => {
 
   const agentsToShow = useMemo(
     () => agentsData.slice(0, numAgents),
-    [agentsData]
+    [agentsData],
   );
 
   return (

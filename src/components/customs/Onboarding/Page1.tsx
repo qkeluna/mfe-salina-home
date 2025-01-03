@@ -1,7 +1,7 @@
 /* eslint-disable import/no-cycle */
+import PersonWaving from '@/assets/onboarding/PersonWaving.svg';
 import { Input, Label } from '@/components/ui';
 import { ONBOARDING } from '@/lib/lang/onboardingLang';
-import PersonWaving from '@/assets/onboarding/PersonWaving.svg';
 import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 
 const Page1 = () => {
