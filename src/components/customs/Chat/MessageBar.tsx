@@ -389,7 +389,11 @@ const MessageBar = ({
   const handleShareChat = (payload: IShareChatRequestPayload) => {
     shareChatMutation(payload, {
       onSuccess: (response: IShareChatResponsePayload) => {
-        setShare({ ...share, shareLink: response._id, shareModalOpen: true });
+        setShare({
+          ...share,
+          shareLink: response.data._id,
+          shareModalOpen: true,
+        });
 
         // if (setShareModalOpen && setShareLink) {
         //   setShareModalOpen(true);
