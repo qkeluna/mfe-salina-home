@@ -71,10 +71,8 @@ export const userAgentService = () => {
       },
       {
         getNextPageParam: (lastPage) => {
-          const nextPage = lastPage.meta.pagination.current_page + 1;
-          return nextPage <= lastPage.meta.pagination.total_pages
-            ? nextPage
-            : undefined;
+          const nextPage = lastPage.meta.page + 1;
+          return nextPage <= lastPage.meta.total_pages ? nextPage : undefined;
         },
         enabled,
         retry,
@@ -91,7 +89,7 @@ export const userAgentService = () => {
             setShouldRefetch(false);
           }
         },
-      }
+      },
     );
   };
 
@@ -112,7 +110,7 @@ export const userAgentService = () => {
     token?: ICreateAgentRequestPayload;
   }) => {
     const transformedPayload = transformPayload<ICreateAgentRequestPayload>(
-      payload?.token
+      payload?.token,
     );
 
     const formData = new FormData();
