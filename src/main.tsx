@@ -15,11 +15,13 @@ import { CONFIG } from './config/config.ts';
 Bugsnag.start({
   apiKey: CONFIG.BUGSNAG_API_KEY,
   plugins: [new BugsnagPluginReact(React)],
+  enabledReleaseStages: ['staging', 'production'],
 });
 
 // Start Bugsnag performance monitoring to monitor start-up, screen and page loads, network requests, and other operations.
 BugsnagPerformance.start({
   apiKey: CONFIG.BUGSNAG_API_KEY,
+  enabledReleaseStages: ['staging', 'production'],
 });
 
 // Create an error boundary for React components using Bugsnag.
