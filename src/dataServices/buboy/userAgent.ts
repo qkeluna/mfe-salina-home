@@ -1,3 +1,4 @@
+/* eslint-disable no-underscore-dangle */
 import { useAxios } from '@/hooks/useAxios';
 import { transformPayload } from '@/lib/transformPayload';
 import {
@@ -20,14 +21,12 @@ export const userAgentService = () => {
   const { setIsError } = useChatBotBuilderStore();
   const [shouldRefetch, setShouldRefetch] = useState(true);
   const getAgentsDao = async (payload?: IAgentHompageRequestPayload) => {
-    const transformedPayload =
-      transformPayload<IAgentHompageRequestPayload>(payload);
+    // const transformedPayload =
+    //   transformPayload<IAgentHompageRequestPayload>(payload);
 
     const response = await GET<IAgentHomepageResponsePayload>({
       url: BUBOY.AGENTS.ALL,
-      params: {
-        token: transformedPayload,
-      },
+      params: { ...payload, id: payload?._id },
     });
     return response.data;
   };

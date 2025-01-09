@@ -19,7 +19,7 @@ export const GOOGLE = {
 
 export const BUBOY = {
   ONBOARDING: {
-    STORE_AGENT: `${CONFIG.BUBOY_API_URL}/agents/share/list`,
+    STORE_AGENT: `${CONFIG.BUBOY_API_URL_V2}/agents/share/list`,
   },
 
   AGENTS: {
@@ -27,11 +27,11 @@ export const BUBOY = {
     LEARN: `${CONFIG.BUBOY_API_URL}/agents/unified_agents`,
     TAGS: `${CONFIG.BUBOY_API_URL}/agents/tags`,
     TAG: `${CONFIG.BUBOY_API_URL}/agents/agent-tags`,
-    ALL: `${CONFIG.BUBOY_API_URL}/agents`,
+    ALL: `${CONFIG.BUBOY_API_URL_V2}/buboy/agents`,
     CREATE: `${CONFIG.BUBOY_API_URL}/agents/create`,
     UPDATE: `${CONFIG.BUBOY_API_URL}/agents/update`,
     DELETE: `${CONFIG.BUBOY_API_URL}/agents/delete`,
-    SHARE: `${CONFIG.BUBOY_API_URL}/agents/share`,
+    SHARE: `${CONFIG.BUBOY_API_URL_V2}/agents/share`,
     LIST: `${CONFIG.BUBOY_API_URL}/agents/check_agent`,
     PERSONA: {
       GET_ALL_PERSONA: `${CONFIG.BUBOY_API_URL}/agents/persona`,
@@ -46,9 +46,9 @@ export const BUBOY = {
       DELETE_CATEGORY: `${CONFIG.BUBOY_API_URL}/agents/category/delete`,
     },
     STATS: {
-      VIEW: `${CONFIG.BUBOY_API_URL}/agents/stats/view`,
-      SHARE: `${CONFIG.BUBOY_API_URL}/agents/stats/share`,
-      PROMPT: `${CONFIG.BUBOY_API_URL}/agents/stats/prompt`,
+      VIEW: `${CONFIG.BUBOY_API_URL_V2}/agents/stats/view`,
+      SHARE: `${CONFIG.BUBOY_API_URL_V2}/agents/stats/share`,
+      PROMPT: `${CONFIG.BUBOY_API_URL_V2}/agents/stats/prompt`,
     },
     LIKES: `${CONFIG.BUBOY_API_URL}/agents/likes/action`,
     FEEDBACK: `${CONFIG.BUBOY_API_URL}/agents/likes`,
@@ -58,14 +58,14 @@ export const BUBOY = {
     DELETE_FOLDER: `${CONFIG.BUBOY_API_URL}/agents/folder/delete`,
     REMOVE_AGENT: `${CONFIG.BUBOY_API_URL}/agents/folder/remove_agent`,
     CHAT_THREADS: {
-      ALL: `${CONFIG.BUBOY_API_URL}/chat_threads`,
-      CREATE: `${CONFIG.BUBOY_API_URL}/chat_threads/create`,
-      FILES: `${CONFIG.BUBOY_API_URL}/chat_threads/chat_thread`,
-      UPDATE: `${CONFIG.BUBOY_API_URL}/chat_threads/update`,
+      ALL: `${CONFIG.BUBOY_API_URL_V2}/chat_threads/`,
+      CREATE: `${CONFIG.BUBOY_API_URL_V2}/chat_threads/`,
+      FILES: `${CONFIG.BUBOY_API_URL_V2}/chat_threads/`,
+      UPDATE: `${CONFIG.BUBOY_API_URL_V2}/chat_threads/`,
     },
     ALL_ICONS: `${CONFIG.BUBOY_API_URL}/agents/icons`,
     MESSAGE: {
-      ALL: `${CONFIG.BUBOY_API_URL}/messages`,
+      ALL: `${CONFIG.BUBOY_API_URL_V2}/messages/`,
       ALL_LOGOUT: `${CONFIG.BUBOY_API_URL}/agents/guest/messages`,
       SHARE_CREATE_CHAT: `${CONFIG.BUBOY_API_URL}/agents/guest/chat_thread/create`,
       SHARE_CREATE: `${CONFIG.BUBOY_API_URL}/messages/share/create`,
