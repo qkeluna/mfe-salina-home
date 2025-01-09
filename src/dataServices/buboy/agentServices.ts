@@ -24,13 +24,11 @@ const { POST, GET } = useAxios();
 
 export const agentServices = () => {
   const shareAgent = async (payload: IShareAgentRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await POST<IShareAgentResponsePayload>({
       url: BUBOY.ONBOARDING.STORE_AGENT,
-      data: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
     return response.data;
   };
@@ -49,7 +47,7 @@ export const agentServices = () => {
   const getShareAgents = (
     initialPayload: IShareAgentRequestPayload,
     enabled?: boolean,
-    refetch?: boolean
+    refetch?: boolean,
   ) => {
     return useInfiniteQuery<IShareAgentResponsePayload, Error>(
       ['agents_guest', initialPayload],
@@ -72,54 +70,46 @@ export const agentServices = () => {
         keepPreviousData: false,
         staleTime: Infinity,
         refetchInterval: refetch ? 500 : undefined,
-      }
+      },
     );
   };
 
   const addAgent = async (payload: IAddAgentRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await POST<IAddAgentResponsePayload>({
       url: BUBOY.ONBOARDING.STORE_AGENT,
-      data: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
     return response.data;
   };
 
   const agentStatsView = async (payload: IAgentStatsRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await POST<IAgentStatsResponsePayload>({
       url: BUBOY.AGENTS.STATS.VIEW,
-      data: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
     return response.data;
   };
 
   const agentStatsShare = async (payload: IAgentStatsRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await POST<IAgentStatsResponsePayload>({
       url: BUBOY.AGENTS.STATS.SHARE,
-      data: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
     return response.data;
   };
 
   const agentStatsPrompt = async (payload: IAgentStatsRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await POST<IAgentStatsResponsePayload>({
       url: BUBOY.AGENTS.STATS.PROMPT,
-      data: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
     return response.data;
   };
@@ -164,7 +154,7 @@ export const agentServices = () => {
   };
 
   const getSharedAgentMessagesDao = async (
-    payload: IGetShareAgentMessagesRequestPayload
+    payload: IGetShareAgentMessagesRequestPayload,
   ) => {
     const response = await GET<IGetShareAgentMessagesResponsePayload>({
       url: BUBOY.AGENTS.MESSAGE.SHARED_MESSAGE,
@@ -178,7 +168,7 @@ export const agentServices = () => {
 
   const getSharedAgentMessages = (
     payload: IGetShareAgentMessagesRequestPayload,
-    isLoaded?: boolean
+    isLoaded?: boolean,
   ) => {
     return useInfiniteQuery<IGetShareAgentMessagesResponsePayload, Error>(
       ['shared_agent_messages', payload],
@@ -201,7 +191,7 @@ export const agentServices = () => {
         },
         keepPreviousData: false,
         staleTime: Infinity,
-      }
+      },
     );
   };
 

@@ -12,21 +12,19 @@ import { useInfiniteQuery } from 'react-query';
 const { GET, POST, DELETE } = useAxios();
 export const messageThreadService = () => {
   const getMessageDao = async (payload?: IMessageRequestPayload) => {
-    const transformedPayload =
-      transformPayload<IMessageRequestPayload>(payload);
+    // const transformedPayload =
+    //   transformPayload<IMessageRequestPayload>(payload);
 
     const response = await GET<IMessageResponsePayload>({
       url: BUBOY.AGENTS.MESSAGE.ALL,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };
 
   const getMessageThread = (
     payload?: IMessageRequestPayload,
-    retry?: number
+    retry?: number,
   ) => {
     return useInfiniteQuery<IMessageResponsePayload, Error>(
       ['message_thread', payload],
@@ -50,7 +48,7 @@ export const messageThreadService = () => {
         },
         keepPreviousData: false,
         staleTime: Infinity,
-      }
+      },
     );
   };
 

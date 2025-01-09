@@ -23,11 +23,11 @@ import {
 import { BUBOY } from '@/shared/endpoints/endpoints';
 import { useInfiniteQuery } from 'react-query';
 
-const { POST, GET } = useAxios();
+const { POST, GET, PUT } = useAxios();
 
 export const chatThreadService = () => {
   const createChatThread = async (
-    payload?: IChatThreadCreateRequestPayload
+    payload?: IChatThreadCreateRequestPayload,
   ) => {
     const transformedPayload =
       transformPayload<IChatThreadCreateRequestPayload>(payload);
@@ -35,28 +35,26 @@ export const chatThreadService = () => {
     formData.append('token', transformedPayload);
     const response = await POST<IChatThreadCreateResponsePayload>({
       url: BUBOY.AGENTS.CHAT_THREADS.CREATE,
-      data: formData,
+      params: payload,
     });
 
     return response.data;
   };
 
   const getChatThread = async (payload?: IGetChatAgentMessagePayload) => {
-    const transformedPayload =
-      transformPayload<IGetChatAgentMessagePayload>(payload);
+    // const transformedPayload =
+    //   transformPayload<IGetChatAgentMessagePayload>(payload);
     // const formData = new FormData();
     // formData.append('token', transformedPayload);
     const response = await GET<IGetChatAgentMessageResponse>({
       url: BUBOY.AGENTS.MESSAGE.ALL,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };
 
   const createGuestChatThread = async (
-    payload?: IGuestChatThreadCreateRequestPayload
+    payload?: IGuestChatThreadCreateRequestPayload,
   ) => {
     const transformedPayload =
       transformPayload<IGuestChatThreadCreateRequestPayload>(payload);
@@ -70,7 +68,7 @@ export const chatThreadService = () => {
   };
 
   const getGuestChatThread = async (
-    payload?: IGetGuestMessagesRequestPayload
+    payload?: IGetGuestMessagesRequestPayload,
   ) => {
     const transformedPayload =
       transformPayload<IGetGuestMessagesRequestPayload>(payload);
@@ -86,7 +84,7 @@ export const chatThreadService = () => {
 
   const getGuestMessages = (
     payload?: IGetGuestMessagesRequestPayload,
-    enabled?: boolean
+    enabled?: boolean,
   ) => {
     return useInfiniteQuery<IGetGuestMessagesResponsePayload, Error>(
       ['guest_chatThread', payload],
@@ -109,12 +107,12 @@ export const chatThreadService = () => {
         },
         keepPreviousData: false,
         staleTime: Infinity,
-      }
+      },
     );
   };
 
   const shareAgentMessages = async (
-    payload?: IShareAgentMessagesRequestPayload
+    payload?: IShareAgentMessagesRequestPayload,
   ) => {
     const transformedPayload = transformPayload(payload);
 
@@ -140,15 +138,13 @@ export const chatThreadService = () => {
   };
 
   const getChatThreadFilesDao = async (
-    payload?: IGetChatThreadFilesRequestPayload
+    payload?: IGetChatThreadFilesRequestPayload,
   ) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await GET<IGetChatThreadFilesResponsePayload>({
       url: BUBOY.AGENTS.CHAT_THREADS.FILES,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
 
     return response.data;
@@ -183,20 +179,18 @@ export const chatThreadService = () => {
         staleTime: Infinity,
         retry,
         keepPreviousData: false,
-      }
+      },
     );
   };
 
   const updateChatThreadFile = async (
-    payload: IUpdateChatThreadFileRequestPayload
+    payload: IUpdateChatThreadFileRequestPayload,
   ) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
-    const response = await POST<IUpdateChatThreadFileResponsePayload>({
+    const response: { data: IUpdateChatThreadFileResponsePayload } = await PUT({
       url: BUBOY.AGENTS.CHAT_THREADS.UPDATE,
-      params: {
-        token: transformedPayload,
-      },
+      data: payload,
     });
     return response.data;
   };
