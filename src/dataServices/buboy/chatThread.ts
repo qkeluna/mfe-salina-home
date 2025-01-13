@@ -35,7 +35,7 @@ export const chatThreadService = () => {
     formData.append('token', transformedPayload);
     const response = await POST<IChatThreadCreateResponsePayload>({
       url: BUBOY.AGENTS.CHAT_THREADS.CREATE,
-      params: payload,
+      data: payload,
     });
 
     return response.data;
