@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable @typescript-eslint/naming-convention */
 /* eslint-disable jsx-a11y/anchor-is-valid */
@@ -24,7 +25,7 @@ import {
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { IPart } from '@/lib/typings/ISalina';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
-import { cn } from '@/lib/utils';
+import { cn, getFileExtension } from '@/lib/utils';
 import { IVideo } from '@/schema/video';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
@@ -144,6 +145,14 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     setLoaded(true);
   };
 
+  const setUploadVideo = ({ file }: { file: File }) => {
+    const slicedfile = file;
+    const blob = new Blob([slicedfile], { type: slicedfile.type });
+    const url = URL.createObjectURL(blob);
+    setVideoURL(url);
+    setFile(slicedfile);
+  };
+
   // Function to handle video file upload
   // eslint-disable-next-line @typescript-eslint/no-shadow
   const handleVideoFileUpload = (file: any) => {
@@ -158,6 +167,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
     // if (isAlreadyUploaded)
     //   return setError(modalLang.uploadVideo.err.upload.exist);
+
+    setUploadVideo({ file });
 
     if (
       file.name.includes('.flv') ||
@@ -276,13 +287,13 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       .slice(0, 1)
       ?.map((slicedfile: any) => uploadChecker(slicedfile));
 
-    if (e.target.files && e.target.files.length > 0) {
-      const slicedfile = e.target.files[0];
-      const blob = new Blob([slicedfile], { type: slicedfile.type });
-      const url = URL.createObjectURL(blob);
-      setVideoURL(url);
-      setFile(slicedfile);
-    }
+    // if (e.target.files && e.target.files.length > 0) {
+    //   const slicedfile = e.target.files[0];
+    //   const blob = new Blob([slicedfile], { type: slicedfile.type });
+    //   const url = URL.createObjectURL(blob);
+    //   setVideoURL(url);
+    //   setFile(slicedfile);
+    // }
   };
 
   // Function to remove a file
@@ -316,7 +327,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       const response = await getUploadLinks({
         process_id: params.process_id,
         chunk_size: 10 * 1024 * 1024,
-        extension: 'mp4',
+        extension: getFileExtension(params.file.name),
         file_size: params.videoBlob.size,
       });
 
@@ -345,12 +356,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     } catch (errors) {
       console.log(errors);
     }
-    getUploadLinks({
-      process_id: params.process_id,
-      chunk_size: 10 * 1024 * 1024,
-      extension: 'mp4',
-      file_size: params.videoBlob.size,
-    });
   };
 
   // Function to upload video
@@ -371,11 +376,12 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     process_id: string;
     audioBlob: any;
     decodedToken: string;
+    fileName: string;
   }) => {
     try {
       const response = await getUploadLinks({
         process_id: params.process_id,
-        extension: 'mp3',
+        extension: getFileExtension(params.fileName),
         file_size: params.audioBlob.size,
       });
 
@@ -423,12 +429,11 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
       const decodedToken = user.token;
 
-      console.log({ title: videoRef.current.title });
-
       uploadMp3Process({
         process_id: process_id_param,
         audioBlob,
         decodedToken,
+        fileName: videoRef.current.title,
       });
 
       // eslint-disable-next-line @typescript-eslint/no-unused-vars

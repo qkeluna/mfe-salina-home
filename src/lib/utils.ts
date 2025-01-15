@@ -117,3 +117,8 @@ export const getNewImageUrl = ({
 }): string => {
   return `https://mfe-staging.salina.app/resources/u/r/load/?url=${encodeURIComponent(imageUrl)}&token=${token}`;
 };
+
+// get File Extension
+export const getFileExtension = (fileName: string): string => {
+  return fileName.split('.').pop() || '';
+};
