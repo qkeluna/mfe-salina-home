@@ -21,7 +21,7 @@ export const MAIN_ROUTES = {
   CREDITS: '/account/credits',
   AGENTS: {
     MY_AGENTS: '/my-agents',
-    DEFAULT: '/agents',
+    DEFAULT: '/my-agents/agents',
     VIEW_CHAT_BOT: '/agents/chat-bot',
     VIEW_INSTRUCT_BOT: '/agents/instruct-bot',
     CREATE_CHAT: '/agents/create/chat-bot',
