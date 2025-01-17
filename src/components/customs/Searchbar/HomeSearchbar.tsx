@@ -1,15 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button, Input } from '@/components/ui';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
-import { Switch } from '@/components/ui/switch';
-import { homeLang } from '@/lib/lang/homeLang';
-import { useMainStore } from '@/zustand/stores/mainStore';
-import { useRef } from 'react';
 import { File, Playlist, SalinaBot, ThreeVerticalDots } from '@/assets/icons';
+import { Button, Input } from '@/components/ui';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,6 +14,11 @@ import {
   HoverCardTrigger,
 } from '@/components/ui/hover-card';
 import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import {
   Select,
   SelectContent,
   SelectGroup,
@@ -31,17 +27,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { CONFIG } from '@/config/config';
+import { Switch } from '@/components/ui/switch';
 import useUpload from '@/hooks/useUpload';
+import { homeLang } from '@/lib/lang/homeLang';
 import { selectOptions } from '@/lib/static/models';
 import { cn } from '@/lib/utils';
-import { useAuthStore } from '@/zustand/stores/authStore';
 import { useFileStore } from '@/zustand/stores/fileStore';
-import sign from 'jwt-encode';
+import { useMainStore } from '@/zustand/stores/mainStore';
+import { useRef } from 'react';
 import { FiX } from 'react-icons/fi';
 import { useInView } from 'react-intersection-observer';
 import { useSearchParams } from 'react-router-dom';
 import HorizontalScrollContainer from '../HorizontalScroll/HorizontalScrollContainer';
+import UploadCardModal from '../Transcoder/UploadCardModal';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
 import CustomTextArea from './CustomTextarea';
 import SearchContent from './SearchContent';
@@ -57,15 +55,15 @@ const HomeSearchBar = () => {
     setGenerateImage,
     selectedModel,
     setSelectedModel,
+    setModalConfig,
   } = useMainStore([
     'selectedSearchSource',
     'generateImage',
     'setGenerateImage',
     'selectedModel',
     'setSelectedModel',
+    'setModalConfig',
   ]);
-
-  const { user } = useAuthStore();
 
   const { fileList, setFileList } = useFileStore();
 
@@ -97,25 +95,13 @@ const HomeSearchBar = () => {
   // }, [hiddenFileInput]);
 
   const uploadVideo = () => {
-    // setModalConfig({
-    //   modalChildren: <UploadVideo canUploadVideos />,
-    //   modalOpen: true,
-    //   onClose: () => {
-    //     setResetPlayerState();
-    //     reset();
-    //   },
-    //   modalClass: 'w-full max-w-[550px]',
-    // });
-    // * This global state serves purpose: it allows for resetting the conversation, and processStatus slice within the 'zustand'...
-    // * New Workflow: redirect automatically to transcoder without opening modal
-    const signedToken = sign(
-      { access_token: user.token },
-      CONFIG.ACCESS_SECRET,
-    );
+    setModalConfig({
+      modalChildren: <UploadCardModal />,
 
-    if (CONFIG.SALINA_TRANSCODER_URL) {
-      window.location.href = `${CONFIG.SALINA_TRANSCODER_URL}?token=${signedToken}`;
-    }
+      modalOpen: true,
+      // onClose: () => reset(),
+      modalClass: 'w-full max-w-[570px]',
+    });
   };
 
   // const handleResetInput = (name?: string) => {

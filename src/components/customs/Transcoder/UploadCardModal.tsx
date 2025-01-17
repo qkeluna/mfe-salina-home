@@ -327,6 +327,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       const response = await getUploadLinks({
         process_id: params.process_id,
         chunk_size: 10 * 1024 * 1024,
+        // extension: 'mp4',
         extension: getFileExtension(params.file.name),
         file_size: params.videoBlob.size,
       });
@@ -381,7 +382,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     try {
       const response = await getUploadLinks({
         process_id: params.process_id,
-        extension: getFileExtension(params.fileName),
+        extension: 'mp3',
+        // extension: getFileExtension(params.fileName),
         file_size: params.audioBlob.size,
       });
 
@@ -414,6 +416,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       'output.mp3',
     ]);
     const fileData = await ffmpeg.readFile('output.mp3');
+    console.log('fileData', fileData);
     const data = new Uint8Array(fileData as ArrayBuffer);
     const audioBlob = new Blob([data.buffer], { type: 'audio/mp3' });
     const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });

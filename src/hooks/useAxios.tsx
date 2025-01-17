@@ -88,7 +88,8 @@ export const useAxios = () => {
       if (
         error.response?.status === 401 &&
         (tokenErrors.includes(error.response?.data?.error) ||
-          credentialError.includes(error.response?.data?.detail))
+          credentialError.includes(error.response?.data?.detail) ||
+          credentialError.includes(error.response?.data?.server_response))
       ) {
         try {
           const newToken = await newTokenService().getNewToken();

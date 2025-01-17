@@ -153,7 +153,7 @@ export const useUploadVideo = () => {
     const updatedPayload = {
       ...payload,
       transcriber: 'assemblyai',
-      diarized: false,
+      diarized: true,
     };
 
     const response = await POST<any>({
