@@ -27,7 +27,7 @@ import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { useEffect, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 
 import { Close } from '@/assets/icons';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
@@ -205,11 +205,20 @@ const Home = () => {
           <Heading className="font-semibold" level={3}>
             Popular Agents
           </Heading>
-          <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`}>
+          {/* <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`}>
             <SubHeading className="font-medium cursor-pointer !text-primary-500">
               View All
             </SubHeading>
-          </Link>
+          </Link> */}
+          <div
+            onClick={() => {
+              window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`;
+            }}
+          >
+            <SubHeading className="font-medium cursor-pointer !text-primary-500">
+              View All
+            </SubHeading>
+          </div>
         </div>
 
         <div className="md:max-w-[calc(100vw-11vw)] relative">
@@ -221,11 +230,20 @@ const Home = () => {
           <Heading className="font-semibold" level={3}>
             New Agents
           </Heading>
-          <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=rising`}>
+          {/* <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=rising`}>
             <SubHeading className="font-medium cursor-pointer !text-primary-500">
               View All
             </SubHeading>
-          </Link>
+          </Link> */}
+          <div
+            onClick={() => {
+              window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=rising`;
+            }}
+          >
+            <SubHeading className="font-medium cursor-pointer !text-primary-500">
+              View All
+            </SubHeading>
+          </div>
         </div>
 
         <div className="md:max-w-[calc(100vw-11vw)] relative">
@@ -237,11 +255,20 @@ const Home = () => {
           <Heading className="font-semibold" level={3}>
             Hot Agents
           </Heading>
-          <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=hot_agents`}>
+          {/* <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=hot_agents`}>
             <SubHeading className="font-medium cursor-pointer !text-primary-500">
               View All
             </SubHeading>
-          </Link>
+          </Link> */}
+          <div
+            onClick={() => {
+              window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=hot_agents`;
+            }}
+          >
+            <SubHeading className="font-medium cursor-pointer !text-primary-500">
+              View All
+            </SubHeading>
+          </div>
         </div>
 
         <div className="md:max-w-[calc(100vw-11vw)] relative">
