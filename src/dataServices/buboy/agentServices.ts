@@ -130,13 +130,13 @@ export const agentServices = () => {
   };
 
   const getAgentsList = async (payload: IGetAgentsListRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await GET<IGetAgentsListResponsePayload>({
-      url: BUBOY.AGENTS.LIST,
-      params: {
-        token: transformedPayload,
-      },
+      url: `${BUBOY.AGENTS.LIST}/${payload.agent_id}`,
+      // params: {
+      //   token: transformedPayload,
+      // },
     });
     return response.data;
   };

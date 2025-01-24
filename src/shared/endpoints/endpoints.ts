@@ -32,7 +32,7 @@ export const BUBOY = {
     UPDATE: `${CONFIG.BUBOY_API_URL}/agents/update`,
     DELETE: `${CONFIG.BUBOY_API_URL}/agents/delete`,
     SHARE: `${CONFIG.BUBOY_API_URL_V2}/agents/share`,
-    LIST: `${CONFIG.BUBOY_API_URL}/agents/check_agent`,
+    LIST: `${CONFIG.BUBOY_API_URL_V2}/buboy/check-agent`,
     PERSONA: {
       GET_ALL_PERSONA: `${CONFIG.BUBOY_API_URL}/agents/persona`,
       CREATE_PERSONA: `${CONFIG.BUBOY_API_URL}/agents/persona/create`,
