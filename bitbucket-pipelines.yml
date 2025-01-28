@@ -142,6 +142,7 @@ pipelines:
               --build-arg VITE_APP_RECAPTCHA_SITE_KEY=${VITE_APP_RECAPTCHA_SITE_KEY}
               --build-arg VITE_SIEVE_API_KEY=${VITE_SIEVE_API_KEY}
               --build-arg VITE_ASSEMBLYAI_API_KEY=${VITE_ASSEMBLYAI_API_KEY}
+              --build-arg VITE_BUGSNAG_API_KEY=${VITE_BUGSNAG_API_KEY}
               --tag ${IMAGE_NAME}
             - docker save ${IMAGE_NAME} --output "${IMAGE_NAME}.tar"
           services:
