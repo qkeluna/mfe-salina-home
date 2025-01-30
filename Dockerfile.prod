@@ -27,7 +27,7 @@ ENV VITE_BUGSNAG_API_KEY=$VITE_BUGSNAG_API_KEY
 ENV VITE_APP_BASENAME=https://app.salina.app
 ENV VITE_API_URL=https://api.salina.app
 ENV VITE_AUTH_API_URL=https://api.salina.app
-ENV VITE_APP_GOOGLE_CLIENT_ID=810756325446-m9mlnjjp42t0m2srkuua561jmgbq899h.apps.googleusercontent.com
+ENV VITE_APP_GOOGLE_CLIENT_ID=972510497488-t6e88ulclgsamm7gid3cn5jt1ith4gai.apps.googleusercontent.com
 ENV VITE_APP_GOOGLE_USERINFO_API=https://www.googleapis.com/oauth2/v1/userinfo
 
 ENV VITE_AGENT_BUBOY_API_URL=https://api.salina.app/buboy
