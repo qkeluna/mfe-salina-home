@@ -90,29 +90,6 @@ const Home = () => {
     }
   }, [userDetailsResponse]);
 
-  const savedTranslationServices = {
-    translations: {
-      google: { en: 'Hello', fr: 'Bonjour' },
-      bing: { en: 'Hi' },
-    },
-  };
-
-  const service = 'bing';
-  const language = 'en';
-  const translation = 'Hola';
-
-  const notPermanent = {
-    translations: {
-      ...savedTranslationServices.translations,
-      [service]: {
-        ...(savedTranslationServices.translations?.[service] || {}), // Retain existing service data
-        [language]: translation, // Add or update the specific language
-      },
-    },
-  };
-
-  console.log(notPermanent);
-
   return (
     <div className="flex flex-col items-center">
       <div className="w-full px-4 md:px-0 md:w-[706px] h-full md:h-[719px]">
