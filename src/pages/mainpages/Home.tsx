@@ -26,15 +26,15 @@ import { useMainStore } from '@/zustand/stores/mainStore';
 import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { DialogTitle } from '@radix-ui/react-dialog';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Close } from '@/assets/icons';
+import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
+import UploadCardModal from '@/components/customs/Transcoder/UploadCardModal';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
-import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
-import UploadCardModal from '@/components/customs/Transcoder/UploadCardModal';
 
 const Home = () => {
   // const navigate = useNavigate();
@@ -61,15 +61,6 @@ const Home = () => {
   // Get user details
   const { data: userDetailsResponse } = getUserDetails().displayUserDetails();
 
-  // Memoized user details
-  const userMemo = useMemo(
-    () =>
-      userDetailsResponse && userDetailsResponse.data
-        ? userDetailsResponse.data
-        : undefined,
-    [userDetailsResponse],
-  );
-
   // Clear upload to app on mount
   useEffect(() => {
     clearUploadToApp();
@@ -93,10 +84,35 @@ const Home = () => {
 
   // Set user on mount
   useEffect(() => {
-    if (userMemo) {
-      setUser(userMemo);
+    if (userDetailsResponse) {
+      const updatedUserDetails = { ...user, ...userDetailsResponse };
+
+      setUser(updatedUserDetails);
     }
-  }, [userMemo]);
+  }, [userDetailsResponse]);
+
+  const savedTranslationServices = {
+    translations: {
+      google: { en: 'Hello', fr: 'Bonjour' },
+      bing: { en: 'Hi' },
+    },
+  };
+
+  const service = 'bing';
+  const language = 'en';
+  const translation = 'Hola';
+
+  const notPermanent = {
+    translations: {
+      ...savedTranslationServices.translations,
+      [service]: {
+        ...(savedTranslationServices.translations?.[service] || {}), // Retain existing service data
+        [language]: translation, // Add or update the specific language
+      },
+    },
+  };
+
+  console.log(notPermanent);
 
   return (
     <div className="flex flex-col items-center">
