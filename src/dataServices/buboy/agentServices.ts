@@ -120,35 +120,33 @@ export const agentServices = () => {
     data.append('token', transformedPayload);
     const response = await POST<IAgentLikesResponsePayload>({
       url: BUBOY.AGENTS.LIKES,
-      data,
+      data: payload,
 
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
+      // headers: {
+      //   'Content-Type': 'multipart/form-data',
+      // },
     });
     return response.data;
   };
 
   const getAgentsList = async (payload: IGetAgentsListRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await GET<IGetAgentsListResponsePayload>({
-      url: BUBOY.AGENTS.LIST,
-      params: {
-        token: transformedPayload,
-      },
+      url: `${BUBOY.AGENTS.LIST}/${payload.agent_id}`,
+      // params: {
+      //   token: transformedPayload,
+      // },
     });
     return response.data;
   };
 
   const getAgentStatsLike = async (payload: IGetAgentLikesRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
+    // const transformedPayload = transformPayload(payload);
 
     const response = await GET<IGetAgentsLikesResponsePayload>({
       url: BUBOY.AGENTS.FEEDBACK,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };
