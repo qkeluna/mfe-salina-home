@@ -185,8 +185,8 @@ const AccountSettings = () => {
 
       const newUsername: any = {
         ...user,
-        username: response?.data?.username,
-        profile_image: response?.data?.profile_image,
+        username: response?.username,
+        profile_image: response?.profile_image,
       };
       setUser(newUsername);
       toast({
