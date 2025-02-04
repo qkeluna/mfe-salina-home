@@ -35,22 +35,8 @@ const onError = (event: any) => {
   console.log('Bugsnag Error: ', event);
 };
 
-const removeLoader = () => {
-  const root = document.getElementById('root');
-
-  if (root?.innerHTML.includes('bg-skeleton-main')) {
-    root.innerHTML = '';
-  }
-};
-
-removeLoader();
-
-const root = document.getElementById('root');
-
-if (root) {
-  ReactDOM.createRoot(root).render(
-    <BugsnagErrorBoundary FallbackComponent={ErrorScreen} onError={onError}>
-      <App />
-    </BugsnagErrorBoundary>,
-  );
-}
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <BugsnagErrorBoundary FallbackComponent={ErrorScreen} onError={onError}>
+    <App />
+  </BugsnagErrorBoundary>,
+);
