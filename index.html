@@ -47,9 +47,9 @@
 
       if (root && !root.hasChildNodes() && root.innerHTML.trim() === '') {
         fetch('/home/loader-main.html')
-          .then((response) => response.text())
-          .then((html) => {
-            root.innerHTML = html;
+        .then((response) => response.text())
+        .then((html) => {
+          root.innerHTML = html;
           })
           .catch((error) => {
             console.error('Error fetching the HTML:', error);
