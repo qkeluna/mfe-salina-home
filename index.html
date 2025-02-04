@@ -24,10 +24,34 @@
         }
       });
     </script> -->
+    <script>
+      const theme = localStorage.getItem('vite-ui-theme');
+      const isDarkMode =
+        theme === 'dark' ||
+        ((!theme || theme === 'system') &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      if (isDarkMode) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
   </head>
 
   <body>
-    <div id="root" class="loader"></div>
+    <!-- <div id="root" class="loader"></div> -->
+     <div id="root"></div>
+     <script>
+      fetch('/home/loader-main.html')
+          .then((response) => response.text())
+          .then((html) => {
+            const root = document.getElementById('root');
+            if (root) {
+              root.innerHTML = html;
+            }
+          });
+     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

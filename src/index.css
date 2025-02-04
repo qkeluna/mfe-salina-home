@@ -23,7 +23,7 @@
     border-radius: 50%;
     animation: load8 1.1s infinite linear;
   }
-
+  
   @keyframes load8 {
     0% {
       transform: rotate(0deg);
@@ -51,6 +51,7 @@
     --color-language-dropdown-nav: 231 239 245;
     --color-single-folder: 247 247 247;
     --color-code-block: 43 43 43;
+    --color-skeleton-main: 232 232 232;
 
     /* icon */
     --color-icon-main: 1 1 11;
@@ -75,6 +76,7 @@
     --color-hover-dropdown: 235 234 233;
     --color-hover-suggested-replies: 15 23 43;
     --color-hover-card: 255 255 255;
+    --color-hover-collection-modal: 246 248 252;
 
     /* shadow */
     --color-shadow-main: 0 0 0;
@@ -99,6 +101,7 @@
     --color-language-dropdown-nav: 57 57 55;
     --color-single-folder: 57 57 55;
     --color-code-block: 57 57 55;
+    --color-skeleton-main: 50 50 48;
 
     /* icon */
     --color-icon-main: 255 255 255;
@@ -122,6 +125,7 @@
     --color-hover-dropdown: 45 45 45;
     --color-hover-suggested-replies: 108 106 96;
     --color-hover-card: 44 44 43;
+    --color-hover-collection-modal: 45 45 45;
 
     /* shadow */
     --color-shadow-main: 0 0 0;
