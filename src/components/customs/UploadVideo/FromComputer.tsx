@@ -27,7 +27,10 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { CONFIG } from '@/config/config';
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
-import { fileTypeChecker } from '@/lib/helpers/stringHelpers';
+import {
+  extractServerErrorMessage,
+  fileTypeChecker,
+} from '@/lib/helpers/stringHelpers';
 import { ICreateChatRoomResponsePayload } from '@/lib/typings/IBebotChatroom';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
@@ -98,7 +101,8 @@ const FromComputer = ({
     'isInModal',
   ]);
   const { resetChatWithVideo } = useChatWithVideo();
-  const { resetState, setUploadToApp, isVerifyingLink } = useUploadStore();
+  const { resetState, setUploadToApp, isVerifyingLink, setFileUploadError } =
+    useUploadStore();
   const { setVideoLink } = transcribeStore(['setVideoLink']);
   const { user } = useAuthStore();
   const { logsParameter: geoInfo } = useLogStore();
@@ -193,9 +197,25 @@ const FromComputer = ({
         closeModal();
         setVideoLink('');
       } catch (err) {
+        const errorMessage = extractServerErrorMessage(err);
+        setFileUploadError(
+          errorMessage.message || 'Failed to upload file. Please try again.',
+        );
+        setIsUploadingFile(false);
+        setLoading(false);
+        setFiles([]);
+
         console.error(err);
       }
     } catch (err) {
+      const errorMessage = extractServerErrorMessage(err);
+      setFileUploadError(
+        errorMessage.message || 'Failed to upload file. Please try again.',
+      );
+      setIsUploadingFile(false);
+      setLoading(false);
+      setFiles([]);
+
       console.error(err);
     }
   };

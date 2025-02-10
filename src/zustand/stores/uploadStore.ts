@@ -43,6 +43,9 @@ export interface StoreState {
   setUploadToApp: (response: UploadedProps) => void;
 
   clearUploadToApp: () => void;
+
+  fileUploadError: string;
+  setFileUploadError: (error: string) => void;
 }
 
 const defaultState: FilesToProcessProps[] = [];
@@ -94,7 +97,7 @@ const middleWare: StateCreator<StoreState> = (set) => ({
     set((state) => {
       // Check if the id already exists in the filesToProcess array
       const isDuplicate = state.filesToProcess.some(
-        (file) => file.id === newValue.id
+        (file) => file.id === newValue.id,
       );
 
       if (!isDuplicate) {
@@ -119,6 +122,9 @@ const middleWare: StateCreator<StoreState> = (set) => ({
   resetState: () => set({ ...percentageInitialState }),
 
   clearUploadToApp: () => set({ uploadToApp: defaultUploadToApp }),
+
+  fileUploadError: '',
+  setFileUploadError: (error: string) => set({ fileUploadError: error }),
 });
 
 export const useUploadStore = create<StoreState>()(
@@ -136,5 +142,5 @@ export const useUploadStore = create<StoreState>()(
     //       ([key]) => !['chatWithVideoHistory'].includes(key),
     //     ),
     //   ),
-  })
+  }),
 );

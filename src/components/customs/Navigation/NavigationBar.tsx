@@ -66,12 +66,15 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
   const { user, removeUser, removeSalinaToken, salinaToken } = useAuthStore();
   const { theme } = useTheme();
 
-  const [avatar] = useState(() =>
-    getNewImageUrl({
-      token: salinaToken.access_token || '',
-      imageUrl: `${CONFIG.API_URL}${user.profile_image}` || '',
-    }),
-  );
+  const [avatar] = useState(() => {
+    if (user.profile_image) {
+      return getNewImageUrl({
+        token: salinaToken.access_token || '',
+        imageUrl: `${CONFIG.API_URL}${user.profile_image}` || '',
+      });
+    }
+    return '';
+  });
 
   const isInChat =
     pathname.includes('/chat') &&
