@@ -169,12 +169,9 @@ export const useUploadVideo = () => {
   };
 
   const abortUpload = async (payload: IAbortUploadRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
     const response = await DELETE({
       url: SALINA.NEW_WORKFLOW.ABORT_UPLOAD,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };
