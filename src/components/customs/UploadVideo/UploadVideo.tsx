@@ -25,7 +25,11 @@ const UploadVideo = ({
   canUploadVideos,
 }: Props) => {
   // const location = useLocation();
-  const { resetState: resetUploadStore } = useUploadStore();
+  const {
+    resetState: resetUploadStore,
+    fileUploadError,
+    setFileUploadError,
+  } = useUploadStore();
   // const { pathname } = location;
   // const isInMyFiles = isInHomeCard || pathname.includes('/files');
   const [activeMode, setActiveMode] = useState<'none' | 'upload' | 'link'>(
@@ -34,6 +38,7 @@ const UploadVideo = ({
 
   useEffect(() => {
     resetUploadStore();
+    setFileUploadError('');
   }, []);
 
   return (
@@ -65,6 +70,14 @@ const UploadVideo = ({
           <div className="mt-4 mb-6">
             <p className="text-sm text-[#697586CC] font-normal !m-0">
               {modalLang.uploadFiles.subHeading}
+            </p>
+          </div>
+        )}
+
+        {fileUploadError && (
+          <div className="mt-4 mb-6">
+            <p className="!m-0 whitespace-pre-line p-1 text-xs font-semibold leading-normal text-accent-main">
+              {fileUploadError}
             </p>
           </div>
         )}
