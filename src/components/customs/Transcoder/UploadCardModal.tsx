@@ -48,6 +48,11 @@ interface Props {
   callBackFunc?: () => void;
 }
 
+interface ICurrentError {
+  timesRetried: number;
+  currentProcess: string;
+}
+
 const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Refs for video element and FFmpeg instance
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -59,6 +64,12 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const uploadId = searchParams.get('uploadId');
 
   const [processLabel, setprocessLabel] = useState<string>('Ready');
+  const [errorOccured, seterrorOccured] = useState<boolean>(false);
+  const [currentError, setcurrentError] = useState<ICurrentError>({
+    timesRetried: 0,
+    currentProcess: '',
+  });
+  const [cachedParameters, setcachedParameters] = useState<any | null>(null);
 
   const [file, setFile] = useState<File>();
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
@@ -93,7 +104,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(false);
 
-  const { minutes, seconds, start, reset } = useStopwatch();
+  const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { theme } = useTheme();
   const { closeModal } = useMainStore(['closeModal']);
 
@@ -106,7 +117,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     completeUploadRequest,
     promisedUploadRequest,
     getVideoLinksDao,
-    pushAudioToSieve,
     uploadVideoFileMutaion,
   } = useUploadVideo();
 
@@ -122,6 +132,35 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const { mutateAsync: getVideoLinksMutation } = useMutation(getVideoLinksDao);
 
   const { mutateAsync: uploadVideoFileMutation } = uploadVideoFileMutaion();
+
+  const setprocessLabelTrigger = (
+    label: string,
+    error: boolean,
+    initCachedParameters: any | null,
+  ) => {
+    setprocessLabel(label);
+
+    if (initCachedParameters) {
+      setcachedParameters(initCachedParameters);
+    }
+
+    if (label !== currentError.currentProcess) {
+      setcurrentError({ timesRetried: 0, currentProcess: label });
+    } else {
+      setcurrentError((prev) => ({
+        ...prev,
+        timesRetried: prev.timesRetried + 1,
+      }));
+    }
+
+    if (error) {
+      pause();
+      seterrorOccured(true);
+      return;
+    }
+
+    seterrorOccured(false);
+  };
 
   // Function to load FFmpeg
   const load = async (retryCount = 0) => {
@@ -339,6 +378,35 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     [ffmpegRef],
   );
 
+  const handleChunkProcess = (
+    params: {
+      process_id: string;
+      videoBlob: any;
+      file: any;
+    },
+    response: any,
+  ) => {
+    handleChunkVideo(params.file, response.presigned_url, setchunckParts)
+      .then((value) => {
+        setprocessLabelTrigger('Transcoding and uploading video', false, {
+          params,
+          response,
+        });
+        console.log('Chunking upload response', value);
+        settotalChunkSize(value);
+        setfileuploadstatus((prev) => ({
+          ...prev,
+          video: true,
+        }));
+      })
+      .catch(() => {
+        setprocessLabelTrigger('Transcoding and uploading video', true, {
+          params,
+          response,
+        });
+      });
+  };
+
   // Function to upload MP4 process
   const uploadMp4Process = async (params: {
     process_id: string;
@@ -346,40 +414,33 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     file: any;
   }) => {
     try {
-      const response = await getUploadLinks({
+      await getUploadLinks({
         process_id: params.process_id,
         chunk_size: 10 * 1024 * 1024,
         // extension: 'mp4',
         extension: getFileExtension(params.file.name),
         file_size: params.videoBlob.size,
-      });
-      setprocessLabel('Verifying uploads');
+      })
+        .then((response) => {
+          setprocessLabelTrigger('Verifying uploads', false, { params });
 
-      if (response.upload_id !== null) {
-        setSearchParams(
-          (prev) => {
-            prev.append('uploadId', response.upload_id!);
-            return prev;
-          },
-          { replace: true },
-        );
-      }
+          if (response.upload_id !== null) {
+            setSearchParams(
+              (prev) => {
+                prev.set('uploadId', response.upload_id!);
+                return prev;
+              },
+              { replace: true },
+            );
+          }
 
-      handleChunkVideo(
-        params.file,
-        response.presigned_url,
-        setchunckParts,
-      ).then((value) => {
-        setprocessLabel('Transcoding and uploading video');
-        console.log('Chunking upload response', value);
-        settotalChunkSize(value);
-        setfileuploadstatus((prev) => ({
-          ...prev,
-          video: true,
-        }));
-      });
+          handleChunkProcess(params, response);
+        })
+        .catch(() => {
+          setprocessLabelTrigger('Verifying uploads', true, { params });
+        });
     } catch (errors) {
-      setprocessLabel('Error: Verifying uploads');
+      setprocessLabelTrigger('Verifying uploads', true, { params });
       console.log(errors);
     }
   };
@@ -387,13 +448,19 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to upload video
   const uploadVideo = (process_id_param: string) => {
     if (file) {
-      setprocessLabel('Preparing upload links');
+      setprocessLabelTrigger('Preparing upload links', false, {
+        process_id_param,
+      });
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
       uploadMp4Process({
         process_id: process_id_param,
         file,
         videoBlob,
+      }).catch(() => {
+        setprocessLabelTrigger('Preparing upload links', true, {
+          process_id_param,
+        });
       });
     }
   };
@@ -406,23 +473,29 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     fileName: string;
   }) => {
     try {
-      const response = await getUploadLinks({
+      setprocessLabelTrigger('Uploading audio', false, { params });
+      await getUploadLinks({
         process_id: params.process_id,
         extension: 'mp3',
         // extension: getFileExtension(params.fileName),
         file_size: params.audioBlob.size,
-      });
-      setprocessLabel('Uploading audio');
-
-      promisedUploadRequest(response.presigned_url[0], params.audioBlob).then(
-        (res) => {
-          console.log(res);
-          setfileuploadstatus((prev) => ({
-            ...prev,
-            audio: true,
-          }));
-        },
-      );
+      })
+        .then((response) => {
+          promisedUploadRequest(response.presigned_url[0], params.audioBlob)
+            .then((res) => {
+              console.log(res);
+              setfileuploadstatus((prev) => ({
+                ...prev,
+                audio: true,
+              }));
+            })
+            .catch(() => {
+              setprocessLabelTrigger('Uploading audio', true, { params });
+            });
+        })
+        .catch(() => {
+          setprocessLabelTrigger('Uploading audio', true, { params });
+        });
     } catch (err) {
       console.log(err);
     }
@@ -431,7 +504,9 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to transcode video to MP3
   const transcode = async (process_id_param: string) => {
     // if (file && file.type === "audio/mp3") return
-    setprocessLabel('Transcoding and uploading video');
+    setprocessLabelTrigger('Transcoding and uploading video', false, {
+      process_id_param,
+    });
     const ffmpeg = ffmpegRef.current;
     await ffmpeg.writeFile('input.mp4', await fetchFile(videoURL));
     await ffmpeg.exec([
@@ -491,30 +566,34 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to create a process ID
   const createProcessID = async () => {
     if (videoRef.current) {
-      setprocessLabel('Initializing process');
+      setprocessLabelTrigger('Initializing process', false, null);
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
       try {
-        const response = await createProcessId({
+        await createProcessId({
           file_size: videoBlob.size,
           transcription_name: videoRef.current.title,
           duration_in_seconds: videoRef.current.duration,
-        });
-
-        const { process_id } = response;
-        // Video block
-        uploadVideo(process_id);
-        // Audio block
-        transcode(process_id);
-        setSearchParams(
-          (prev) => {
-            prev.append('processId', process_id);
-            return prev;
-          },
-          { replace: true },
-        );
+        })
+          .then((response) => {
+            const { process_id } = response;
+            // Video block
+            uploadVideo(process_id);
+            // Audio block
+            transcode(process_id);
+            setSearchParams(
+              (prev) => {
+                prev.append('processId', process_id);
+                return prev;
+              },
+              { replace: true },
+            );
+          })
+          .catch(() => {
+            setprocessLabelTrigger('Initializing process', true, null);
+          });
       } catch (err) {
-        setprocessLabel('Error: Initializing process');
+        setprocessLabelTrigger('Initializing process', true, null);
         console.log(err);
       }
     }
@@ -533,70 +612,72 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Function to handle abort upload
   const handleAbortUpload = async () => {
-    try {
-      await abortUpload({
-        process_id: processId?.trim()!,
-        upload_id: uploadId?.trim()!,
-      });
+    if (uploadId) {
+      try {
+        await abortUpload({
+          process_id: processId?.trim()!,
+          upload_id: uploadId?.trim()!,
+        });
 
-      // deleteFileAttachment(index);
-    } catch (err) {
-      console.log(err);
+        // deleteFileAttachment(index);
+      } catch (err) {
+        console.log(err);
+      }
     }
   };
 
   // Function to push audio to sieve
-  const PushToSieveProcess = async ({
-    presigned_url,
-    fileId,
-    processId: process_id,
-  }: {
-    presigned_url: string;
-    processId: string;
-    fileId: string;
-  }) => {
-    await pushAudioToSieve({
-      process_id,
-      url: presigned_url,
-      file_id: fileId,
-    })
-      .then(async () => {
-        if (videoBase64 && audioBase64) {
-          const videoUrl = URL.createObjectURL(videoBase64 as Blob);
-          const audioUrl = URL.createObjectURL(audioBase64 as Blob);
-          Promise.all([
-            await persistVideoDataIDB(processId!, {
-              id: processId!,
-              audio_url: audioUrl,
-              file_name: files[0].title || 'input.mp4',
-              source_file_type: files[0].type || 'video',
-              created_at: '',
-              thumbnail: '',
-              video_url: videoUrl,
-            }),
-            await persistVideoBase64IDB(processId!, videoBase64),
-            await persistAudioBase64IDB(processId!, audioBase64),
-          ]).then(() => {
-            setTimeout(() => {
-              // if (CONFIG.SALINA_URL) {
-              //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
-              // }
-              if (fromChat) {
-                if (callBackFunc) {
-                  callBackFunc();
-                }
-              } else {
-                window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
-                // window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}`;
-              }
-            }, 2000);
-          });
-        }
-      })
-      .catch(async (err) => {
-        console.log(err);
-      });
-  };
+  // const PushToSieveProcess = async ({
+  //   presigned_url,
+  //   fileId,
+  //   processId: process_id,
+  // }: {
+  //   presigned_url: string;
+  //   processId: string;
+  //   fileId: string;
+  // }) => {
+  //   await pushAudioToSieve({
+  //     process_id,
+  //     url: presigned_url,
+  //     file_id: fileId,
+  //   })
+  //     .then(async () => {
+  //       if (videoBase64 && audioBase64) {
+  //         const videoUrl = URL.createObjectURL(videoBase64 as Blob);
+  //         const audioUrl = URL.createObjectURL(audioBase64 as Blob);
+  //         Promise.all([
+  //           await persistVideoDataIDB(processId!, {
+  //             id: processId!,
+  //             audio_url: audioUrl,
+  //             file_name: files[0].title || 'input.mp4',
+  //             source_file_type: files[0].type || 'video',
+  //             created_at: '',
+  //             thumbnail: '',
+  //             video_url: videoUrl,
+  //           }),
+  //           await persistVideoBase64IDB(processId!, videoBase64),
+  //           await persistAudioBase64IDB(processId!, audioBase64),
+  //         ]).then(() => {
+  //           setTimeout(() => {
+  //             // if (CONFIG.SALINA_URL) {
+  //             //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
+  //             // }
+  //             if (fromChat) {
+  //               if (callBackFunc) {
+  //                 callBackFunc();
+  //               }
+  //             } else {
+  //               // window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
+  //               window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}`;
+  //             }
+  //           }, 2000);
+  //         });
+  //       }
+  //     })
+  //     .catch(async (err) => {
+  //       console.log(err);
+  //     });
+  // };
 
   // Function to get file URL process
   const GetFileURLProcess = ({ fileId }: { fileId: string }) => {
@@ -607,17 +688,51 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       },
       {
         onSuccess: async (response) => {
-          setprocessLabel('Preparing your transcript');
+          setprocessLabelTrigger('Preparing your transcript', false, {
+            fileId,
+          });
           if (response.data) {
-            PushToSieveProcess({
-              presigned_url: response.data.presigned_urls.converted,
-              processId: processId!,
-              fileId,
-            });
+            // PushToSieveProcess({
+            //   presigned_url: response.data.presigned_urls.converted,
+            //   processId: processId!,
+            //   fileId,
+            // });
+
+            if (videoBase64 && audioBase64) {
+              const videoUrl = URL.createObjectURL(videoBase64 as Blob);
+              const audioUrl = URL.createObjectURL(audioBase64 as Blob);
+              Promise.all([
+                await persistVideoDataIDB(processId!, {
+                  id: processId!,
+                  audio_url: audioUrl,
+                  file_name: files[0].title || 'input.mp4',
+                  source_file_type: files[0].type || 'video',
+                  created_at: '',
+                  thumbnail: '',
+                  video_url: videoUrl,
+                }),
+                await persistVideoBase64IDB(processId!, videoBase64),
+                await persistAudioBase64IDB(processId!, audioBase64),
+              ]).then(() => {
+                setTimeout(() => {
+                  // if (CONFIG.SALINA_URL) {
+                  //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
+                  // }
+                  if (fromChat) {
+                    if (callBackFunc) {
+                      callBackFunc();
+                    }
+                  } else {
+                    // window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
+                    window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}`;
+                  }
+                }, 2000);
+              });
+            }
           }
         },
         onError: async (err: any) => {
-          setprocessLabel('Error: Preparing your transcript');
+          setprocessLabelTrigger('Preparing your transcript', true, { fileId });
           console.log(err);
         },
       },
@@ -626,7 +741,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Function to complete upload process
   const CompleteUploadProcess = async () => {
-    setprocessLabel('Completing upload');
+    setprocessLabelTrigger('Completing upload', false, null);
     console.log('CHUNK PARTS: ', chunckParts);
     completeUploadRequest({
       upload_id: uploadId!,
@@ -636,7 +751,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       .then((response) => {
         if (response.success === true) {
           if (files[0].type === 'video') {
-            setprocessLabel('Creating file');
+            setprocessLabelTrigger('Creating file', false, null);
             uploadVideoFileMutation(
               {
                 transcription_id: processId!,
@@ -649,6 +764,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               },
               {
                 onSuccess: (videoResponse) => {
+                  console.log('videoResponse', videoResponse.data.file_id);
                   GetFileURLProcess({
                     fileId: videoResponse.data.file_id,
                   });
@@ -711,6 +827,13 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // useEffect(() => {
   //   resetUploadStore();
   // }, []);
+
+  const retryProcess = () => {
+    reset();
+    start();
+    handleAbortUpload();
+    createProcessID();
+  };
 
   return (
     <div className="w-full py-4 px-4 pb-6 sm:px-6 xs:px-10 min-w-0">
@@ -845,7 +968,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           </BodyText>
         )}
 
-        {!!files.length && (
+        {!!files.length && !errorOccured && (
           <Button
             autoFocus
             id="video-upload-btn-video-file"
@@ -861,13 +984,31 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             {uploadProgress > 0 ? 'Please wait...' : 'Upload'}
           </Button>
         )}
+        {!!files.length && errorOccured && (
+          <Button
+            autoFocus
+            id="video-upload-btn-video-file"
+            disabled={!errorOccured}
+            className="w-full mt-2"
+            onClick={() => {
+              retryProcess();
+            }}
+            // loading={loading}
+          >
+            {currentError.timesRetried >= 3 ? 'Reupload' : 'Retry'}
+          </Button>
+        )}
         {!!files.length && (
           <span className="mb-2 text-xxs flex items-center gap-1 my-2 text-text-paragraph">
             {seconds > 0 && (
               <>
                 <ClockIcon /> {minutes.toString().padStart(2, '0')}:
                 {seconds.toString().padStart(2, '0')}
-                <span> - {processLabel}</span>
+                <span>
+                  {' '}
+                  - {errorOccured && 'Error: '}
+                  {processLabel}
+                </span>
               </>
             )}
           </span>
