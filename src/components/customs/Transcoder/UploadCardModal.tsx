@@ -101,7 +101,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     completeUploadRequest,
     promisedUploadRequest,
     getVideoLinksDao,
-    pushAudioToSieve,
     uploadVideoFileMutaion,
   } = useUploadVideo();
 
@@ -518,57 +517,57 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   };
 
   // Function to push audio to sieve
-  const PushToSieveProcess = async ({
-    presigned_url,
-    fileId,
-    processId: process_id,
-  }: {
-    presigned_url: string;
-    processId: string;
-    fileId: string;
-  }) => {
-    await pushAudioToSieve({
-      process_id,
-      url: presigned_url,
-      file_id: fileId,
-    })
-      .then(async () => {
-        if (videoBase64 && audioBase64) {
-          const videoUrl = URL.createObjectURL(videoBase64 as Blob);
-          const audioUrl = URL.createObjectURL(audioBase64 as Blob);
-          Promise.all([
-            await persistVideoDataIDB(processId!, {
-              id: processId!,
-              audio_url: audioUrl,
-              file_name: files[0].title || 'input.mp4',
-              source_file_type: files[0].type || 'video',
-              created_at: '',
-              thumbnail: '',
-              video_url: videoUrl,
-            }),
-            await persistVideoBase64IDB(processId!, videoBase64),
-            await persistAudioBase64IDB(processId!, audioBase64),
-          ]).then(() => {
-            setTimeout(() => {
-              // if (CONFIG.SALINA_URL) {
-              //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
-              // }
-              if (fromChat) {
-                if (callBackFunc) {
-                  callBackFunc();
-                }
-              } else {
-                window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
-                // window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}`;
-              }
-            }, 2000);
-          });
-        }
-      })
-      .catch(async (err) => {
-        console.log(err);
-      });
-  };
+  // const PushToSieveProcess = async ({
+  //   presigned_url,
+  //   fileId,
+  //   processId: process_id,
+  // }: {
+  //   presigned_url: string;
+  //   processId: string;
+  //   fileId: string;
+  // }) => {
+  //   await pushAudioToSieve({
+  //     process_id,
+  //     url: presigned_url,
+  //     file_id: fileId,
+  //   })
+  //     .then(async () => {
+  //       if (videoBase64 && audioBase64) {
+  //         const videoUrl = URL.createObjectURL(videoBase64 as Blob);
+  //         const audioUrl = URL.createObjectURL(audioBase64 as Blob);
+  //         Promise.all([
+  //           await persistVideoDataIDB(processId!, {
+  //             id: processId!,
+  //             audio_url: audioUrl,
+  //             file_name: files[0].title || 'input.mp4',
+  //             source_file_type: files[0].type || 'video',
+  //             created_at: '',
+  //             thumbnail: '',
+  //             video_url: videoUrl,
+  //           }),
+  //           await persistVideoBase64IDB(processId!, videoBase64),
+  //           await persistAudioBase64IDB(processId!, audioBase64),
+  //         ]).then(() => {
+  //           setTimeout(() => {
+  //             // if (CONFIG.SALINA_URL) {
+  //             //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
+  //             // }
+  //             if (fromChat) {
+  //               if (callBackFunc) {
+  //                 callBackFunc();
+  //               }
+  //             } else {
+  //               // window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
+  //               window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}`;
+  //             }
+  //           }, 2000);
+  //         });
+  //       }
+  //     })
+  //     .catch(async (err) => {
+  //       console.log(err);
+  //     });
+  // };
 
   // Function to get file URL process
   const GetFileURLProcess = ({ fileId }: { fileId: string }) => {
@@ -580,11 +579,43 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       {
         onSuccess: async (response) => {
           if (response.data) {
-            PushToSieveProcess({
-              presigned_url: response.data.presigned_urls.converted,
-              processId: processId!,
-              fileId,
-            });
+            // PushToSieveProcess({
+            //   presigned_url: response.data.presigned_urls.converted,
+            //   processId: processId!,
+            //   fileId,
+            // });
+
+            if (videoBase64 && audioBase64) {
+              const videoUrl = URL.createObjectURL(videoBase64 as Blob);
+              const audioUrl = URL.createObjectURL(audioBase64 as Blob);
+              Promise.all([
+                await persistVideoDataIDB(processId!, {
+                  id: processId!,
+                  audio_url: audioUrl,
+                  file_name: files[0].title || 'input.mp4',
+                  source_file_type: files[0].type || 'video',
+                  created_at: '',
+                  thumbnail: '',
+                  video_url: videoUrl,
+                }),
+                await persistVideoBase64IDB(processId!, videoBase64),
+                await persistAudioBase64IDB(processId!, audioBase64),
+              ]).then(() => {
+                setTimeout(() => {
+                  // if (CONFIG.SALINA_URL) {
+                  //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
+                  // }
+                  if (fromChat) {
+                    if (callBackFunc) {
+                      callBackFunc();
+                    }
+                  } else {
+                    // window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
+                    window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}`;
+                  }
+                }, 2000);
+              });
+            }
           }
         },
         onError: async (err: any) => {
@@ -617,6 +648,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               },
               {
                 onSuccess: (videoResponse) => {
+                  console.log('videoResponse', videoResponse.data.file_id);
                   GetFileURLProcess({
                     fileId: videoResponse.data.file_id,
                   });
