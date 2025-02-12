@@ -49,27 +49,57 @@ export const useVideoChunk = () => {
 
       const chunkUploadPromises = [];
 
-      for (let i = 0; i < totalChunks; i++) {
-        const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-        chunkUploadPromises.push(
-          promisedUploadRequest(urls[i], chunk).then((etag_value: any) => {
-            const new_i = i + 1;
-            parts.push({ PartNumber: new_i, ETag: etag_value });
+      console.log(
+        'Connection: ',
+        window.navigator.connection?.effectiveType as any,
+      );
 
-            if (parts.length === totalChunks) {
-              setchunckParts(parts);
-            }
-            // console.log("PARTS: ", parts);
-            // console.log({ PartNumber: new_i, ETag: etag_value });
-            currentChunk++; // Increment counter for each successfully uploaded chunk
-            //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
-          }),
-          // sendChunk(urls[i], chunk).then((etag_value) => {
-          //   parts.push({ PartNumber: i + 1, ETag: etag_value });
-          //   currentChunk++; // Increment counter for each successfully uploaded chunk
-          //   //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
-          // }),
-        );
+      const uploadOneByOne = async (i_prop: number) => {
+        const i = i_prop;
+        const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+        await promisedUploadRequest(urls[i], chunk).then((etag_value: any) => {
+          const new_i = i + 1;
+          parts.push({ PartNumber: new_i, ETag: etag_value });
+
+          if (parts.length === totalChunks) {
+            setchunckParts(parts);
+          }
+          // console.log("PARTS: ", parts);
+          // console.log({ PartNumber: new_i, ETag: etag_value });
+          currentChunk++; // Increment counter for each successfully uploaded chunk
+          //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
+          // console.log('Length Check', i, urls.length);
+          if (i !== urls.length - 1) {
+            uploadOneByOne(i + 1);
+          }
+        });
+      };
+
+      if ((window.navigator.connection?.effectiveType as any) === '4g') {
+        for (let i = 0; i < totalChunks; i++) {
+          const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+          chunkUploadPromises.push(
+            promisedUploadRequest(urls[i], chunk).then((etag_value: any) => {
+              const new_i = i + 1;
+              parts.push({ PartNumber: new_i, ETag: etag_value });
+
+              if (parts.length === totalChunks) {
+                setchunckParts(parts);
+              }
+              // console.log("PARTS: ", parts);
+              // console.log({ PartNumber: new_i, ETag: etag_value });
+              currentChunk++; // Increment counter for each successfully uploaded chunk
+              //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
+            }),
+            // sendChunk(urls[i], chunk).then((etag_value) => {
+            //   parts.push({ PartNumber: i + 1, ETag: etag_value });
+            //   currentChunk++; // Increment counter for each successfully uploaded chunk
+            //   //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
+            // }),
+          );
+        }
+      } else {
+        uploadOneByOne(0);
       }
 
       // setchunckParts(parts);
