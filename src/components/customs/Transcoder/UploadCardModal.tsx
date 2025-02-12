@@ -357,6 +357,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setFiles(filtered);
       setError('');
 
+      seterrorOccured(false);
+      setcurrentError({ timesRetried: 0, currentProcess: '' });
       setaudioBlobCache(null);
       setUploadProgress(0);
       ffmpegRef.current.terminate();
@@ -610,7 +612,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             transcode(process_id);
             setSearchParams(
               (prev) => {
-                prev.append('processId', process_id);
+                prev.set('processId', process_id);
                 return prev;
               },
               { replace: true },
