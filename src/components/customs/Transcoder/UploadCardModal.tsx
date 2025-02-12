@@ -31,6 +31,7 @@ import { useAuthStore } from '@/zustand/stores/authStore';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { ClockIcon } from '@radix-ui/react-icons';
+import { useMainStore } from '@/zustand/stores/mainStore';
 import { motion } from 'framer-motion';
 import { LuLoader2 } from 'react-icons/lu';
 import { useMutation } from 'react-query';
@@ -57,9 +58,12 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const processId = searchParams.get('processId');
   const uploadId = searchParams.get('uploadId');
 
+  const [processLabel, setprocessLabel] = useState<string>('Ready');
+
   const [file, setFile] = useState<File>();
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
   const [error, setError] = useState<string>('');
+  const [ffmpegError, setFfmpegError] = useState(false);
   const [videoURL, setVideoURL] = useState('');
   const [dragging, setDragging] = useState<boolean>(false);
   const [chunckParts, setchunckParts] = useState<IPart[]>([]);
@@ -91,6 +95,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   const { minutes, seconds, start, reset } = useStopwatch();
   const { theme } = useTheme();
+  const { closeModal } = useMainStore(['closeModal']);
 
   // Custom hooks for video chunking and uploading
   const { handleChunkVideo } = useVideoChunk();
@@ -118,9 +123,11 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const { mutateAsync: uploadVideoFileMutation } = uploadVideoFileMutaion();
 
   // Function to load FFmpeg
-  const load = async () => {
+  const load = async (retryCount = 0) => {
+    const MAX_RETRIES = 3;
     // const baseURL = "https://unpkg.com/@ffmpeg/core-mt@0.12.6/dist/esm";
     const ffmpeg = ffmpegRef.current;
+
     ffmpeg.on('log', ({ message }) => {
       console.log(message);
     });
@@ -133,15 +140,30 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
     // toBlobURL is used to bypass CORS issue, urls with the same
     // domain can be used directly.
-    await ffmpeg.load({
-      coreURL: await toBlobURL(`/home/ffmpeg-core.js`, 'text/javascript'),
-      wasmURL: await toBlobURL(`/home/ffmpeg-core.wasm`, 'application/wasm'),
-      workerURL: await toBlobURL(
-        `/home/ffmpeg-core.worker.js`,
-        'text/javascript',
-      ),
-    });
-    setLoaded(true);
+    try {
+      await ffmpeg.load({
+        coreURL: await toBlobURL(`/home/ffmpeg-core.js`, 'text/javascript'),
+        wasmURL: await toBlobURL(`/home/ffmpeg-core.wasm`, 'application/wasm'),
+        workerURL: await toBlobURL(
+          `/home/ffmpeg-core.worker.js`,
+          'text/javascript',
+        ),
+      });
+
+      setLoaded(true);
+    } catch (error) {
+      console.log('FFmpeg load error:', error);
+
+      if (retryCount < MAX_RETRIES) {
+        load(retryCount + 1);
+      } else {
+        setFfmpegError(true);
+
+        setTimeout(() => {
+          closeModal();
+        }, 3000);
+      }
+    }
   };
 
   const setUploadVideo = ({ file }: { file: File }) => {
@@ -330,6 +352,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         extension: getFileExtension(params.file.name),
         file_size: params.videoBlob.size,
       });
+      setprocessLabel('Verifying uploads');
 
       if (response.upload_id !== null) {
         setSearchParams(
@@ -346,6 +369,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         response.presigned_url,
         setchunckParts,
       ).then((value) => {
+        setprocessLabel('Transcoding and uploading video');
         console.log('Chunking upload response', value);
         settotalChunkSize(value);
         setfileuploadstatus((prev) => ({
@@ -354,6 +378,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         }));
       });
     } catch (errors) {
+      setprocessLabel('Error: Verifying uploads');
       console.log(errors);
     }
   };
@@ -361,6 +386,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to upload video
   const uploadVideo = (process_id_param: string) => {
     if (file) {
+      setprocessLabel('Preparing upload links');
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
       uploadMp4Process({
@@ -385,6 +411,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         // extension: getFileExtension(params.fileName),
         file_size: params.audioBlob.size,
       });
+      setprocessLabel('Uploading audio');
 
       promisedUploadRequest(response.presigned_url[0], params.audioBlob).then(
         (res) => {
@@ -403,6 +430,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to transcode video to MP3
   const transcode = async (process_id_param: string) => {
     // if (file && file.type === "audio/mp3") return
+    setprocessLabel('Transcoding and uploading video');
     const ffmpeg = ffmpegRef.current;
     await ffmpeg.writeFile('input.mp4', await fetchFile(videoURL));
     await ffmpeg.exec([
@@ -462,6 +490,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to create a process ID
   const createProcessID = async () => {
     if (videoRef.current) {
+      setprocessLabel('Initializing process');
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
       try {
@@ -472,8 +501,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         });
 
         const { process_id } = response;
-        console.log(process_id);
-
         // Video block
         uploadVideo(process_id);
         // Audio block
@@ -486,6 +513,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           { replace: true },
         );
       } catch (err) {
+        setprocessLabel('Error: Initializing process');
         console.log(err);
       }
     }
@@ -578,6 +606,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       },
       {
         onSuccess: async (response) => {
+          setprocessLabel('Preparing your transcript');
           if (response.data) {
             // PushToSieveProcess({
             //   presigned_url: response.data.presigned_urls.converted,
@@ -619,6 +648,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           }
         },
         onError: async (err: any) => {
+          setprocessLabel('Error: Preparing your transcript');
           console.log(err);
         },
       },
@@ -627,6 +657,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Function to complete upload process
   const CompleteUploadProcess = async () => {
+    setprocessLabel('Completing upload');
     console.log('CHUNK PARTS: ', chunckParts);
     completeUploadRequest({
       upload_id: uploadId!,
@@ -636,6 +667,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       .then((response) => {
         if (response.success === true) {
           if (files[0].type === 'video') {
+            setprocessLabel('Creating file');
             uploadVideoFileMutation(
               {
                 transcription_id: processId!,
@@ -746,7 +778,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         </div>
         <br />
       </div>
-
       {/* UPLOAD FROM COMPUTER */}
       <form onSubmit={submitHandler}>
         {files.length === 0 && (
@@ -806,19 +837,25 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               </div>
             ) : (
               <div className="w-full flex items-center justify-center h-[190px]">
-                <motion.div
-                  className="opacity-[0.5]"
-                  animate={{
-                    rotate: -360,
-                  }}
-                  transition={{
-                    duration: 1,
-                    repeat: Infinity,
-                  }}
-                >
-                  <LuLoader2 size={35} className="text-text-paragraph" />
-                  {/* <LoaderCircle size={35} className="text-text-paragraph" /> */}
-                </motion.div>
+                {ffmpegError ? (
+                  <p className="font-bold text-red-500 text-xs">
+                    Failed to load ffmpeg. Please try again.
+                  </p>
+                ) : (
+                  <motion.div
+                    className="opacity-[0.5]"
+                    animate={{
+                      rotate: -360,
+                    }}
+                    transition={{
+                      duration: 1,
+                      repeat: Infinity,
+                    }}
+                  >
+                    <LuLoader2 size={35} className="text-text-paragraph" />
+                    {/* <LoaderCircle size={35} className="text-text-paragraph" /> */}
+                  </motion.div>
+                )}
               </div>
             )}
           </label>
@@ -862,12 +899,12 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               <>
                 <ClockIcon /> {minutes.toString().padStart(2, '0')}:
                 {seconds.toString().padStart(2, '0')}
+                <span> - {processLabel}</span>
               </>
             )}
           </span>
         )}
       </form>
-
       {/* {activeMode === 'none' && (
             <Flex variant="centered" className="gap-4 my-8">
               <div className="border-t flex-1 border-[#CBD5E1]" />
@@ -875,7 +912,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               <div className="border-t flex-1 border-[#CBD5E1]" />
             </Flex>
           )} */}
-
       {/* INSERT YT LINK */}
       {/* {activeMode !== 'upload' && (
             <FromLink
