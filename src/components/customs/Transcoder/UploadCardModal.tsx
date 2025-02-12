@@ -48,6 +48,11 @@ interface Props {
   callBackFunc?: () => void;
 }
 
+interface ICurrentError {
+  timesRetried: number;
+  currentProcess: string;
+}
+
 const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Refs for video element and FFmpeg instance
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -59,6 +64,11 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const uploadId = searchParams.get('uploadId');
 
   const [processLabel, setprocessLabel] = useState<string>('Ready');
+  const [errorOccured, seterrorOccured] = useState<boolean>(false);
+  const [currentError, setcurrentError] = useState<ICurrentError>({
+    timesRetried: 0,
+    currentProcess: '',
+  });
 
   const [file, setFile] = useState<File>();
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
@@ -93,7 +103,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(false);
 
-  const { minutes, seconds, start, reset } = useStopwatch();
+  const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { theme } = useTheme();
   const { closeModal } = useMainStore(['closeModal']);
 
@@ -121,6 +131,27 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const { mutateAsync: getVideoLinksMutation } = useMutation(getVideoLinksDao);
 
   const { mutateAsync: uploadVideoFileMutation } = uploadVideoFileMutaion();
+
+  const setprocessLabelTrigger = (label: string, error: boolean) => {
+    setprocessLabel(label);
+
+    if (label !== currentError.currentProcess) {
+      setcurrentError({ timesRetried: 0, currentProcess: label });
+    } else {
+      setcurrentError((prev) => ({
+        ...prev,
+        timesRetried: prev.timesRetried + 1,
+      }));
+    }
+
+    if (error) {
+      pause();
+      seterrorOccured(true);
+      return;
+    }
+
+    seterrorOccured(false);
+  };
 
   // Function to load FFmpeg
   const load = async (retryCount = 0) => {
@@ -338,6 +369,29 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     [ffmpegRef],
   );
 
+  const handleChunkProcess = (
+    params: {
+      process_id: string;
+      videoBlob: any;
+      file: any;
+    },
+    response: any,
+  ) => {
+    handleChunkVideo(params.file, response.presigned_url, setchunckParts)
+      .then((value) => {
+        setprocessLabelTrigger('Transcoding and uploading video', false);
+        console.log('Chunking upload response', value);
+        settotalChunkSize(value);
+        setfileuploadstatus((prev) => ({
+          ...prev,
+          video: true,
+        }));
+      })
+      .catch(() => {
+        setprocessLabelTrigger('Transcoding and uploading video', true);
+      });
+  };
+
   // Function to upload MP4 process
   const uploadMp4Process = async (params: {
     process_id: string;
@@ -345,40 +399,33 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     file: any;
   }) => {
     try {
-      const response = await getUploadLinks({
+      await getUploadLinks({
         process_id: params.process_id,
         chunk_size: 10 * 1024 * 1024,
         // extension: 'mp4',
         extension: getFileExtension(params.file.name),
         file_size: params.videoBlob.size,
-      });
-      setprocessLabel('Verifying uploads');
+      })
+        .then((response) => {
+          setprocessLabelTrigger('Verifying uploads', false);
 
-      if (response.upload_id !== null) {
-        setSearchParams(
-          (prev) => {
-            prev.append('uploadId', response.upload_id!);
-            return prev;
-          },
-          { replace: true },
-        );
-      }
+          if (response.upload_id !== null) {
+            setSearchParams(
+              (prev) => {
+                prev.set('uploadId', response.upload_id!);
+                return prev;
+              },
+              { replace: true },
+            );
+          }
 
-      handleChunkVideo(
-        params.file,
-        response.presigned_url,
-        setchunckParts,
-      ).then((value) => {
-        setprocessLabel('Transcoding and uploading video');
-        console.log('Chunking upload response', value);
-        settotalChunkSize(value);
-        setfileuploadstatus((prev) => ({
-          ...prev,
-          video: true,
-        }));
-      });
+          handleChunkProcess(params, response);
+        })
+        .catch(() => {
+          setprocessLabelTrigger('Verifying uploads', true);
+        });
     } catch (errors) {
-      setprocessLabel('Error: Verifying uploads');
+      setprocessLabelTrigger('Verifying uploads', true);
       console.log(errors);
     }
   };
@@ -386,13 +433,15 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to upload video
   const uploadVideo = (process_id_param: string) => {
     if (file) {
-      setprocessLabel('Preparing upload links');
+      setprocessLabelTrigger('Preparing upload links', false);
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
       uploadMp4Process({
         process_id: process_id_param,
         file,
         videoBlob,
+      }).catch(() => {
+        setprocessLabelTrigger('Preparing upload links', true);
       });
     }
   };
@@ -405,23 +454,29 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     fileName: string;
   }) => {
     try {
-      const response = await getUploadLinks({
+      setprocessLabelTrigger('Uploading audio', false);
+      await getUploadLinks({
         process_id: params.process_id,
         extension: 'mp3',
         // extension: getFileExtension(params.fileName),
         file_size: params.audioBlob.size,
-      });
-      setprocessLabel('Uploading audio');
-
-      promisedUploadRequest(response.presigned_url[0], params.audioBlob).then(
-        (res) => {
-          console.log(res);
-          setfileuploadstatus((prev) => ({
-            ...prev,
-            audio: true,
-          }));
-        },
-      );
+      })
+        .then((response) => {
+          promisedUploadRequest(response.presigned_url[0], params.audioBlob)
+            .then((res) => {
+              console.log(res);
+              setfileuploadstatus((prev) => ({
+                ...prev,
+                audio: true,
+              }));
+            })
+            .catch(() => {
+              setprocessLabelTrigger('Uploading audio', true);
+            });
+        })
+        .catch(() => {
+          setprocessLabelTrigger('Uploading audio', true);
+        });
     } catch (err) {
       console.log(err);
     }
@@ -430,7 +485,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to transcode video to MP3
   const transcode = async (process_id_param: string) => {
     // if (file && file.type === "audio/mp3") return
-    setprocessLabel('Transcoding and uploading video');
+    setprocessLabelTrigger('Transcoding and uploading video', false);
     const ffmpeg = ffmpegRef.current;
     await ffmpeg.writeFile('input.mp4', await fetchFile(videoURL));
     await ffmpeg.exec([
@@ -490,30 +545,34 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to create a process ID
   const createProcessID = async () => {
     if (videoRef.current) {
-      setprocessLabel('Initializing process');
+      setprocessLabelTrigger('Initializing process', false);
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
       try {
-        const response = await createProcessId({
+        await createProcessId({
           file_size: videoBlob.size,
           transcription_name: videoRef.current.title,
           duration_in_seconds: videoRef.current.duration,
-        });
-
-        const { process_id } = response;
-        // Video block
-        uploadVideo(process_id);
-        // Audio block
-        transcode(process_id);
-        setSearchParams(
-          (prev) => {
-            prev.append('processId', process_id);
-            return prev;
-          },
-          { replace: true },
-        );
+        })
+          .then((response) => {
+            const { process_id } = response;
+            // Video block
+            uploadVideo(process_id);
+            // Audio block
+            transcode(process_id);
+            setSearchParams(
+              (prev) => {
+                prev.append('processId', process_id);
+                return prev;
+              },
+              { replace: true },
+            );
+          })
+          .catch(() => {
+            setprocessLabelTrigger('Initializing process', true);
+          });
       } catch (err) {
-        setprocessLabel('Error: Initializing process');
+        setprocessLabelTrigger('Initializing process', true);
         console.log(err);
       }
     }
@@ -532,15 +591,17 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Function to handle abort upload
   const handleAbortUpload = async () => {
-    try {
-      await abortUpload({
-        process_id: processId?.trim()!,
-        upload_id: uploadId?.trim()!,
-      });
+    if (uploadId) {
+      try {
+        await abortUpload({
+          process_id: processId?.trim()!,
+          upload_id: uploadId?.trim()!,
+        });
 
-      // deleteFileAttachment(index);
-    } catch (err) {
-      console.log(err);
+        // deleteFileAttachment(index);
+      } catch (err) {
+        console.log(err);
+      }
     }
   };
 
@@ -606,7 +667,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       },
       {
         onSuccess: async (response) => {
-          setprocessLabel('Preparing your transcript');
+          setprocessLabelTrigger('Preparing your transcript', false);
           if (response.data) {
             // PushToSieveProcess({
             //   presigned_url: response.data.presigned_urls.converted,
@@ -648,7 +709,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           }
         },
         onError: async (err: any) => {
-          setprocessLabel('Error: Preparing your transcript');
+          setprocessLabelTrigger('Preparing your transcript', true);
           console.log(err);
         },
       },
@@ -657,7 +718,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Function to complete upload process
   const CompleteUploadProcess = async () => {
-    setprocessLabel('Completing upload');
+    setprocessLabelTrigger('Completing upload', false);
     console.log('CHUNK PARTS: ', chunckParts);
     completeUploadRequest({
       upload_id: uploadId!,
@@ -667,7 +728,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       .then((response) => {
         if (response.success === true) {
           if (files[0].type === 'video') {
-            setprocessLabel('Creating file');
+            setprocessLabelTrigger('Creating file', false);
             uploadVideoFileMutation(
               {
                 transcription_id: processId!,
@@ -743,6 +804,13 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // useEffect(() => {
   //   resetUploadStore();
   // }, []);
+
+  const retryProcess = () => {
+    reset();
+    start();
+    handleAbortUpload();
+    createProcessID();
+  };
 
   return (
     <div className="w-full py-4 px-4 pb-6 sm:px-6 xs:px-10 min-w-0">
@@ -877,7 +945,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           </BodyText>
         )}
 
-        {!!files.length && (
+        {!!files.length && !errorOccured && (
           <Button
             autoFocus
             id="video-upload-btn-video-file"
@@ -893,13 +961,31 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             {uploadProgress > 0 ? 'Please wait...' : 'Upload'}
           </Button>
         )}
+        {!!files.length && errorOccured && (
+          <Button
+            autoFocus
+            id="video-upload-btn-video-file"
+            disabled={!errorOccured}
+            className="w-full mt-2"
+            onClick={() => {
+              retryProcess();
+            }}
+            // loading={loading}
+          >
+            {currentError.timesRetried >= 3 ? 'Reupload' : 'Retry'}
+          </Button>
+        )}
         {!!files.length && (
           <span className="mb-2 text-xxs flex items-center gap-1 my-2 text-text-paragraph">
             {seconds > 0 && (
               <>
                 <ClockIcon /> {minutes.toString().padStart(2, '0')}:
                 {seconds.toString().padStart(2, '0')}
-                <span> - {processLabel}</span>
+                <span>
+                  {' '}
+                  - {errorOccured && 'Error: '}
+                  {processLabel}
+                </span>
               </>
             )}
           </span>
