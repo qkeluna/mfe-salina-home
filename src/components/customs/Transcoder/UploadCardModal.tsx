@@ -69,6 +69,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     timesRetried: 0,
     currentProcess: '',
   });
+  const [audioBlobCache, setaudioBlobCache] = useState<Uint8Array | null>(null);
 
   const [file, setFile] = useState<File>();
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
@@ -356,6 +357,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setFiles(filtered);
       setError('');
 
+      setaudioBlobCache(null);
       setUploadProgress(0);
       ffmpegRef.current.terminate();
       setLoaded(false);
@@ -484,61 +486,107 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Function to transcode video to MP3
   const transcode = async (process_id_param: string) => {
-    // if (file && file.type === "audio/mp3") return
-    setprocessLabelTrigger('Transcoding and uploading video', false);
-    const ffmpeg = ffmpegRef.current;
-    await ffmpeg.writeFile('input.mp4', await fetchFile(videoURL));
-    await ffmpeg.exec([
-      '-i',
-      'input.mp4',
-      '-af',
-      'highpass=f=200, lowpass=f=3000, afftdn=nf=-80:rf=-80',
-      '-b:a',
-      '64k',
-      'output.mp3',
-    ]);
-    const fileData = await ffmpeg.readFile('output.mp3');
-    console.log('fileData', fileData);
-    const data = new Uint8Array(fileData as ArrayBuffer);
-    const audioBlob = new Blob([data.buffer], { type: 'audio/mp3' });
-    const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
+    if (audioBlobCache) {
+      const data = audioBlobCache;
+      const audioBlob = new Blob([data.buffer], { type: 'audio/mp3' });
+      const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
-    if (videoRef.current) {
-      // pause(); //stop stopwatch
-      const audioURL = URL.createObjectURL(
-        new Blob([data.buffer], { type: 'audio/mp3' }),
-      );
+      if (videoRef.current) {
+        // pause(); //stop stopwatch
+        const audioURL = URL.createObjectURL(
+          new Blob([data.buffer], { type: 'audio/mp3' }),
+        );
 
-      setAudioBase64(audioBlob);
-      setVideoBase64(videoBlob);
+        setAudioBase64(audioBlob);
+        setVideoBase64(videoBlob);
 
-      const decodedToken = user.token;
+        const decodedToken = user.token;
 
-      uploadMp3Process({
-        process_id: process_id_param,
-        audioBlob,
-        decodedToken,
-        fileName: videoRef.current.title,
-      });
+        uploadMp3Process({
+          process_id: process_id_param,
+          audioBlob,
+          decodedToken,
+          fileName: videoRef.current.title,
+        });
 
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      blobToBase64(audioBlob).then((value: any) => {
-        console.log(value);
-      });
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        blobToBase64(audioBlob).then((value: any) => {
+          console.log(value);
+        });
 
-      // audio file reader instance
-      const audioReader = new FileReader();
-      audioReader.readAsDataURL(audioBlob);
-      audioReader.addEventListener('load', () => {});
+        // audio file reader instance
+        const audioReader = new FileReader();
+        audioReader.readAsDataURL(audioBlob);
+        audioReader.addEventListener('load', () => {});
 
-      setTranscodedData({
-        id: Math.floor(Math.random() * 100).toString(),
-        video_url: videoURL,
-        audio_url: audioURL,
-        file_name: files[0].title || 'input.mp3',
-        source_file_type: file?.type || 'video/mp4',
-        created_at: new Date().toISOString(),
-      });
+        setTranscodedData({
+          id: Math.floor(Math.random() * 100).toString(),
+          video_url: videoURL,
+          audio_url: audioURL,
+          file_name: files[0].title || 'input.mp3',
+          source_file_type: file?.type || 'video/mp4',
+          created_at: new Date().toISOString(),
+        });
+      }
+    } else {
+      // if (file && file.type === "audio/mp3") return
+      setprocessLabelTrigger('Transcoding and uploading video', false);
+      const ffmpeg = ffmpegRef.current;
+      await ffmpeg.writeFile('input.mp4', await fetchFile(videoURL));
+      await ffmpeg.exec([
+        '-i',
+        'input.mp4',
+        '-af',
+        'highpass=f=200, lowpass=f=3000, afftdn=nf=-80:rf=-80',
+        '-b:a',
+        '64k',
+        'output.mp3',
+      ]);
+      const fileData = await ffmpeg.readFile('output.mp3');
+      console.log('fileData', fileData);
+      const data = new Uint8Array(fileData as ArrayBuffer);
+      const audioBlob = new Blob([data.buffer], { type: 'audio/mp3' });
+      const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
+
+      setaudioBlobCache(data);
+
+      if (videoRef.current) {
+        // pause(); //stop stopwatch
+        const audioURL = URL.createObjectURL(
+          new Blob([data.buffer], { type: 'audio/mp3' }),
+        );
+
+        setAudioBase64(audioBlob);
+        setVideoBase64(videoBlob);
+
+        const decodedToken = user.token;
+
+        uploadMp3Process({
+          process_id: process_id_param,
+          audioBlob,
+          decodedToken,
+          fileName: videoRef.current.title,
+        });
+
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        blobToBase64(audioBlob).then((value: any) => {
+          console.log(value);
+        });
+
+        // audio file reader instance
+        const audioReader = new FileReader();
+        audioReader.readAsDataURL(audioBlob);
+        audioReader.addEventListener('load', () => {});
+
+        setTranscodedData({
+          id: Math.floor(Math.random() * 100).toString(),
+          video_url: videoURL,
+          audio_url: audioURL,
+          file_name: files[0].title || 'input.mp3',
+          source_file_type: file?.type || 'video/mp4',
+          created_at: new Date().toISOString(),
+        });
+      }
     }
   };
 
@@ -752,6 +800,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         }
       })
       .catch(async (err) => {
+        setprocessLabelTrigger('Creating file', true);
         console.log(err);
       });
   };
