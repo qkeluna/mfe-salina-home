@@ -209,6 +209,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to handle video file upload
   // eslint-disable-next-line @typescript-eslint/no-shadow
   const handleVideoFileUpload = (file: any) => {
+    reset();
+    pause();
     // if (!videoFileTypeChecker(file.name)) {
     //   setError(modalLang.uploadVideo.err.upload.fileType);
     //   return;
@@ -359,6 +361,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
       seterrorOccured(false);
       setcurrentError({ timesRetried: 0, currentProcess: '' });
+      setprocessLabelTrigger('Ready', false);
       setaudioBlobCache(null);
       setUploadProgress(0);
       ffmpegRef.current.terminate();
@@ -366,6 +369,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setTimeout(() => {
         load();
         reset();
+        pause();
         setLoading(false);
         // window.location.reload();
       }, 1500);
@@ -1019,7 +1023,17 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             disabled={!errorOccured}
             className="w-full mt-2"
             onClick={() => {
-              retryProcess();
+              if (currentError.timesRetried >= 3) {
+                reset();
+                pause();
+                files?.map((item: IVid) => {
+                  removeFile(item.id);
+
+                  return true;
+                });
+              } else {
+                retryProcess();
+              }
             }}
             // loading={loading}
           >
