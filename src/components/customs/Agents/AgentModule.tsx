@@ -166,8 +166,8 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
   };
 
   const filesIds = useMemo(() => {
-    return filesDataMemo.map((item) =>
-      item.file_details.map((file) => file._id),
+    return filesDataMemo.flatMap(
+      (item) => item.file_details?.map((file) => file._id) ?? [],
     );
   }, [filesDataMemo]);
 
@@ -183,7 +183,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
       refetch: refetchFiles,
       isInAgents: true,
       chatThreadId: agents[0]?.chat_thread_id,
-      multipleFiles: filesIds,
+      multipleFiles: [filesIds],
     });
   }, [filesIds, refetchFiles, agents]);
 
@@ -210,7 +210,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
             : 'h-[calc(100vh-200px)]'
           : '',
         isModal &&
-          'xl:w-[380px] w-[300px] h-full rounded-r-md border-l border-borderColor-400',
+          'xl:w-[380px] w-[300px] h-full rounded-r-md border-l border-stroke-card',
       )}
     >
       <div className="p-4 overflow-x-hidden overflow-y-auto scrollbar">

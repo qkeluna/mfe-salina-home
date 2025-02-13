@@ -139,7 +139,7 @@ const ChatCard = ({
         >
           {message === '' && !isUser && (
             <div className="w-[30vw]">
-              <LazyLoader />
+              <LazyLoader parentClassName="bg-input-and-foreground-main" />
             </div>
           )}
           {(message || chat?.image_url || file) && (
