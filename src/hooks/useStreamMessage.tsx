@@ -73,7 +73,7 @@ const useStreamMessage = () => {
       streamUrl?: string;
       abortStream?: boolean;
       isFormData?: boolean;
-    }
+    },
   ) => {
     const xhrSummarize = new XMLHttpRequest();
     const formDataPayload = new FormData();
@@ -85,7 +85,7 @@ const useStreamMessage = () => {
     if (!callback.isFormData) {
       xhrSummarize.setRequestHeader(
         'Content-Type',
-        'application/json; charset=utf-8'
+        'application/json; charset=utf-8',
       );
     }
 
@@ -201,7 +201,7 @@ const useStreamMessage = () => {
             .replace('\\"', '"')
             .replace('\\n\\n', '\n\n')
             .replace('\\n', '\n')
-            .replace('\\u', '')
+            .replace('\\u', ''),
         );
 
         const joinText = cleanText.join('').replace(/"$/, '');
@@ -219,7 +219,7 @@ const useStreamMessage = () => {
   const handleUpdateChatroom = async (
     chat_room_id: string,
     isSummarized?: boolean,
-    model?: string
+    model?: string,
   ) => {
     try {
       await updateChatroomMutation({
@@ -229,8 +229,8 @@ const useStreamMessage = () => {
           model === 'gpt-3.5-turbo-16k'
             ? '65264163b9e834b0b9cfc997'
             : model === 'gpt-4'
-            ? '6526414bb9e834b0b9cfc996'
-            : undefined,
+              ? '6526414bb9e834b0b9cfc996'
+              : undefined,
       });
       queryClient.invalidateQueries(['chatrooms']);
     } catch (error) {
@@ -247,7 +247,7 @@ const useStreamMessage = () => {
       isSuccess?: (responseText: string) => boolean;
       streamUrl?: string;
     },
-    abortSignal?: AbortSignal
+    abortSignal?: AbortSignal,
   ) => {
     const xhr = new XMLHttpRequest();
     const formData = new FormData();
@@ -258,7 +258,7 @@ const useStreamMessage = () => {
     if (payload.prompt_variables) {
       formData.append(
         'prompt_variables',
-        JSON.stringify(payload.prompt_variables)
+        JSON.stringify(payload.prompt_variables),
       );
     }
     if (payload.agent_id) formData.append('agent_id', payload.agent_id);
@@ -405,7 +405,7 @@ const useStreamMessage = () => {
             .replace('}', '')
             .replace('\\"', '"')
             .replace('\\n\\n', '\n\n')
-            .replace('\\n', '\n')
+            .replace('\\n', '\n'),
         );
 
         const finalText = cleanText.join('').replace(/"$/, '');
@@ -429,7 +429,7 @@ const useStreamMessage = () => {
       isSuccess?: (responseText: string) => boolean;
       streamUrl?: string;
     },
-    abortSignal?: AbortSignal
+    abortSignal?: AbortSignal,
   ) => {
     const xhr = new XMLHttpRequest();
     const formData = new FormData();
@@ -559,7 +559,7 @@ const useStreamMessage = () => {
             .replace('}', '')
             .replace('\\"', '"')
             .replace('\\n\\n', '\n\n')
-            .replace('\\n', '\n')
+            .replace('\\n', '\n'),
         );
 
         const finalText = cleanText.join('').replace(/"$/, '');
@@ -583,7 +583,7 @@ const useStreamMessage = () => {
       isSuccess?: (responseText: string) => boolean;
       streamUrl?: string;
     },
-    abortSignal?: AbortSignal
+    abortSignal?: AbortSignal,
   ) => {
     const xhr = new XMLHttpRequest();
     const formData = new FormData();
@@ -674,7 +674,7 @@ const useStreamMessage = () => {
             .replace('}', '')
             .replace('\\"', '"')
             .replace('\\n\\n', '\n\n')
-            .replace('\\n', '\n')
+            .replace('\\n', '\n'),
         );
 
         const finalText = cleanText.join('').replace(/"$/, '');
