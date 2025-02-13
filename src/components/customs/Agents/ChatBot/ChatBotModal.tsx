@@ -51,7 +51,7 @@ const ChatBotModal = ({ agent }: Props) => {
   const [scrollDirection, setScrollDirection] = useState<'up' | 'down' | null>(
     null,
   );
-  const [, setClientHeight] = useState(0);
+  const [clientHeight, setClientHeight] = useState(0);
   const { ref: topRef, inView: topInview } = useInView({
     threshold: 0,
   });
@@ -493,7 +493,7 @@ const ChatBotModal = ({ agent }: Props) => {
             'w-full h-full flex flex-col items-center justify-start relative overflow-y-auto scrollbar pt-4',
             isPortrait && 'justify-end overflow-hidden',
           )}
-          // style={{ paddingBottom: `${isPortrait ? 0 : clientHeight + 140}px` }}
+          style={{ paddingBottom: `${isPortrait ? 0 : clientHeight + 140}px` }}
         >
           <div
             // className={`w-full pl-3 pr-5 relative ${
