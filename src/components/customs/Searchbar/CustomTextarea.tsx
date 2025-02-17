@@ -175,7 +175,7 @@ const CustomTextArea = ({
         // const baseUrl = `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
         //   query,
         // )}&search=true&rid=${response.data}`;
-        const baseUrl = `${MAIN_ROUTES.CHAT}&search=true&rid=${response.data}`;
+        const baseUrl = `${MAIN_ROUTES.CHAT}?search=true&rid=${response.data}`;
         const isGenerateImage = generateImage ? 'image' : '';
         const isAISearch = selectedSearchSource ? selectedSearchSource.key : '';
 
