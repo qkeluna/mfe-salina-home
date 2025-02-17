@@ -56,3 +56,10 @@ export interface IAddNotesToChatResponsePayload {
   success: boolean;
   message: string;
 }
+
+export interface IQueryParams {
+  chat_room_id: string;
+  query: string;
+  mode: string;
+  source: string;
+}
