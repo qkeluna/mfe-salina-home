@@ -39,13 +39,28 @@ export const useVideoChunk = () => {
     setchunckParts: Dispatch<SetStateAction<IPart[]>>,
   ) => {
     const parts: IPart[] = [];
-    const CHUNK_SIZE = 10 * 1024 * 1024; // 10MB chunks
+    // new chunking block
+    const maxChunkSize = 10 * 1024 * 1024; // 10MB
+    const divisor = 10; // Adjust this divisor as needed
+    const minChunkSize = 1 * 1024 * 1024;
+
+    const CHUNK_SIZE = Math.min(
+      maxChunkSize,
+      Math.max(minChunkSize, Math.ceil(file.size / divisor)),
+    ); // was fixed to 10MB (10 * 1024 * 1024) chunks
+
+    // console.log(CHUNK_SIZE);
+    // end of new chunking block
     const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     let currentChunk = 0;
 
     try {
       // const urls = await Promise.all(presigned_url);
+      const windowConnection =
+        window.navigator.connection ||
+        window.navigator.mozConnection ||
+        window.navigator.webkitConnection;
 
       const chunkUploadPromises = [];
 
@@ -75,7 +90,10 @@ export const useVideoChunk = () => {
         });
       };
 
-      if ((window.navigator.connection?.effectiveType as any) === '4g') {
+      if (
+        (windowConnection?.effectiveType as any) === '4g' ||
+        (windowConnection?.effectiveType as any) === undefined
+      ) {
         for (let i = 0; i < totalChunks; i++) {
           const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
           chunkUploadPromises.push(

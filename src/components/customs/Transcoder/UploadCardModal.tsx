@@ -407,9 +407,19 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     file: any;
   }) => {
     try {
+      const maxChunkSize = 10 * 1024 * 1024; // 10MB
+      const divisor = 10; // Adjust this divisor as needed
+      const minChunkSize = 1 * 1024 * 1024;
+
+      const CHUNK_SIZE = Math.min(
+        maxChunkSize,
+        Math.max(minChunkSize, Math.ceil(params.videoBlob.size / divisor)),
+      ); // was fixed to 10MB (10 * 1024 * 1024) chunks
+
+      // console.log('Request', CHUNK_SIZE);
       await getUploadLinks({
         process_id: params.process_id,
-        chunk_size: 10 * 1024 * 1024,
+        chunk_size: CHUNK_SIZE,
         // extension: 'mp4',
         extension: getFileExtension(params.file.name),
         file_size: params.videoBlob.size,
