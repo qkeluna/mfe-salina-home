@@ -172,9 +172,10 @@ const CustomTextArea = ({
           currentChatRoomId: response.data,
         });
       } else {
-        const baseUrl = `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
-          query,
-        )}&search=true&rid=${response.data}`;
+        // const baseUrl = `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
+        //   query,
+        // )}&search=true&rid=${response.data}`;
+        const baseUrl = `${MAIN_ROUTES.CHAT}&search=true&rid=${response.data}`;
         const isGenerateImage = generateImage ? 'image' : '';
         const isAISearch = selectedSearchSource ? selectedSearchSource.key : '';
 
@@ -190,9 +191,7 @@ const CustomTextArea = ({
         // local testing
         // window.location.href = `http://localhost:3001${baseUrl}${selectedSearchSource ? `&source=${selectedSearchSource.key}` : ''}${generateImage ? `&mode=image` : ''}`;
 
-        window.location.href = `${
-          window.location.origin
-        }${baseUrl}${selectedSearchSource ? `&source=${selectedSearchSource.key}` : ''}${generateImage ? `&mode=image` : ''}`;
+        window.location.href = `${window.location.origin}${baseUrl}`;
       }
     } catch (e) {
       console.error(e);
