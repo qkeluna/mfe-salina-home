@@ -18,10 +18,7 @@ import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { useChatBotBuilderStore } from '@/zustand/stores/chatBotBuilderStore';
-import {
-  useChatroomStore,
-  useQueryParams,
-} from '@/zustand/stores/chatRoomStore';
+import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
@@ -69,7 +66,6 @@ const CustomTextArea = ({
   const { logsParameter: geoInfo } = useLogStore();
   const { fileList, setCurrentFileId, setMultipleFileId } = useFileStore();
   const { setCurrentRoomId, currentRoomId } = useChatroomStore();
-  const { setQueryParams } = useQueryParams();
   const { setIsUploadingFile } = useChatStore(['setIsUploadingFile']);
   const {
     setSearchPopoverOpen,
@@ -172,26 +168,21 @@ const CustomTextArea = ({
           currentChatRoomId: response.data,
         });
       } else {
-        // const baseUrl = `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
-        //   query,
-        // )}&search=true&rid=${response.data}`;
-        const baseUrl = `${MAIN_ROUTES.CHAT}?search=true&rid=${response.data}`;
-        const isGenerateImage = generateImage ? 'image' : '';
-        const isAISearch = selectedSearchSource ? selectedSearchSource.key : '';
-
-        window.dispatchEvent(new Event('queryParams'));
-
-        setQueryParams({
-          chat_room_id: response.data,
+        const baseUrl = `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
           query,
-          mode: isGenerateImage,
-          source: isAISearch,
-        });
+        )}&search=true&rid=${response.data}`;
+        // navigate(
+        //   `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
+        //     query,
+        //   )}&search=true&rid=${response.chat_room_id}`,
+        // );
 
         // local testing
         // window.location.href = `http://localhost:3001${baseUrl}${selectedSearchSource ? `&source=${selectedSearchSource.key}` : ''}${generateImage ? `&mode=image` : ''}`;
 
-        window.location.href = `${window.location.origin}${baseUrl}`;
+        window.location.href = `${
+          window.location.origin
+        }${baseUrl}${selectedSearchSource ? `&source=${selectedSearchSource.key}` : ''}${generateImage ? `&mode=image` : ''}`;
       }
     } catch (e) {
       console.error(e);
