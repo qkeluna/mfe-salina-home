@@ -2,6 +2,8 @@ declare interface Navigator extends NavigatorNetworkInformation {}
 declare interface WorkerNavigator extends NavigatorNetworkInformation {}
 declare interface NavigatorNetworkInformation {
   readonly connection?: NetworkInformation;
+  readonly mozConnection?: NetworkInformation;
+  readonly webkitConnection?: NetworkInformation;
 }
 type Megabit = number;
 type Millisecond = number;
