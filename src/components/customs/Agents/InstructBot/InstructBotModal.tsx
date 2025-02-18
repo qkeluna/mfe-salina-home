@@ -327,7 +327,9 @@ const InstructBotModal = ({ agent }: Props) => {
                 size="sm"
                 id="instruct-bot-generate"
                 disabled={
-                  inputValues.some((value) => !value) || chat.buboyBotIsTyping
+                  inputValues.some((value) => !value) ||
+                  chat.buboyBotIsTyping ||
+                  inputs.length === 0
                 }
                 onClick={handleGenerate}
                 className="py-0"

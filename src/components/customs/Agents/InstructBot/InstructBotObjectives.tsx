@@ -85,6 +85,14 @@ const InstructBotObjectives = ({
     clearPrompts();
   }, []);
 
+  if (objectiveInput.length === 0) {
+    return (
+      <p className="text-text-paragraph text-sm flex justify-center items-center">
+        No Field Added Yet.
+      </p>
+    );
+  }
+
   return (
     <Flex className={`flex-col gap-4 pb-1 relative `}>
       {objectiveInput?.map((input: any, index) => {
@@ -186,7 +194,7 @@ const InstructBotObjectives = ({
                   placeholder="Enter input"
                   className={cn(
                     'min-h-0 h-10 pr-10 resize-none overflow-y-hidden bg-background-main border-stroke-card text-text-paragraph',
-                    isEmbed && 'focus-visible:ring-0'
+                    isEmbed && 'focus-visible:ring-0',
                   )}
                   // isAgent
                   inputs={inputValues[index]?.length || 0}
@@ -252,7 +260,7 @@ const InstructBotObjectives = ({
                   placeholder="Enter input"
                   className={cn(
                     'min-h-0 h-10 pr-10 resize-none overflow-y-hidden bg-background-main border-stroke-card text-text-paragraph',
-                    isEmbed && 'focus-visible:ring-0'
+                    isEmbed && 'focus-visible:ring-0',
                   )}
                   // isAgent
                   inputs={inputValues[index]?.length || 0}
