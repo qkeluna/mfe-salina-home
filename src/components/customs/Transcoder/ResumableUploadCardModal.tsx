@@ -1674,8 +1674,12 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             className="w-full mt-2"
             type="button"
             onClick={() => {
+              if (isProcessStarted) {
+                pause();
+              } else {
+                start();
+              }
               setisProcessStarted(!isProcessStarted);
-              console.log(isProcessStarted);
             }}
             // loading={loading}
           >
