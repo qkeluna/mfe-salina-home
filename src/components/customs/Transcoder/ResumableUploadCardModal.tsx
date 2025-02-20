@@ -1120,7 +1120,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                       callBackFunc();
                     }
                   } else {
-                    window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}`;
+                    window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processIdState}&tmpFileId=${fileId}`;
                     // window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}`;
                   }
                 }, 2000);
@@ -1141,6 +1141,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     function uploadCompletionListener() {
       if (
         fileIdState.trim() !== '' &&
+        processIdState.trim() !== '' &&
         isProcessStarted &&
         !uploadCompletionListenerTriggered
       ) {
@@ -1149,7 +1150,12 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         });
       }
     },
-    [isProcessStarted, fileIdState, uploadCompletionListenerTriggered],
+    [
+      isProcessStarted,
+      fileIdState,
+      uploadCompletionListenerTriggered,
+      processIdState,
+    ],
   );
 
   const [fileIdListenerTriggered, setfileIdListenerTriggered] =
