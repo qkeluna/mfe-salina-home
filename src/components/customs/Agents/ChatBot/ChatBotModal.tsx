@@ -94,7 +94,7 @@ const ChatBotModal = ({ agent }: Props) => {
 
   const [threadId, setThreadId] = useState('');
 
-  const isPortrait = useMediaQuery('(orientation: portrait');
+  const isPortrait = useMediaQuery('(orientation: portrait)');
 
   const {
     data: progressData,
@@ -343,9 +343,9 @@ const ChatBotModal = ({ agent }: Props) => {
   }, [topInview, chatRef, getChatHistoryhasNextPage, chat.isScrollRefetch]);
 
   useEffect(() => {
-    if (!messageThreadMemo.length) return;
+    if (!messageThread) return;
 
-    const data = messageThread?.pages.flatMap((queryPage) => queryPage.data);
+    const data = messageThread.pages.flatMap((queryPage) => queryPage.data);
     const lastChat = data?.[0];
 
     const activeAgent: IAgent = lastChat?.agent as IAgent;
@@ -359,6 +359,7 @@ const ChatBotModal = ({ agent }: Props) => {
     if (doneChat) {
       setFileList([]);
       setPayloads({ ...payloads, message: '' });
+      refetchChatHistory();
     }
 
     setChat({
@@ -370,7 +371,7 @@ const ChatBotModal = ({ agent }: Props) => {
         !chatIsImage || doneChat ? '' : chat.chatJoinedTextResponse,
       refetch: refetchChatHistory,
     });
-  }, [messageThreadMemo]);
+  }, [messageThread]);
 
   useEffect(() => {
     if (
@@ -484,13 +485,13 @@ const ChatBotModal = ({ agent }: Props) => {
       variant="centeredStart"
       className="w-full h-[calc(100vh-160px)] border border-stroke-card rounded-md"
     >
-      <div className="bg-input-and-foreground-main w-[600px] h-full  rounded-bl-md rounded-tl-md ">
+      <div className="bg-input-and-foreground-main w-[600px] h-full rounded-bl-md rounded-tl-md ">
         <div
           ref={chatRef}
           onScroll={handleScroll}
           className={cn(
-            'w-full h-full flex flex-col-reverse items-center justify-start relative overflow-y-auto scrollbar pt-4',
-            isPortrait && 'flex-col justify-end overflow-hidden',
+            'w-full h-full flex flex-col items-center justify-start relative overflow-y-auto scrollbar pt-4',
+            isPortrait && 'justify-end overflow-hidden',
           )}
           style={{ paddingBottom: `${isPortrait ? 0 : clientHeight + 140}px` }}
         >

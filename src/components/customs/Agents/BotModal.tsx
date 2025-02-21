@@ -10,6 +10,7 @@ interface Props {
 
 const BotModal = ({ selectedAgentInstruct }: Props) => {
   const { selectedAgent } = useAgentListStore(['selectedAgent']);
+
   return (
     <Flex variant="centered" className="flex-col gap-4 overflow-y-hidden">
       {selectedAgent?.agent_type === 'chat_bot' && (
