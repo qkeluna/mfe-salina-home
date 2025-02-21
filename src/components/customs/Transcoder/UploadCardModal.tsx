@@ -806,6 +806,10 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               {
                 onSuccess: (videoResponse) => {
                   console.log('videoResponse', videoResponse.data.file_id);
+                  sessionStorage.setItem(
+                    'currentRoomId',
+                    videoResponse.data.chat_room_id || '',
+                  );
                   GetFileURLProcess({
                     fileId: videoResponse.data.file_id,
                   });

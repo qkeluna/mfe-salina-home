@@ -20,18 +20,16 @@ import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { CaretRightIcon } from '@radix-ui/react-icons';
 import { ChangeEvent, useEffect, useState } from 'react';
 import { useMutation } from 'react-query';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 // import { useUploadVideoFile } from '@/dataServices/salina';
 // import useUploadFile from '@/hooks/useUploadFile';
 // import { MessageType } from '@/lib/typings/IBebotChatHistory';
 import { CONFIG } from '@/config/config';
-import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
 import {
   extractServerErrorMessage,
   fileTypeChecker,
 } from '@/lib/helpers/stringHelpers';
-import { ICreateChatRoomResponsePayload } from '@/lib/typings/IBebotChatroom';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { useAuthStore } from '@/zustand/stores/authStore';
@@ -111,8 +109,6 @@ const FromComputer = ({
     useChatBotResponseStore();
   // const { videoUpload } = useUploadFile();
   const { upload } = bebotUploadService();
-  const { createChatRoom } = bebotChatroomService();
-  const { mutateAsync: createChatroomMutation } = useMutation(createChatRoom);
   const { mutateAsync: uploadMutation } = useMutation(upload);
 
   const { setShowPip, setIsVideoPlaying } = videoPlayerStore([
@@ -120,7 +116,6 @@ const FromComputer = ({
     'setIsVideoPlaying',
   ]);
 
-  const navigate = useNavigate();
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
   const [error, setError] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
@@ -150,6 +145,7 @@ const FromComputer = ({
             }
           : undefined,
       });
+      const roomId = response.data.chat_room_id;
 
       if (response.data.files.length > 1) {
         const fileIds = response.data.files.map((f) => f.file_id);
@@ -158,55 +154,55 @@ const FromComputer = ({
         setShowFilesSidebar(true);
       }
       setCurrentFileId(response.data.files[0].file_id);
-      setCurrentRoomId(response.data.chat_room_id);
+      setCurrentRoomId(roomId);
       setSelectedPlatform('bebot');
       setShowFilesSidebar(false);
       setIsFileUploadLoading(false);
 
-      // navigate(
-      //   `${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
-      //     response.files[0].file_name,
-      //   )}&rid=${response.chat_room_id}`,
-      // );
+      window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.data.files[0].file_id}&rid=${roomId}`;
+      closeModal();
+      setVideoLink('');
 
-      const payload = {
-        file_id: response.data.files[0].file_id,
-      };
+      // commented because response already returns a chat room id that will be used for our redirect
 
-      try {
-        const chatroomResponse = await createChatroomMutation({
-          ...payload,
-          platform: 'unified',
-        });
+      // const payload = {
+      //   file_id: response.data.files[0].file_id,
+      // };
 
-        const roomId = chatroomResponse.data;
+      // try {
+      //   const chatroomResponse = await createChatroomMutation({
+      //     ...payload,
+      //     platform: 'unified',
+      //   });
 
-        setCurrentRoomId(roomId);
-        setIsUploadingFile(true);
-        setUploadToApp({
-          UploadedFiles: files,
-        });
-        // navigate(
-        //   `${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.files[0].file_id}&rid=${roomId}`,
-        //   {
-        //     replace: true,
-        //     // state: { prevPath: pathname, prevPathName: pathname },
-        //   },
-        // );
-        window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.data.files[0].file_id}&rid=${roomId}`;
-        closeModal();
-        setVideoLink('');
-      } catch (err) {
-        const errorMessage = extractServerErrorMessage(err);
-        setFileUploadError(
-          errorMessage.message || 'Failed to upload file. Please try again.',
-        );
-        setIsUploadingFile(false);
-        setLoading(false);
-        setFiles([]);
+      //   const roomId = chatroomResponse.data;
 
-        console.error(err);
-      }
+      //   setCurrentRoomId(roomId);
+      //   setIsUploadingFile(true);
+      //   setUploadToApp({
+      //     UploadedFiles: files,
+      //   });
+      //   // navigate(
+      //   //   `${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.files[0].file_id}&rid=${roomId}`,
+      //   //   {
+      //   //     replace: true,
+      //   //     // state: { prevPath: pathname, prevPathName: pathname },
+      //   //   },
+      //   // );
+      //   window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.data.files[0].file_id}&rid=${roomId}`;
+      //   closeModal();
+      //   setVideoLink('');
+      // } catch (err) {
+      //   const errorMessage = extractServerErrorMessage(err);
+      //   setFileUploadError(
+      //     errorMessage.message || 'Failed to upload file. Please try again.',
+      //   );
+      //   setIsUploadingFile(false);
+      //   setLoading(false);
+      //   setFiles([]);
+
+      //   console.error(err);
+      // }
     } catch (err) {
       const errorMessage = extractServerErrorMessage(err);
       setFileUploadError(
@@ -220,47 +216,47 @@ const FromComputer = ({
     }
   };
 
-  const handleCreateChatroom = () => {
-    createChatroomMutation(
-      { is_ai_search: true },
-      {
-        onSuccess: (response: ICreateChatRoomResponsePayload) => {
-          setSelectedPlatform('salina');
-          setCurrentRoomId(response.data);
-          if (files[0].type === 'video') {
-            closeModal();
-            navigate(`/chat?rid=${response.data}`, {
-              state: { file: files[0].file, type: 'video' },
-              replace: true,
-            });
-            setUploadToApp({
-              UploadedFiles: files,
-              currentChatRoomId: response.data,
-            });
-          }
-          if (files[0].type === 'file') {
-            if (isInHome && canUploadDocuments) {
-              handleUpload([files[0].file]);
-            }
-          }
-          // navigate(
-          //   `${MAIN_ROUTES.CHAT}?query=${query}&search=true&rid=${response.chat_room_id}`,
-          // );
-          // setSearchParams({
-          //   query: query || '',
-          //   search: 'true',
-          //   rid: response.chat_room_id,
-          // });
-          // setIsSuggestReply(false);
-          // setCurrentRoomId(response.chat_room_id);
-          // queryClient.invalidateQueries(['chatrooms']);
-        },
-        onError: (err: any) => {
-          console.error(err);
-        },
-      },
-    );
-  };
+  // const handleCreateChatroom = () => {
+  //   createChatroomMutation(
+  //     { is_ai_search: true },
+  //     {
+  //       onSuccess: (response: ICreateChatRoomResponsePayload) => {
+  //         setSelectedPlatform('salina');
+  //         setCurrentRoomId(response.data);
+  //         if (files[0].type === 'video') {
+  //           closeModal();
+  //           navigate(`/chat?rid=${response.data}`, {
+  //             state: { file: files[0].file, type: 'video' },
+  //             replace: true,
+  //           });
+  //           setUploadToApp({
+  //             UploadedFiles: files,
+  //             currentChatRoomId: response.data,
+  //           });
+  //         }
+  //         if (files[0].type === 'file') {
+  //           if (isInHome && canUploadDocuments) {
+  //             handleUpload([files[0].file]);
+  //           }
+  //         }
+  //         // navigate(
+  //         //   `${MAIN_ROUTES.CHAT}?query=${query}&search=true&rid=${response.chat_room_id}`,
+  //         // );
+  //         // setSearchParams({
+  //         //   query: query || '',
+  //         //   search: 'true',
+  //         //   rid: response.chat_room_id,
+  //         // });
+  //         // setIsSuggestReply(false);
+  //         // setCurrentRoomId(response.chat_room_id);
+  //         // queryClient.invalidateQueries(['chatrooms']);
+  //       },
+  //       onError: (err: any) => {
+  //         console.error(err);
+  //       },
+  //     },
+  //   );
+  // };
 
   const uploadChecker = (file: any) => {
     // * when mutiple uploads just return immediately to dont accept new files when reached the limit
@@ -441,9 +437,12 @@ const FromComputer = ({
     if (isInHome && !isInHomeCard) {
       setBotResponse({ isDone: false });
       setIsVideoAttaching(true);
-      handleCreateChatroom();
       setIsUploadingFile(true);
       setVideoLink('');
+
+      if (files[0].type === 'file' && canUploadDocuments) {
+        handleUpload([files[0].file]);
+      }
     }
 
     if (isInHomeCard) {
