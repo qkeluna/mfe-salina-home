@@ -4,6 +4,7 @@
 import { Dispatch, SetStateAction } from 'react';
 import { IPart } from '@/lib/typings/ISalina';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
+import { IFileUploadManifest } from '@/zustand/stores/videoStore';
 
 export const useVideoChunk = () => {
   const { promisedUploadRequest } = useUploadVideo();
@@ -37,6 +38,7 @@ export const useVideoChunk = () => {
     file: File,
     urls: string[],
     setchunckParts: Dispatch<SetStateAction<IPart[]>>,
+    setuploadManifest?: Dispatch<SetStateAction<IFileUploadManifest>>,
   ) => {
     const parts: IPart[] = [];
     // new chunking block
@@ -72,6 +74,22 @@ export const useVideoChunk = () => {
       const uploadOneByOne = async (i_prop: number) => {
         const i = i_prop;
         const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+
+        if (setuploadManifest) {
+          setuploadManifest((prev) => ({
+            ...prev,
+            chunks: [
+              ...prev.chunks,
+              {
+                index: i + 1,
+                blob: chunk,
+                uploadURL: urls[i],
+                isUploaded: false,
+              },
+            ],
+          }));
+        }
+
         await promisedUploadRequest(urls[i], chunk).then((etag_value: any) => {
           const new_i = i + 1;
           parts.push({ PartNumber: new_i, ETag: etag_value });
@@ -79,6 +97,20 @@ export const useVideoChunk = () => {
           if (parts.length === totalChunks) {
             setchunckParts(parts);
           }
+
+          if (setuploadManifest) {
+            setuploadManifest((prev) => ({
+              ...prev,
+              chunks: [
+                ...prev.chunks.filter((flt) => flt.index !== new_i),
+                {
+                  ...prev.chunks.filter((flt) => flt.index === new_i)[0],
+                  isUploaded: true,
+                },
+              ],
+            }));
+          }
+
           // console.log("PARTS: ", parts);
           // console.log({ PartNumber: new_i, ETag: etag_value });
           currentChunk++; // Increment counter for each successfully uploaded chunk
@@ -96,6 +128,22 @@ export const useVideoChunk = () => {
       ) {
         for (let i = 0; i < totalChunks; i++) {
           const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+
+          if (setuploadManifest) {
+            setuploadManifest((prev) => ({
+              ...prev,
+              chunks: [
+                ...prev.chunks,
+                {
+                  index: i + 1,
+                  blob: chunk,
+                  uploadURL: urls[i],
+                  isUploaded: false,
+                },
+              ],
+            }));
+          }
+
           chunkUploadPromises.push(
             promisedUploadRequest(urls[i], chunk).then((etag_value: any) => {
               const new_i = i + 1;
@@ -103,6 +151,19 @@ export const useVideoChunk = () => {
 
               if (parts.length === totalChunks) {
                 setchunckParts(parts);
+              }
+
+              if (setuploadManifest) {
+                setuploadManifest((prev) => ({
+                  ...prev,
+                  chunks: [
+                    ...prev.chunks.filter((flt) => flt.index !== new_i),
+                    {
+                      ...prev.chunks.filter((flt) => flt.index === new_i)[0],
+                      isUploaded: true,
+                    },
+                  ],
+                }));
               }
               // console.log("PARTS: ", parts);
               // console.log({ PartNumber: new_i, ETag: etag_value });

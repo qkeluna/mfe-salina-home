@@ -437,7 +437,12 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     },
     response: any,
   ) => {
-    handleChunkVideo(params.file, response.presigned_url, setchunckParts)
+    handleChunkVideo(
+      params.file,
+      response.presigned_url,
+      setchunckParts,
+      setuploadManifest,
+    )
       .then((value) => {
         setprocessLabelTrigger('Transcoding and uploading video', false);
         console.log('Chunking upload response', value);
