@@ -1329,6 +1329,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setprocessIdState('');
       setuploadIdState('');
       setfileIdState('');
+      setchunckParts([]);
+      setchunks([]);
 
       setisProcessStarted(false);
       setisProcessIdtriggered(false);
