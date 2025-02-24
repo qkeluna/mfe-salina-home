@@ -403,45 +403,6 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     // }
   };
 
-  // Function to remove a file
-  const removeFile = useCallback(
-    (id: number) => {
-      // eslint-disable-next-line @typescript-eslint/no-shadow
-      const filtered = files.filter((file: IVid) => file.id !== id);
-      setFiles(filtered);
-      setError('');
-
-      setuploadManifest({
-        process_id: null,
-        upload_id: null,
-        file_id: null,
-        isTranscoded: false,
-        chunks: [],
-        video: null,
-        audio: {
-          uploadURL: null,
-          blob: null,
-        },
-      });
-
-      seterrorOccured(false);
-      setcurrentError({ timesRetried: 0, currentProcess: '' });
-      setprocessLabelTrigger('Ready', false);
-      setaudioBlobCache(null);
-      setUploadProgress(0);
-      ffmpegRef.current.terminate();
-      setLoaded(false);
-      setTimeout(() => {
-        load();
-        reset();
-        pause();
-        setLoading(false);
-        // window.location.reload();
-      }, 1500);
-    },
-    [ffmpegRef],
-  );
-
   const handleChunkProcess = (
     params: {
       process_id: string;
@@ -1356,6 +1317,58 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   //     }
   //   }, [fileuploadstatus, processId, uploadId, chunckParts, totalChunkSize]);
   // end of - Added block for resumable upload
+
+  // Function to remove a file
+  const removeFile = useCallback(
+    (id: number) => {
+      // eslint-disable-next-line @typescript-eslint/no-shadow
+      const filtered = files.filter((file: IVid) => file.id !== id);
+      setFiles(filtered);
+      setError('');
+
+      setprocessIdState('');
+      setuploadIdState('');
+      setfileIdState('');
+
+      setisProcessStarted(false);
+      setisProcessIdtriggered(false);
+      setuploadIDListenerTriggered(false);
+      setuploadMp3ListenerTriggered(false);
+      settranscodeListenerTriggered(false);
+      sethandleChunkListenerTriggered(false);
+      setuploadCompletionListenerTriggered(false);
+      setfileIdListenerTriggered(false);
+
+      setuploadManifest({
+        process_id: null,
+        upload_id: null,
+        file_id: null,
+        isTranscoded: false,
+        chunks: [],
+        video: null,
+        audio: {
+          uploadURL: null,
+          blob: null,
+        },
+      });
+
+      seterrorOccured(false);
+      setcurrentError({ timesRetried: 0, currentProcess: '' });
+      setprocessLabelTrigger('Ready', false);
+      setaudioBlobCache(null);
+      setUploadProgress(0);
+      ffmpegRef.current.terminate();
+      setLoaded(false);
+      setTimeout(() => {
+        load();
+        reset();
+        pause();
+        setLoading(false);
+        // window.location.reload();
+      }, 1500);
+    },
+    [ffmpegRef],
+  );
 
   // Function to handle form submission
   const submitHandler = (e: any) => {
