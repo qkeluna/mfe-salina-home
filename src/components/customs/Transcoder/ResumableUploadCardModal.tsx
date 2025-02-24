@@ -411,6 +411,19 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setFiles(filtered);
       setError('');
 
+      setuploadManifest({
+        process_id: null,
+        upload_id: null,
+        file_id: null,
+        isTranscoded: false,
+        chunks: [],
+        video: null,
+        audio: {
+          uploadURL: null,
+          blob: null,
+        },
+      });
+
       seterrorOccured(false);
       setcurrentError({ timesRetried: 0, currentProcess: '' });
       setprocessLabelTrigger('Ready', false);
@@ -1576,6 +1589,18 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const retryProcess = () => {
     reset();
     start();
+    setuploadManifest({
+      process_id: null,
+      upload_id: null,
+      file_id: null,
+      isTranscoded: false,
+      chunks: [],
+      video: null,
+      audio: {
+        uploadURL: null,
+        blob: null,
+      },
+    });
     handleAbortUpload();
     // createProcessID();
     setisProcessStarted(false);
@@ -1763,6 +1788,18 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               if (currentError.timesRetried >= 3) {
                 reset();
                 pause();
+                setuploadManifest({
+                  process_id: null,
+                  upload_id: null,
+                  file_id: null,
+                  isTranscoded: false,
+                  chunks: [],
+                  video: null,
+                  audio: {
+                    uploadURL: null,
+                    blob: null,
+                  },
+                });
                 files?.map((item: IVid) => {
                   removeFile(item.id);
 
