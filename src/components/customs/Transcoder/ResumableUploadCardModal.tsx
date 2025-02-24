@@ -14,6 +14,7 @@ import { useVideoChunk } from '@/hooks/useChunkVideo';
 import blobToBase64 from '@/lib/helpers/blobToBase64';
 import {
   persistAudioBase64IDB,
+  persistFileUploadManifest,
   persistVideoBase64IDB,
   persistVideoDataIDB,
 } from '@/lib/helpers/localforagehelper';
@@ -37,6 +38,7 @@ import { LuLoader2 } from 'react-icons/lu';
 import { useMutation } from 'react-query';
 import { useSearchParams } from 'react-router-dom';
 import { useStopwatch } from 'react-timer-hook';
+import { IFileUploadManifest } from '@/zustand/stores/videoStore';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
@@ -120,6 +122,19 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   //   const [videoBase64, setVideoBase64] = useState<
   //     string | ArrayBuffer | Blob | null
   //   >();
+  const [uploadManifest, setuploadManifest] = useState<IFileUploadManifest>({
+    process_id: null,
+    upload_id: null,
+    file_id: null,
+    isTranscoded: false,
+    chunks: [],
+    video: null,
+    audio: {
+      uploadURL: null,
+      blob: null,
+    },
+  });
+
   const [, setTranscodedData] = useState<IVideo>({
     id: '',
     video_url: '',
@@ -237,6 +252,10 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     const url = URL.createObjectURL(blob);
     setVideoURL(url);
     setFile(slicedfile);
+    setuploadManifest((prev) => ({
+      ...prev,
+      video: blob,
+    }));
   };
 
   // Function to handle video file upload
@@ -677,6 +696,12 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   // Added block for resumable upload
 
+  useEffect(() => {
+    if (processIdState.trim() !== '') {
+      persistFileUploadManifest(processIdState, uploadManifest);
+    }
+  }, [uploadManifest, processIdState]);
+
   const [isProcessIdtriggered, setisProcessIdtriggered] = useState(false);
   const createProcessID_Resumable = async () => {
     if (videoRef.current) {
@@ -692,6 +717,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           .then((response) => {
             const { process_id } = response;
             setprocessIdState(process_id);
+            setuploadManifest((prev) => ({ ...prev, process_id }));
             setisProcessIdtriggered(true);
             // Video block
             // uploadVideo(process_id);
@@ -762,6 +788,10 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           if (response.upload_id !== null) {
             setuploadIdState(response.upload_id);
             setpresigned_url(response.presigned_url);
+            setuploadManifest((prev) => ({
+              ...prev,
+              upload_id: response.upload_id,
+            }));
             // setSearchParams(
             //   (prev) => {
             //     prev.set('uploadId', response.upload_id!);
@@ -835,6 +865,13 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         file_size: params.audioBlob.size,
       })
         .then((response) => {
+          setuploadManifest((prev) => ({
+            ...prev,
+            audio: {
+              blob: params.audioBlob,
+              uploadURL: response.presigned_url[0],
+            },
+          }));
           promisedUploadRequest(response.presigned_url[0], params.audioBlob)
             .then((res) => {
               console.log(res);
@@ -894,6 +931,14 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
       setisTranscoded(true);
+      setuploadManifest((prev) => ({
+        ...prev,
+        audio: {
+          uploadURL: prev.audio?.uploadURL ?? null,
+          blob: audioBlob,
+        },
+        isTranscoded: true,
+      }));
 
       if (videoRef.current) {
         // pause(); //stop stopwatch
@@ -962,6 +1007,15 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
         setAudioBase64(audioBlob);
         setVideoBase64(videoBlob);
+
+        setuploadManifest((prev) => ({
+          ...prev,
+          isTranscoded: true,
+          audio: {
+            uploadURL: prev.audio?.uploadURL ?? null,
+            blob: audioBlob,
+          },
+        }));
 
         // const decodedToken = user.token;
 
@@ -1187,6 +1241,10 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 onSuccess: (videoResponse) => {
                   console.log('videoResponse', videoResponse.data.file_id);
                   setfileIdState(videoResponse.data.file_id);
+                  setuploadManifest((prev) => ({
+                    ...prev,
+                    file_id: videoResponse.data.file_id,
+                  }));
                   //   GetFileURLProcess_Resumable({
                   //     fileId: videoResponse.data.file_id,
                   //   });
@@ -1514,7 +1572,11 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     reset();
     start();
     handleAbortUpload();
-    createProcessID();
+    // createProcessID();
+    setisProcessStarted(false);
+    setTimeout(() => {
+      setisProcessStarted(true);
+    }, 1500);
   };
 
   return (

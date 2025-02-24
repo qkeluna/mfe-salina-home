@@ -123,6 +123,28 @@ export interface IVideoDataDB {
   language_code?: string;
 }
 
+export interface IFileUploadManifest {
+  process_id: string | null;
+  upload_id: string | null;
+  file_id: string | null;
+  isTranscoded: boolean;
+  chunks: any[];
+  video: Blob | null;
+  audio: IFileUploadManifestAudio | null;
+}
+
+export interface IFileUploadManifestChunk {
+  index: number;
+  chunk: Blob;
+  isUploaded: boolean;
+  uploadURL: string | null;
+}
+
+export interface IFileUploadManifestAudio {
+  blob: Blob | null;
+  uploadURL: string | null;
+}
+
 export interface IVideoTranscriptionDB {
   isComplete: boolean;
   numberpagescached: number;

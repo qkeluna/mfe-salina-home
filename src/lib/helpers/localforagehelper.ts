@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/return-await */
 import {
+  IFileUploadManifest,
   IProgressiveTranscription,
   IVideo,
   IVideoDataDB,
@@ -386,6 +387,33 @@ async function persistVideoThumbnailIDB(processId: string, thumbnail: string) {
   });
 }
 
+async function getFileUploadManifest(processId: string) {
+  const localforage = localforagemain.createInstance({
+    name: 'salina',
+  });
+  localforage.setDriver(localforage.INDEXEDDB);
+  localforage.config({ storeName: 'upload_manifest' });
+  return await localforage.getItem(processId).then((value: any) => {
+    return value;
+  });
+}
+
+async function persistFileUploadManifest(
+  processId: string,
+  manifest: IFileUploadManifest,
+) {
+  const localforage = localforagemain.createInstance({
+    name: 'salina',
+  });
+  localforage.setDriver(localforage.INDEXEDDB);
+  localforage.config({ storeName: 'upload_manifest' });
+  return await localforage.setItem(processId, manifest).then(async () => {
+    return await localforage.getItem(processId).then((value: any) => {
+      return value;
+    });
+  });
+}
+
 export {
   getVideoData,
   persistVideoData,
@@ -407,4 +435,6 @@ export {
   getVideoTranslationsIDB,
   getVideoThumnailIDB,
   persistVideoThumbnailIDB,
+  getFileUploadManifest,
+  persistFileUploadManifest,
 };
