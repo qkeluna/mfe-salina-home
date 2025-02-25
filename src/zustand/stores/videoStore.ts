@@ -138,6 +138,7 @@ export interface IFileUploadManifestChunk {
   chunk: Blob;
   isUploaded: boolean;
   uploadURL: string | null;
+  ETag: string | null;
 }
 
 export interface IFileUploadManifestAudio {

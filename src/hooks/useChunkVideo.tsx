@@ -108,6 +108,7 @@ export const useVideoChunk = () => {
                   {
                     ...prev.chunks.filter((flt) => flt.index === new_i)[0],
                     isUploaded: true,
+                    ETag: etag_value,
                   },
                 ],
               }));
@@ -142,6 +143,7 @@ export const useVideoChunk = () => {
                   blob: chunk,
                   uploadURL: urls[i],
                   isUploaded: false,
+                  ETag: null,
                 },
               ],
             }));
@@ -165,6 +167,7 @@ export const useVideoChunk = () => {
                       {
                         ...prev.chunks.filter((flt) => flt.index === new_i)[0],
                         isUploaded: true,
+                        ETag: etag_value,
                       },
                     ],
                   }));
@@ -196,6 +199,7 @@ export const useVideoChunk = () => {
                   blob: chunk,
                   uploadURL: urls[i],
                   isUploaded: false,
+                  ETag: null,
                 },
               ],
             }));
