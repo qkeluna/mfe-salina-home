@@ -168,17 +168,8 @@ const CustomTextArea = ({
           currentChatRoomId: response.data,
         });
       } else {
-        const baseUrl = `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
-          query,
-        )}&search=true&rid=${response.data}`;
-        // navigate(
-        //   `${MAIN_ROUTES.CHAT}?query=${encodeURIComponent(
-        //     query,
-        //   )}&search=true&rid=${response.chat_room_id}`,
-        // );
-
-        // local testing
-        // window.location.href = `http://localhost:3001${baseUrl}${selectedSearchSource ? `&source=${selectedSearchSource.key}` : ''}${generateImage ? `&mode=image` : ''}`;
+        const baseUrl = `${MAIN_ROUTES.CHAT}?search=true&rid=${response.data}`;
+        sessionStorage.setItem('query', query);
 
         window.location.href = `${
           window.location.origin
@@ -221,15 +212,15 @@ const CustomTextArea = ({
       setIsFileUploadLoading(false);
 
       if (query !== '') {
+        // window.location.href = `${window.location.origin}${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
+        //   response.data.files[0].file_name,
+        // )}&query=${encodeURIComponent(query)}&rid=${response.data.chat_room_id}`;
+
+        sessionStorage.setItem('query', query);
+
         window.location.href = `${window.location.origin}${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
           response.data.files[0].file_name,
-        )}&query=${encodeURIComponent(query)}&rid=${response.data.chat_room_id}`;
-
-        // navigate(
-        //   `${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
-        //     response.files[0].file_name,
-        //   )}&query=${encodeURIComponent(query)}&rid=${response.chat_room_id}`,
-        // );
+        )}&rid=${response.data.chat_room_id}`;
       } else {
         window.location.href = `${window.location.origin}${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
           response.data.files[0].file_name,

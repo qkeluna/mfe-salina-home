@@ -1,15 +1,6 @@
 import { agentInitialValue } from '@/lib/constants';
 import { IAgent } from '@/lib/typings/IAgentHomepage';
-import { IQueryParams } from '@/lib/typings/IBebotChatroom';
 import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
-
-const defaultQueryParams: IQueryParams = {
-  chat_room_id: '',
-  query: '',
-  mode: '',
-  source: '',
-};
 
 export interface ChatroomStoreState {
   currentChatId: string;
@@ -26,12 +17,6 @@ export interface ChatroomStoreState {
   currentAgent: IAgent;
   setCurrentAgent: (value: IAgent) => void;
   reset: () => void;
-}
-
-export interface QueryStoreState {
-  queryParams: IQueryParams;
-  setQueryParams: (value: IQueryParams) => void;
-  clearQueryParams: () => void;
 }
 
 export const useChatroomStore = create<ChatroomStoreState>()((set) => {
@@ -65,27 +50,3 @@ export const useChatroomStore = create<ChatroomStoreState>()((set) => {
     },
   };
 });
-
-export const useQueryParams = create<QueryStoreState>()(
-  persist(
-    (set) => {
-      return {
-        // query params
-        queryParams: defaultQueryParams,
-        setQueryParams: (response: IQueryParams) =>
-          set((state) => ({
-            ...state,
-            queryParams: { ...state.queryParams, ...response },
-          })),
-        clearQueryParams: () => set({ queryParams: defaultQueryParams }),
-      };
-    },
-    {
-      name: 'salina-chatroom-query',
-      storage: createJSONStorage(() => sessionStorage),
-      partialize: (state) => ({
-        queryParams: state.queryParams,
-      }),
-    },
-  ),
-);
