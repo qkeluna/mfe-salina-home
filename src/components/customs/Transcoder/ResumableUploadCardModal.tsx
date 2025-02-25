@@ -39,6 +39,7 @@ import { useMutation } from 'react-query';
 import { useSearchParams } from 'react-router-dom';
 import { useStopwatch } from 'react-timer-hook';
 import { IFileUploadManifest } from '@/zustand/stores/videoStore';
+import axios from 'axios';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
@@ -100,6 +101,11 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const [videoBase64, setVideoBase64] = useState<
     string | ArrayBuffer | Blob | null
   >();
+
+  const cancelSource = useMemo(
+    () => axios.CancelToken.source(),
+    [isProcessStarted],
+  );
   // end of - Added block for resumable upload
 
   //   const [audioBlobCache, setaudioBlobCache] = useState<Uint8Array | null>(null);
@@ -416,6 +422,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       response.presigned_url,
       setchunckParts,
       setuploadManifest,
+      cancelSource,
     )
       .then((value) => {
         setprocessLabelTrigger('Transcoding and uploading video', false);
@@ -1783,6 +1790,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             onClick={() => {
               if (isProcessStarted) {
                 pause();
+                cancelSource.cancel();
               } else {
                 start();
               }
