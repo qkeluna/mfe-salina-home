@@ -723,7 +723,13 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // };
 
   // Function to get file URL process
-  const GetFileURLProcess = ({ fileId }: { fileId: string }) => {
+  const GetFileURLProcess = ({
+    fileId,
+    roomId,
+  }: {
+    fileId: string;
+    roomId: string;
+  }) => {
     getVideoLinksMutation(
       {
         process_id: processId!,
@@ -764,8 +770,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                       callBackFunc();
                     }
                   } else {
-                    window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}`;
-                    // window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}`;
+                    window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}&rid=${roomId}`;
+                    // window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}&rid=${roomId}`;
                   }
                 }, 2000);
               });
@@ -805,13 +811,14 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               },
               {
                 onSuccess: (videoResponse) => {
-                  console.log('videoResponse', videoResponse.data.file_id);
                   sessionStorage.setItem(
                     'currentRoomId',
                     videoResponse.data.chat_room_id || '',
                   );
+
                   GetFileURLProcess({
                     fileId: videoResponse.data.file_id,
+                    roomId: videoResponse.data.chat_room_id,
                   });
                 },
               },
