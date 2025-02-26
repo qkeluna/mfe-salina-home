@@ -144,6 +144,7 @@ export interface IFileUploadManifestChunk {
 export interface IFileUploadManifestAudio {
   blob: Blob | null;
   uploadURL: string | null;
+  isUploaded: boolean;
 }
 
 export interface IVideoTranscriptionDB {

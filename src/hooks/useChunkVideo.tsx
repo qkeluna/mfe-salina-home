@@ -40,6 +40,8 @@ export const useVideoChunk = () => {
     setchunckParts: Dispatch<SetStateAction<IPart[]>>,
     setuploadManifest?: Dispatch<SetStateAction<IFileUploadManifest>>,
     cancelSource?: any,
+    isCanceled?: boolean,
+    setisCanceled?: Dispatch<SetStateAction<boolean>>,
   ) => {
     const parts: IPart[] = [];
     // new chunking block
@@ -91,8 +93,8 @@ export const useVideoChunk = () => {
         //   }));
         // }
 
-        await promisedUploadRequest(urls[i], chunk, cancelSource).then(
-          (etag_value: any) => {
+        await promisedUploadRequest(urls[i], chunk, cancelSource)
+          .then((etag_value: any) => {
             const new_i = i + 1;
             parts.push({ PartNumber: new_i, ETag: etag_value });
 
@@ -122,8 +124,12 @@ export const useVideoChunk = () => {
             if (i !== urls.length - 1) {
               uploadOneByOne(i + 1);
             }
-          },
-        );
+          })
+          .catch((err) => {
+            if (err.message.includes('canceled') && setisCanceled) {
+              setisCanceled(true);
+            }
+          });
       };
 
       if (
@@ -150,8 +156,8 @@ export const useVideoChunk = () => {
           }
 
           chunkUploadPromises.push(
-            promisedUploadRequest(urls[i], chunk, cancelSource).then(
-              (etag_value: any) => {
+            promisedUploadRequest(urls[i], chunk, cancelSource)
+              .then((etag_value: any) => {
                 const new_i = i + 1;
                 parts.push({ PartNumber: new_i, ETag: etag_value });
 
@@ -176,8 +182,12 @@ export const useVideoChunk = () => {
                 // console.log({ PartNumber: new_i, ETag: etag_value });
                 currentChunk++; // Increment counter for each successfully uploaded chunk
                 //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
-              },
-            ),
+              })
+              .catch((err) => {
+                if (err.message.includes('canceled') && setisCanceled) {
+                  setisCanceled(true);
+                }
+              }),
             // sendChunk(urls[i], chunk).then((etag_value) => {
             //   parts.push({ PartNumber: i + 1, ETag: etag_value });
             //   currentChunk++; // Increment counter for each successfully uploaded chunk

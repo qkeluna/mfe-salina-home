@@ -1,3 +1,4 @@
+/* eslint-disable array-callback-return */
 /* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable @typescript-eslint/naming-convention */
@@ -13,6 +14,7 @@ import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
 import { useVideoChunk } from '@/hooks/useChunkVideo';
 import blobToBase64 from '@/lib/helpers/blobToBase64';
 import {
+  getFileUploadManifest,
   persistAudioBase64IDB,
   persistFileUploadManifest,
   persistVideoBase64IDB,
@@ -38,7 +40,10 @@ import { LuLoader2 } from 'react-icons/lu';
 import { useMutation } from 'react-query';
 import { useSearchParams } from 'react-router-dom';
 import { useStopwatch } from 'react-timer-hook';
-import { IFileUploadManifest } from '@/zustand/stores/videoStore';
+import {
+  IFileUploadManifest,
+  IFileUploadManifestChunk,
+} from '@/zustand/stores/videoStore';
 import axios from 'axios';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
@@ -102,6 +107,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     string | ArrayBuffer | Blob | null
   >();
 
+  const [isCanceled, setisCanceled] = useState<boolean>(false);
   const cancelSource = useMemo(
     () => axios.CancelToken.source(),
     [isProcessStarted],
@@ -138,6 +144,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     audio: {
       uploadURL: null,
       blob: null,
+      isUploaded: false,
     },
   });
 
@@ -152,7 +159,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     audio_base64: '',
     thumbnail: '',
   });
-  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadProgressState, setUploadProgress] = useState(0);
   const [loading, setLoading] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -209,6 +216,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   };
 
   // Function to load FFmpeg
+  const [transcodingProgress, settranscodingProgress] = useState<number>(0);
+
   const load = async (retryCount = 0) => {
     const MAX_RETRIES = 3;
     // const baseURL = "https://unpkg.com/@ffmpeg/core-mt@0.12.6/dist/esm";
@@ -220,7 +229,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
     ffmpeg.on('progress', ({ progress }) => {
       if (progress <= 1) {
-        setUploadProgress(Math.ceil(Math.abs(progress) * 100));
+        settranscodingProgress(Math.ceil(Math.abs(progress) * 100));
       }
     });
 
@@ -423,6 +432,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setchunckParts,
       setuploadManifest,
       cancelSource,
+      isCanceled,
+      setisCanceled,
     )
       .then((value) => {
         setprocessLabelTrigger('Transcoding and uploading video', false);
@@ -681,10 +692,44 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   };
 
   // Added block for resumable upload
+  const [chunkUploadProgress, setchunkUploadProgress] = useState<number>(0);
+
+  const uploadProgress: number = useMemo(() => {
+    const maxTranscodingContribution = 30;
+    const maxChunkUploadContribution = 20; // Maximum contribution of chunk upload
+    const scaledTranscodingProgress =
+      (transcodingProgress / 100) * maxTranscodingContribution;
+    const scaledChunkUploadProgress = Math.min(
+      (chunkUploadProgress / 100) * maxChunkUploadContribution,
+      maxChunkUploadContribution,
+    ); // Ensure max contribution is 20
+
+    return Math.ceil(
+      Math.min(
+        uploadProgressState +
+          scaledTranscodingProgress +
+          scaledChunkUploadProgress,
+        100,
+      ),
+    );
+  }, [uploadProgressState, transcodingProgress, chunkUploadProgress]);
 
   useEffect(() => {
     if (processIdState.trim() !== '') {
       persistFileUploadManifest(processIdState, uploadManifest);
+
+      if (uploadManifest.chunks.length > 0) {
+        const chunksUploaded = uploadManifest.chunks.filter(
+          (chunk) => chunk.isUploaded,
+        ).length;
+        const chunkProgress =
+          (chunksUploaded / uploadManifest.chunks.length) * 100;
+        setchunkUploadProgress(Math.ceil(Math.min(chunkProgress, 100)));
+      }
+
+      if (uploadManifest.audio?.isUploaded) {
+        setUploadProgress((prevProgress) => prevProgress + 20);
+      }
     }
   }, [uploadManifest, processIdState]);
 
@@ -705,6 +750,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             setprocessIdState(process_id);
             setuploadManifest((prev) => ({ ...prev, process_id }));
             setisProcessIdtriggered(true);
+            const apiCallProgress = Math.ceil(100 * (10 / 100));
+            setUploadProgress((prevProgress) => prevProgress + apiCallProgress);
             // Video block
             // uploadVideo(process_id);
             // Audio block
@@ -739,7 +786,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         createProcessID_Resumable();
       }
     },
-    [isProcessStarted, processIdState, isProcessIdtriggered],
+    [isProcessStarted, processIdState, isProcessIdtriggered, uploadProgress],
   );
 
   const [uploadIDListenerTriggered, setuploadIDListenerTriggered] =
@@ -778,6 +825,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               ...prev,
               upload_id: response.upload_id,
             }));
+            const apiCallProgress = Math.ceil(100 * (10 / 100));
+            setUploadProgress((prevProgress) => prevProgress + apiCallProgress);
             // setSearchParams(
             //   (prev) => {
             //     prev.set('uploadId', response.upload_id!);
@@ -806,7 +855,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         uploadIdState.trim() === '' &&
         processIdState.trim() !== '' &&
         isProcessStarted &&
-        !uploadIDListenerTriggered
+        !uploadIDListenerTriggered &&
+        !isCanceled
       ) {
         if (file) {
           setprocessLabelTrigger('Preparing upload links', false);
@@ -822,9 +872,52 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             setprocessLabelTrigger('Preparing upload links', true);
           });
         }
+      } else if (
+        isProcessStarted &&
+        isCanceled &&
+        !uploadIDListenerTriggered &&
+        processIdState.trim() !== ''
+      ) {
+        getFileUploadManifest(processIdState).then(
+          (manifest: IFileUploadManifest) => {
+            manifest.chunks.map((chunk: IFileUploadManifestChunk) => {
+              const new_i = chunk.index;
+              if (!chunk.isUploaded) {
+                promisedUploadRequest(
+                  chunk.uploadURL ?? '',
+                  chunk.chunk,
+                  cancelSource,
+                )
+                  .then((etag_value: any) => {
+                    if (setuploadManifest) {
+                      setuploadManifest((prev) => ({
+                        ...prev,
+                        chunks: [
+                          ...prev.chunks.filter((flt) => flt.index !== new_i),
+                          {
+                            ...prev.chunks.filter(
+                              (flt) => flt.index === new_i,
+                            )[0],
+                            isUploaded: true,
+                            ETag: etag_value,
+                          },
+                        ],
+                      }));
+                    }
+                  })
+                  .catch((err) => {
+                    if (err.message.includes('canceled') && setisCanceled) {
+                      setisCanceled(true);
+                    }
+                  });
+              }
+            });
+          },
+        );
       }
     },
     [
+      isCanceled,
       isProcessStarted,
       uploadIdState,
       processIdState,
@@ -856,18 +949,36 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             audio: {
               blob: params.audioBlob,
               uploadURL: response.presigned_url[0],
+              isUploaded: false,
             },
           }));
-          promisedUploadRequest(response.presigned_url[0], params.audioBlob)
+          promisedUploadRequest(
+            response.presigned_url[0],
+            params.audioBlob,
+            cancelSource,
+          )
             .then((res) => {
+              setuploadManifest((prev) => ({
+                ...prev,
+                audio: {
+                  blob: params.audioBlob,
+                  uploadURL: response.presigned_url[0],
+                  isUploaded: true,
+                },
+              }));
               console.log(res);
               setfileuploadstatus((prev) => ({
                 ...prev,
                 audio: true,
               }));
             })
-            .catch(() => {
-              setprocessLabelTrigger('Uploading audio', true);
+            .catch((err) => {
+              if (err.message.includes('canceled') && setisCanceled) {
+                setprocessLabelTrigger('Uploading audio', false);
+                setisCanceled(true);
+              } else {
+                setprocessLabelTrigger('Uploading audio', true);
+              }
             });
         })
         .catch(() => {
@@ -895,9 +1006,50 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           decodedToken: user.token,
           fileName: videoRef.current?.title ?? '',
         });
+      } else if (
+        isProcessStarted &&
+        isCanceled &&
+        !uploadMp3ListenerTriggered &&
+        processIdState.trim() !== ''
+      ) {
+        getFileUploadManifest(processIdState).then(
+          (manifest: IFileUploadManifest) => {
+            if (manifest.audio?.blob && !manifest.audio.isUploaded) {
+              promisedUploadRequest(
+                manifest.audio.uploadURL || '',
+                manifest.audio.blob,
+                cancelSource,
+              )
+                .then((res) => {
+                  setuploadManifest((prev) => ({
+                    ...prev,
+                    audio: {
+                      blob: manifest.audio!.blob,
+                      uploadURL: manifest.audio!.uploadURL,
+                      isUploaded: true,
+                    },
+                  }));
+                  console.log(res);
+                  setfileuploadstatus((prev) => ({
+                    ...prev,
+                    audio: true,
+                  }));
+                })
+                .catch((err) => {
+                  if (err.message.includes('canceled') && setisCanceled) {
+                    setprocessLabelTrigger('Uploading audio', false);
+                    setisCanceled(true);
+                  } else {
+                    setprocessLabelTrigger('Uploading audio', true);
+                  }
+                });
+            }
+          },
+        );
       }
     },
     [
+      isCanceled,
       isProcessStarted,
       processIdState,
       audioBase64,
@@ -922,6 +1074,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         audio: {
           uploadURL: prev.audio?.uploadURL ?? null,
           blob: audioBlob,
+          isUploaded: false,
         },
         isTranscoded: true,
       }));
@@ -1000,6 +1153,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           audio: {
             uploadURL: prev.audio?.uploadURL ?? null,
             blob: audioBlob,
+            isUploaded: false,
           },
         }));
 
@@ -1207,7 +1361,15 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     completeUploadRequest({
       upload_id: uploadIdState!,
       process_id: processIdState!,
-      parts: chunckParts.sort((a, b) => a.PartNumber - b.PartNumber),
+      parts: uploadManifest.chunks
+        .map(
+          (chunk: IFileUploadManifestChunk) =>
+            ({
+              PartNumber: chunk.index,
+              ETag: chunk.ETag,
+            }) as IPart,
+        )
+        .sort((a, b) => a.PartNumber - b.PartNumber),
     })
       .then((response) => {
         if (response.success === true) {
@@ -1231,6 +1393,10 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                     ...prev,
                     file_id: videoResponse.data.file_id,
                   }));
+                  const apiCallProgress = Math.ceil(100 * (10 / 100));
+                  setUploadProgress(
+                    (prevProgress) => prevProgress + apiCallProgress,
+                  );
                   //   GetFileURLProcess_Resumable({
                   //     fileId: videoResponse.data.file_id,
                   //   });
@@ -1268,7 +1434,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       if (isProcessStarted && !fileIdListenerTriggered) {
         if (fileuploadstatus.audio && fileuploadstatus.video) {
           if (processIdState?.trim() !== '' && uploadIdState?.trim() !== '') {
-            if (totalChunkSize === chunckParts.length) {
+            if (totalChunkSize === uploadManifest.chunks.length) {
               setTimeout(() => {
                 CompleteUploadProcess_Resumable();
               }, 3000);
@@ -1289,6 +1455,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       }
     },
     [
+      uploadManifest,
       isProcessStarted,
       fileIdState,
       processIdState,
@@ -1339,6 +1506,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setchunckParts([]);
       setchunks([]);
 
+      setisCanceled(false);
       setisProcessStarted(false);
       setisProcessIdtriggered(false);
       setuploadIDListenerTriggered(false);
@@ -1358,6 +1526,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         audio: {
           uploadURL: null,
           blob: null,
+          isUploaded: false,
         },
       });
 
@@ -1366,6 +1535,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setprocessLabelTrigger('Ready', false);
       setaudioBlobCache(null);
       setUploadProgress(0);
+      settranscodingProgress(0);
       ffmpegRef.current.terminate();
       setLoaded(false);
       setTimeout(() => {
@@ -1621,6 +1791,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       audio: {
         uploadURL: null,
         blob: null,
+        isUploaded: false,
       },
     });
     handleAbortUpload();
@@ -1793,6 +1964,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 cancelSource.cancel();
               } else {
                 start();
+                setuploadIDListenerTriggered(false);
+                setuploadMp3ListenerTriggered(false);
               }
               setisProcessStarted(!isProcessStarted);
             }}
@@ -1821,6 +1994,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                   audio: {
                     uploadURL: null,
                     blob: null,
+                    isUploaded: false,
                   },
                 });
                 files?.map((item: IVid) => {
