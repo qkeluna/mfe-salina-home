@@ -42,6 +42,7 @@ import { useMutation } from 'react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { chatLang } from '@/lib/lang/chatLang';
 import { useWebSocket } from '@/providers/WebsocketProvider';
+import { useChatStore } from '@/zustand/stores/chatStore';
 import Avatar from '../Chat/Avatar';
 import ProgressBar from '../ProgressBar/ProgressBar';
 import BodyText from '../Typography/BodyText';
@@ -87,6 +88,7 @@ const UploadCard = ({
   const { useLinkProcess } = useLinkProcessService();
   const { setUploadToApp, uploadToApp } = useUploadStore();
   const { singleFile, setCurrentFileId } = useFileStore();
+  const { setIsUploadingFile } = useChatStore(['setIsUploadingFile']);
   const { setChatBotFile, setIsRefetch, setIsFileUploading } =
     useChatBotResponseStore();
   const [uploadedInfo, setUploadedInfo] = useState<ITranscribeSchema>();
@@ -137,6 +139,7 @@ const UploadCard = ({
     );
 
     setUploadToApp({ UploadedFiles: update });
+    setIsUploadingFile(false);
 
     if (redirect && redirect.path) {
       window.location.href = redirect.path;

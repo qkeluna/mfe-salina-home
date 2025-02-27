@@ -306,7 +306,7 @@ const ChatBar = ({
           onClick={() => {
             handleClearContext({
               _id: messageId!,
-              chat_thread_id: payloads.chatThreadId!,
+              chat_room_id: payloads.chatThreadId!,
               is_context_cleared: true,
             });
           }}
