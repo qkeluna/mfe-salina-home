@@ -38,6 +38,7 @@ import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
 import { videoPlayerStore } from '@/zustand/stores/videoPlayerStore';
 import sign from 'jwt-encode';
+import { useAgentListStore } from '@/zustand/stores/agentStore';
 import SelectedVideo from './SelectedVideo';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
@@ -98,6 +99,7 @@ const FromComputer = ({
     'setIsUploadingFile',
     'isInModal',
   ]);
+  const { selectedAgent } = useAgentListStore(['selectedAgent']);
   const { resetChatWithVideo } = useChatWithVideo();
   const { resetState, setUploadToApp, isVerifyingLink, setFileUploadError } =
     useUploadStore();
@@ -440,7 +442,7 @@ const FromComputer = ({
       setIsUploadingFile(true);
       setVideoLink('');
 
-      if (files[0].type === 'file' && canUploadDocuments) {
+      if (files[0].type === 'file' && canUploadDocuments && !selectedAgent) {
         handleUpload([files[0].file]);
       }
     }

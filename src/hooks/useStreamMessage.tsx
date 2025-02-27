@@ -440,7 +440,9 @@ const useStreamMessage = () => {
       formData.append('chat_thread_id', payload.chat_thread_id);
     if (payload.access_token)
       formData.append('access_token', payload.access_token);
-
+    if (payload.agent_name) {
+      formData.append('agent_name', payload.agent_name);
+    }
     if (payload.is_ai_search && !payload.chat_thread_id)
       formData.append('is_ai_search', `${payload.is_ai_search}`);
 

@@ -29,6 +29,7 @@ import { useState } from 'react';
 import { LuUser2 } from 'react-icons/lu';
 import { useMutation } from 'react-query';
 // import resourcesAPIProxyService from '@/dataServices/salina/resourcesAPIProxy';
+import { useAgentListStore } from '@/zustand/stores/agentStore';
 import BotModal from '../Agents/BotModal';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
@@ -63,6 +64,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
     'setChat',
     'setBuboyResponse',
   ]);
+  const { setSelectedAgent } = useAgentListStore(['setSelectedAgent']);
 
   const [isCheckingList, setIsCheckingList] = useState(false);
   const [inMyAgents, setInMyAgents] = useState<boolean | undefined>(undefined);
@@ -130,6 +132,9 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
         modalChildren: <BotModal />,
         modalClass: 'w-auto p-8 mx-10 overflow-hidden',
         modalOpen: true,
+        onClose: () => {
+          setSelectedAgent(undefined);
+        },
       });
 
       setBuboyResponse('');

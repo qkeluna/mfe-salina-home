@@ -24,7 +24,7 @@ import { useEffect, useMemo } from 'react';
 import { useInView } from 'react-intersection-observer';
 import ReactMarkdown from 'react-markdown';
 import { useMutation } from 'react-query';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import SearchBar2 from '../../Searchbar/Searchbar2';
 import TooltipWrapper from '../../Wrappers/TooltipWrapper';
@@ -35,7 +35,6 @@ interface Props {
 }
 
 const PasteToChatModal = ({ content, disabled }: Props) => {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { setAgentQuery } = useChatStore(['setAgentQuery']);
 
@@ -78,7 +77,7 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
   const handleAddToChatroom = (chatroomId: string) => {
     try {
       setAgentQuery({ query: content, aiSearch: true });
-      navigate(`${MAIN_ROUTES.CHAT}?rid=${chatroomId}`);
+      window.location.href = `${MAIN_ROUTES.CHAT}?rid=${chatroomId}`;
     } catch (error) {
       const { message } = extractServerErrorMessage(error);
       toast({

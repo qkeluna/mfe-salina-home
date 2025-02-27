@@ -348,7 +348,8 @@ const ChatBotModal = ({ agent }: Props) => {
     const data = messageThread.pages.flatMap((queryPage) => queryPage.data);
     const lastChat = data?.[0];
 
-    const activeAgent: IAgent = lastChat?.agent as IAgent;
+    const activeAgent: IAgent =
+      agentsDataMemo[0] || (lastChat?.chat_thread_id as unknown as IAgent);
     const chatIsImage = '';
 
     const doneChat =

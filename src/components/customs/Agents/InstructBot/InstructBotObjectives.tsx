@@ -104,7 +104,7 @@ const InstructBotObjectives = ({
             <div className="flex justify-between w-full gap-1">
               <Label
                 htmlFor="prompt"
-                className="w-full flex items-center pb-1 text-text-paragraph"
+                className="w-full flex items-center pb-1 text-text-paragraph capitalize"
               >
                 {input.key}
               </Label>
