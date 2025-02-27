@@ -308,6 +308,7 @@ const ChatBar = ({
               _id: messageId!,
               chat_room_id: payloads.chatThreadId!,
               is_context_cleared: true,
+              platform: 'buboy',
             });
           }}
           disabled={
