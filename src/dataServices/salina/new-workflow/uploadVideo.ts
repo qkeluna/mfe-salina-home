@@ -91,12 +91,18 @@ export const useUploadVideo = () => {
     cancelSource?: any,
   ) => {
     try {
-      const response = await axios.put(`${url}`, file, {
-        headers: {
-          'Content-Type': 'application/binary',
-        },
-        cancelToken: cancelSource.token,
-      });
+      const response = cancelSource
+        ? await axios.put(`${url}`, file, {
+            headers: {
+              'Content-Type': 'application/binary',
+            },
+            cancelToken: cancelSource.token,
+          })
+        : await axios.put(`${url}`, file, {
+            headers: {
+              'Content-Type': 'application/binary',
+            },
+          });
 
       if (response.headers) {
         return response.headers.etag;
