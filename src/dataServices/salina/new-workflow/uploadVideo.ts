@@ -85,12 +85,17 @@ export const useUploadVideo = () => {
     return response.data;
   };
 
-  const promisedUploadRequest = async (url: string, file: any) => {
+  const promisedUploadRequest = async (
+    url: string,
+    file: any,
+    cancelSource?: any,
+  ) => {
     try {
       const response = await axios.put(`${url}`, file, {
         headers: {
           'Content-Type': 'application/binary',
         },
+        cancelToken: cancelSource.token,
       });
 
       if (response.headers) {
