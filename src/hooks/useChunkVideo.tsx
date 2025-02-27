@@ -48,7 +48,7 @@ export const useVideoChunk = () => {
     // new chunking block
     const maxChunkSize = 10 * 1024 * 1024; // 10MB
     const divisor = 10; // Adjust this divisor as needed
-    const minChunkSize = 1 * 1024 * 1024;
+    const minChunkSize = 5 * 1024 * 1024;
 
     const CHUNK_SIZE = Math.min(
       maxChunkSize,
