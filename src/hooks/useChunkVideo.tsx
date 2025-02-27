@@ -43,6 +43,7 @@ export const useVideoChunk = () => {
     isCanceled?: boolean,
     setisCanceled?: Dispatch<SetStateAction<boolean>>,
   ) => {
+    console.log(isCanceled);
     const parts: IPart[] = [];
     // new chunking block
     const maxChunkSize = 10 * 1024 * 1024; // 10MB
