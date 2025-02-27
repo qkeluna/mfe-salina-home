@@ -34,6 +34,8 @@ import UploadCardModal from '@/components/customs/Transcoder/UploadCardModal';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
+import { useLocation } from 'react-router-dom';
+import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
 
 const Home = () => {
   // const navigate = useNavigate();
@@ -56,6 +58,8 @@ const Home = () => {
   const { user, setUser } = useAuthStore();
   const { uploadToApp, clearUploadToApp } = useUploadStore();
   const { handleSelectFile } = useUpload();
+
+  const { hash } = useLocation();
 
   // Get user details
   const { data: userDetailsResponse } = getUserDetails().displayUserDetails();
@@ -109,7 +113,11 @@ const Home = () => {
             text="Upload and transcribe a video for me"
             action={() => {
               setModalConfig({
-                modalChildren: <UploadCardModal />,
+                modalChildren: hash.includes('resumable') ? (
+                  <ResumableUploadCardModal />
+                ) : (
+                  <UploadCardModal />
+                ),
 
                 modalOpen: true,
                 onClose: () => reset(),
