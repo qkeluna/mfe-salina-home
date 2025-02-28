@@ -76,14 +76,14 @@ const Home = () => {
       setCurrentRoomId('');
     }
 
-    if (!user.salina_walkthrough) {
+    if (!userDetailsResponse?.salina_walkthrough && userDetailsResponse) {
       setModalConfig({
         modalOpen: true,
         modalChildren: <Onboarding />,
         modalClass: 'w-[min(100%,38rem)] p-10 overflow-hidden',
       });
     }
-  }, [onBoardingValues]);
+  }, [onBoardingValues, userDetailsResponse]);
 
   // Set user on mount
   useEffect(() => {
