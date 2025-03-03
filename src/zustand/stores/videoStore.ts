@@ -135,7 +135,7 @@ export interface IFileUploadManifest {
 
 export interface IFileUploadManifestChunk {
   index: number;
-  chunk: Blob;
+  blob: Blob;
   isUploaded: boolean;
   uploadURL: string | null;
   ETag: string | null;

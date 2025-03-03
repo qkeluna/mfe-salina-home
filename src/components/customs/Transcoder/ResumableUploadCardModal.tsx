@@ -887,7 +887,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               if (!chunk.isUploaded) {
                 promisedUploadRequest(
                   chunk.uploadURL ?? '',
-                  chunk.chunk,
+                  chunk.blob,
                   cancelSource,
                 )
                   .then((etag_value: any) => {
