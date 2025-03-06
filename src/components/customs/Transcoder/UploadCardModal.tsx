@@ -174,10 +174,16 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     // domain can be used directly.
     try {
       await ffmpeg.load({
-        coreURL: await toBlobURL(`/home/ffmpeg-core.js`, 'text/javascript'),
-        wasmURL: await toBlobURL(`/home/ffmpeg-core.wasm`, 'application/wasm'),
+        coreURL: await toBlobURL(
+          `https://mfe-staging.salina.app/home/ffmpeg-core.js`,
+          'text/javascript',
+        ),
+        wasmURL: await toBlobURL(
+          `https://mfe-staging.salina.app/home/ffmpeg-core.wasm`,
+          'application/wasm',
+        ),
         workerURL: await toBlobURL(
-          `/home/ffmpeg-core.worker.js`,
+          `https://mfe-staging.salina.app/home/ffmpeg-core.worker.js`,
           'text/javascript',
         ),
       });
