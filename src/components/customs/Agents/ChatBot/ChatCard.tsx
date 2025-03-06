@@ -78,6 +78,7 @@ const ChatCard = ({
 
   return (
     <div
+      data-testid={`message-${chat?._id}`}
       id={`message-${chat?._id}`}
       key={`chat-${chat?._id}`}
       className={`${
@@ -208,6 +209,7 @@ const ChatCard = ({
                       <SyncOutlined className="text-base text-black" />
                     </Button> */}
                     <Button
+                      data-testid="download-button-chatcard"
                       id="download-button-chatcard"
                       variant="outline"
                       onClick={() => handleDownload(chat.image_url || '')}

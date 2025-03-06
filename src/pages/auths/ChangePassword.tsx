@@ -121,6 +121,7 @@ const ChangePassword = () => {
             </BodyText>
           )}
           <Button
+            data-testid="change-pass-button"
             id="change-pass-button"
             disabled={!validate}
             className="bg-primary-500 w-full px-4 py-1 my-3 h-8"

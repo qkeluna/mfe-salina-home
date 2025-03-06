@@ -175,6 +175,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
 
         {inMyAgents || items.shared_with?.includes(user._id) ? (
           <Button
+            data-testid="remove-agent-button-popular"
             id="remove-agent-button-popular"
             variant="ghost"
             size="icon"
@@ -193,6 +194,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
           </Button>
         ) : (
           <Button
+            data-testid="add-agent-button-popular"
             id="add-agent-button-popular"
             variant="ghost"
             size="icon"

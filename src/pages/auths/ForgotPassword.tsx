@@ -93,6 +93,7 @@ const ForgotPassword = () => {
           onSubmit={(e) => handleSend(e)}
         >
           <Input
+            data-testid="forgot-pass-input"
             id="forgot-pass-input"
             name={authLang.placeholders.email.toLowerCase()}
             placeholder={authLang.placeholders.email}
@@ -106,6 +107,7 @@ const ForgotPassword = () => {
             inputName={authLang.placeholders.email.toLowerCase()}
           />
           <Button
+            data-testid="forgot-pass-button"
             id="forgot-pass-button"
             loading={isLoading}
             disabled={isObjectTrue(validate) || isLoading}
@@ -114,6 +116,7 @@ const ForgotPassword = () => {
             {authLang.forgotPass.type}
           </Button>
           <Button
+            data-testid="back-to-login-button-forgot"
             id="back-to-login-button-forgot"
             variant="outline"
             className={cn(

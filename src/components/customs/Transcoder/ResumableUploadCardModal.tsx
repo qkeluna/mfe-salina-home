@@ -1855,6 +1855,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           <label>
             {loaded ? (
               <div
+                data-testid="transcoder-input-file-upload"
                 id="transcoder-input-file-upload"
                 className={cn(
                   'flex flex-col items-center justify-center gap-3 w-full mb-2 cursor-pointer rounded-lg border border-dashed px-4 py-6 transition-colors hover:border-primary-500 border-gray-500 group',

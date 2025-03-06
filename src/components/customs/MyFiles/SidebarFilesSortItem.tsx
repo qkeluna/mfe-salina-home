@@ -17,13 +17,14 @@ const SidebarFIlesSortItem = ({ itemNumber }: Props) => {
     <DropdownMenuGroup>
       {myFilesLang.menuItem.map((item) => (
         <DropdownMenuItem
+          data-testid={`${item.value}-button-sidebar-sort`}
           id={`${item.value}-button-sidebar-sort`}
           key={item.value}
           textValue={item.value}
           className={cn(
             'cursor-pointer',
             activeSortFiles === item.value && 'bg-[#f1f5f9]',
-            itemNumber! <= 1 && item.for === 'date' && 'hidden'
+            itemNumber! <= 1 && item.for === 'date' && 'hidden',
           )}
           onClick={() => {
             setActiveSortFiles(item.value);

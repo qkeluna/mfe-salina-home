@@ -285,6 +285,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                 inMyAgents ? (
                   <Flex className="gap-1">
                     <Button
+                      data-testid="remove-agent-button-chat"
                       id="remove-agent-button-chat"
                       variant="outline"
                       size="sm"
@@ -304,6 +305,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       <p className="flex items-center gap-2">Remove</p>
                     </Button>
                     <Button
+                      data-testid="view-agents-button-agent"
                       id="view-agents-button-agent"
                       variant="outline"
                       size="sm"
@@ -323,6 +325,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   </Flex>
                 ) : (
                   <Button
+                    data-testid="add-agent-button-chat"
                     id="add-agent-button-chat"
                     variant="outline"
                     size="sm"
@@ -347,6 +350,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
 
                 <DropdownMenu>
                   <DropdownMenuTrigger
+                    data-testid="share-dropdown-agentchat"
                     id="share-dropdown-agentchat"
                     className="flex items-center border-stroke-card border  justify-center bg-background-main hover:bg-hover-card px-3 py-[7px] shadow-sm font-medium text-text-main text-xs duration-300  rounded-md "
                   >
@@ -362,6 +366,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                     // className="p-1 text-gray-700 "
                   >
                     <DropdownMenuItem
+                      data-testid="copy-link-item-agentchat"
                       id="copy-link-item-agentchat"
                       className="gap-1 text-xs"
                       onClick={() => {
@@ -376,6 +381,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
+                      data-testid="share-on-twitter-agentchat"
                       id="share-on-twitter-agentchat"
                       className="gap-2 text-xs"
                     >
@@ -398,6 +404,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       </a>
                     </DropdownMenuItem>
                     <DropdownMenuItem
+                      data-testid="share-on-facebook-item-agentchat"
                       id="share-on-facebook-item-agentchat"
                       className="flex gap-2 text-xs"
                     >
@@ -423,6 +430,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                 </DropdownMenu>
                 {user?._id === (agents.length > 0 ? agents[0].user_id : '') && (
                   <Button
+                    data-testid="embed-agent-button-chat"
                     id="embed-agent-button-chat"
                     // disabled={agents[0].agent_type === 'instruct_bot'}
                     size="sm"
@@ -468,6 +476,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                 <Tabs defaultValue="links" className="w-full rounded-md">
                   <TabsList className="p-1 mb-4 text-sm font-semibold bg-gray-500 rounded-md w-fit">
                     <TabsTrigger
+                      data-testid="links-tab-agentchat"
                       id="links-tab-agentchat"
                       value="links"
                       className="data-[state=active]:bg-home-card rounded-md py-1 px-3 data-[state=inactive]:text-placeholder-main"
@@ -475,6 +484,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       Links
                     </TabsTrigger>
                     <TabsTrigger
+                      data-testid="files-tab-agentchat"
                       id="files-tab-agentchat"
                       value="files"
                       className="data-[state=active]:bg-home-card rounded-md py-1 px-3 data-[state=inactive]:text-placeholder-main"
@@ -493,6 +503,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                                 {`${window.location.origin}/shared?agents=${agents[0].agent_type}&agentId`}
                               </p>
                               <Button
+                                data-testid="copy-link-button-chat"
                                 id="copy-link-button-chat"
                                 variant="outline"
                                 size="sm"
@@ -635,6 +646,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                             {`${window.location.origin}/shared?agent=${agents[0].agent_type}&chatThreadId=${agents[0].chat_thread_id}`}
                           </p>
                           <Button
+                            data-testid="copy-public-link-button-chat"
                             id="copy-public-link-button-chat"
                             variant="outline"
                             size="sm"

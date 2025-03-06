@@ -40,6 +40,7 @@ const CustomCode = ({ children, className, inline, chatId }: Props) => {
         <Highlight className={match ? match[1] : ''}>{codeText}</Highlight>
         <CopyToClipboard text={codeText} onCopy={copyToClipboard}>
           <Button
+            data-testid="copy-button-customcode"
             id="copy-button-customcode"
             className=" text-xs absolute right-0 top-0 mr-1  flex items-center justify-center rounded-md p-2 text-white opacity-40 transition duration-300  hover:opacity-90"
           >

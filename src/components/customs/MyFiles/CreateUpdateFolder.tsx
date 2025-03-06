@@ -138,6 +138,7 @@ const CreateUpdateFolder = ({ folderType }: Props) => {
           defaultValue={`${
             folder.method === 'update' ? folder.folderName : ''
           }`}
+          data-testid="create-new-folder-myfiles"
           id="createNewFolder-myfiles"
           name="createNewFolder-myfiles"
           placeholder={`${
@@ -149,6 +150,7 @@ const CreateUpdateFolder = ({ folderType }: Props) => {
 
       <div className="flex justify-end gap-1 mt-5">
         <Button
+          data-testid="cancel-create-button-folder"
           id="cancel-create-button-folder"
           variant="outline"
           onClick={() => {
@@ -159,6 +161,7 @@ const CreateUpdateFolder = ({ folderType }: Props) => {
           Cancel
         </Button>
         <Button
+          data-testid="submit-create-button-folder"
           id="submit-create-button-folder"
           disabled={isCreatingFolder || !validate.folderName}
           loading={isCreatingFolder}

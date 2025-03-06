@@ -164,7 +164,7 @@ const FilesSidebar = ({
       });
 
       const filteredFiles = makeEmptyName.filter((file) =>
-        file.file_name?.toLowerCase().includes(lowerCaseQuery)
+        file.file_name?.toLowerCase().includes(lowerCaseQuery),
       );
 
       if (filteredFiles.length > 0) {
@@ -183,7 +183,7 @@ const FilesSidebar = ({
           className={cn(
             'bg-background-main border-l border-stroke-card text-text-paragraph h-[calc(100vh-60px)] w-[350px] min-w-0 flex flex-col gap-2 right-auto relative',
             (showAgentSidebar || (!isInDocument && showPdfViewer)) && 'hidden',
-            (isPortrait || !isDesktopView) && 'absolute z-10 right-0'
+            (isPortrait || !isDesktopView) && 'absolute z-10 right-0',
           )}
           initial={{ opacity: 0, x: '100%' }}
           animate={{ opacity: 1, x: '0%' }}
@@ -214,6 +214,7 @@ const FilesSidebar = ({
           <div className="px-3 py-2 flex items-center gap-2">
             <div className="relative w-full">
               <Input
+                data-testid="search-input-filesidebar"
                 id="search-input-filesidebar"
                 type="search"
                 value={searchQuery}
@@ -250,7 +251,7 @@ const FilesSidebar = ({
                     {toTitleCase(
                       DateTime.fromFormat(date || '', 'yyyy-MM-dd')
                         .plus({ hour: 8 })
-                        .toRelativeCalendar() || ''
+                        .toRelativeCalendar() || '',
                     )}
                   </p>
                   <div className="flex flex-col gap-2">

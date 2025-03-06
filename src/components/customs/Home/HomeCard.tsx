@@ -31,6 +31,7 @@ const HomeCard = ({ img, text, action, id }: Props) => {
         isMobileView && 'w-full flex-row gap-2',
       )}
       onClick={action}
+      data-testid={`home-card-${id}`}
       id={id}
     >
       <motion.img
@@ -73,6 +74,7 @@ const HomeCard = ({ img, text, action, id }: Props) => {
           {text}
         </span>
         <Button
+          data-testid={`next-button-homecard-${id}`}
           id={`next-button-homecard-${id}`}
           variant="ghost"
           className="rounded-full h-6 w-6 p-0 flex items-center justify-center bg-white"

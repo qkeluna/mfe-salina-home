@@ -274,6 +274,7 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
 
         <div className="flex items-center gap-2">
           <Button
+            data-testid="new-chat-button-navbar"
             id="new-chat-button-navbar"
             variant="secondary"
             childClass="flex !gap-1"
@@ -302,6 +303,7 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuTrigger
+                data-testid="user-avatar-button-navbar"
                 id="user-avatar-button-navbar"
                 hasChevron={false}
                 className="bg-transparent hover:bg-transparent focus:bg-transparent dark:bg-transparent dark:hover:bg-transparent dark:focus:bg-transparent dark:data-[active]:bg-transparent dark:data-[state=open]:bg-transparent"

@@ -108,6 +108,7 @@ const Home = () => {
 
         <div className="my-6 flex flex-col min-[540px]:flex-row items-center justify-center gap-4">
           <HomeCard
+            data-testid="first-block"
             id="first-block"
             img={SampleCard1}
             text="Upload and transcribe a video for me"
@@ -147,6 +148,7 @@ const Home = () => {
             }}
           />
           <HomeCard
+            data-testid="second-block"
             id="second-block"
             img={SampleCard2}
             text="Upload and chat with your file"
@@ -160,6 +162,7 @@ const Home = () => {
             }}
           />
           <HomeCard
+            data-testid="third-block"
             id="third-block"
             img={SampleCard3}
             text="Explore and chat with our agents"
@@ -211,6 +214,7 @@ const Home = () => {
             </SubHeading>
           </Link> */}
           <div
+            data-testid="popular-agents-view-all"
             onClick={() => {
               window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`;
             }}
@@ -236,6 +240,7 @@ const Home = () => {
             </SubHeading>
           </Link> */}
           <div
+            data-testid="new-agents-view-all"
             onClick={() => {
               window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=rising`;
             }}
@@ -261,6 +266,7 @@ const Home = () => {
             </SubHeading>
           </Link> */}
           <div
+            data-testid="hot-agents-view-all"
             onClick={() => {
               window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=hot_agents`;
             }}
@@ -304,6 +310,7 @@ const Home = () => {
           </DialogHeader>
 
           <Button
+            data-testid="clear-upload-home"
             id="clear-upload-home"
             tabIndex={-1}
             className="absolute right-0"
@@ -353,6 +360,7 @@ const Home = () => {
       </Dialog>
 
       <Input
+        data-testid="file-input-home"
         id="file-input-home"
         type="file"
         multiple={false}

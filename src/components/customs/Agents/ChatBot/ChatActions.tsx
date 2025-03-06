@@ -121,6 +121,7 @@ const ChatActions = ({
       )} */}
 
       <Button
+        data-testid="share-button-agent"
         id="share-button-agent"
         variant="ghost"
         className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
@@ -139,6 +140,7 @@ const ChatActions = ({
         <AiOutlineShareAlt className="text-icon-main text-base" />
       </Button>
       <Button
+        data-testid="share-ai-button-agent"
         id="share-ai-button-agent"
         variant="ghost"
         className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
@@ -148,6 +150,7 @@ const ChatActions = ({
       </Button>
       {!welcomeMessage && (
         <Button
+          data-testid="delete-button-agent"
           id="delete-button-agent"
           variant="ghost"
           className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"

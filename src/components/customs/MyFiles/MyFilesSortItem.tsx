@@ -14,6 +14,7 @@ const MyFilesSortItem = () => {
     <DropdownMenuGroup>
       {myFilesLang.fileTypes.map((item) => (
         <DropdownMenuItem
+          data-testid={`${item.value}-button-myfiles-sort`}
           id={`${item.value}-button-myfiles-sort`}
           key={item.value}
           textValue={item.value}
@@ -30,7 +31,7 @@ const MyFilesSortItem = () => {
                 prevParams.set('type', item.value);
                 return prevParams;
               },
-              { replace: true }
+              { replace: true },
             );
           }}
         >

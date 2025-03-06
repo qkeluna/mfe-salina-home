@@ -99,7 +99,7 @@ const ItemCard = ({
 
   const createdDate = DateTime.fromFormat(
     date_created,
-    'yyyy-MM-dd HH:mm:ss'
+    'yyyy-MM-dd HH:mm:ss',
   ).plus({ hour: 8 });
   const relativeCreatedDate = createdDate.toRelative();
 
@@ -116,7 +116,7 @@ const ItemCard = ({
           {
             replace: true,
             state: { ...state },
-          }
+          },
         );
 
         return;
@@ -150,7 +150,7 @@ const ItemCard = ({
     <div
       className={cn(
         'hover:shadow-lg duration-500 p-4 shadow-sm border-stroke-card bg-card-main hover:bg-hover-card border transition-all rounded-md cursor-pointer relative overflow-hidden group text-text-paragraph',
-        isSelectedForBulkDelete && 'bg-hover-dropdown'
+        isSelectedForBulkDelete && 'bg-hover-dropdown',
       )}
       onClick={() => {
         if (fromModal) {
@@ -190,9 +190,10 @@ const ItemCard = ({
                 !isInChatWithDocumentRoute && (
                   <TooltipWrapper content="View Attachments">
                     <Button
+                      data-testid="view-attachments-button-item-card"
                       id="view-attachments-button-item-card"
                       className={cn(
-                        'p-[.1rem] h-min bg-red-500/0 rounded-full'
+                        'p-[.1rem] h-min bg-red-500/0 rounded-full',
                         // isInChatWithDocumentRoute && 'hidden',
                       )}
                       variant="ghost"
@@ -243,6 +244,7 @@ const ItemCard = ({
                   <DropdownMenuTrigger
                     asChild
                     className="cursor-pointer"
+                    data-testid="more-options-button-item-card"
                     id="more-options-button-item-card"
                   >
                     <MoreVertical className="h-4 font-normal rotate-90 cursor-pointer" />
@@ -255,6 +257,7 @@ const ItemCard = ({
                 >
                   <DropdownMenuGroup>
                     <DropdownMenuItem
+                      data-testid="edit-button-item-card"
                       id="edit-button-item-card"
                       key="edit-item-card"
                       textValue="Edit"
@@ -279,6 +282,7 @@ const ItemCard = ({
                     </DropdownMenuItem>
 
                     <DropdownMenuItem
+                      data-testid="delete-button-item-card"
                       id="delete-button-item-card"
                       key="delete-item-card"
                       textValue="delete"
@@ -298,6 +302,7 @@ const ItemCard = ({
                     </DropdownMenuItem>
 
                     <DropdownMenuItem
+                      data-testid="add-to-bookmark-button-item-card"
                       id="add-to-bookmark-button-item-card"
                       key="add-to-bookmark-collection"
                       textValue="add to collection"

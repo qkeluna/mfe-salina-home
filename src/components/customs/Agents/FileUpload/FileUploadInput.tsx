@@ -86,6 +86,7 @@ const FileUploadInput = ({ index }: FileUploadInputProps) => {
           </div>
 
           <Input
+            data-testid="file-input-fileupload"
             id="file-input-fileupload"
             type="file"
             onChange={(e) => {

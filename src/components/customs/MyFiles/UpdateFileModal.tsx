@@ -111,6 +111,7 @@ const UpdateFileModal = ({ folderIdPath }: UpdateFileModalProps) => {
           ref={inputRef}
           type="text"
           defaultValue={`${singleFile.fileName}`}
+          data-testid="createNewFolder-myfiles-input"
           id="createNewFolder-myfiles"
           name="createNewFolder-myfiles"
           placeholder="Update File"
@@ -121,6 +122,7 @@ const UpdateFileModal = ({ folderIdPath }: UpdateFileModalProps) => {
 
       <div className="flex justify-end gap-1 mt-5">
         <Button
+          data-testid="reset-update-button"
           id="reset-update-button"
           variant="outline"
           onClick={() => {
@@ -131,6 +133,7 @@ const UpdateFileModal = ({ folderIdPath }: UpdateFileModalProps) => {
           Cancel
         </Button>
         <Button
+          data-testid="submit-update-button"
           id="submit-update-button"
           disabled={isUpdatingFile || !validate.fileName}
           loading={isUpdatingFile}

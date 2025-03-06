@@ -17,6 +17,7 @@ const NotificationBanner = () => {
         updates.
       </p>
       <Button
+        data-testid="close-button-notification"
         id="close-button-notification"
         className="absolute top-1/2 h-fit right-0 -translate-y-1/2"
         variant="link"

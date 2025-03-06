@@ -251,6 +251,7 @@ const CollectionSidebar = ({
 
               <div className="h-full overflow-y-auto flex flex-col gap-3 scrollbar py-2 px-1">
                 <Input
+                  data-testid="search-input-collection"
                   id="search-input-collection"
                   // value={title}
                   // onChange={(e) => setTitle(e.target.value)}
@@ -335,6 +336,7 @@ const CollectionSidebar = ({
               </div>
               <div className="flex items-center justify-end gap-2 mt-2">
                 <Button
+                  data-testid="cancel-button-collection"
                   id="cancel-button-collection"
                   variant="outline"
                   size="sm"
@@ -346,6 +348,7 @@ const CollectionSidebar = ({
                   Cancel
                 </Button>
                 <Button
+                  data-testid="save-button-collection"
                   id="save-button-collection"
                   variant="default"
                   size="sm"
@@ -390,6 +393,7 @@ const CollectionSidebar = ({
                 Edit
               </Heading>
               <Input
+                data-testid="edit-input-collection"
                 id="edit-input-collection"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -397,6 +401,7 @@ const CollectionSidebar = ({
               />
               <div className="flex items-center justify-end gap-2 mt-2">
                 <Button
+                  data-testid="cancel-edit-button-collection"
                   id="cancel-edit-button-collection"
                   variant="outline"
                   size="sm"
@@ -405,6 +410,7 @@ const CollectionSidebar = ({
                   Cancel
                 </Button>
                 <Button
+                  data-testid="save-edit-button-collection"
                   id="save-edit-button-collection"
                   variant="default"
                   size="sm"
@@ -446,6 +452,7 @@ const CollectionSidebar = ({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <Button
+              data-testid="cancel-delete-button-collection"
               id="cancel-delete-button-collection"
               variant="outline"
               disabled={deleteFolderLoading}
@@ -454,6 +461,7 @@ const CollectionSidebar = ({
               Cancel
             </Button>
             <Button
+              data-testid="continue-button-collection"
               id="continue-button-collection"
               loading={deleteFolderLoading}
               disabled={deleteFolderLoading}
