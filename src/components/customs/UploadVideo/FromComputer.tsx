@@ -531,7 +531,6 @@ const FromComputer = ({
     <form onSubmit={submitHandler}>
       <label className={cn('', isVerifyingLink && 'pointer-events-none')}>
         <div
-          data-testid="from-computer-div"
           id="from-computer-div"
           className={cn(
             'w-full mb-2 cursor-pointer rounded-lg border p-4 transition-colors hover:border-primary-500 border-stroke-card group',
@@ -637,7 +636,6 @@ const FromComputer = ({
       {!!files.length && (
         <Button
           autoFocus
-          data-testid="video-upload-btn-video-file"
           id="video-upload-btn-video-file"
           disabled={
             // (!!error.length &&

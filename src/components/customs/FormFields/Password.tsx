@@ -20,7 +20,6 @@ const Password = ({ name, className, reset, placeHolder, register }: Props) => {
   return (
     <div className={`relative w-full ${className}`}>
       <Input
-        data-testid="password"
         id="password"
         name={name}
         type={type}

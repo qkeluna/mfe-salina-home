@@ -431,7 +431,6 @@ const Register = () => {
 
           <Input
             className="bg-input-and-foreground-main text-text-paragraph"
-            data-testid="email-input-register"
             id="email-input-register"
             name={authLang.placeholders.email.toLowerCase()}
             placeholder={authLang.placeholders.email}
@@ -470,7 +469,6 @@ const Register = () => {
         )} */}
 
         <Button
-          data-testid="register-button"
           id="register-button"
           variant="secondary"
           disabled={isLoading || !areAllFieldsValid(validate)}
@@ -503,7 +501,6 @@ const Register = () => {
       </p>
 
       <Button
-        data-testid="continue-button-google"
         id="continue-button-google"
         variant="outline"
         disabled={isLoginLoading || isLoading}
@@ -523,7 +520,6 @@ const Register = () => {
       <Divider label="OR" />
 
       <Button
-        data-testid="login-button-register"
         id="login-button-register"
         variant="outline"
         onClick={() => {

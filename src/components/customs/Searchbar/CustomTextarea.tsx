@@ -369,7 +369,6 @@ const CustomTextArea = ({
       >
         {!pathname.includes('/home') && (
           <button
-            data-testid="context-clear-button-custom"
             id="context-clear-button-custom"
             className={`absolute bottom-3 p-0 duration-300 transition rounded-md md:bottom-[0.56rem] md:p-2 bg-transparent left-3 md:left-2 border-0 ${
               (isBotTyping || isClearingContext || !isChatBotBuilderCreated) &&
@@ -395,7 +394,6 @@ const CustomTextArea = ({
           </button>
         )}
         <textarea
-          data-testid="query-area-home"
           id="query-area-home"
           ref={textareaRef}
           maxLength={54000}
@@ -489,7 +487,6 @@ const CustomTextArea = ({
             }
           />
           <button
-            data-testid="send-button-home"
             id="send-button-home"
             className={cn(
               'absolute bottom-3 p-0 rounded-full md:bottom-[0.38rem] md:p-2 duration-200 transition bg-icon-main right-3 md:right-2 border-0',

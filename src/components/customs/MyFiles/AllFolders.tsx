@@ -230,7 +230,6 @@ const AllFolders = ({ folderType, isModal }: AllFoldersType) => {
           transition={{ duration: 0.5 }}
         >
           <Button
-            data-testid="show-less-button-folders"
             id="show-less-button-folders"
             onClick={() => {
               handleNextPage();

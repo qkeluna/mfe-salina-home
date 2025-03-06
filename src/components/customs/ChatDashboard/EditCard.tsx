@@ -84,7 +84,6 @@ const EditCard = ({ cardId, cardName }: Props) => {
         Edit
       </Heading>
       <Input
-        data-testid="edit-input-editcard"
         id="edit-input-editcard"
         onKeyDown={handleKeyDown}
         ref={inputRef}
@@ -94,7 +93,6 @@ const EditCard = ({ cardId, cardName }: Props) => {
       />
       <div className="flex items-center justify-end gap-2 mt-2">
         <Button
-          data-testid="cancel-edit-button"
           id="cancel-edit-button"
           variant="outline"
           size="sm"
@@ -103,7 +101,6 @@ const EditCard = ({ cardId, cardName }: Props) => {
           Cancel
         </Button>
         <Button
-          data-testid="save-edit-button"
           id="save-edit-button"
           disabled={
             isUpdateChatroomLoading ||

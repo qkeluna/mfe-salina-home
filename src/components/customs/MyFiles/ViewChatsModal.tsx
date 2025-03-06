@@ -143,7 +143,6 @@ const ViewChatsModal = ({ fileId, processId, fileType }: Props) => {
       <h1 className="text-[1.5rem] font-semibold mb-3">Chats</h1>
       <div className="pr-4">
         <Input
-          data-testid="search-chat-input-viewchats"
           id="search-chat-input-viewchats"
           className=""
           onChange={debounceHandler}
@@ -152,7 +151,6 @@ const ViewChatsModal = ({ fileId, processId, fileType }: Props) => {
         />
 
         <Button
-          data-testid="create-chatroom-button-modal"
           id="create-chatroom-button-modal"
           variant="secondary"
           className={cn(

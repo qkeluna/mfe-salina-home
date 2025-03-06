@@ -174,7 +174,6 @@ const ChatwithNotesModal = ({ notedIdProp }: ChatwithNotesModalProps) => {
         <HoverCardTrigger>
           <DropdownMenuTrigger asChild>
             <Button
-              data-testid="chat-with-notes-button-modal"
               id="chat-with-notes-button-modal"
               variant="secondary"
               size="sm"
@@ -210,7 +209,6 @@ const ChatwithNotesModal = ({ notedIdProp }: ChatwithNotesModalProps) => {
           <HoverCard>
             <HoverCardTrigger>
               <DropdownMenuItem
-                data-testid="new-chat-item-chatnotes"
                 id="new-chat-item-chatnotes"
                 disabled
                 onClick={() => {

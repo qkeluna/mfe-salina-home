@@ -214,7 +214,6 @@ const ViewCollection = () => {
                 <BreadcrumbLink>
                   <DropdownMenu>
                     <DropdownMenuTrigger
-                      data-testid="open-menu-button-collection"
                       id="open-menu-button-collection"
                       asChild
                       className="cursor-pointer"
@@ -229,7 +228,6 @@ const ViewCollection = () => {
                     >
                       <DropdownMenuGroup>
                         <DropdownMenuItem
-                          data-testid="edit-item-collection"
                           id="edit-item-collection"
                           key="edit"
                           textValue="Edit"
@@ -239,7 +237,6 @@ const ViewCollection = () => {
                           Edit
                         </DropdownMenuItem>
                         <DropdownMenuItem
-                          data-testid="delete-item-collection"
                           id="delete-item-collection"
                           key="delete"
                           textValue="delete"
@@ -300,7 +297,6 @@ const ViewCollection = () => {
           </DropdownMenu> */}
         </div>
         <Button
-          data-testid="add-chatroom-button-collection"
           id="add-chatroom-button-collection"
           icon={<Plus className="h-4 w-4 " color="white" />}
           size="sm"

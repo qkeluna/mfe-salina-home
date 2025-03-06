@@ -66,7 +66,6 @@ const InstructChatCard = ({ chat, refetch }: Props) => {
           <div>
             <Textarea
               placeholder="Type anything..."
-              data-testid={`edit-instruct-chat-${chat._id}`}
               id={`edit-instruct-chat-${chat._id}`}
               className="scrollbar bg-white w-full focus-visible:ring-transparent  h-56 resize-none"
               defaultValue={cardContent}

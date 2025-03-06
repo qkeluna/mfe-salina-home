@@ -325,7 +325,6 @@ const InstructBotModal = ({ agent }: Props) => {
             <div className="fixed items-center justify-between w-full pt-3 pl-4 bottom-14">
               <Button
                 size="sm"
-                data-testid="instruct-bot-generate"
                 id="instruct-bot-generate"
                 disabled={
                   inputValues.some((value) => !value) ||

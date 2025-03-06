@@ -103,13 +103,12 @@ const MessageActions = ({
       {isAssistant && (
         <>
           <Button
-            data-testid="like-chat-button-chatroute"
             id="like-chat-button-chatroute"
             variant="ghost"
             className={cn(
               'size-5 p-0 flex items-center justify-center hover:bg-stroke-main',
               agent && 'hidden',
-              isLoadingAction && 'pointer-events-none',
+              isLoadingAction && 'pointer-events-none'
             )}
             onClick={() => {
               if (!feedback) {
@@ -124,18 +123,17 @@ const MessageActions = ({
               isLiked={feedback!}
               className={cn(
                 'text-icon-main text-base size-full',
-                feedback && 'text-primary-500',
+                feedback && 'text-primary-500'
               )}
             />
           </Button>
           <Button
-            data-testid="unlike-chat-button-chatroute"
             id="unlike-chat-button-chatroute"
             variant="ghost"
             className={cn(
               'size-5 p-0 flex items-center justify-center hover:bg-stroke-main',
               agent && 'hidden',
-              isLoadingAction && 'pointer-events-none',
+              isLoadingAction && 'pointer-events-none'
             )}
             onClick={() => {
               if (feedback === null || feedback) {
@@ -149,7 +147,7 @@ const MessageActions = ({
             <Dislike
               className={cn(
                 'text-icon-main text-base size-full',
-                feedback === false && 'text-primary-500',
+                feedback === false && 'text-primary-500'
               )}
             />
           </Button>
@@ -157,7 +155,6 @@ const MessageActions = ({
       )}
 
       <Button
-        data-testid="share-chat-button-chatroute"
         id="share-chat-button-chatroute"
         variant="ghost"
         className={`size-5 p-0 flex items-center justify-center hover:bg-stroke-main ${
@@ -169,7 +166,6 @@ const MessageActions = ({
         <Share className="text-icon-main text-base size-full" />
       </Button>
       <Button
-        data-testid="copy-button-chatroute"
         id="copy-button-chatroute"
         variant="ghost"
         className="size-5 p-0 flex items-center justify-center hover:bg-stroke-main"
@@ -183,7 +179,6 @@ const MessageActions = ({
 
       {!isSummary && displayDeleteButton() ? (
         <Button
-          data-testid="trash-chat-button-chatroute"
           id="trash-chat-button-chatroute"
           variant="ghost"
           className={`h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main ${
@@ -214,7 +209,6 @@ const MessageActions = ({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <Button
-              data-testid="cancel-alert-button-chathome"
               id="cancel-alert-button-chathome"
               variant="outline"
               disabled={isDeleting}
@@ -232,7 +226,7 @@ const MessageActions = ({
               variant="default"
               onClick={() => {
                 const filteredArray = selectedChatIds.filter(
-                  (item) => item !== chatId,
+                  (item) => item !== chatId
                 );
                 setSelectedChatIds(filteredArray);
                 handleDeleteChat({ chat_id: chatId });

@@ -81,7 +81,6 @@ const LikeButton = ({ agentId, userId }: Props) => {
 
   return (
     <button
-      data-testid="like-button-component"
       id="like-button-component"
       type="button"
       onClick={handleLikeClick}

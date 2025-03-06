@@ -613,7 +613,6 @@ const SingleFile = (props: Props) => {
                 ) : (
                   <div className={cn('flex items-center')}>
                     <Button
-                      data-testid="view-chats-button-single-file"
                       id="view-chats-button-single-file"
                       variant="ghost"
                       className="h-fit w-fit p-1 rounded-full hover:bg-hover-main hover:text-text-paragraph"
@@ -638,7 +637,6 @@ const SingleFile = (props: Props) => {
                       }}
                     />
                     <Button
-                      data-testid="move-button-single-file"
                       id="move-button-single-file"
                       variant="ghost"
                       className="p-1 rounded-full h-fit w-fit hover:bg-hover-main hover:text-text-paragraph"

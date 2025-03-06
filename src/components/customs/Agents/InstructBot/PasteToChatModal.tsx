@@ -117,7 +117,6 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
       <TooltipWrapper side="bottom" content="Paste in chat">
         <DropdownMenuTrigger asChild>
           <Button
-            data-testid="chat-with-notes-button-modal"
             id="chat-with-notes-button-modal"
             variant="ghost"
             className="rounded-full py-0 px-2.5 hover:bg-hover-main"
@@ -136,7 +135,6 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
             <SearchBar2 className="relative w-full font-normal" />
           </DropdownMenuLabel>
           <DropdownMenuItem
-            data-testid="new-chat-item-chatnotes"
             id="new-chat-item-chatnotes"
             onClick={() => {
               handleCreateChatroom();

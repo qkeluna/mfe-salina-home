@@ -119,7 +119,6 @@ const AddToChatroomContent = ({
         <div className="flex items-center justify-end gap-2 w-full mb-4">
           <div className="relative w-full">
             <Input
-              data-testid="search-input-chatroom"
               id="search-input-chatroom"
               type="search"
               placeholder="Search"
@@ -286,7 +285,6 @@ const AddToChatroomContent = ({
 
       <div className="flex items-center justify-end gap-2 mt-2">
         <Button
-          data-testid="cancel-button-chatroom"
           id="cancel-button-chatroom"
           variant="outline"
           size="sm"
@@ -295,7 +293,6 @@ const AddToChatroomContent = ({
           Cancel
         </Button>
         <Button
-          data-testid="save-button-chatroom"
           id="save-button-chatroom"
           variant="default"
           size="sm"

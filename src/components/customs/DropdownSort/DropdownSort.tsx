@@ -40,7 +40,6 @@ const DropdownSort = ({
     <DropdownMenu>
       <DropdownMenuTrigger className="isolate" asChild>
         <Button
-          data-testid="dropdown-sort"
           id="dropdown-sort"
           innerChildClass={innerChildClass}
           childClass={buttonChildClass}
@@ -52,7 +51,7 @@ const DropdownSort = ({
               <SortIcon
                 className={cn(
                   'w-[16px] h-[16px] flex-shrink-0 text-inherit',
-                  iconClassName,
+                  iconClassName
                 )}
               />
             )
