@@ -123,7 +123,6 @@ const TagsModal = ({ handleDeleteTag, close }: any) => {
           </div> */}
           <div className="flex flex-col gap-2">
             <input
-              data-testid="add-tag-input-tagsmodal"
               id="add-tag-input-tagsmodal"
               type="text"
               disabled={disableInput}

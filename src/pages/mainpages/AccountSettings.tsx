@@ -245,7 +245,6 @@ const AccountSettings = () => {
           >
             <Pen className="w-[.9rem]" />
             <input
-              data-testid="upload-avatar-input"
               id="upload-avatar"
               type="file"
               name="file"
@@ -287,7 +286,6 @@ const AccountSettings = () => {
               <div className="bg-red-500/0 flex flex-col gap-3">
                 <p className="font-semibold">{ACCOUNT_SETTINGS.username}</p>
                 <Input
-                  data-testid="username-input-settings"
                   id="username-input-settings"
                   className="truncate bg-background-main"
                   name="username"
@@ -302,7 +300,6 @@ const AccountSettings = () => {
               <div className="bg-red-500/0 flex flex-col gap-3">
                 <p className="font-semibold">{ACCOUNT_SETTINGS.email}</p>
                 <Input
-                  data-testid="email-input-settings"
                   id="email-input-settings"
                   className="bg-background-main"
                   disabled
@@ -320,7 +317,6 @@ const AccountSettings = () => {
                 <p className="font-semibold">{ACCOUNT_SETTINGS.password}</p>
                 <div className={`relative w-full `}>
                   <Input
-                    data-testid="old-pass-input-settings"
                     id="old-pass-input-settings"
                     disabled={user?.account_type === 'google'}
                     name="password"
@@ -361,7 +357,6 @@ const AccountSettings = () => {
                 <p className="font-semibold">{ACCOUNT_SETTINGS.newPassword}</p>
                 <div className={`relative w-full  `}>
                   <Input
-                    data-testid="confirm-pass-input-settings"
                     id="confirm-pass-input-settings"
                     disabled={user?.account_type === 'google'}
                     name="confirmPassword"
@@ -392,7 +387,6 @@ const AccountSettings = () => {
             </div>
 
             <Button
-              data-testid="save-button-settings"
               id="save-button-settings"
               loading={updatingDetails || isLoadingChangePassword}
               disabled={

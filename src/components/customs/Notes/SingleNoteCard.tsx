@@ -76,7 +76,7 @@ const SingleNoteCard = ({ item, toggle, refetch }: any) => {
           setisDeletingNote(false);
           console.error(error);
         },
-      },
+      }
     );
   };
 
@@ -184,9 +184,9 @@ const SingleNoteCard = ({ item, toggle, refetch }: any) => {
           >
             {format(
               new Date(item?.date_created).setHours(
-                new Date(item?.date_created).getHours() + 8,
+                new Date(item?.date_created).getHours() + 8
               ) || new Date(),
-              'MMMM d yyyy',
+              'MMMM d yyyy'
             )}
           </p>
           <div
@@ -244,7 +244,6 @@ const SingleNoteCard = ({ item, toggle, refetch }: any) => {
               <Move className="w-4 h-4 text-icon-main" />
             </div>
             <button
-              data-testid="delete-button-singlenote"
               id="delete-button-singlenote"
               disabled={isDeletingNote}
               onClick={() => handleDeleteNote(item?._id)}

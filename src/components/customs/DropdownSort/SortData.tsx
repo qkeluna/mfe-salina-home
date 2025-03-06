@@ -55,7 +55,6 @@ Props) => {
       disabled={isNotAvailable}
     >
       <SelectTrigger
-        data-testid="sort-dropdown-component"
         id="sort-dropdown-component"
         icon={<SortIcon className="h-4 w-4 mr-1" />}
         className={cn(
@@ -78,7 +77,6 @@ Props) => {
             <SelectItem
               key={`${sort.value}`}
               value={sort.value}
-              data-testid={`${sort.value}-button`}
               id={`${sort.value}-button`}
             >
               {sort.label}

@@ -94,7 +94,6 @@ const Onboarding = () => {
 
       <div className="flex justify-center items-center mt-6">
         <Button
-          data-testid="next-button-onboarding"
           id="next-button-onboarding"
           onClick={handleWalkthroughDone}
           disabled={onboardingLoading}

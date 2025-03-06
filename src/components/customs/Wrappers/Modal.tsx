@@ -55,7 +55,6 @@ const Modal = ({
 
   return (
     <div
-      data-testid="custom-modal"
       id="custom-modal"
       onClick={(e: any) => {
         if (
@@ -83,7 +82,6 @@ const Modal = ({
       >
         {/* bg-[#FFFFFF] scale scale-0 absolute top-1/2 left-1/2 -translate-y-1/2  -translate-x-1/2  rounded-md p-2 child ${className} */}
         <div
-          data-testid="modal-close-button"
           id="modal-close-button"
           onClick={closeModal}
           className={cn(

@@ -267,7 +267,6 @@ const ChatBar = ({
     >
       {fileList.length > 0 && !chat.botIsTyping ? (
         <Button
-          data-testid="close-files-button-chatbar"
           id="close-files-button-chatbar"
           title={fileList[0].name}
           variant="outline"
@@ -298,7 +297,6 @@ const ChatBar = ({
           <ClearContext />
         </div> */}
         <button
-          data-testid="context-clear-button-chatbar"
           id="context-clear-button-chatbar"
           className={`bg-transparent duration-200 transition ${
             (!user.is_user_verified || chat.botIsTyping || isClearingContext) &&
@@ -323,7 +321,6 @@ const ChatBar = ({
           <BroomIcon height={25} width={25} className="text-placeholder-main" />
         </button>
         <textarea
-          data-testid="chat-with-agent-input"
           id="chat-with-agent-input"
           ref={textareaRef}
           value={message}
@@ -349,7 +346,6 @@ const ChatBar = ({
 
         <Button
           variant="secondary"
-          data-testid="chat-with-agent-button"
           id="chat-with-agent-button"
           onClick={handleSendMessage}
           disabled={
@@ -380,7 +376,6 @@ const ChatBar = ({
               disabled={chat.botIsTyping || progressLoading}
             >
               <Button
-                data-testid="attachments-button-chatroom"
                 id="attachments-button-chatroom"
                 variant="outline"
                 icon={<FiX className="rotate-45" size={16} />}
@@ -395,7 +390,6 @@ const ChatBar = ({
         <DropdownMenuContent align="start" side="right">
           <DropdownMenuGroup>
             <DropdownMenuItem
-              data-testid="my-files-button-chatroom"
               id="my-files-button-chatroom"
               onClick={() => setAddMyFilesModalOpen(true)}
               disabled={fileList.length >= 3 || !!generateImage}
@@ -405,7 +399,6 @@ const ChatBar = ({
               {homeLang.searchBar.myFilesLabel}
             </DropdownMenuItem>
             <DropdownMenuItem
-              data-testid="add-file-button-chatroom"
               id="add-file-button-chatroom"
               onClick={() => setUploadFileModalOpen(true)}
               disabled={fileList.length >= 3 || !!generateImage}

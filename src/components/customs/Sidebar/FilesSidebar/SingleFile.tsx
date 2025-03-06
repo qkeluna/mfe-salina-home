@@ -291,7 +291,6 @@ const SingleFile = ({
     <div className="flex items-center gap-2">
       <FileCheckbox
         disabled={item.status !== 'Done'}
-        data-testid={`file-checkbox-${item._id}`}
         id={item._id}
         is_used={item?.is_used || false}
         chat_room_id={chatRoomId}
@@ -416,7 +415,6 @@ const SingleFile = ({
                       <span>There’s a new version of this note</span>
                       <div className="w-full flex gap-[5px] flex-wrap pt-[4px]">
                         <button
-                          data-testid="update-button-singlefile"
                           id="update-button-singlefile"
                           type="button"
                           className="font-semibold text-[11px] text-[#e05044] hover:underline"
@@ -427,7 +425,6 @@ const SingleFile = ({
                           Update
                         </button>
                         <button
-                          data-testid="dismiss-button-singlefile"
                           id="dismiss-button-singlefile"
                           type="button"
                           className="font-semibold text-[11px] text-[#71717a] hover:underline"

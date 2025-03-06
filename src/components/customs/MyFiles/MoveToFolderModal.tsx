@@ -228,7 +228,6 @@ const MoveToFolderModal = ({
       <div className="flex w-full gap-2 bg-red-500/0 pr-1.5">
         <div className="flex-1 w-full">
           <Input
-            data-testid="search-input-movefolder"
             id="search-input-movefolder"
             onChange={debounceHandler}
             type="text"
@@ -297,7 +296,6 @@ const MoveToFolderModal = ({
       <div className="mt-5 flex items-end justify-end gap-2">
         {getFolderData.length === 0 && !isLoadingFolders && (
           <Button
-            data-testid="create-folder-modal"
             id="create-folder-modal"
             className="mr-auto border-stroke-card"
             variant="outline"
@@ -317,7 +315,6 @@ const MoveToFolderModal = ({
         )}
         <div className="flex justify-end gap-2 mt-5">
           <Button
-            data-testid="cancel-move-folder-modal"
             id="cancel-move-folder-modal"
             className="border-stroke-card"
             variant="outline"
@@ -326,7 +323,6 @@ const MoveToFolderModal = ({
             Cancel
           </Button>
           <Button
-            data-testid="move-folder-modal"
             id="move-folder-modal"
             disabled={isUpdatingFolder || !selectedFolder}
             loading={isUpdatingFolder}

@@ -75,7 +75,6 @@ const CollectionCard = ({
         </span>
         <DropdownMenu>
           <DropdownMenuTrigger
-            data-testid="open-menu-button-collection"
             id="open-menu-button-collection"
             asChild
             className="cursor-pointer"
@@ -89,7 +88,6 @@ const CollectionCard = ({
           >
             <DropdownMenuGroup>
               <DropdownMenuItem
-                data-testid="edit-item-collection"
                 id="edit-item-collection"
                 key="edit"
                 textValue="Edit"
@@ -104,7 +102,6 @@ const CollectionCard = ({
                 Edit
               </DropdownMenuItem>
               <DropdownMenuItem
-                data-testid="delete-item-collection"
                 id="delete-item-collection"
                 key="delete"
                 textValue="delete"
@@ -140,7 +137,6 @@ const CollectionCard = ({
         <span className="hidden">Updated {relativeDateUpdated}</span>
       </div>
       <Button
-        data-testid="view-button-collection"
         id="view-button-collection"
         variant="link"
         className="font-medium text-xs hidden text-primary-500 items-start m-0 p-0"

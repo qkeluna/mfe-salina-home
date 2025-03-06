@@ -121,7 +121,6 @@ const ShareButton = ({ isDeleting }: Props) => {
         )}
       >
         <Button
-          data-testid="share-messages-button-chatroom"
           id="share-messages-button-chatroom"
           variant="secondary"
           className={cn(
@@ -155,7 +154,6 @@ const ShareButton = ({ isDeleting }: Props) => {
           Share Messages
         </Button>
         <Button
-          data-testid="cancel-share-button-chatroom"
           id="cancel-share-button-chatroom"
           variant="outline"
           onClick={() =>

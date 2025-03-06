@@ -219,7 +219,6 @@ const AddMyFilesModal = ({ refetch, isInAgents }: Props) => {
               <Button
                 variant="ghost"
                 icon={<Back className="w-4 h-4" />} // <ArrowDownHalfTriangle className="w-[1.3rem] rotate-90" />
-                data-testid="my-files-modal-back-button"
                 id="my-files-modal-back-button"
                 className=""
                 size="sm"

@@ -160,7 +160,6 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
       <div className="flex flex-col items-center w-full">
         {sidebarItems.map((item) => (
           <div
-            data-testid={`${item.key}-button-sidebar`}
             id={`${item.key}-button-sidebar`}
             className={cn(
               'flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-hover-icon duration-500 p-2 rounded-md w-[54px] my-1',
@@ -192,7 +191,6 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
           </a>
         </div> */}
         <div
-          data-testid="connect-button-sidebar"
           id="connect-button-sidebar"
           className={cn(
             'flex flex-col items-center justify-center gap-1 cursor-pointer p-2 rounded-md w-[55px] hover:bg-hover-icon duration-500 m-1',
@@ -206,7 +204,6 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
           <span className="text-xs text-icon-main">Connect</span>
         </div>
         <div
-          data-testid="credits-button-sidebar"
           id="credits-button-sidebar"
           className={cn(
             'flex flex-col items-center justify-center gap-1 cursor-pointer p-2 rounded-md w-[55px] hover:bg-hover-icon duration-500 m-1',

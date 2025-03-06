@@ -275,7 +275,6 @@ const VideoPlayer = ({ isPip = false }: Props) => {
         >
           {(isInTranscription || isInVideoRoute) && (
             <Button
-              data-testid="video-controller-for-exit-PIP"
               id="video-controller-for-exit-PIP"
               onClick={() => {
                 // setVideoPlayer({ ...videoPlayer, videoIsPlaying: false });

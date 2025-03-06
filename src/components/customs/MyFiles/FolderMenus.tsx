@@ -45,7 +45,6 @@ const FolderMenus = ({
       <DropdownMenuGroup>
         {!insideFolder && (
           <DropdownMenuItem
-            data-testid="view-folder-button-foldermenu"
             id="view-folder-button-foldermenu"
             key="view-folder"
             textValue="view-folder"
@@ -57,7 +56,7 @@ const FolderMenus = ({
                 navigate(
                   `${
                     pathname.split('/').length > 2 ? '/notes' : pathname
-                  }/folders/${folderId}`,
+                  }/folders/${folderId}`
                 );
                 return;
               }
@@ -71,7 +70,6 @@ const FolderMenus = ({
         )}
 
         <DropdownMenuItem
-          data-testid="rename-folder-button-foldermenu"
           id="rename-folder-button-foldermenu"
           key="rename-folder"
           textValue="rename-folder"
@@ -89,7 +87,6 @@ const FolderMenus = ({
         </DropdownMenuItem>
 
         <DropdownMenuItem
-          data-testid="delete-folder-button-foldermenu"
           id="delete-folder-button-foldermenu"
           key="delete-folder"
           textValue="delete-folder"
