@@ -770,8 +770,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                       callBackFunc();
                     }
                   } else {
-                    window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}&rid=${roomId}`;
-                    // window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}&rid=${roomId}`;
+                    //   window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}&rid=${roomId}`;
+                    window.location.href = `http://localhost:5002/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}&rid=${roomId}`;
                   }
                 }, 2000);
               });
