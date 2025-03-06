@@ -172,7 +172,7 @@ describe('CustomTextArea', () => {
 
   it('disables send button when textarea is empty', () => {
     renderComponent();
-    const sendButton = screen.getByTestId('send-button-home');
+    const sendButton = screen.getByTestId('send-button-home-test');
 
     expect(sendButton).toHaveClass('bg-placeholder-main/20');
   });
@@ -180,7 +180,7 @@ describe('CustomTextArea', () => {
   it('enables send button when text is entered', () => {
     renderComponent();
     const textarea = screen.getByRole('textbox');
-    const sendButton = screen.getByTestId('send-button-home');
+    const sendButton = screen.getByTestId('send-button-home-test');
 
     fireEvent.change(textarea, { target: { value: 'Hello world' } });
     expect(sendButton).not.toBeDisabled();
@@ -239,7 +239,7 @@ describe('CustomTextArea', () => {
     });
 
     const textarea = screen.getByRole('textbox');
-    const sendButton = screen.getByTestId('send-button-home');
+    const sendButton = screen.getByTestId('send-button-home-test');
 
     fireEvent.change(textarea, { target: { value: 'Hello world' } });
     fireEvent.click(sendButton);
@@ -268,7 +268,7 @@ describe('CustomTextArea', () => {
   it('navigates to a new URL when creating chatroom', async () => {
     renderComponent();
     const textarea = screen.getByRole('textbox');
-    const sendButton = screen.getByTestId('send-button-home');
+    const sendButton = screen.getByTestId('send-button-home-test');
 
     fireEvent.change(textarea, { target: { value: 'Hello world' } });
     fireEvent.click(sendButton);
