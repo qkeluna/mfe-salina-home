@@ -31,8 +31,8 @@ const HomeCard = ({ img, text, action, id }: Props) => {
         isMobileView && 'w-full flex-row gap-2',
       )}
       onClick={action}
-      data-testid={`home-card-${id}`}
       id={id}
+      data-testid={id}
     >
       <motion.img
         className={`${isMobileView ? 'rounded-s-[10px]' : 'rounded-t-[10px]'}`}

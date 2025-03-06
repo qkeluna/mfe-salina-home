@@ -81,7 +81,7 @@ const PopularAgents = ({ sort }: Props) => {
 
   return (
     <div
-      data-testid={sort}
+      data-testid={`popular-agents-${sort}`}
       id={sort}
       ref={containerRef}
       className="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-4 mb-3 transition-transform"
