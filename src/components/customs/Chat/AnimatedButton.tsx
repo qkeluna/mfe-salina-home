@@ -31,6 +31,7 @@ const AnimatedButton = ({ item, onClick, id }: Props) => {
 
   return (
     <Button
+      data-testid={`animated-button-${id}`}
       id={`${id}`}
       variant="outline"
       className={cn(

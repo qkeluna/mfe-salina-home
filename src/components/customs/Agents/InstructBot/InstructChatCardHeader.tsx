@@ -107,6 +107,7 @@ const InstructChatCardHeader = ({
         <HoverCard openDelay={0}>
           <HoverCardTrigger asChild>
             <Button
+              data-testid="edit-button-instruct"
               id="edit-button-instruct"
               onClick={onClickEdit}
               variant="ghost"
@@ -131,6 +132,7 @@ const InstructChatCardHeader = ({
         <HoverCard openDelay={0}>
           <HoverCardTrigger asChild>
             <Button
+              data-testid="copy-button-instruct"
               id="copy-button-instruct"
               onClick={() => copyText(chat.content!)}
               variant="ghost"
@@ -155,6 +157,7 @@ const InstructChatCardHeader = ({
         <HoverCard openDelay={0}>
           <HoverCardTrigger asChild>
             <Button
+              data-testid="delete-button-instruct"
               id="delete-button-instruct"
               onClick={() => {
                 handleBuboyDeleteChat({ _id: chat._id });

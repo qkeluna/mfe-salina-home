@@ -35,6 +35,7 @@ const AttachmentModal = ({ attachments }: Props) => {
       <p className="font-semibold text-[1.3rem]">Attachments</p>
       <div className="mr-3">
         <Input
+          data-testid="attachments-input-attachmentmodal"
           id="attachments-input-attachmentmodal"
           className="mb-3"
           onChange={debounceHandler}

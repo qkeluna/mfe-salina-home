@@ -17,7 +17,7 @@ interface NoteTagsItemProp {
   handleEdit: (item: any, idx: number) => void;
   handleDeleteTag: (
     item: any,
-    setisDeletingTag: Dispatch<SetStateAction<boolean>>
+    setisDeletingTag: Dispatch<SetStateAction<boolean>>,
   ) => void;
 }
 const NoteTagsItem = ({
@@ -36,13 +36,14 @@ const NoteTagsItem = ({
     <div
       className={cn(
         'rounded-full border border-stroke-card duration-300 bg-background-main hover:bg-hover-card p-1 px-2 font-[500] max-w-[300px] cursor-pointer   flex items-center gap-1 text-xs',
-        (isInChat || isInDocument) && 'max-w-[275px]'
+        (isInChat || isInDocument) && 'max-w-[275px]',
       )}
     >
       <div className=" truncate " onClick={() => handleEdit(item, idx)}>
         {item}
       </div>
       <button
+        data-testid="delete-button-notetags"
         id="delete-button-notetags"
         disabled={isDeletingTag}
         onClick={() => handleDeleteTag(item, setisDeletingTag)}

@@ -73,6 +73,7 @@ const NoteSortComponent = ({ refetchFiles }: FilesSortComponentPrps) => {
       <DropdownMenuGroup>
         {notesSortlang.map((item) => (
           <DropdownMenuItem
+            data-testid={`${item.value}-item-sort-notes`}
             id={`${item.value}-item-sort-notes`}
             key={item.value}
             textValue={item.value}
@@ -91,7 +92,7 @@ const NoteSortComponent = ({ refetchFiles }: FilesSortComponentPrps) => {
                   prevParams.set('sort', item.value);
                   return prevParams;
                 },
-                { replace: true }
+                { replace: true },
               );
             }}
           >

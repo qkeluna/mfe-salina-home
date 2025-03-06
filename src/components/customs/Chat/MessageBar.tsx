@@ -684,6 +684,7 @@ const MessageBar = ({
         >
           <div className="relative flex items-center justify-center w-full gap-1 my-3">
             <button
+              data-testid="context-clear-button-chatroom"
               id="context-clear-button-chatroom"
               className="absolute p-0 transform -translate-y-1/2 bg-transparent border-0 rounded-md top-1/2 md:p-2 left-3 md:left-2"
               type="button"
@@ -718,6 +719,7 @@ const MessageBar = ({
               />
             </button>
             <motion.textarea
+              data-testid="query-area-chatroom"
               id="query-area-chatroom"
               animate={{ height }}
               maxLength={54000}
@@ -877,6 +879,7 @@ const MessageBar = ({
             />
 
             <button
+              data-testid="send-button-chatroom"
               id="send-button-chatroom"
               className={cn(
                 'absolute transform top-1/2 -translate-y-1/2 bg-icon-main p-1 rounded-full md:p-2 right-3 md:right-2 border-0 transition-all duration-300 disabled:opacity-20',
@@ -1042,6 +1045,7 @@ const MessageBar = ({
                   <TooltipWrapper side="bottom" content="Select Focus">
                     <PopoverTrigger asChild>
                       <Button
+                        data-testid="source-button-chatroom"
                         id="source-button-chatroom"
                         title={
                           selectedSearchSource
@@ -1118,6 +1122,7 @@ const MessageBar = ({
                     <TooltipWrapper side="bottom" content="Select Attachments">
                       <DropdownMenuTrigger className="ml-auto" asChild>
                         <Button
+                          data-testid="attachments-button-chatroom"
                           id="attachments-button-chatroom"
                           variant="outline"
                           icon={<FiX className="rotate-45" size={16} />}
@@ -1145,6 +1150,7 @@ const MessageBar = ({
                   <DropdownMenuContent align="start">
                     <DropdownMenuGroup>
                       <DropdownMenuItem
+                        data-testid="my-files-button-chatroom"
                         id="my-files-button-chatroom"
                         onClick={() => setAddMyFilesModalOpen(true)}
                         disabled={fileList.length >= 3 || !!generateImage}
@@ -1154,6 +1160,7 @@ const MessageBar = ({
                         {homeLang.searchBar.myFilesLabel}
                       </DropdownMenuItem>
                       <DropdownMenuItem
+                        data-testid="add-file-button-chatroom"
                         id="add-file-button-chatroom"
                         onClick={() => setUploadFileModalOpen(true)}
                         disabled={fileList.length >= 3 || !!generateImage}
@@ -1167,6 +1174,7 @@ const MessageBar = ({
                         {homeLang.searchBar.fileLabel}
                       </DropdownMenuItem>
                       <DropdownMenuItem
+                        data-testid="upload-video-button-chatroom"
                         id="upload-video-button-chatroom"
                         onClick={() => {
                           setModalConfig({
@@ -1228,6 +1236,7 @@ const MessageBar = ({
                 <HoverCard openDelay={1} closeDelay={1}>
                   <HoverCardTrigger asChild>
                     <Button
+                      data-testid="add-agents-button-chatroom"
                       id="add-agents-button-chatroom"
                       variant="outline"
                       icon={<Astronaut className="h-full" />}
@@ -1293,6 +1302,7 @@ const MessageBar = ({
               <div className="flex items-center justify-end h-full gap-2 pl-2 ">
                 {selectedAgent && (
                   <Button
+                    data-testid="clear-agents-button-chatroom"
                     id="clear-agents-button-chatroom"
                     variant="outline"
                     className="h-8 text-xs font-medium rounded-md md:text-sm bg-card-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-card"
@@ -1323,6 +1333,7 @@ const MessageBar = ({
                       <HoverCardTrigger asChild>
                         <DropdownMenuTrigger className="" asChild>
                           <Button
+                            data-testid="open-menu-button-chatroom"
                             id="open-menu-button-chatroom"
                             variant="outline"
                             icon={
@@ -1363,12 +1374,14 @@ const MessageBar = ({
                     >
                       <DropdownMenuGroup>
                         <DropdownMenuItem
+                          data-testid="generate-image-div-chatroom"
                           id="generate-image-div-chatroom"
                           onClick={(e) => e.preventDefault()}
                           className="gap-2"
                         >
                           <div className="flex items-center gap-2">
                             <Switch
+                              data-testid="generate-image-toggle-button-chatroom"
                               id="generate-image-toggle-button-chatroom"
                               checked={generateImage || useImageGenerator}
                               onCheckedChange={(checked) => {
@@ -1404,6 +1417,7 @@ const MessageBar = ({
                         </DropdownMenuItem>
 
                         <DropdownMenuItem
+                          data-testid="suggested-replies-div-chatroom"
                           id="suggested-replies-div-chatroom"
                           onClick={(e) => e.preventDefault()}
                           className="gap-2"
@@ -1422,6 +1436,7 @@ const MessageBar = ({
                             // )}
                           >
                             <Switch
+                              data-testid="suggested-replies-toggle-button-chatroom"
                               id="suggested-replies-toggle-button-chatroom"
                               checked={
                                 generateImage || useImageGenerator
@@ -1462,6 +1477,7 @@ const MessageBar = ({
                             isBotTyping ||
                             isShareLoading
                           }
+                          data-testid="share-conversation-toggle-chatroom"
                           id="share-conversation-toggle-chatroom"
                           onClick={() => {
                             handleShareChat({

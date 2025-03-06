@@ -157,6 +157,7 @@ const InstructBotObjectives = ({
                 <Textarea
                   // eslint-disable-next-line no-return-assign
                   ref={(el) => (textareaRefs.current[index] = el)}
+                  data-testid={`instruct-bot-prompts-${index}`}
                   id={`instruct-bot-prompts-${index}`}
                   onChange={(e) => {
                     const { value } = e.target;
@@ -223,6 +224,7 @@ const InstructBotObjectives = ({
                 <Textarea
                   // eslint-disable-next-line no-return-assign
                   ref={(el) => (textareaRefs.current[index] = el)}
+                  data-testid={`instruct-bot-prompts-${index}`}
                   id={`instruct-bot-prompts-${index}`}
                   onChange={(e) => {
                     const { value } = e.target;
@@ -309,6 +311,7 @@ const InstructBotObjectives = ({
                     <RadioGroupItem value={option.value_name} />
                     <div className="w-full mr-2">
                       <Input
+                        data-testid={`instruct-bot-prompts-${index}`}
                         id={`input-${index}`}
                         className="w-full border-none pointer-events-none shadow-none text-sm focus-visible:ring-transparent focus-visible:placeholder:text-secondary-500 focus-visible:placeholder:font-semibold  rounded-md px-2 py-2 placeholder:border-stroke-card "
                         value={option.value_name as string}

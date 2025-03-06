@@ -157,6 +157,7 @@ const MoveToCollectionModal = ({
 
       <div className="h-full overflow-y-auto flex flex-col gap-3 scrollbar pb-2 px-1 pr-3 pt-1">
         <Input
+          data-testid="search-input-movecollection"
           id="search-input-movecollection"
           onChange={debounceHandler}
           className="w-full text-sm py-[6px] px-4"
@@ -232,6 +233,7 @@ const MoveToCollectionModal = ({
       </div>
       <div className="flex items-center justify-end gap-2 mt-2">
         <Button
+          data-testid="cancel-move-button"
           id="cancel-move-button"
           variant="outline"
           size="sm"
@@ -243,6 +245,7 @@ const MoveToCollectionModal = ({
           Cancel
         </Button>
         <Button
+          data-testid="save-move-button"
           id="save-move-button"
           variant="default"
           size="sm"

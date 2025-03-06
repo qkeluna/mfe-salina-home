@@ -318,6 +318,7 @@ const AgentSidebar = ({
               {/* Search */}
               <div className="relative w-full">
                 <Input
+                  data-testid="search-input-agentsidebar"
                   id="search-input-agentsidebar"
                   type="search"
                   placeholder="Search"
@@ -333,7 +334,7 @@ const AgentSidebar = ({
                 <DropdownMenuTrigger asChild>
                   <Button
                     id="sort-agent-button-sidebar"
-                    data-testid="sort-button"
+                    data-testid="sort-button-sidebar"
                     variant="ghost"
                     className="text-xs font-medium h-6 p-1 flex items-center gap-1 ml-2 hover:bg-hover-main"
                     onClick={() => setSortDropdownOpen(!sortDropdownOpen)}
@@ -344,6 +345,7 @@ const AgentSidebar = ({
                 <DropdownMenuContent className="w-auto" align="end">
                   <DropdownMenuGroup>
                     <DropdownMenuItem
+                      data-testid="agent-name-asc-item-agentsidebar"
                       id="agent-name-asc-item-agentsidebar"
                       key="agent-name-asc"
                       textValue="agent-name-asc"
@@ -366,6 +368,7 @@ const AgentSidebar = ({
                       Z - A
                     </DropdownMenuItem>
                     <DropdownMenuItem
+                      data-testid="date-created-desc-item-agentsidebar"
                       id="date-created-desc-item-agentsidebar"
                       key="date-created-desc"
                       textValue="date-created-desc"
@@ -377,6 +380,7 @@ const AgentSidebar = ({
                       Latest
                     </DropdownMenuItem>
                     <DropdownMenuItem
+                      data-testid="date-created-asc-item-agentsidebar"
                       id="date-created-asc-item-agentsidebar"
                       key="date-created-asc"
                       textValue="date-created-asc"
@@ -392,6 +396,7 @@ const AgentSidebar = ({
               </DropdownMenu>
               {/* Create button */}
               <Button
+                data-testid="add-agent-button-sidebar"
                 id="add-agent-button-sidebar"
                 variant="ghost"
                 className="text-xs font-medium h-6 p-1 flex items-center gap-1 hover:bg-hover-main"
@@ -440,6 +445,7 @@ const AgentSidebar = ({
                             >
                               <div className="flex flex-col justify-start items-start w-full">
                                 <Button
+                                  data-testid="toggle-folder-button-sidebar"
                                   id="toggle-folder-button-sidebar"
                                   variant="outline"
                                   key={folder._id}

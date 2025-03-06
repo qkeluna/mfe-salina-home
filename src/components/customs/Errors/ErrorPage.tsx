@@ -36,6 +36,7 @@ const ErrorPage = ({
       </div>
       {!removeButton && (
         <Button
+          data-testid="back-to-path-button-chat"
           id="back-to-path-button-chat"
           onClick={() => {
             if (!redirectPath || !callback) {

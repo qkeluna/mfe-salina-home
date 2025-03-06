@@ -132,6 +132,7 @@ const FileMenus = (props: IFiles) => {
 
       {!isInMyFiles && (
         <DropdownMenuItem
+          data-testid="view-chat-button-filemenu"
           id="view-chat-button-filemenu"
           key="view-chat"
           textValue="view-chat"
@@ -161,6 +162,7 @@ const FileMenus = (props: IFiles) => {
 
       {videoFiles.includes(fileType!) && !isInMyFiles && (
         <DropdownMenuItem
+          data-testid="view-transcript-button-filemenu"
           id="view-transcript-button-filemenu"
           key="view-transcript"
           textValue="view-transcript"
@@ -189,6 +191,7 @@ const FileMenus = (props: IFiles) => {
 
       {!isInMyFiles && (
         <DropdownMenuItem
+          data-testid="move-to-folder-button-filemenu"
           id="move-to-folder-button-filemenu"
           key="move-to-folder"
           textValue="move-to-folder"
@@ -215,6 +218,7 @@ const FileMenus = (props: IFiles) => {
 
       {folderIdPath && (
         <DropdownMenuItem
+          data-testid="remove-from-folder-button-filemenu"
           id="remove-from-folder-button-filemenu"
           key="remove-from-folder"
           textValue="remove-from-folder"
@@ -238,6 +242,7 @@ const FileMenus = (props: IFiles) => {
       <DropdownMenuGroup>
         {!isDefaultFiles && (
           <DropdownMenuItem
+            data-testid="rename-file-button-filemenu"
             id="rename-file-button-filemenu"
             key="rename-file"
             textValue="rename-file"
@@ -259,6 +264,7 @@ const FileMenus = (props: IFiles) => {
 
         {!isDefaultFiles && isInMyFiles && (
           <DropdownMenuItem
+            data-testid="delete-folder-button-filemenu"
             id="delete-folder-button-filemenu"
             key="delete-folder"
             textValue="delete-folder"

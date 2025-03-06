@@ -78,6 +78,7 @@ const InstructResultModal = () => {
                   <HoverCard openDelay={0}>
                     <HoverCardTrigger asChild>
                       <Button
+                        data-testid="copy-button-instruct"
                         id="copy-button-instruct"
                         onClick={() => copyText(buboyResponse)}
                         variant="ghost"

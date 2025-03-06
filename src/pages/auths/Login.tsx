@@ -357,6 +357,7 @@ const Login = () => {
         <div className="w-full mb-4">
           <Input
             className="bg-input-and-foreground-main text-text-paragraph"
+            data-testid="login-input-email"
             id="email"
             name="email"
             placeholder={authLang.placeholders.userEmail}
@@ -377,6 +378,7 @@ const Login = () => {
               className="rounded-sm border border-solid border-[#E5E7EB]"
               name="remember"
               id="remember"
+              data-testid="login-input-remember"
               checked={isChecked}
               onCheckedChange={(checked) => {
                 setChecked(checked as boolean);
@@ -406,6 +408,7 @@ const Login = () => {
         </div>
 
         <Button
+          data-testid="login-button"
           id="login-button"
           variant="secondary"
           loading={isLoading}
@@ -437,6 +440,7 @@ const Login = () => {
         </span>
       </p>
       <Button
+        data-testid="login-button-google"
         id="login-button-google"
         variant="outline"
         disabled={isRegisterLoading || isLoading}
@@ -457,6 +461,7 @@ const Login = () => {
       <Divider label="OR" />
 
       <Button
+        data-testid="register-button-login"
         id="register-button-login"
         variant="outline"
         className={cn(

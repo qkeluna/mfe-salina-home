@@ -77,7 +77,7 @@ const AddEditTagsModal = ({
               // console.log(err);
               close(false);
             },
-          }
+          },
         );
       } else {
         const newFilteredTags = [...filteredTags, tagValue];
@@ -107,7 +107,7 @@ const AddEditTagsModal = ({
               // console.log(err);
               close(false);
             },
-          }
+          },
         );
       }
     }
@@ -119,7 +119,7 @@ const AddEditTagsModal = ({
       <div
         className={cn(
           'z-40 rounded-md w-[50vw] p-4 bg-background-main flex gap-2 flex-col',
-          !pathname.includes('notes') && 'w-[90%]'
+          !pathname.includes('notes') && 'w-[90%]',
         )}
       >
         <div className="flex items-center justify-between">
@@ -146,6 +146,7 @@ const AddEditTagsModal = ({
           </div> */}
           <div className="flex flex-col gap-2">
             <input
+              data-testid="add-tag-input-addtags"
               id="add-tag-input-addtags"
               type="text"
               disabled={disableInput}

@@ -383,7 +383,11 @@ const BotChat = ({
             useImageGenerator || generateImage ? (
               <ImagePulseLoader />
             ) : (
-              <div className="pb-6" id="lazy-loader-text-chatroom">
+              <div
+                className="pb-6"
+                data-testid="lazy-loader-text-chatroom"
+                id="lazy-loader-text-chatroom"
+              >
                 <LazyLoader parentClassName="bg-transparent" />
               </div>
             )
@@ -449,6 +453,7 @@ const BotChat = ({
                   {!isBotTyping && (
                     <div className="mb-4 flex gap-2">
                       <Button
+                        data-testid="sync-chat-button-bot"
                         id="sync-chat-button-bot"
                         variant="outline"
                         className="hover:bg-hover-main"
@@ -485,6 +490,7 @@ const BotChat = ({
                         <SyncOutlined className="text-base text-icon-main" />
                       </Button>
                       <Button
+                        data-testid="download-button-bot"
                         id="download-button-bot"
                         variant="outline"
                         className="hover:bg-hover-main"
@@ -500,7 +506,10 @@ const BotChat = ({
           ) : (
             // ref={currentRef}
             <div className="relative">
-              <div id={`bot-message-${index}`}>
+              <div
+                data-testid={`bot-message-${index}`}
+                id={`bot-message-${index}`}
+              >
                 <ReactMarkdown
                   children={displayFootNote({
                     content: message
@@ -606,7 +615,11 @@ const BotChat = ({
                       ).get('file_id');
                       if (footnotesPlatform === 'notes') {
                         return (
-                          <div className="inline-block" id="footnote-file">
+                          <div
+                            className="inline-block"
+                            data-testid="footnote-file"
+                            id="footnote-file"
+                          >
                             <div
                               className="text-[#27286D] w-fit ml-1.5  flex items-center justify-center hover:text-white font-medium text-xs cursor-pointer bg-gray-500 hover:bg-primary-500/60 px-1 rounded-full"
                               onClick={() => {
@@ -773,7 +786,11 @@ const BotChat = ({
                         };
 
                         return (
-                          <div className="inline-block" id="footnote-file">
+                          <div
+                            className="inline-block"
+                            data-testid="footnote-file"
+                            id="footnote-file"
+                          >
                             <div
                               className="text-[#27286D] w-fit ml-1.5  flex items-center justify-center hover:text-white font-medium text-xs cursor-pointer bg-gray-500 hover:bg-primary-500/60 px-1 rounded-full"
                               onMouseDown={() => {
@@ -801,6 +818,7 @@ const BotChat = ({
                             className={cn(
                               'mb-2 text-[#27286D] w-fit ml-1.5 hover:text-white font-medium text-xs cursor-pointer bg-gray-500 hover:bg-primary-500/60 px-1 rounded-full inline-block',
                             )}
+                            data-testid="footnote-video"
                             id="footnote-video"
                             onMouseDown={() => {
                               setIsVideoPlaying(false);
@@ -987,6 +1005,7 @@ const BotChat = ({
                 <div className="flex flex-col items-start justify-evenly gap-2">
                   {suggestedReplies.map((item, idx) => (
                     <AnimatedButton
+                      data-testid={`suggested-reply-main-chat-route-${idx}`}
                       key={`suggested-reply-main-chat-route-${idx}`}
                       id={`suggested-reply-main-chat-route-${idx}`}
                       item={item}

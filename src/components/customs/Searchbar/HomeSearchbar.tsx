@@ -151,6 +151,7 @@ const HomeSearchBar = () => {
             <HoverCard openDelay={1} closeDelay={1}>
               <HoverCardTrigger asChild>
                 <SelectTrigger
+                  data-testid="select-model-home"
                   id="select-model-home"
                   className="w-fit h-8 bg-card-main border-stroke-main focus:stroke-main text-text-paragraph"
                   disabled={!!generateImage}
@@ -169,6 +170,7 @@ const HomeSearchBar = () => {
                 {selectOptions.map((item) => {
                   return (
                     <SelectItem
+                      data-testid={`homeroute-model-${item.label}`}
                       id={`homeroute-model-${item.label}`}
                       value={item.value}
                       key={item.value}
@@ -190,6 +192,7 @@ const HomeSearchBar = () => {
             <TooltipWrapper side="bottom" content="Select Focus">
               <PopoverTrigger asChild>
                 <Button
+                  data-testid="source-button-home"
                   id="source-button-home"
                   icon={
                     selectedSearchSource ? (
@@ -220,6 +223,7 @@ const HomeSearchBar = () => {
               <HoverCardTrigger asChild>
                 <DropdownMenuTrigger className="ml-auto" asChild>
                   <Button
+                    data-testid="attachments-button-home"
                     id="attachments-button-home"
                     variant="outline"
                     icon={<FiX className="rotate-45" size={16} />}
@@ -238,6 +242,7 @@ const HomeSearchBar = () => {
             <DropdownMenuContent align="start">
               <DropdownMenuGroup>
                 <DropdownMenuItem
+                  data-testid="add-file-button-home"
                   id="add-file-button-home"
                   onClick={handleClick}
                   disabled={fileList.length >= 3 || !!generateImage}
@@ -256,6 +261,7 @@ const HomeSearchBar = () => {
                   {/* </Button> */}
                 </DropdownMenuItem>
                 <DropdownMenuItem
+                  data-testid="upload-video-button-home"
                   id="upload-video-button-home"
                   onClick={uploadVideo}
                   disabled={!!generateImage}
@@ -279,6 +285,7 @@ const HomeSearchBar = () => {
             <TooltipWrapper side="bottom" content="More Options">
               <DropdownMenuTrigger className="" asChild>
                 <Button
+                  data-testid="open-menu-button-home"
                   id="open-menu-button-home"
                   variant="outline"
                   icon={
@@ -295,12 +302,14 @@ const HomeSearchBar = () => {
             <DropdownMenuContent align="start">
               <DropdownMenuGroup>
                 <DropdownMenuItem
+                  data-testid="generate-image-div-home"
                   id="generate-image-div-home"
                   onClick={(e) => e.preventDefault()}
                   className="gap-2"
                 >
                   <div className="gap-2 flex items-center">
                     <Switch
+                      data-testid="generate-image-toggle-button-home"
                       id="generate-image-toggle-button-home"
                       checked={generateImage}
                       onCheckedChange={(checked) => {
@@ -331,6 +340,7 @@ const HomeSearchBar = () => {
           </DropdownMenu>
 
           <Input
+            data-testid="search-input-custom"
             id="search-input-custom"
             type="file"
             multiple

@@ -63,6 +63,7 @@ const SingleNoteChip = ({
   if (isContextMenu) {
     return (
       <ContextMenuItem
+        data-testid="note-chip-item-context"
         id="note-chip-item-context"
         className="hover:cursor-pointer p-0 hover:bg-gray-400 duration-300 w-full relative rounded-md"
       >
@@ -103,6 +104,7 @@ const SingleNoteChip = ({
   if (isTranslate) {
     return (
       <div
+        data-testid="note-chip-item-context"
         id="note-chip-item-context"
         className="hover:cursor-pointer p-0 hover:bg-gray-400 duration-300 w-full relative rounded-md"
       >
@@ -142,6 +144,7 @@ const SingleNoteChip = ({
 
   return (
     <DropdownMenuItem
+      data-testid="note-chip-item"
       id="note-chip-item"
       className="hover:cursor-pointer p-0 hover:bg-gray-400 duration-300 w-full relative rounded-md overflow-hidden"
     >
