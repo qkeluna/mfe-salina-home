@@ -552,10 +552,20 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       await ffmpeg.exec([
         '-i',
         'input.mp4',
+        // explicitly select the first audio stream from the first input file
+        '-map',
+        '0:a:0',
         '-af',
         'highpass=f=200, lowpass=f=3000, afftdn=nf=-80:rf=-80',
         '-b:a',
         '64k',
+        // handle high frame rate videos
+        '-vsync',
+        'vfr',
+        '-fps_mode',
+        'vfr',
+        // output only audio (no video)
+        '-vn',
         'output.mp3',
       ]);
       const fileData = await ffmpeg.readFile('output.mp3');
