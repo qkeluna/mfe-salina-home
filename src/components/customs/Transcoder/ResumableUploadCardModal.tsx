@@ -1314,7 +1314,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 await persistVideoBase64IDB(processId!, videoBase64),
                 await persistAudioBase64IDB(processId!, audioBase64),
               ]).then(() => {
-                removeFileUploadManifest(processId!);
+                removeFileUploadManifest(processIdState);
                 setTimeout(() => {
                   // if (CONFIG.SALINA_URL) {
                   //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
