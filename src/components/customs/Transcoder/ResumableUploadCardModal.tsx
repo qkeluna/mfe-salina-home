@@ -20,6 +20,7 @@ import {
   persistFileUploadManifest,
   persistVideoBase64IDB,
   persistVideoDataIDB,
+  removeFileUploadManifest,
 } from '@/lib/helpers/localforagehelper';
 import {
   secondsToDuration,
@@ -1313,6 +1314,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 await persistVideoBase64IDB(processId!, videoBase64),
                 await persistAudioBase64IDB(processId!, audioBase64),
               ]).then(() => {
+                removeFileUploadManifest(processId!);
                 setTimeout(() => {
                   // if (CONFIG.SALINA_URL) {
                   //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
