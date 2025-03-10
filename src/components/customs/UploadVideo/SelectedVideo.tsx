@@ -12,6 +12,8 @@ interface Props {
   isUploadingFile?: boolean;
   progress?: number;
   isModal?: boolean;
+  isResumable?: boolean;
+  transcodeProgress? : number;
 }
 
 const SelectedVideo = ({
@@ -21,6 +23,8 @@ const SelectedVideo = ({
   isUploadingFile,
   progress,
   isModal,
+  isResumable,
+  transcodeProgress
 }: Props) => {
   return (
     <div className="w-full rounded-md mb-2 py-2 px-4 border border-stroke-card  relative bg-background-main text-text-paragraph">
@@ -50,10 +54,22 @@ const SelectedVideo = ({
           onClick={() => remove(vidInfo.id)}
         />
       </Flex>
+      {isResumable && (
+        <div className='w-full flex flex-col mt-[10px]'>
+          <span className='text-[12px]'>Transcoding</span>
+          <div className="flex items-center justify-between gap-2 text-text-paragraph">
+            <Progress value={transcodeProgress || 0} color="pink" indicatorColor="black" />
+            <span>{transcodeProgress || 0}%</span>
+          </div>
+        </div>
+      )}
       {isModal && (
-        <div className="flex items-center justify-between gap-2 text-text-paragraph">
-          <Progress value={progress || 0} color="pink" indicatorColor="black" />
-          <span>{progress || 0}%</span>
+        <div className='w-full flex flex-col'>
+          <span className='text-[12px]'>Uploading</span>
+          <div className="flex items-center justify-between gap-2 text-text-paragraph">
+            <Progress value={progress || 0} color="pink" indicatorColor="black" />
+            <span>{progress || 0}%</span>
+          </div>
         </div>
       )}
     </div>

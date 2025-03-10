@@ -697,10 +697,10 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const [chunkUploadProgress, setchunkUploadProgress] = useState<number>(0);
 
   const uploadProgress: number = useMemo(() => {
-    const maxTranscodingContribution = 30;
-    const maxChunkUploadContribution = 20; // Maximum contribution of chunk upload
-    const scaledTranscodingProgress =
-      (transcodingProgress / 100) * maxTranscodingContribution;
+    // const maxTranscodingContribution = 30;
+    const maxChunkUploadContribution = 50; // Maximum contribution of chunk upload
+    // const scaledTranscodingProgress =
+    //   (transcodingProgress / 100) * maxTranscodingContribution;
     const scaledChunkUploadProgress = Math.min(
       (chunkUploadProgress / 100) * maxChunkUploadContribution,
       maxChunkUploadContribution,
@@ -709,7 +709,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     return Math.ceil(
       Math.min(
         uploadProgressState +
-          scaledTranscodingProgress +
+          // scaledTranscodingProgress +
           scaledChunkUploadProgress,
         100,
       ),
@@ -1513,6 +1513,9 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setError('');
 
       setprocessIdState('');
+      setchunkUploadProgress(0);
+      settranscodingProgress(0);
+      setUploadProgress(0);
       setuploadIdState('');
       setfileIdState('');
       setroomIdState('');
@@ -1939,6 +1942,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             remove={removeFile}
             isModal
             progress={uploadProgress}
+            isResumable={true}
+            transcodeProgress={transcodingProgress}
           />
         ))}
 
@@ -1984,7 +1989,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             }}
             // loading={loading}
           >
-            {isProcessStarted ? 'Pause' : 'Resume'}
+            {isProcessStarted ? 'Pause Upload' : 'Resume Upload'}
           </Button>
         )}
         {!!files.length && errorOccured && (
