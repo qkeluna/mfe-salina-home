@@ -228,6 +228,15 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
     ffmpeg.on('log', ({ message }) => {
       console.log(message);
+      const errorParameters = ['Please consider specifying a lower framerate'];
+
+      if (errorParameters.includes(message)) {
+        setisProcessStarted(false);
+        setcurrentError({
+          timesRetried: 3,
+          currentProcess: message,
+        });
+      }
     });
 
     ffmpeg.on('progress', ({ progress }) => {
