@@ -1,3 +1,4 @@
+/* eslint-disable no-underscore-dangle */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable array-callback-return */
 /* eslint-disable @typescript-eslint/no-shadow */
@@ -138,6 +139,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   //     string | ArrayBuffer | Blob | null
   //   >();
   const [uploadManifest, setuploadManifest] = useState<IFileUploadManifest>({
+    id: null,
+    filename: null,
     process_id: null,
     upload_id: null,
     file_id: null,
@@ -728,7 +731,14 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   useEffect(() => {
     if (processIdState.trim() !== '') {
-      persistFileUploadManifest(processIdState, uploadManifest);
+      persistFileUploadManifest(processIdState, {
+        ...uploadManifest,
+        id: user._id,
+        filename:
+          files[0].type === 'video'
+            ? files[0].file?.name || uploadManifest.process_id
+            : uploadManifest.process_id,
+      });
 
       if (uploadManifest.chunks.length > 0) {
         const chunksUploaded = uploadManifest.chunks.filter(
@@ -743,7 +753,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         setUploadProgress((prevProgress) => prevProgress + 20);
       }
     }
-  }, [uploadManifest, processIdState]);
+  }, [uploadManifest, processIdState, user, files]);
 
   const [isProcessIdtriggered, setisProcessIdtriggered] = useState(false);
   const createProcessID_Resumable = async () => {
@@ -1565,6 +1575,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setfileIdListenerTriggered(false);
 
       setuploadManifest({
+        id: null,
+        filename: null,
         process_id: null,
         upload_id: null,
         file_id: null,
@@ -1830,6 +1842,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     reset();
     start();
     setuploadManifest({
+      id: null,
+      filename: null,
       process_id: null,
       upload_id: null,
       file_id: null,
@@ -2035,6 +2049,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 reset();
                 pause();
                 setuploadManifest({
+                  id: null,
+                  filename: null,
                   process_id: null,
                   upload_id: null,
                   file_id: null,
