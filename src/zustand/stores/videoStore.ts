@@ -124,6 +124,8 @@ export interface IVideoDataDB {
 }
 
 export interface IFileUploadManifest {
+  id: string | null;
+  filename: string | null;
   process_id: string | null;
   upload_id: string | null;
   file_id: string | null;

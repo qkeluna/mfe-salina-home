@@ -487,6 +487,7 @@ const CustomTextArea = ({
             }
           />
           <button
+            data-testid="send-button-home-test"
             id="send-button-home"
             className={cn(
               'absolute bottom-3 p-0 rounded-full md:bottom-[0.38rem] md:p-2 duration-200 transition bg-icon-main right-3 md:right-2 border-0',

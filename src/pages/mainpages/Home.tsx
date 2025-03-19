@@ -113,10 +113,10 @@ const Home = () => {
             text="Upload and transcribe a video for me"
             action={() => {
               setModalConfig({
-                modalChildren: hash.includes('resumable') ? (
-                  <ResumableUploadCardModal />
-                ) : (
+                modalChildren: hash.includes('nonresumable') ? (
                   <UploadCardModal />
+                ) : (
+                  <ResumableUploadCardModal />
                 ),
 
                 modalOpen: true,

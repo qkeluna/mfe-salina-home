@@ -32,6 +32,7 @@ const HomeCard = ({ img, text, action, id }: Props) => {
       )}
       onClick={action}
       id={id}
+      data-testid={id}
     >
       <motion.img
         className={`${isMobileView ? 'rounded-s-[10px]' : 'rounded-t-[10px]'}`}

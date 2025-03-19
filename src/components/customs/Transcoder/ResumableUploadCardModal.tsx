@@ -1,3 +1,4 @@
+/* eslint-disable no-underscore-dangle */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable array-callback-return */
 /* eslint-disable @typescript-eslint/no-shadow */
@@ -20,6 +21,7 @@ import {
   persistFileUploadManifest,
   persistVideoBase64IDB,
   persistVideoDataIDB,
+  removeFileUploadManifest,
 } from '@/lib/helpers/localforagehelper';
 import {
   secondsToDuration,
@@ -137,6 +139,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   //     string | ArrayBuffer | Blob | null
   //   >();
   const [uploadManifest, setuploadManifest] = useState<IFileUploadManifest>({
+    id: null,
+    filename: null,
     process_id: null,
     upload_id: null,
     file_id: null,
@@ -227,6 +231,15 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
     ffmpeg.on('log', ({ message }) => {
       console.log(message);
+      const errorParameters = ['Please consider specifying a lower framerate'];
+
+      if (errorParameters.includes(message)) {
+        setisProcessStarted(false);
+        setcurrentError({
+          timesRetried: 3,
+          currentProcess: message,
+        });
+      }
     });
 
     ffmpeg.on('progress', ({ progress }) => {
@@ -697,10 +710,10 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   const [chunkUploadProgress, setchunkUploadProgress] = useState<number>(0);
 
   const uploadProgress: number = useMemo(() => {
-    const maxTranscodingContribution = 30;
-    const maxChunkUploadContribution = 20; // Maximum contribution of chunk upload
-    const scaledTranscodingProgress =
-      (transcodingProgress / 100) * maxTranscodingContribution;
+    // const maxTranscodingContribution = 30;
+    const maxChunkUploadContribution = 50; // Maximum contribution of chunk upload
+    // const scaledTranscodingProgress =
+    //   (transcodingProgress / 100) * maxTranscodingContribution;
     const scaledChunkUploadProgress = Math.min(
       (chunkUploadProgress / 100) * maxChunkUploadContribution,
       maxChunkUploadContribution,
@@ -709,7 +722,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     return Math.ceil(
       Math.min(
         uploadProgressState +
-          scaledTranscodingProgress +
+          // scaledTranscodingProgress +
           scaledChunkUploadProgress,
         100,
       ),
@@ -718,7 +731,14 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
   useEffect(() => {
     if (processIdState.trim() !== '') {
-      persistFileUploadManifest(processIdState, uploadManifest);
+      persistFileUploadManifest(processIdState, {
+        ...uploadManifest,
+        id: user._id,
+        filename:
+          files[0].type === 'video'
+            ? files[0].file?.name || uploadManifest.process_id
+            : uploadManifest.process_id,
+      });
 
       if (uploadManifest.chunks.length > 0) {
         const chunksUploaded = uploadManifest.chunks.filter(
@@ -733,7 +753,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         setUploadProgress((prevProgress) => prevProgress + 20);
       }
     }
-  }, [uploadManifest, processIdState]);
+  }, [uploadManifest, processIdState, user, files]);
 
   const [isProcessIdtriggered, setisProcessIdtriggered] = useState(false);
   const createProcessID_Resumable = async () => {
@@ -1126,10 +1146,20 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       await ffmpeg.exec([
         '-i',
         'input.mp4',
+        // explicitly select the first audio stream from the first input file
+        '-map',
+        '0:a:0',
         '-af',
         'highpass=f=200, lowpass=f=3000, afftdn=nf=-80:rf=-80',
         '-b:a',
         '64k',
+        // handle high frame rate videos
+        '-vsync',
+        'vfr',
+        '-fps_mode',
+        'vfr',
+        // output only audio (no video)
+        '-vn',
         'output.mp3',
       ]);
       const fileData = await ffmpeg.readFile('output.mp3');
@@ -1313,6 +1343,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 await persistVideoBase64IDB(processId!, videoBase64),
                 await persistAudioBase64IDB(processId!, audioBase64),
               ]).then(() => {
+                removeFileUploadManifest(processIdState);
                 setTimeout(() => {
                   // if (CONFIG.SALINA_URL) {
                   //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
@@ -1369,60 +1400,71 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     setprocessLabelTrigger('Completing upload', false);
     console.log('CHUNK PARTS: ', chunckParts);
     setfileIdListenerTriggered(true);
-    completeUploadRequest({
-      upload_id: uploadIdState!,
-      process_id: processIdState!,
-      parts: uploadManifest.chunks
-        .map(
-          (chunk: IFileUploadManifestChunk) =>
-            ({
-              PartNumber: chunk.index,
-              ETag: chunk.ETag,
-            }) as IPart,
-        )
-        .sort((a, b) => a.PartNumber - b.PartNumber),
-    })
-      .then((response) => {
-        if (response.success === true) {
-          if (files[0].type === 'video') {
-            setprocessLabelTrigger('Creating file', false);
-            uploadVideoFileMutation(
-              {
-                transcription_id: processIdState!,
-                file_size: files[0].file?.size || 0,
-                platform: 'unified',
-                file: {
-                  type: uploadFileTypeChecker(files[0].file?.name || ''),
-                  transcription_name: files[0].file?.name || 'input.mp4',
-                },
-              },
-              {
-                onSuccess: (videoResponse) => {
-                  console.log('videoResponse', videoResponse.data.file_id);
-                  setfileIdState(videoResponse.data.file_id);
-                  setroomIdState(videoResponse.data.chat_room_id);
-                  setuploadManifest((prev) => ({
-                    ...prev,
-                    file_id: videoResponse.data.file_id,
-                  }));
-                  const apiCallProgress = Math.ceil(100 * (10 / 100));
-                  setUploadProgress(
-                    (prevProgress) => prevProgress + apiCallProgress,
-                  );
-                  //   GetFileURLProcess_Resumable({
-                  //     fileId: videoResponse.data.file_id,
-                  //   });
-                },
-              },
-            );
-          }
-        }
+
+    const validatedEtagsList = uploadManifest.chunks.map(
+      (chunk: IFileUploadManifestChunk) =>
+        ({
+          PartNumber: chunk.index,
+          ETag: chunk.ETag,
+        }) as IPart,
+    );
+
+    const nullChecker = validatedEtagsList.filter(
+      (flt: IPart) => flt.ETag === null,
+    );
+
+    console.log(nullChecker);
+
+    if (nullChecker.length === 0) {
+      completeUploadRequest({
+        upload_id: uploadIdState!,
+        process_id: processIdState!,
+        parts: validatedEtagsList.sort((a, b) => a.PartNumber - b.PartNumber),
       })
-      .catch(async (err) => {
-        setfileIdListenerTriggered(false);
-        setprocessLabelTrigger('Creating file', true);
-        console.log(err);
-      });
+        .then((response) => {
+          if (response.success === true) {
+            if (files[0].type === 'video') {
+              setprocessLabelTrigger('Creating file', false);
+              uploadVideoFileMutation(
+                {
+                  transcription_id: processIdState!,
+                  file_size: files[0].file?.size || 0,
+                  platform: 'unified',
+                  file: {
+                    type: uploadFileTypeChecker(files[0].file?.name || ''),
+                    transcription_name: files[0].file?.name || 'input.mp4',
+                  },
+                },
+                {
+                  onSuccess: (videoResponse) => {
+                    console.log('videoResponse', videoResponse.data.file_id);
+                    setfileIdState(videoResponse.data.file_id);
+                    setroomIdState(videoResponse.data.chat_room_id);
+                    setuploadManifest((prev) => ({
+                      ...prev,
+                      file_id: videoResponse.data.file_id,
+                    }));
+                    const apiCallProgress = Math.ceil(100 * (10 / 100));
+                    setUploadProgress(
+                      (prevProgress) => prevProgress + apiCallProgress,
+                    );
+                    //   GetFileURLProcess_Resumable({
+                    //     fileId: videoResponse.data.file_id,
+                    //   });
+                  },
+                },
+              );
+            }
+          }
+        })
+        .catch(async (err) => {
+          setfileIdListenerTriggered(false);
+          setprocessLabelTrigger('Creating file', true);
+          console.log(err);
+        });
+    } else {
+      setfileIdListenerTriggered(false);
+    }
   };
 
   const handleAbortUpload = async () => {
@@ -1513,6 +1555,9 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setError('');
 
       setprocessIdState('');
+      setchunkUploadProgress(0);
+      settranscodingProgress(0);
+      setUploadProgress(0);
       setuploadIdState('');
       setfileIdState('');
       setroomIdState('');
@@ -1530,6 +1575,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setfileIdListenerTriggered(false);
 
       setuploadManifest({
+        id: null,
+        filename: null,
         process_id: null,
         upload_id: null,
         file_id: null,
@@ -1795,6 +1842,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     reset();
     start();
     setuploadManifest({
+      id: null,
+      filename: null,
       process_id: null,
       upload_id: null,
       file_id: null,
@@ -1939,6 +1988,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             remove={removeFile}
             isModal
             progress={uploadProgress}
+            isResumable
+            transcodeProgress={transcodingProgress}
           />
         ))}
 
@@ -1984,7 +2035,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             }}
             // loading={loading}
           >
-            {isProcessStarted ? 'Pause' : 'Resume'}
+            {isProcessStarted ? 'Pause Upload' : 'Resume Upload'}
           </Button>
         )}
         {!!files.length && errorOccured && (
@@ -1998,6 +2049,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 reset();
                 pause();
                 setuploadManifest({
+                  id: null,
+                  filename: null,
                   process_id: null,
                   upload_id: null,
                   file_id: null,

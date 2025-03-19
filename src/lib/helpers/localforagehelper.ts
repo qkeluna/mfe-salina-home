@@ -414,6 +414,17 @@ async function persistFileUploadManifest(
   });
 }
 
+async function removeFileUploadManifest(processId: string) {
+  const localforage = localforagemain.createInstance({
+    name: 'salina',
+  });
+  localforage.setDriver(localforage.INDEXEDDB);
+  localforage.config({ storeName: 'upload_manifest' });
+  return await localforage.removeItem(processId).then((value: any) => {
+    return value;
+  });
+}
+
 export {
   getVideoData,
   persistVideoData,
@@ -437,4 +448,5 @@ export {
   persistVideoThumbnailIDB,
   getFileUploadManifest,
   persistFileUploadManifest,
+  removeFileUploadManifest
 };
