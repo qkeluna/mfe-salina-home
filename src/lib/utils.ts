@@ -115,6 +115,7 @@ export const getNewImageUrl = ({
   token: string;
   imageUrl: string;
 }): string => {
+  if (!imageUrl) return '';
   return `${window.location.origin}/resources/u/r/load/?url=${encodeURIComponent(imageUrl)}&token=${token}`;
 };
 
