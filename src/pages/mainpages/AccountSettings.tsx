@@ -49,7 +49,7 @@ const AccountSettings = () => {
     () =>
       getNewImageUrl({
         token: salinaToken.access_token || '',
-        imageUrl: `${CONFIG.API_URL}${user.profile_image}` || '',
+        imageUrl: `${CONFIG.API_URL}/${user.profile_image}` || '',
       }),
   );
 
