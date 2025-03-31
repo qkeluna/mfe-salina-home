@@ -44,7 +44,6 @@ const App = () => {
   const queryString = window.location.search;
   const urlParams = new URLSearchParams(queryString);
   const fileID = urlParams.get('fileID');
-
   const { theme } = useTheme();
 
   const renderRoutes = () => {

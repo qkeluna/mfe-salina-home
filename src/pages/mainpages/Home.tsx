@@ -34,7 +34,7 @@ import UploadCardModal from '@/components/customs/Transcoder/UploadCardModal';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
 
 const Home = () => {
@@ -60,6 +60,18 @@ const Home = () => {
   const { handleSelectFile } = useUpload();
 
   const { hash } = useLocation();
+
+  const searchParams = new URLSearchParams(window.location.search);
+  const goTo = searchParams.get("goto");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if(goTo){
+      setTimeout(() => {
+        navigate(goTo);
+      }, 1500);
+    }
+  }, [goTo]);
 
   // Get user details
   const { data: userDetailsResponse } = getUserDetails().displayUserDetails();
