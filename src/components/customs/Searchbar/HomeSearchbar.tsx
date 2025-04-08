@@ -152,7 +152,7 @@ const HomeSearchBar = () => {
               <HoverCardTrigger asChild>
                 <SelectTrigger
                   id="select-model-home"
-                  className="w-fit h-8 bg-card-main border-stroke-main focus:stroke-main text-text-paragraph"
+                  className="w-fit h-8 bg-card-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main"
                   disabled={!!generateImage}
                 >
                   <SelectValue />
