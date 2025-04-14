@@ -17,7 +17,7 @@ export const ModeToggle = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger className="relative border-none focus-visible:outline-none focus-visible:ring-0">
         <TooltipWrapper side="bottom" content="Appearance">
           <Button
             variant="ghost"
