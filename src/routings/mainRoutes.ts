@@ -16,7 +16,7 @@ export const MAIN_ROUTES = {
   FILES: '/files',
   NOTES: '/notes',
   CONNECT: '/connect',
-  ACCOUNT_SETTINGS: '/account/settings',
+  ACCOUNT_SETTINGS: '/home/account/settings',
   RELEASE_NOTES: '/release-notes',
   CREDITS: '/account/credits',
   AGENTS: {
