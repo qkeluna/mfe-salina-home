@@ -3,7 +3,7 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import PopularAgents from '@/components/customs/Agents/PopularAgents';
-import Onboarding from '@/components/customs/Onboarding/Onboarding';
+// import Onboarding from '@/components/customs/Onboarding/Onboarding';
 import Heading from '@/components/customs/Typography/Heading';
 import SubHeading from '@/components/customs/Typography/SubHeading';
 // import { useGetUserDetails } from '@/dataServices/salina';
@@ -62,11 +62,11 @@ const Home = () => {
   const { hash } = useLocation();
 
   const searchParams = new URLSearchParams(window.location.search);
-  const goTo = searchParams.get("goto");
+  const goTo = searchParams.get('goto');
   const navigate = useNavigate();
 
   useEffect(() => {
-    if(goTo){
+    if (goTo) {
       setTimeout(() => {
         navigate(goTo);
       }, 1500);
@@ -88,13 +88,13 @@ const Home = () => {
       setCurrentRoomId('');
     }
 
-    if (!userDetailsResponse?.salina_walkthrough && userDetailsResponse) {
-      setModalConfig({
-        modalOpen: true,
-        modalChildren: <Onboarding />,
-        modalClass: 'w-[min(100%,38rem)] p-10 overflow-hidden',
-      });
-    }
+    // if (!userDetailsResponse?.salina_walkthrough && userDetailsResponse) {
+    //   setModalConfig({
+    //     modalOpen: true,
+    //     modalChildren: <Onboarding />,
+    //     modalClass: 'w-[min(100%,38rem)] p-10 overflow-hidden',
+    //   });
+    // }
   }, [onBoardingValues, userDetailsResponse]);
 
   // Set user on mount
@@ -111,8 +111,8 @@ const Home = () => {
       <div className="w-full px-4 md:px-0 md:w-[706px] h-full md:h-[719px]">
         <div className="text-left mt-12">
           <Heading className="font-semibold !leading-[48.41px] text-3xl md:text-4xl lg:text-[40px] text">
-            Hello {ellipseText(user.username, 20)}
-            {user.username.length < 20 && ','}
+            Hello {ellipseText(user?.username, 20)}
+            {user?.username?.length < 20 && ','}
             <br />
             How can I help you today?
           </Heading>
