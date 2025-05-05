@@ -79,21 +79,6 @@ class TranscoderVModel implements Transcoder {
             ]);
             const fileData = await this.ffmpeg.readFile('output.mp3');
             const data = new Uint8Array(fileData as ArrayBuffer);
-            // const audioBlob = new Blob([data.buffer], { type: 'audio/mp3' });
-            // const finalBlobUrl = URL.createObjectURL(audioBlob);
-
-            // const a = document.createElement("a")
-
-            // const newFilename = file.name.split(".")
-            // newFilename.pop();
-
-            // a.download = `${newFilename}.mp3`
-            // a.href = finalBlobUrl
-            // a.click()
-            // setTimeout(() => {
-            //     URL.revokeObjectURL(a.href)
-            //     a.remove()
-            // }, 200)
 
             return data;
         } catch(err) {
