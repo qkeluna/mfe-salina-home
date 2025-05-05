@@ -21,10 +21,10 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import { useTheme } from '@/providers/ThemeProvider';
 import { CONFIG } from '@/config/config';
 import { ellipseText } from '@/lib/helpers/ellipseText';
 import { mainLang } from '@/lib/lang/mainLang';
+import { useTheme } from '@/providers/ThemeProvider';
 import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/routings/publicRoutes';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useAuthStore } from '@/zustand/stores/authStore';
@@ -34,8 +34,8 @@ import { useFileStore } from '@/zustand/stores/fileStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { PlusIcon } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ChatIconSection from './ChatIconSection';
 import ListItem from './ListItem';
 
@@ -68,9 +68,13 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
 
   const [avatar] = useState(() => {
     if (user.profile_image) {
+      const containsHttps = user.profile_image.includes('https');
+
       return getNewImageUrl({
         token: salinaToken.access_token || '',
-        imageUrl: `${CONFIG.API_URL}/${user.profile_image}` || '',
+        imageUrl:
+          `${containsHttps ? '' : CONFIG.API_URL}${!containsHttps && !user.profile_image.startsWith('/') ? '/' : ''}${user.profile_image}` ||
+          '',
       });
     }
     return '';
