@@ -1,24 +1,35 @@
 import { useAxios } from '@/hooks/useAxios';
-import { transformPayload } from '@/lib/transformPayload';
 import { UserData } from '@/lib/typings/IUserDetailsResponse';
 import { AUTH } from '@/shared/endpoints/endpoints';
 
-const { POST } = useAxios();
+const { PUT } = useAxios();
 
 export const updateUserDetailService = () => {
   const updateUserDetails = async (payload?: Partial<UserData>) => {
-    const imageFile = payload?.profile_image;
-
-    const transformedPayload = transformPayload(payload);
-
     const data = new FormData();
-    data.append('token', transformedPayload);
-    data.append('profile_image', imageFile);
 
-    // console.log(data, imageFile);
+    if (payload?.profile_image) {
+      data.append('profile_image', payload?.profile_image);
+    }
 
-    const response = await POST({
-      url: AUTH.UPDATE,
+    if (payload?.username) {
+      data.append('username', payload?.username);
+    }
+
+    if (payload?.first_name) {
+      data.append('first_name', payload.first_name);
+    }
+
+    if (payload?.last_name) {
+      data.append('last_name', payload.last_name);
+    }
+
+    if (payload?.salina_walkthrough !== undefined) {
+      data.append('salina_walkthrough', String(payload.salina_walkthrough));
+    }
+
+    const response = await PUT({
+      url: AUTH.UPDATE_PROFILE,
       data,
       // @ts-ignore
       headers: {
