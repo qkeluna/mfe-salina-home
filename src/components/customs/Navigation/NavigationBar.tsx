@@ -34,7 +34,7 @@ import { useFileStore } from '@/zustand/stores/fileStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { PlusIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ChatIconSection from './ChatIconSection';
 import ListItem from './ListItem';
@@ -66,7 +66,7 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
   const { user, removeUser, removeSalinaToken, salinaToken } = useAuthStore();
   const { theme } = useTheme();
 
-  const [avatar] = useState(() => {
+  const [avatar] = useMemo(() => {
     if (user.profile_image) {
       const containsHttps = user.profile_image.includes('https');
 
@@ -78,7 +78,7 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
       });
     }
     return '';
-  });
+  }, [user.profile_image, salinaToken.access_token]);
 
   const isInChat =
     pathname.includes('/chat') &&
