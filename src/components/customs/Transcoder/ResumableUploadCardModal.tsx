@@ -90,8 +90,8 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Added block for resumable upload
   const [isProcessStarted, setisProcessStarted] = useState<boolean>(false);
   const [processIdState, setprocessIdState] = useState<string>('');
-  const [fileIdState, setfileIdState] = useState<string>('');
-  const [roomIdState, setroomIdState] = useState<string>('');
+  // const [fileIdState, setfileIdState] = useState<string>('');
+  // const [roomIdState, setroomIdState] = useState<string>('');
   const [uploadIdState, setuploadIdState] = useState<string>('');
   const [isTranscoded, setisTranscoded] = useState<boolean>(false);
   const [presigned_url, setpresigned_url] = useState<string[]>([]);
@@ -167,7 +167,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     completeUploadRequest,
     promisedUploadRequest,
     getVideoLinksDao,
-    uploadVideoFileMutaion,
+    // uploadVideoFileMutaion,
   } = useUploadVideo();
 
   console.log('Resumable Upload Modal');
@@ -179,7 +179,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Mutation hook for getting video links
   const { mutateAsync: getVideoLinksMutation } = useMutation(getVideoLinksDao);
 
-  const { mutateAsync: uploadVideoFileMutation } = uploadVideoFileMutaion();
+  // const { mutateAsync: uploadVideoFileMutation } = uploadVideoFileMutaion();
 
   const setprocessLabelTrigger = (label: string, error: boolean) => {
     setprocessLabel(label);
@@ -205,23 +205,28 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to load FFmpeg
   const [transcodingProgress, settranscodingProgress] = useState<number>(0);
 
-  const load = async () => { // retryCount = 0
+  const load = async () => {
+    // retryCount = 0
     // const MAX_RETRIES = 3;
 
-    ResumableUpload.checkLogs((progress: number) => {
-      if (progress <= 1) {
-        settranscodingProgress(Math.ceil(Math.abs(progress) * 100));
-      }
-    }, (text) => {
-      console.log(text);
-    }, (error_message) => {
-      console.log(error_message);
-      setisProcessStarted(false);
+    ResumableUpload.checkLogs(
+      (progress: number) => {
+        if (progress <= 1) {
+          settranscodingProgress(Math.ceil(Math.abs(progress) * 100));
+        }
+      },
+      (text) => {
+        console.log(text);
+      },
+      (error_message) => {
+        console.log(error_message);
+        setisProcessStarted(false);
         setcurrentError({
           timesRetried: 3,
           currentProcess: error_message,
         });
-    });
+      },
+    );
 
     setLoaded(true);
   };
@@ -927,11 +932,15 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     setuploadCompletionListenerTriggered,
   ] = useState<boolean>(false);
   const GetFileURLProcess_Resumable = ({
-    fileId,
-    roomId,
+    // fileId,
+    // roomId,
+    fileType,
+    fileSize,
   }: {
-    fileId: string;
-    roomId: string;
+    // fileId: string;
+    // roomId: string;
+    fileType?: string;
+    fileSize?: number;
   }) => {
     setuploadCompletionListenerTriggered(true);
     getVideoLinksMutation(
@@ -975,7 +984,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                       callBackFunc();
                     }
                   } else {
-                    window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processIdState}&tmpFileId=${fileId}&rid=${roomId}`;
+                    window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processIdState}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}`;
                     // window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}&tmpFileId=${fileId}`;
                   }
                 }, 2000);
@@ -995,22 +1004,22 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   useEffect(
     function uploadCompletionListener() {
       if (
-        fileIdState.trim() !== '' &&
-        roomIdState.trim() !== '' &&
+        // fileIdState.trim() !== '' &&
+        // roomIdState.trim() !== '' &&
         processIdState.trim() !== '' &&
         isProcessStarted &&
         !uploadCompletionListenerTriggered
       ) {
         GetFileURLProcess_Resumable({
-          fileId: fileIdState,
-          roomId: roomIdState,
+          // fileId: fileIdState,
+          // roomId: roomIdState,
         });
       }
     },
     [
       isProcessStarted,
-      fileIdState,
-      roomIdState,
+      // fileIdState,
+      // roomIdState,
       uploadCompletionListenerTriggered,
       processIdState,
     ],
@@ -1047,35 +1056,43 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           if (response.success === true) {
             if (files[0].type === 'video') {
               setprocessLabelTrigger('Creating file', false);
-              uploadVideoFileMutation(
-                {
-                  transcription_id: processIdState!,
-                  file_size: files[0].file?.size || 0,
-                  platform: 'unified',
-                  file: {
-                    type: uploadFileTypeChecker(files[0].file?.name || ''),
-                    transcription_name: files[0].file?.name || 'input.mp4',
-                  },
-                },
-                {
-                  onSuccess: (videoResponse) => {
-                    console.log('videoResponse', videoResponse.data.file_id);
-                    setfileIdState(videoResponse.data.file_id);
-                    setroomIdState(videoResponse.data.chat_room_id);
-                    setuploadManifest((prev) => ({
-                      ...prev,
-                      file_id: videoResponse.data.file_id,
-                    }));
-                    const apiCallProgress = Math.ceil(100 * (10 / 100));
-                    setUploadProgress(
-                      (prevProgress) => prevProgress + apiCallProgress,
-                    );
-                    //   GetFileURLProcess_Resumable({
-                    //     fileId: videoResponse.data.file_id,
-                    //   });
-                  },
-                },
+              const apiCallProgress = Math.ceil(100 * (10 / 100));
+              setUploadProgress(
+                (prevProgress) => prevProgress + apiCallProgress,
               );
+              GetFileURLProcess_Resumable({
+                fileSize: files[0].file?.size || 0,
+                fileType: uploadFileTypeChecker(files[0].file?.name || ''),
+              });
+              // uploadVideoFileMutation(
+              //   {
+              //     transcription_id: processIdState!,
+              //     file_size: files[0].file?.size || 0,
+              //     platform: 'unified',
+              //     file: {
+              //       type: uploadFileTypeChecker(files[0].file?.name || ''),
+              //       transcription_name: files[0].file?.name || 'input.mp4',
+              //     },
+              //   },
+              //   {
+              //     onSuccess: (videoResponse) => {
+              //       console.log('videoResponse', videoResponse.data.file_id);
+              //       // setfileIdState(videoResponse.data.file_id);
+              //       // setroomIdState(videoResponse.data.chat_room_id);
+              //       setuploadManifest((prev) => ({
+              //         ...prev,
+              //         file_id: videoResponse.data.file_id,
+              //       }));
+              //       const apiCallProgress = Math.ceil(100 * (10 / 100));
+              //       setUploadProgress(
+              //         (prevProgress) => prevProgress + apiCallProgress,
+              //       );
+              //       //   GetFileURLProcess_Resumable({
+              //       //     fileId: videoResponse.data.file_id,
+              //       //   });
+              //     },
+              //   },
+              // );
             }
           }
         })
@@ -1133,7 +1150,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     [
       uploadManifest,
       isProcessStarted,
-      fileIdState,
+      // fileIdState,
       processIdState,
       file,
       uploadIdState,
@@ -1147,66 +1164,63 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // end of - Added block for resumable upload
 
   // Function to remove a file
-  const removeFile = useCallback(
-    (id: number) => {
-      // eslint-disable-next-line @typescript-eslint/no-shadow
-      const filtered = files.filter((file: IVid) => file.id !== id);
-      setFiles(filtered);
-      setError('');
+  const removeFile = useCallback((id: number) => {
+    // eslint-disable-next-line @typescript-eslint/no-shadow
+    const filtered = files.filter((file: IVid) => file.id !== id);
+    setFiles(filtered);
+    setError('');
 
-      setprocessIdState('');
-      setchunkUploadProgress(0);
-      settranscodingProgress(0);
-      setUploadProgress(0);
-      setuploadIdState('');
-      setfileIdState('');
-      setroomIdState('');
-      setchunckParts([]);
-      setchunks([]);
+    setprocessIdState('');
+    setchunkUploadProgress(0);
+    settranscodingProgress(0);
+    setUploadProgress(0);
+    setuploadIdState('');
+    // setfileIdState('');
+    // setroomIdState('');
+    setchunckParts([]);
+    setchunks([]);
 
-      setisCanceled(false);
-      setisProcessStarted(false);
-      setisProcessIdtriggered(false);
-      setuploadIDListenerTriggered(false);
-      setuploadMp3ListenerTriggered(false);
-      settranscodeListenerTriggered(false);
-      sethandleChunkListenerTriggered(false);
-      setuploadCompletionListenerTriggered(false);
-      setfileIdListenerTriggered(false);
+    setisCanceled(false);
+    setisProcessStarted(false);
+    setisProcessIdtriggered(false);
+    setuploadIDListenerTriggered(false);
+    setuploadMp3ListenerTriggered(false);
+    settranscodeListenerTriggered(false);
+    sethandleChunkListenerTriggered(false);
+    setuploadCompletionListenerTriggered(false);
+    setfileIdListenerTriggered(false);
 
-      setuploadManifest({
-        id: null,
-        filename: null,
-        process_id: null,
-        upload_id: null,
-        file_id: null,
-        isTranscoded: false,
-        chunks: [],
-        video: null,
-        audio: {
-          uploadURL: null,
-          blob: null,
-          isUploaded: false,
-        },
-      });
+    setuploadManifest({
+      id: null,
+      filename: null,
+      process_id: null,
+      upload_id: null,
+      file_id: null,
+      isTranscoded: false,
+      chunks: [],
+      video: null,
+      audio: {
+        uploadURL: null,
+        blob: null,
+        isUploaded: false,
+      },
+    });
 
-      seterrorOccured(false);
-      setcurrentError({ timesRetried: 0, currentProcess: '' });
-      setprocessLabelTrigger('Ready', false);
-      setaudioBlobCache(null);
-      setUploadProgress(0);
-      settranscodingProgress(0);
-      ResumableUpload.terminate();
-      setLoaded(false);
-      setTimeout(() => {
-        load();
-        reset();
-        pause();
-        setLoading(false);
-      }, 1500);
-    },
-    [],
-  );
+    seterrorOccured(false);
+    setcurrentError({ timesRetried: 0, currentProcess: '' });
+    setprocessLabelTrigger('Ready', false);
+    setaudioBlobCache(null);
+    setUploadProgress(0);
+    settranscodingProgress(0);
+    ResumableUpload.terminate();
+    setLoaded(false);
+    setTimeout(() => {
+      load();
+      reset();
+      pause();
+      setLoading(false);
+    }, 1500);
+  }, []);
 
   // Function to handle form submission
   const submitHandler = (e: any) => {
@@ -1231,7 +1245,6 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       setLoaded(false);
     };
   }, []);
-
 
   const retryProcess = () => {
     reset();
