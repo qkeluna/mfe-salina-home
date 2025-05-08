@@ -1,6 +1,7 @@
-import { IconContext, IconType } from 'react-icons/lib';
 import React, { useMemo } from 'react';
+import { IconContext, IconType } from 'react-icons/lib';
 import { Flex } from '../Wrappers';
+import AnimatedCounter from '../AnimatedCounter/AnimatedCounter';
 
 interface Props {
   title: string;
@@ -25,7 +26,9 @@ const AgentModuleCard = ({ title, count, icon }: Props) => {
           </IconContext.Provider>
           {title}
         </p>
-        <p className="font-bold text-lg">{count}</p>
+        <p className="font-bold text-lg">
+          <AnimatedCounter target={count} />
+        </p>
       </div>
     </Flex>
   );
