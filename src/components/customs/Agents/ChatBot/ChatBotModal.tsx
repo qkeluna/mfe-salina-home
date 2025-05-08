@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 /* eslint-disable import/no-cycle */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable no-underscore-dangle */
@@ -7,39 +8,39 @@ import { useChatStore } from '@/zustand/stores/chatStore';
 import { useEffect, useMemo, useRef, useState } from 'react';
 // import { useAuthStore } from '@/zustand/stores/authStore';
 import { Checkbox } from '@/components/ui';
+import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from '@/components/ui/use-toast';
+import { uploadProgressService } from '@/dataServices/bebot/uploadProgress';
 import { chatThreadService } from '@/dataServices/buboy/chatThread';
 import { messageThreadService } from '@/dataServices/buboy/messageThread';
 import { userAgentService } from '@/dataServices/buboy/userAgent';
+import useChatHooks from '@/hooks/useChatHooks';
 import useMediaQuery from '@/hooks/useMediaQuery';
 import { useScrollToBottom } from '@/hooks/useScrollToBottom';
+import useStreamMessage from '@/hooks/useStreamMessage';
 import { ellipseText } from '@/lib/helpers/ellipseText';
 import { extractServerErrorMessage } from '@/lib/helpers/stringHelpers';
 import { toastLang } from '@/lib/lang/toastLang';
 import { IAgent } from '@/lib/typings/IAgentHomepage';
 import { cn } from '@/lib/utils';
+import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
-import { useUploadStore } from '@/zustand/stores/uploadStore';
-import { Skeleton } from '@/components/ui/skeleton';
-import { uploadProgressService } from '@/dataServices/bebot/uploadProgress';
-import useStreamMessage from '@/hooks/useStreamMessage';
-import useChatHooks from '@/hooks/useChatHooks';
-import { useLogStore } from '@/zustand/stores/logStore';
 import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
 import { useFileStore } from '@/zustand/stores/fileStore';
-import { useAuthStore } from '@/zustand/stores/authStore';
+import { useLogStore } from '@/zustand/stores/logStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
+import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { CheckedState } from '@radix-ui/react-checkbox';
 import { useInView } from 'react-intersection-observer';
 import { useMutation, useQueryClient } from 'react-query';
-import Flex from '../../Wrappers/Flex';
-import ChatCard from './ChatCard';
-import ChatBar from './ChatBar';
-import ShareButton from '../../Chat/ShareButton';
-import ChatScrapedLinks from './ChatScrapedLinks';
 import ContextCleared from '../../Chat/ContextCleared';
+import ShareButton from '../../Chat/ShareButton';
 import UploadCard from '../../MyFiles/UploadCard';
+import Flex from '../../Wrappers/Flex';
 import AgentModule from '../AgentModule';
+import ChatBar from './ChatBar';
+import ChatCard from './ChatCard';
+import ChatScrapedLinks from './ChatScrapedLinks';
 
 interface Props {
   agent: IAgent;
@@ -94,7 +95,7 @@ const ChatBotModal = ({ agent }: Props) => {
 
   const [threadId, setThreadId] = useState('');
 
-  const isPortrait = useMediaQuery('(orientation: portrait)');
+  const isPortrait = useMediaQuery('(orientation: portrait');
 
   const {
     data: progressData,
@@ -102,11 +103,7 @@ const ChatBotModal = ({ agent }: Props) => {
     // error: progressError,
   } = getFileProgress(chatBotFile.currentFileId, isRefetch);
 
-  const {
-    isLoading: agentsLoading,
-    isError: agentsError,
-    data: agents,
-  } = getAgents({
+  const { isLoading: agentsLoading, data: agents } = getAgents({
     initialPayload: {
       _id: agent._id,
     },
@@ -136,15 +133,15 @@ const ChatBotModal = ({ agent }: Props) => {
 
   const queryClient = useQueryClient();
 
-  const refetchCommercialUrl = async () => {
-    await queryClient.invalidateQueries('agents_user_all');
-  };
+  // const refetchCommercialUrl = async () => {
+  //   await queryClient.invalidateQueries('agents_user_all');
+  // };
 
-  useEffect(() => {
-    if (!agentsLoading && !agentsError && agents) {
-      refetchCommercialUrl();
-    }
-  }, [agentsLoading, agentsError, agents]);
+  // useEffect(() => {
+  //   if (!agentsLoading && !agentsError && agents) {
+  //     refetchCommercialUrl();
+  //   }
+  // }, [agentsLoading, agentsError, agents]);
 
   useEffect(() => {
     setMessageId(messageThread?.pages[0].data[0]?._id!);
@@ -215,7 +212,7 @@ const ChatBotModal = ({ agent }: Props) => {
             new Date(b.date_created).getTime();
 
           if (dateComparison === 0) {
-            return b.index - a.index;
+            return a.index - b.index;
           }
 
           return dateComparison;
@@ -516,13 +513,13 @@ const ChatBotModal = ({ agent }: Props) => {
                 ) : null}
 
                 {messageThreadMemo.length ? (
-                  messageThreadMemo.map((chatData) => {
+                  messageThreadMemo.map((chatData, index) => {
                     const isUser = chatData.role === 'user';
                     const scrapedLinks = chatData.scraped_links || [];
 
                     return (
                       <Flex
-                        key={`chatcard-container-${chatData._id}`}
+                        key={`chatcard-container-${chatData._id}-${index}`}
                         variant="centered"
                         className="gap-2"
                       >
@@ -535,7 +532,7 @@ const ChatBotModal = ({ agent }: Props) => {
                           />
                         )}
                         <Flex
-                          key={chatData._id}
+                          key={`${chatData._id}-${index}`}
                           variant="centered"
                           className="flex-col w-full gap-2 my-2"
                         >
