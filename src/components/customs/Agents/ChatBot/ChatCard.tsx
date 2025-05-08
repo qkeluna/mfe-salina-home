@@ -4,23 +4,23 @@ import defaultAvatar from '@/assets/defaultAvatar.png';
 import { DownloadOutlinedThin, ProfileAvatar } from '@/assets/icons';
 import { Button } from '@/components/ui';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { CONFIG } from '@/config/config';
 import { markDownElements } from '@/hooks/useMarkDown';
 import { ellipseText } from '@/lib/helpers/ellipseText';
+import { getUserAvatar } from '@/lib/helpers/getUserAvatar';
 import { FileItem, IChat } from '@/lib/typings/IBebotChatHistory';
+import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { Icon } from '@iconify/react';
 import { EyeIcon } from 'lucide-react';
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { Img } from 'react-image';
 import ReactMarkdown from 'react-markdown';
 import { useLocation } from 'react-router-dom';
-import { cn } from '@/lib/utils';
 import remarkGfm from 'remark-gfm';
-import ChatActions from './ChatActions';
-import FileCard from '../../Chat/FileCard';
 import LazyLoader from '../../AnimatedLoader/LazyLoader';
+import FileCard from '../../Chat/FileCard';
+import ChatActions from './ChatActions';
 
 interface Props {
   chat?: IChat;
@@ -76,6 +76,10 @@ const ChatCard = ({
     document.body.removeChild(a);
   };
 
+  const imageUrl = useMemo(() => {
+    return getUserAvatar(user.profile_image, salinaToken.access_token);
+  }, [user.profile_image, salinaToken.access_token]);
+
   return (
     <div
       id={`message-${chat?._id}`}
@@ -113,13 +117,7 @@ const ChatCard = ({
         </div>
         {isUser && (
           <Avatar className="!border-0 w-10 h-10">
-            <AvatarImage
-              src={
-                `${window.location.origin}/resources/u/r/load/?url=${encodeURIComponent(`${CONFIG.API_URL}${user?.profile_image}`)}&token=${salinaToken.access_token}` ||
-                ''
-              }
-              alt="user"
-            />
+            <AvatarImage src={imageUrl} alt="user" />
             <AvatarFallback>
               <ProfileAvatar className="w-8" />
             </AvatarFallback>

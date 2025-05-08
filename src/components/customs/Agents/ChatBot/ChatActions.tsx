@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { AiOutlineShareAlt } from 'react-icons/ai';
 // import { useQueryClient } from 'react-query';
 import { useLocation } from 'react-router-dom';
+import { TooltipWrapper } from '../../Wrappers';
 
 interface Props {
   className?: string;
@@ -81,82 +82,51 @@ const ChatActions = ({
 
   return (
     <div className={`flex ${className} gap-2 mt-4`} key={chatId}>
-      {/* {isAssistant && (
-        <>
-          <Button
-            variant="ghost"
-            className="h-5 w-5 p-0 flex items-center justify-center"
-            onClick={() => {
-              //   if (!feedback) {
-              //     handleChatFeedback({ chat_id: chatId, feedback: true });
-              //   } else {
-              //     handleChatFeedback({ chat_id: chatId, feedback: null });
-              //   }
-            }}
-          >
-            {feedback ? (
-              <AiFillLike className="text-primary-500 text-base" />
-            ) : (
-              <AiOutlineLike className="text-black text-base" />
-            )}
-          </Button>
-          <Button
-            variant="ghost"
-            className="h-5 w-5 p-0 flex items-center justify-center"
-            onClick={() => {
-              //   if (feedback === null || feedback) {
-              //     handleChatFeedback({ chat_id: chatId, feedback: false });
-              //   } else {
-              //     handleChatFeedback({ chat_id: chatId, feedback: null });
-              //   }
-            }}
-          >
-            {feedback === false ? (
-              <AiFillDislike className="text-red-500 text-base" />
-            ) : (
-              <AiOutlineDislike className="text-black text-base" />
-            )}
-          </Button>
-        </>
-      )} */}
-
-      <Button
-        id="share-button-agent"
-        variant="ghost"
-        className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
-        onClick={() => {
-          if (!user.is_user_verified) {
-            // setModalConfig({
-            //   modalOpen: true,
-            //   modalChildren: <Register />,
-            //   modalClass: 'w-[min(90%,26rem)] overflow',
-            // });
-          } else {
-            setShare({ ...share, isShareMode: !share.isShareMode });
-          }
-        }}
-      >
-        <AiOutlineShareAlt className="text-icon-main text-base" />
-      </Button>
-      <Button
-        id="share-ai-button-agent"
-        variant="ghost"
-        className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
-        onClick={() => copyText(innerText || '')}
-      >
-        <ShareWithAi className="text-icon-main text-base size-4" />
-      </Button>
-      {!welcomeMessage && (
+      <TooltipWrapper side="bottom" content="Share">
         <Button
-          id="delete-button-agent"
+          id="share-button-agent"
           variant="ghost"
           className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
-          onClick={handleDeleteChat}
-          disabled={isLoading || selectedChatIds.length > 0}
+          onClick={() => {
+            if (!user.is_user_verified) {
+              setModalConfig({
+                modalOpen: true,
+                modalChildren: <Register />,
+                modalClass: 'w-[min(90%,26rem)] overflow',
+              });
+            } else {
+              setShare({ ...share, isShareMode: !share.isShareMode });
+            }
+          }}
         >
-          <DeleteOutlined className="size-4 text-icon-main text-base" />
+          <AiOutlineShareAlt className="text-icon-main text-base" />
         </Button>
-      )}
+      </TooltipWrapper>
+
+      <TooltipWrapper side="bottom" content="Copy">
+        <Button
+          id="share-ai-button-agent"
+          variant="ghost"
+          className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
+          onClick={() => copyText(innerText || '')}
+        >
+          <ShareWithAi className="text-icon-main text-base size-4" />
+        </Button>
+      </TooltipWrapper>
+
+      <TooltipWrapper side="bottom" content="Delete">
+        {!welcomeMessage && (
+          <Button
+            id="delete-button-agent"
+            variant="ghost"
+            className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
+            onClick={handleDeleteChat}
+            disabled={isLoading || selectedChatIds.length > 0}
+          >
+            <DeleteOutlined className="size-4 text-icon-main text-base" />
+          </Button>
+        )}
+      </TooltipWrapper>
     </div>
   );
 };

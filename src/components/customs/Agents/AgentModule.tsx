@@ -115,8 +115,8 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
     try {
       const response = await shareAgents({ share_id: agents[0].share_id });
 
-      if (response.success || response.data.length > 0) {
-        const url = `${window.location.origin}/shared?agent=${payload.agent_type}&agentId=${response.data[0].agent[0]._id}&share_id=${response.data[0].share_id}`;
+      if (response.data && response.data.length > 0) {
+        const url = `${window.location.origin}/my-agents/shared?agent=${payload.agent_type}&agentId=${response.data[0].agent[0]._id}&share_id=${response.data[0].agent[0].share_id}`;
         copyText(url, 'Agent Link Copied!');
         setShareLink(url);
       }
