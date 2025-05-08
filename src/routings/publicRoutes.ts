@@ -16,6 +16,6 @@ export const PUBLIC_ROUTES = {
   VIDEO_SHARE: '/video/shared',
   TRANSCRIPTION: '/transcription',
   EMBEDED_AGENT: '/agent/embed',
-  PRIVACY_POLICY: '/privacy-policy',
-  TERMS_OF_SERVICE: '/terms-of-service',
+  PRIVACY_POLICY: '/home/privacy-policy',
+  TERMS_OF_SERVICE: '/home/terms-of-service',
 };

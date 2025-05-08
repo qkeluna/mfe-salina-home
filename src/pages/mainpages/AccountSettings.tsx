@@ -39,19 +39,19 @@ const AccountSettings = () => {
   const [uploadedProfile, setUploadedProfile] = useState<Object | null>(null);
 
   // State for avatar image URL
-  const [avatar, setAvatar] = useState(
-    // `${
-    //   user && user.profile_image && user.profile_image.includes('http')
-    //     ? user.profile_image
-    //     : `${CONFIG.API_URL}${user.profile_image}` || ''
-    // }`,
+  const [avatar, setAvatar] = useState(() => {
+    if (user.profile_image) {
+      const containsHttps = user.profile_image.includes('https');
 
-    () =>
-      getNewImageUrl({
+      return getNewImageUrl({
         token: salinaToken.access_token || '',
-        imageUrl: `${CONFIG.API_URL}${user.profile_image}` || '',
-      }),
-  );
+        imageUrl:
+          `${containsHttps ? '' : CONFIG.API_URL}${!containsHttps && !user.profile_image.startsWith('/') ? '/' : ''}${user.profile_image}` ||
+          '',
+      });
+    }
+    return '';
+  });
 
   // Fetch user details
   const { userDetails } = useGetUserDetails();

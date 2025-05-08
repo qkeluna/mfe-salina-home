@@ -11,6 +11,7 @@ export const AUTH = {
   UPDATE: `${CONFIG.API_URL}/user/update`,
   RESEND: `${CONFIG.API_URL}/auth/resend_verification`,
   NEW_TOKEN: `${CONFIG.API_URL}/auth/v1/auth/new_tokens`,
+  UPDATE_PROFILE: `${CONFIG.API_URL}/auth/v1/user/update-profile`,
 };
 
 export const GOOGLE = {
