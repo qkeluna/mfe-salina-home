@@ -340,9 +340,11 @@ const ChatBotModal = ({ agent }: Props) => {
   }, [topInview, chatRef, getChatHistoryhasNextPage, chat.isScrollRefetch]);
 
   useEffect(() => {
-    if (!messageThread) return;
+    if (!messageThread) {
+      return;
+    }
 
-    const data = messageThread.pages.flatMap((queryPage) => queryPage.data);
+    const data = messageThread?.pages.flatMap((queryPage) => queryPage.data);
     const lastChat = data?.[0];
 
     const activeAgent: IAgent =
@@ -352,24 +354,21 @@ const ChatBotModal = ({ agent }: Props) => {
     const doneChat =
       lastChat?.content === chat.chatJoinedTextResponse ||
       chat.latestChat?.content === chat.chatJoinedTextResponse;
-    // !!lastChat?.error_message;
 
     if (doneChat) {
       setFileList([]);
       setPayloads({ ...payloads, message: '' });
-      refetchChatHistory();
     }
 
     setChat({
       ...chat,
-      // latestChat: lastChat!,
       activeBot: chatIsImage ? chat.activeBot : activeAgent,
       botIsTyping: chatIsImage ? false : doneChat,
       chatJoinedTextResponse:
         !chatIsImage || doneChat ? '' : chat.chatJoinedTextResponse,
       refetch: refetchChatHistory,
     });
-  }, [messageThread]);
+  }, [messageThreadMemo, threadId, chatBotFile.isDoneUpload, agentsDataMemo]);
 
   useEffect(() => {
     if (

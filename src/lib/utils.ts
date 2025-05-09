@@ -1,7 +1,16 @@
 /* eslint-disable prefer-destructuring */
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { addHours, format as fnsFormat, intervalToDuration } from 'date-fns';
+import {
+  intervalToDuration,
+  differenceInDays,
+  differenceInHours,
+  differenceInMinutes,
+  differenceInMonths,
+  differenceInSeconds,
+  differenceInYears,
+} from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import { DateTime } from 'luxon';
 
 const date = new Date();
@@ -9,17 +18,6 @@ const date = new Date();
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
-export const getConvertedDate = (baseDate: Date) => {
-  return addHours(new Date(baseDate), 8);
-};
-
-export const getFormattedDate = (baseDate: Date, format?: string) => {
-  return fnsFormat(
-    getConvertedDate(baseDate),
-    format || 'eee, LLL dd, yyyy hh:mm a',
-  );
-};
 
 export const getDateDistance = (baseDate: Date) => {
   const interval = intervalToDuration({
@@ -82,32 +80,6 @@ export const getDateDistanceV1 = (
   return relativeDateUpdated;
 };
 
-export const getDateComparisonResult = (dateCreated: string) => {
-  // Convert date_created to Luxon DateTime object
-  const createdDate = DateTime.fromFormat(
-    dateCreated || '',
-    'yyyy-MM-dd HH:mm:ss',
-  ).plus({
-    hours: 8,
-  });
-
-  // Get the current date
-  const currentDate = DateTime.now();
-
-  // Calculate the date one year ago from the current date
-  const oneYearAgo = currentDate.minus({ years: 1 });
-
-  // Compare if date_created is exactly one year ago
-
-  if (createdDate <= oneYearAgo) {
-    // Return the word date if dateCreated is one year ago or more
-    const formattedDate = createdDate.toFormat('LLL dd, yyyy');
-    return formattedDate;
-  }
-  // Return the relative time otherwise
-  return createdDate.toRelative({ locale: 'en', style: 'long' });
-};
-
 export const getNewImageUrl = ({
   token,
   imageUrl,
@@ -122,4 +94,45 @@ export const getNewImageUrl = ({
 // get File Extension
 export const getFileExtension = (fileName: string): string => {
   return fileName.split('.').pop() || '';
+};
+
+export const formatTimeAgoCompact = (baseDate: string | Date): string => {
+  if (!baseDate || baseDate === '') return '';
+
+  const now = new Date();
+
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+  const isoUTC = new Date(`${baseDate}Z`).toISOString();
+
+  const zonedDate = toZonedTime(isoUTC, timeZone);
+
+  const seconds = differenceInSeconds(now, zonedDate);
+
+  if (seconds < 60) {
+    return `${seconds} seconds ago`;
+  }
+
+  const minutes = differenceInMinutes(now, zonedDate);
+  if (minutes < 60) {
+    return `${minutes} minutes ago`;
+  }
+
+  const hours = differenceInHours(now, zonedDate);
+  if (hours < 24) {
+    return `${hours} hours ago`;
+  }
+
+  const months = differenceInMonths(now, zonedDate);
+  if (months < 1) {
+    const days = differenceInDays(now, zonedDate);
+    return `${days} days ago`;
+  }
+
+  if (months < 12) {
+    return `${months} months ago`;
+  }
+
+  const years = differenceInYears(now, zonedDate);
+  return `${years} years ago`;
 };
