@@ -24,33 +24,33 @@ import { cn } from '@/lib/utils';
 import { useAgentListStore } from '@/zustand/stores/agentStore';
 import { useAuthStore } from '@/zustand/stores/authStore';
 
+import defaultAvatar from '@/assets/defaultAvatar.png';
+import LikeButton from '@/assets/icons/LikeButton';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Skeleton } from '@/components/ui/skeleton';
+import { chatThreadService } from '@/dataServices/buboy/chatThread';
+import { useTheme } from '@/providers/ThemeProvider';
+import { MAIN_ROUTES } from '@/routings/mainRoutes';
+import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
+import { Icon } from '@iconify/react';
 import { TabsContent, TabsList, TabsTrigger } from '@radix-ui/react-tabs';
 import { Plus } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { AiOutlineLike, AiOutlineUser } from 'react-icons/ai';
+import { FaCode } from 'react-icons/fa';
 import { IoIosLink, IoLogoFacebook, IoLogoTwitter } from 'react-icons/io';
 import {
   PiEyeLight,
   PiRocketLaunchLight,
   PiShareNetwork,
 } from 'react-icons/pi';
+import { useInView } from 'react-intersection-observer';
 import { useMutation, useQueryClient } from 'react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import defaultAvatar from '@/assets/defaultAvatar.png';
-import LikeButton from '@/assets/icons/LikeButton';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { chatThreadService } from '@/dataServices/buboy/chatThread';
-import { MAIN_ROUTES } from '@/routings/mainRoutes';
-import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
-import { useInView } from 'react-intersection-observer';
-import { Skeleton } from '@/components/ui/skeleton';
-import { FaCode } from 'react-icons/fa';
-import { Icon } from '@iconify/react';
-import { useTheme } from '@/providers/ThemeProvider';
+import AgentModuleSkeleton from '../Skeletons/AgentModuleSkeleton';
 import { Flex } from '../Wrappers';
 import AgentModuleCard from './AgentModuleCard';
 import ChatBotFiles from './FileUpload/ChatBotFiles';
-import AgentModuleSkeleton from '../Skeletons/AgentModuleSkeleton';
 
 interface Props {
   agents: IAgent[];
@@ -112,16 +112,18 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
   }, [filesData]);
 
   const handleShareButtonClick = async (payload: IShareAgentRequestPayload) => {
-    try {
-      const response = await shareAgents({ share_id: agents[0].share_id });
+    if (payload.share_id) {
+      try {
+        const response = await shareAgents({ share_id: agents[0].share_id });
 
-      if (response.data && response.data.length > 0) {
-        const url = `${window.location.origin}/my-agents/shared?agent=${payload.agent_type}&agentId=${response.data[0].agent[0]._id}&share_id=${response.data[0].agent[0].share_id}`;
-        copyText(url, 'Agent Link Copied!');
-        setShareLink(url);
+        if (response.data && response.data.length > 0) {
+          const url = `${window.location.origin}/my-agents/shared?agent=${payload.agent_type}&agentId=${response.data[0].agent[0]._id}&share_id=${response.data[0].agent[0].share_id}`;
+          copyText(url, 'Agent Link Copied!');
+          setShareLink(url);
+        }
+      } catch (error) {
+        console.error(error);
       }
-    } catch (error) {
-      console.error(error);
     }
   };
 
@@ -345,47 +347,26 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   </Button>
                 )}
 
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    id="share-dropdown-agentchat"
-                    className="flex items-center border-stroke-card border  justify-center bg-background-main hover:bg-hover-card px-3 py-[7px] shadow-sm font-medium text-text-main text-xs duration-300  rounded-md "
-                  >
-                    <PiShareNetwork size={15} className="mr-2" />
-                    Share
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="start"
-                    className={cn(
-                      'p-1 text-gray-700',
-                      theme !== 'light' && 'text-text-paragraph',
-                    )}
-                    // className="p-1 text-gray-700 "
-                  >
-                    <DropdownMenuItem
-                      id="copy-link-item-agentchat"
-                      className="gap-1 text-xs"
-                      onClick={() => {
-                        handleShareButtonClick({
-                          share_id: agents[0].share_id,
-                          agent_type: agents[0].agent_type,
-                        });
-                        handleShareStats(agents[0]._id);
-                      }}
+                {agents[0].share_id && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger
+                      id="share-dropdown-agentchat"
+                      className="flex items-center border-stroke-card border  justify-center bg-background-main hover:bg-hover-card px-3 py-[7px] shadow-sm font-medium text-text-main text-xs duration-300  rounded-md "
                     >
-                      <IoIosLink size={15} /> Copy link
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      id="share-on-twitter-agentchat"
-                      className="gap-2 text-xs"
+                      <PiShareNetwork size={15} className="mr-2" />
+                      Share
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent
+                      align="start"
+                      className={cn(
+                        'p-1 text-gray-700',
+                        theme !== 'light' && 'text-text-paragraph',
+                      )}
+                      // className="p-1 text-gray-700 "
                     >
-                      <a
-                        className="flex gap-2"
-                        href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
-                          shareLink,
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <DropdownMenuItem
+                        id="copy-link-item-agentchat"
+                        className="gap-1 text-xs"
                         onClick={() => {
                           handleShareButtonClick({
                             share_id: agents[0].share_id,
@@ -394,33 +375,57 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                           handleShareStats(agents[0]._id);
                         }}
                       >
-                        <IoLogoTwitter size={15} /> Share on Twitter
-                      </a>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      id="share-on-facebook-item-agentchat"
-                      className="flex gap-2 text-xs"
-                    >
-                      <a
-                        className="flex gap-2"
-                        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                          shareLink,
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => {
-                          handleShareButtonClick({
-                            share_id: agents[0].share_id,
-                            agent_type: agents[0].agent_type,
-                          });
-                          handleShareStats(agents[0]._id);
-                        }}
+                        <IoIosLink size={15} /> Copy link
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        id="share-on-twitter-agentchat"
+                        className="gap-2 text-xs"
                       >
-                        <IoLogoFacebook size={15} /> Share on Facebook
-                      </a>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                        <a
+                          className="flex gap-2"
+                          href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
+                            shareLink,
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            handleShareButtonClick({
+                              share_id: agents[0].share_id,
+                              agent_type: agents[0].agent_type,
+                            });
+                            handleShareStats(agents[0]._id);
+                          }}
+                        >
+                          <IoLogoTwitter size={15} /> Share on Twitter
+                        </a>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        id="share-on-facebook-item-agentchat"
+                        className="flex gap-2 text-xs"
+                      >
+                        <a
+                          className="flex gap-2"
+                          href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                            shareLink,
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            handleShareButtonClick({
+                              share_id: agents[0].share_id,
+                              agent_type: agents[0].agent_type,
+                            });
+                            handleShareStats(agents[0]._id);
+                          }}
+                        >
+                          <IoLogoFacebook size={15} /> Share on Facebook
+                        </a>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+
                 {user?._id === (agents.length > 0 ? agents[0].user_id : '') && (
                   <Button
                     id="embed-agent-button-chat"
@@ -485,7 +490,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   <TabsContent value="links">
                     <div className="w-full">
                       <div className="space-y-3">
-                        {agents[0].is_public === true && (
+                        {agents[0].is_public === true && agents[0].share_id && (
                           <div className="space-y-1">
                             <p className="text-xs font-semibold">Share link</p>
                             <Flex className="items-center h-full space-x-2">
@@ -627,7 +632,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
               ) : (
                 <div className="w-full rounded-md ">
                   <div className="space-y-3">
-                    {agents[0].is_public === true && (
+                    {agents[0].is_public === true && agents[0].share_id && (
                       <div className="space-y-1">
                         <p className="text-xs font-semibold">Share link</p>
                         <Flex className="items-center h-full space-x-2">

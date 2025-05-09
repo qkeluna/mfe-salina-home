@@ -155,13 +155,7 @@ const ChatCard = ({
               />
               {chat?.image_url ? (
                 <>
-                  <div
-                    className="relative cursor-pointer group w-fit"
-                    // onClick={() => {
-                    //   // setImageModalOpen(true);
-                    //   // setPreviewImageUrl(imageUrl as string);
-                    // }}
-                  >
+                  <div className="relative cursor-pointer group w-fit">
                     <Img
                       src={chat?.image_url as string}
                       decode={false}
@@ -179,32 +173,6 @@ const ChatCard = ({
                     </div>
                   </div>
                   <div className="flex gap-2 mb-4">
-                    {/* <Button
-                      variant="outline"
-                      // onClick={() => {
-                      //   setUseImageGenerator(true);
-                      //   if (setMessages && handleQuery) {
-                      //     setMessages((prev) => [
-                      //       ...prev,
-                      //       {
-                      //         id: prev.length.toString(),
-                      //         message: userChat || '',
-                      //         type: 'user',
-                      //         feedback: null,
-                      //       },
-                      //     ]);
-                      //     handleQuery(
-                      //       '',
-                      //       currentRoomId as string,
-                      //       true,
-                      //       undefined,
-                      //       userChat,
-                      //     );
-                      //   }
-                      // }}
-                    >
-                      <SyncOutlined className="text-base text-black" />
-                    </Button> */}
                     <Button
                       id="download-button-chatcard"
                       variant="outline"
