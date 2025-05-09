@@ -228,7 +228,14 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       },
     );
 
-    setLoaded(true);
+    // setLoaded(true);
+    const intervalLoadChecker = setInterval(() => {
+      setLoaded(ResumableUpload.isLoaded);
+
+      if(ResumableUpload.isLoaded) {
+        clearInterval(intervalLoadChecker);
+      }
+    }, 1000);
   };
 
   const setUploadVideo = ({ file }: { file: File }) => {
@@ -1216,6 +1223,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     setLoaded(false);
     setTimeout(() => {
       load();
+      ResumableUpload.reload();
       reset();
       pause();
       setLoading(false);

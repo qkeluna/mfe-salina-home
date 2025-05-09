@@ -4,6 +4,7 @@ import { Transcoder } from "../viewmodel/ResumableUpload";
 
 class TranscoderVModel implements Transcoder {
 
+    public isLoaded: boolean = false;
     private crossOriginIsolationCheckerWorker;
     private ffmpeg = new FFmpeg();
     private loadffmpeg = async () => {
@@ -16,6 +17,7 @@ class TranscoderVModel implements Transcoder {
                 'text/javascript',
                 ),
             });
+            this.isLoaded = true;
         } catch (error) {
             console.log('FFmpeg load error:', error);
         }
@@ -87,8 +89,13 @@ class TranscoderVModel implements Transcoder {
         }
     }
 
+    public reload = async () => {
+        this.loadffmpeg();
+    }
+
     public terminate = () => {
-      this.ffmpeg.terminate();  
+      this.ffmpeg.terminate();
+      this.isLoaded = false;
     };
 }
 
