@@ -5,6 +5,7 @@ interface PasswordValidation {
   haveSpecialChar: boolean;
   eightCharLong: boolean;
   haveUppercase: boolean;
+  notExceeding24Chars: boolean;
 }
 
 export const useFormValidation = () => {
@@ -14,6 +15,7 @@ export const useFormValidation = () => {
       haveSpecialChar: false,
       eightCharLong: false,
       haveUppercase: false,
+      notExceeding24Chars: true,
     });
 
   // * Function for validating email
@@ -33,6 +35,7 @@ export const useFormValidation = () => {
       haveSpecialChar: regs.test(password),
       eightCharLong: password?.length >= 8,
       haveUppercase: /[A-Z]/.test(password),
+      notExceeding24Chars: password?.length <= 24,
     };
 
     setPasswordValidation(validate);

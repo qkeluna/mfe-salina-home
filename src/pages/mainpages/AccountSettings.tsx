@@ -16,7 +16,7 @@ import { forgotPasswordService } from '@/dataServices/auth/forgotPassword';
 import { updateUserDetailService } from '@/dataServices/auth/updateUserDetails';
 import { useGetUserDetails } from '@/dataServices/salina';
 import { useFormValidation } from '@/hooks/useFormValidation';
-import { isObjectTrue, isSomeObjectTrue } from '@/lib/helpers/stringHelpers';
+import { isSomeObjectTrue } from '@/lib/helpers/stringHelpers';
 import { ACCOUNT_SETTINGS } from '@/lib/lang/accountSettingsLang';
 import { errorLang } from '@/lib/lang/errorLang';
 import { toastLang } from '@/lib/lang/toastLang';
@@ -116,28 +116,26 @@ const AccountSettings = () => {
     }
 
     if (passwordValue) {
+      // Validate password against criteria including length
+      const passwordValidationResult = validatePassword(passwordValue);
+      const isPasswordValid =
+        passwordValidationResult.notExceeding24Chars &&
+        passwordValidationResult.haveDigits &&
+        passwordValidationResult.haveSpecialChar &&
+        passwordValidationResult.eightCharLong &&
+        passwordValidationResult.haveUppercase;
+
+      // Check if passwords match
+      const doPasswordsMatch = confirmPasswordValue === passwordValue;
+
       setValidate({
         ...validate,
         username: false,
         hasProfileUploaded: false,
-        password: confirmPasswordValue === passwordValue && !!userNameValue,
+        password: !!passwordValue && isPasswordValid,
       });
 
-      if (
-        !isObjectTrue(validatePassword(passwordValue)) &&
-        confirmPasswordValue
-      ) {
-        const passwordValidations =
-          confirmPasswordValue === passwordValue && !!userNameValue;
-
-        setValidate({
-          ...validate,
-          password: passwordValidations,
-        });
-        setPasswordsMatch(
-          passwordValidations && confirmPasswordValue === passwordValue,
-        );
-      }
+      setPasswordsMatch(doPasswordsMatch);
     }
   };
 
@@ -155,6 +153,21 @@ const AccountSettings = () => {
     if (passwordValue !== confirmPasswordValue) {
       setPasswordsMatch(false);
       return;
+    }
+
+    // Validate password length and criteria
+    if (passwordValue) {
+      const passwordValidationResult = validatePassword(passwordValue);
+      const isPasswordValid =
+        passwordValidationResult.notExceeding24Chars &&
+        passwordValidationResult.haveDigits &&
+        passwordValidationResult.haveSpecialChar &&
+        passwordValidationResult.eightCharLong &&
+        passwordValidationResult.haveUppercase;
+
+      if (!isPasswordValid) {
+        return;
+      }
     }
 
     const usernamePayload = {
