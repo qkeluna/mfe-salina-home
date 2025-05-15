@@ -36,6 +36,7 @@ import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
+import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
 
 const Home = () => {
   // const navigate = useNavigate();
@@ -128,7 +129,8 @@ const Home = () => {
                 modalChildren: hash.includes('nonresumable') ? (
                   <UploadCardModal />
                 ) : (
-                  <ResumableUploadCardModal />
+                  <UploadTranscoderCard  />
+                  // <ResumableUploadCardModal />
                 ),
 
                 modalOpen: true,
