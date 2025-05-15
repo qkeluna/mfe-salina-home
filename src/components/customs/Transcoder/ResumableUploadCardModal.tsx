@@ -170,8 +170,6 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     // uploadVideoFileMutaion,
   } = useUploadVideo();
 
-  console.log('Resumable Upload Modal');
-
   const { user } = useAuthStore();
 
   const ResumableUpload: Transcoder = useMemo(() => new TranscoderVModel(), []);
@@ -232,7 +230,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     const intervalLoadChecker = setInterval(() => {
       setLoaded(ResumableUpload.isLoaded);
 
-      if(ResumableUpload.isLoaded) {
+      if (ResumableUpload.isLoaded) {
         clearInterval(intervalLoadChecker);
       }
     }, 1000);
@@ -285,6 +283,10 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     // eslint-disable-next-line consistent-return
     video.onloadedmetadata = () => {
       const { duration } = video;
+
+      if (duration === Infinity || isNaN(duration)) {
+        return setError('Invalid video file.');
+      }
 
       if (video.duration < 30) {
         return setError(
@@ -1404,7 +1406,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         ))}
 
         {!!error.length && (
-          <BodyText level={5} className="text-red-500 my-2 font-bold">
+          <BodyText level={5} className="!text-red-500 my-2 font-bold">
             {error}
           </BodyText>
         )}
