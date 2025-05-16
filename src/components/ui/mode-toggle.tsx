@@ -7,8 +7,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useTheme } from '@/providers/ThemeProvider';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
 import TooltipWrapper from '../customs/Wrappers/TooltipWrapper';
 
 export const ModeToggle = () => {
@@ -17,7 +17,7 @@ export const ModeToggle = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="relative border-none focus-visible:outline-none focus-visible:ring-0">
+      <DropdownMenuTrigger className="relative border-none focus-visible:outline-none mt-2 focus-visible:ring-0">
         <TooltipWrapper side="bottom" content="Appearance">
           <Button
             variant="ghost"
