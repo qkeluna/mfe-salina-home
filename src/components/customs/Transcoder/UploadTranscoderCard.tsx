@@ -9,13 +9,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import UploadCircle from '@/assets/icons/UploadCircle';
 import { Button } from '@/components/ui';
+import TranscoderVModel from '@/core/services/Transcoder';
+import { Transcoder } from '@/core/viewmodel/ResumableUpload';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
-import { useVideoChunk } from '@/hooks/useChunkVideo';
-import blobToBase64 from '@/lib/helpers/blobToBase64';
 import {
   persistAudioBase64IDB,
   persistVideoBase64IDB,
-  persistVideoDataIDB,
 } from '@/lib/helpers/localforagehelper';
 import {
   secondsToDuration,
@@ -23,26 +22,15 @@ import {
   videoFileTypeChecker,
 } from '@/lib/helpers/stringHelpers';
 import { IVid } from '@/lib/typings/ILinkUpload';
-import { IPart } from '@/lib/typings/ISalina';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
-import { cn, getFileExtension } from '@/lib/utils';
-import { IVideo } from '@/schema/video';
-import { useAuthStore } from '@/zustand/stores/authStore';
-import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { fetchFile, toBlobURL } from '@ffmpeg/util';
-import { ClockIcon } from '@radix-ui/react-icons';
-import { useMainStore } from '@/zustand/stores/mainStore';
+import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { LuLoader2 } from 'react-icons/lu';
-import { useMutation } from 'react-query';
-import { useSearchParams } from 'react-router-dom';
 import { useStopwatch } from 'react-timer-hook';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
-import TranscoderVModel from '@/core/services/Transcoder';
-import { Transcoder } from '@/core/viewmodel/ResumableUpload';
 
 // Define component props
 interface Props {
@@ -55,19 +43,12 @@ interface ICurrentError {
   currentProcess: string;
 }
 
-const UploadTranscoderCard = ({ fromChat, callBackFunc }: Props) => {
+const UploadTranscoderCard = ({}: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { theme } = useTheme();
 
-  const {
-    createProcessId,
-    getUploadLinks,
-    abortUpload,
-    completeUploadRequest,
-    promisedUploadRequest,
-    getVideoLinksDao,
-    // uploadVideoFileMutaion,
-  } = useUploadVideo();
+  const { createProcessId, getUploadLinks, promisedUploadRequest } =
+    useUploadVideo();
 
   const ResumableUpload: Transcoder = useMemo(() => new TranscoderVModel(), []);
 
@@ -78,13 +59,13 @@ const UploadTranscoderCard = ({ fromChat, callBackFunc }: Props) => {
 
   const [transcodingProgress, seTtranscodingProgress] = useState<number>(0);
 
-  const [currentProcessId, setCurrentProcessId] = useState<string | null>(null);
+  // const [currentProcessId, setCurrentProcessId] = useState<string | null>(null);
 
   const [isTranscoding, setIsTranscoding] = useState(false);
 
   const [error, setError] = useState('');
 
-  const [currentError, setcurrentError] = useState<ICurrentError>({
+  const [_, setcurrentError] = useState<ICurrentError>({
     timesRetried: 0,
     currentProcess: '',
   });
@@ -181,6 +162,7 @@ const UploadTranscoderCard = ({ fromChat, callBackFunc }: Props) => {
           type: fileType || file?.type || 'video/mp4',
         });
       }
+      setIsTranscoding(true);
 
       try {
         await createProcessId({
@@ -190,7 +172,7 @@ const UploadTranscoderCard = ({ fromChat, callBackFunc }: Props) => {
         })
           .then((response) => {
             const { process_id } = response;
-            setCurrentProcessId(process_id);
+            // setCurrentProcessId(process_id);
             handleTranscoding({ processId: process_id });
           })
           .catch(() => {

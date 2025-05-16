@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { Progress } from '@/components/ui/progress';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
+import ProgressBar from '../ProgressBar/ProgressBar';
 
 interface Props {
   vidInfo: IVid;
@@ -13,7 +14,7 @@ interface Props {
   progress?: number;
   isModal?: boolean;
   isResumable?: boolean;
-  transcodeProgress? : number;
+  transcodeProgress?: number;
 }
 
 const SelectedVideo = ({
@@ -24,7 +25,7 @@ const SelectedVideo = ({
   progress,
   isModal,
   isResumable,
-  transcodeProgress
+  transcodeProgress,
 }: Props) => {
   return (
     <div className="w-full rounded-md mb-2 py-2 px-4 border border-stroke-card  relative bg-background-main text-text-paragraph">
@@ -55,20 +56,34 @@ const SelectedVideo = ({
         />
       </Flex>
       {isResumable && (
-        <div className='w-full flex flex-col mt-[10px]'>
-          <span className='text-[12px]'>Transcoding</span>
+        <div className="w-full flex flex-col mt-[10px]">
+          <span className="text-[12px]">Transcoding</span>
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
-            <Progress value={transcodeProgress || 0} color="pink" indicatorColor="black" />
+            <Progress
+              value={transcodeProgress || 0}
+              color="pink"
+              indicatorColor="black"
+            />
             <span>{transcodeProgress || 0}%</span>
           </div>
         </div>
       )}
       {isModal && (
-        <div className='w-full flex flex-col'>
-          <span className='text-[12px]'>Uploading</span>
+        <div className="w-full flex flex-col">
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
-            <Progress value={progress || 0} color="pink" indicatorColor="black" />
-            <span>{progress || 0}%</span>
+            <ProgressBar
+              // progress="20"
+              progress={progress?.toString() || '0'}
+              hasStatus
+              className="w-full border-none bg-slate-900/20 dark:bg-slate-50/20"
+              innerClassName="bg-slate-900 transition-all dark:bg-slate-50"
+            />
+            {/* <Progress
+              value={progress || 0}
+              color="pink"
+              indicatorColor="black"
+            />
+            <span>{progress || 0}%</span> */}
           </div>
         </div>
       )}

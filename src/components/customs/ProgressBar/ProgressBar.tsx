@@ -69,7 +69,7 @@ const ProgressBar = ({
   }, [progressBar, progress]);
 
   return (
-    <div className="flex items-center w-full">
+    <div className="flex items-center w-full gap-2">
       <div
         data-progress={progress}
         className={cn(
@@ -89,7 +89,7 @@ const ProgressBar = ({
       {hasStatus && (
         <p
           className={cn(
-            'flex items-center justify-end bg-red-500/0 w-[2.5rem] transition-all duration-1000 ease-in',
+            'flex items-center justify-end bg-red-500/0 w-[2.5rem] transition-all duration-1000 ease-in tabular-nums',
             statusClassname
           )}
         >
