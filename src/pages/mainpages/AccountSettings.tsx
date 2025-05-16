@@ -35,6 +35,7 @@ const AccountSettings = () => {
   // State hooks for managing component state
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [isShowConfirmPassword, setIsShowConfirmPassword] = useState(false);
+  const [isShowOldPassword, setIsShowOldPassword] = useState(false);
   const [passwordsMatch, setPasswordsMatch] = useState(true);
   const [uploadedProfile, setUploadedProfile] = useState<Object | null>(null);
 
@@ -63,7 +64,7 @@ const AccountSettings = () => {
 
   const { changePassword } = forgotPasswordService();
   const {
-    mutateAsync: changePasswordMutation,
+    // mutateAsync: changePasswordMutation,
     isLoading: isLoadingChangePassword,
   } = useMutation(changePassword);
 
@@ -80,10 +81,13 @@ const AccountSettings = () => {
 
   // Function to reset the form
   const resetForm = () => {
-    const { password, confirmPassword } = formRef?.current;
+    const { password, confirmPassword, oldPassword } = formRef?.current;
     password.value = '';
     confirmPassword.value = '';
+    oldPassword.value = '';
     setIsShowPassword(false);
+    setIsShowConfirmPassword(false);
+    setIsShowOldPassword(false);
     setUploadedProfile(null);
 
     setValidate({
@@ -101,6 +105,7 @@ const AccountSettings = () => {
     const passwordValue = password.value.trim();
     const userNameValue = username.value.trim();
     const confirmPasswordValue = confirmPassword.value.trim();
+    // const oldPasswordValue = oldPassword?.value?.trim();
 
     setValidate({
       ...validate,
@@ -140,15 +145,17 @@ const AccountSettings = () => {
   };
 
   // * Debounce function to prevent too much rendering when form is changing
-  const debounceHandler = _.debounce(validateFormValues, 250);
+  const debounceHandler = _.debounce(validateFormValues, 0);
 
   const handleSubmitForm = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const { password, confirmPassword, username } = formRef?.current;
+    const { password, confirmPassword, username, oldPassword } =
+      formRef?.current;
 
     const passwordValue = password.value.trim();
     const confirmPasswordValue = confirmPassword.value.trim();
     const usernameValue = username.value.trim();
+    const oldPasswordValue = oldPassword.value.trim();
 
     if (passwordValue !== confirmPasswordValue) {
       setPasswordsMatch(false);
@@ -178,22 +185,31 @@ const AccountSettings = () => {
     const updatePasswordPayload = {
       email: user?.email as string,
       password: passwordValue,
+      old_password: oldPasswordValue,
     };
+
+    let payload = {};
 
     try {
       if (
         passwordsMatch &&
-        !!passwordValue &&
-        !!confirmPasswordValue &&
-        user?.account_type !== 'google'
+        // !!passwordValue &&
+        // !!confirmPasswordValue &&
+        user?.user_account_type !== 'google'
       ) {
-        await changePasswordMutation(updatePasswordPayload);
+        // console.log('updatePasswordPayload', updatePasswordPayload);
+        payload = { ...updatePasswordPayload, ...usernamePayload };
       }
 
       if (validate.username || !!uploadedProfile) {
-        await mutateUserDetails(usernamePayload);
+        // console.log('usernamePayload', usernamePayload);
+        payload = { ...usernamePayload, ...updatePasswordPayload };
+        // await mutateUserDetails(usernamePayload);
       }
 
+      // console.log(payload);
+
+      await mutateUserDetails(payload);
       const response = await userDetails();
 
       const newUsername: any = {
@@ -243,7 +259,7 @@ const AccountSettings = () => {
       });
     }
   };
-
+  // console.log(user);
   return (
     <div className="rounded-lg p-4 sm:p-12 md:p-16 lg:p-20 bg-red-500/0 w-full">
       <div className="">
@@ -293,8 +309,8 @@ const AccountSettings = () => {
           onChange={debounceHandler}
           action=""
         >
-          <div className="grid gap-7 w-[min(60rem,_90%)] bg-red-500/0 text-text-paragraph">
-            <div className="grid gap-4 grid-cols-[repeat(auto-fit,_minmax(15rem,_1fr))]">
+          <div className="grid gap-7 w-[min(40rem,_80%)] bg-red-500/0 text-text-paragraph">
+            <div className="grid gap-4">
               {/* USERNAME */}
               <div className="bg-red-500/0 flex flex-col gap-3">
                 <p className="font-semibold">{ACCOUNT_SETTINGS.username}</p>
@@ -324,14 +340,40 @@ const AccountSettings = () => {
               </div>
             </div>
 
-            <div className="grid gap-4 grid-cols-[repeat(auto-fit,_minmax(10rem,_1fr))]">
-              {/* OLD PASSWORD */}
+            <div className="grid gap-4">
+              {/* CURRENT PASSWORD INPUT */}
+              <div className="flex flex-col gap-3">
+                <p className="font-semibold">
+                  {ACCOUNT_SETTINGS.oldPassword || 'Current Password'}
+                </p>
+                <div className="relative w-full">
+                  <Input
+                    id="old-password-input-settings"
+                    disabled={user?.user_account_type === 'google'}
+                    name="oldPassword"
+                    type={isShowOldPassword ? 'text' : 'password'}
+                    placeholder="Current Password"
+                    className="pr-9 bg-background-main"
+                  />
+                  <div
+                    onClick={() => setIsShowOldPassword((prev) => !prev)}
+                    className="absolute top-1/2 right-2 -translate-y-1/2"
+                  >
+                    {isShowOldPassword ? (
+                      <Eye className="w-5 cursor-pointer" />
+                    ) : (
+                      <EyeOff className="w-5 cursor-pointer" />
+                    )}
+                  </div>
+                </div>
+              </div>
+              {/* PASSWORD */}
               <div className="flex flex-col gap-3">
                 <p className="font-semibold">{ACCOUNT_SETTINGS.password}</p>
                 <div className={`relative w-full `}>
                   <Input
                     id="old-pass-input-settings"
-                    disabled={user?.account_type === 'google'}
+                    disabled={user?.user_account_type === 'google'}
                     name="password"
                     type={isShowPassword ? 'text' : 'password'}
                     placeholder={ACCOUNT_SETTINGS.placeHolders.password}
@@ -348,21 +390,23 @@ const AccountSettings = () => {
                     )}
                   </div>
                 </div>
-                <ValidationError
-                  errorText={errorLang.password(passwordValidation)}
-                  value={formRef?.current?.password?.value}
-                  validate={validate}
-                  inputName="password"
-                  parentClassName="grid gap-1"
-                />
-                {!passwordsMatch && (
-                  <BodyText
-                    level={5}
-                    className="!mb-0 whitespace-pre-line p-1 text-xs font-semibold leading-normal text-red-500"
-                  >
-                    {errorLang.dontMatch}
-                  </BodyText>
-                )}
+                <div>
+                  <ValidationError
+                    errorText={errorLang.password(passwordValidation)}
+                    value={formRef?.current?.password?.value}
+                    validate={validate}
+                    inputName="password"
+                    parentClassName="grid !mb-0 gap-1 !text-red-500"
+                  />
+                  {!passwordsMatch && (
+                    <BodyText
+                      level={5}
+                      className="!mb-0 whitespace-pre-line p-1 text-xs font-semibold leading-normal !text-red-500"
+                    >
+                      {errorLang.dontMatch}
+                    </BodyText>
+                  )}
+                </div>
               </div>
 
               {/* CONFIRM PASSWORD */}
@@ -371,7 +415,7 @@ const AccountSettings = () => {
                 <div className={`relative w-full  `}>
                   <Input
                     id="confirm-pass-input-settings"
-                    disabled={user?.account_type === 'google'}
+                    disabled={user?.user_account_type === 'google'}
                     name="confirmPassword"
                     type={isShowConfirmPassword ? 'text' : 'password'}
                     placeholder={ACCOUNT_SETTINGS.placeHolders.confirmPassword}
