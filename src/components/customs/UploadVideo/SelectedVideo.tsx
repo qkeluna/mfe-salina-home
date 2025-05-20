@@ -1,7 +1,7 @@
 import CircledClose from '@/assets/icons/CircledClose';
+import { Progress } from '@/components/ui/progress';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { cn } from '@/lib/utils';
-import { Progress } from '@/components/ui/progress';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
 
@@ -13,7 +13,7 @@ interface Props {
   progress?: number;
   isModal?: boolean;
   isResumable?: boolean;
-  transcodeProgress? : number;
+  transcodeProgress?: number;
 }
 
 const SelectedVideo = ({
@@ -24,7 +24,7 @@ const SelectedVideo = ({
   progress,
   isModal,
   isResumable,
-  transcodeProgress
+  transcodeProgress,
 }: Props) => {
   return (
     <div className="w-full rounded-md mb-2 py-2 px-4 border border-stroke-card  relative bg-background-main text-text-paragraph">
@@ -55,20 +55,32 @@ const SelectedVideo = ({
         />
       </Flex>
       {isResumable && (
-        <div className='w-full flex flex-col mt-[10px]'>
-          <span className='text-[12px]'>Transcoding</span>
+        <div className="w-full flex flex-col mt-[10px]">
+          <span className="text-[12px]">Transcoding</span>
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
-            <Progress value={transcodeProgress || 0} color="pink" indicatorColor="black" />
-            <span>{transcodeProgress || 0}%</span>
+            <Progress
+              value={transcodeProgress || 0}
+              color="pink"
+              indicatorColor="black"
+            />
+            <span className="w-full max-w-[43px] text-right">
+              {transcodeProgress || 0}%
+            </span>
           </div>
         </div>
       )}
       {isModal && (
-        <div className='w-full flex flex-col'>
-          <span className='text-[12px]'>Uploading</span>
+        <div className="w-full flex flex-col">
+          <span className="text-[12px]">Uploading</span>
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
-            <Progress value={progress || 0} color="pink" indicatorColor="black" />
-            <span>{progress || 0}%</span>
+            <Progress
+              value={progress || 0}
+              color="pink"
+              indicatorColor="black"
+            />
+            <span className="w-full max-w-[43px] text-right">
+              {progress || 0}%
+            </span>
           </div>
         </div>
       )}

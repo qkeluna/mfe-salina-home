@@ -1040,7 +1040,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               //   error === modalLang.uploadVideo.err.upload.exist) ||
               loading || uploadProgress > 0
             }
-            className="w-full mt-2"
+            className="w-full mt-2 text-sm"
             type="submit"
             // loading={loading}
           >
@@ -1052,7 +1052,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             autoFocus
             id="video-upload-btn-video-file"
             disabled={!errorOccured}
-            className="w-full mt-2"
+            className="w-full mt-2 text-sm"
             onClick={() => {
               if (currentError.timesRetried >= 3) {
                 reset();
