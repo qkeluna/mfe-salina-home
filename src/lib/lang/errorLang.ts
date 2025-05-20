@@ -17,8 +17,13 @@ export const errorLang = {
     'Your request was rejected as a result of our safety system. Your prompt may contain text that is not allowed by our safety system.',
   generateImageLinkError: `Salina doesn't recognize links for generating images. To create images, provide text prompts instead.`,
   password: (validation: any) => {
-    const { haveDigits, haveSpecialChar, haveUppercase, eightCharLong } =
-      validation;
+    const {
+      haveDigits,
+      haveSpecialChar,
+      haveUppercase,
+      eightCharLong,
+      notExceeding24Chars,
+    } = validation;
 
     const errors: Array<string> = [];
     if (!haveDigits) {
@@ -32,6 +37,9 @@ export const errorLang = {
     }
     if (!eightCharLong) {
       errors.push('Password must be 8 characters long.');
+    }
+    if (!notExceeding24Chars) {
+      errors.push('Password should not exceed 24 characters.');
     }
 
     return errors;

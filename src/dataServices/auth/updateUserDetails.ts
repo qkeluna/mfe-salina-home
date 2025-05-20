@@ -5,8 +5,18 @@ import { AUTH } from '@/shared/endpoints/endpoints';
 const { PUT } = useAxios();
 
 export const updateUserDetailService = () => {
-  const updateUserDetails = async (payload?: Partial<UserData>) => {
+  const updateUserDetails = async (
+    payload?: Partial<UserData & { old_password: string; password: string }>,
+  ) => {
     const data = new FormData();
+
+    if (payload?.old_password) {
+      data.append('old_password', payload.old_password);
+    }
+
+    if (payload?.password) {
+      data.append('password', payload.password);
+    }
 
     if (payload?.profile_image) {
       data.append('profile_image', payload?.profile_image);

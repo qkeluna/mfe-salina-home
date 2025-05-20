@@ -1,17 +1,17 @@
 /* eslint-disable prefer-destructuring */
 import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
 import {
-  intervalToDuration,
   differenceInDays,
   differenceInHours,
   differenceInMinutes,
   differenceInMonths,
   differenceInSeconds,
   differenceInYears,
+  intervalToDuration,
 } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import { DateTime } from 'luxon';
+import { twMerge } from 'tailwind-merge';
 
 const date = new Date();
 
@@ -110,29 +110,29 @@ export const formatTimeAgoCompact = (baseDate: string | Date): string => {
   const seconds = differenceInSeconds(now, zonedDate);
 
   if (seconds < 60) {
-    return `${seconds} seconds ago`;
+    return `${seconds} ${seconds === 1 ? 'second' : 'seconds'} ago`;
   }
 
   const minutes = differenceInMinutes(now, zonedDate);
   if (minutes < 60) {
-    return `${minutes} minutes ago`;
+    return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
   }
 
   const hours = differenceInHours(now, zonedDate);
   if (hours < 24) {
-    return `${hours} hours ago`;
+    return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
   }
 
   const months = differenceInMonths(now, zonedDate);
   if (months < 1) {
     const days = differenceInDays(now, zonedDate);
-    return `${days} days ago`;
+    return `${days} ${days === 1 ? 'day' : 'days'} ago`;
   }
 
   if (months < 12) {
-    return `${months} months ago`;
+    return `${months} ${months === 1 ? 'month' : 'months'} ago`;
   }
 
   const years = differenceInYears(now, zonedDate);
-  return `${years} years ago`;
+  return `${years} ${years === 1 ? 'year' : 'years'} ago`;
 };
