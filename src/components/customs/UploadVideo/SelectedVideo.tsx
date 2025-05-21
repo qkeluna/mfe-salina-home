@@ -39,7 +39,7 @@ const SelectedVideo = ({
           >
             <BodyText
               level={4}
-              className="font-bold truncate w-full group-hover:underline"
+              className="font-bold truncate w-full group-hover:underline mb-1"
             >
               {/* {ellipseText(vidInfo.title, 35)} */}
               {vidInfo.title}
@@ -78,13 +78,15 @@ const SelectedVideo = ({
               className="w-full border-none bg-slate-900/20 dark:bg-slate-50/20"
               innerClassName="bg-slate-900 transition-all dark:bg-slate-50"
             />
-            {/* <Progress
-              value={progress || 0}
-              color="pink"
-              indicatorColor="black"
-            />
-            <span>{progress || 0}%</span> */}
           </div>
+          {/* <span
+            className={cn(
+              'text-[.8rem]',
+              !currentStatus?.success && 'text-red-500',
+            )}
+          >
+            {currentStatus?.message}
+          </span> */}
         </div>
       )}
     </div>

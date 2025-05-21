@@ -31,8 +31,24 @@ import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
+import { ClockIcon } from 'lucide-react';
 
 // Define component props
+
+type MessageType =
+  | ''
+  | 'Uploading'
+  | 'Transcoding'
+  | 'Done'
+  | 'Failed to create process id'
+  | 'Failed to upload audio'
+  | 'Initializing process';
+
+interface ICurrentStatus {
+  success: boolean;
+  message: MessageType;
+}
+
 interface Props {
   fromChat?: boolean;
   callBackFunc?: () => void;
@@ -58,6 +74,10 @@ const UploadTranscoderCard = ({}: Props) => {
   const [isFfmpedLoaded, setIsFfmpedLoaded] = useState(false);
 
   const [transcodingProgress, seTtranscodingProgress] = useState<number>(0);
+  const [currentStatus, setCurrentStatus] = useState<ICurrentStatus>({
+    success: true,
+    message: '',
+  });
 
   // const [currentProcessId, setCurrentProcessId] = useState<string | null>(null);
 
@@ -72,6 +92,24 @@ const UploadTranscoderCard = ({}: Props) => {
 
   const [isDragging, setDragging] = useState(false);
 
+  const setStatusFn = ({
+    success,
+    message,
+  }: {
+    success: boolean;
+    message: MessageType;
+  }) => {
+    setCurrentStatus({
+      success,
+      message,
+    });
+  };
+
+  const handleReset = () => {
+    pause(); // Optional, but makes intention clear
+    reset(undefined, false); // Reset and make sure it doesn't auto-start
+  };
+
   const uploadMp3Process_Resumable = async (params: {
     process_id: string;
     audioBlob: Blob;
@@ -79,8 +117,10 @@ const UploadTranscoderCard = ({}: Props) => {
     fileName: string;
   }) => {
     try {
-      console.log({ params });
-
+      setStatusFn({
+        success: true,
+        message: 'Uploading',
+      });
       const fileType = uploadFileTypeChecker(params.fileName);
       const fileSize = params.audioBlob.size;
 
@@ -92,6 +132,10 @@ const UploadTranscoderCard = ({}: Props) => {
         // extension: getFileExtension(params.fileName),
         file_size: fileSize,
       }).then((response) => {
+        setStatusFn({
+          success: true,
+          message: 'Uploading',
+        });
         // setuploadManifest((prev) => ({
         //   ...prev,
         //   audio: {
@@ -105,7 +149,14 @@ const UploadTranscoderCard = ({}: Props) => {
           params.audioBlob,
           // cancelSource,
         ).then(() => {
-          window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}`;
+          setStatusFn({
+            success: true,
+            message: 'Done',
+          });
+
+          setTimeout(() => {
+            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}`;
+          }, 500);
         });
       });
     } catch (err) {
@@ -164,22 +215,27 @@ const UploadTranscoderCard = ({}: Props) => {
       }
       setIsTranscoding(true);
 
+      setStatusFn({
+        success: true,
+        message: 'Initializing process',
+      });
+
       try {
-        await createProcessId({
+        const response = await createProcessId({
           file_size: blobFile?.size || 0,
           transcription_name: videoRef.current.title,
           duration_in_seconds: videoRef.current.duration,
-        })
-          .then((response) => {
-            const { process_id } = response;
-            // setCurrentProcessId(process_id);
-            handleTranscoding({ processId: process_id });
-          })
-          .catch(() => {
-            // setisProcessIdtriggered(false);
-            // setprocessLabelTrigger('Initializing process', true);
-          });
+        });
+
+        const { process_id } = response;
+        // setCurrentProcessId(process_id);
+        handleTranscoding({ processId: process_id });
       } catch (err) {
+        pause();
+        setStatusFn({
+          success: false,
+          message: 'Failed to create process id',
+        });
         // setisProcessIdtriggered(false);
         // setprocessLabelTrigger('Initializing process', true);
         // console.log(err);
@@ -188,16 +244,38 @@ const UploadTranscoderCard = ({}: Props) => {
   };
 
   const handleTranscoding = async ({ processId }: { processId: string }) => {
+    setStatusFn({
+      success: true,
+      message: 'Transcoding',
+    });
+
     const fileType = files[0].type;
 
     if (fileType === 'video') {
       const uploadFileType = uploadFileTypeChecker(files[0].title);
 
       if (uploadFileType === 'audio') {
-        const audioBlob = new Blob([files[0].file!], {
-          type: files[0].type,
+        const uploadFile = files[0].file;
+
+        if (!uploadFile) return;
+
+        const Uint8ArrayFile = await uploadFile.arrayBuffer();
+
+        console.log({ Uint8ArrayFile });
+
+        const uint8Array = new Uint8Array(Uint8ArrayFile);
+
+        console.log({ uint8Array });
+
+        const audioBlob = new Blob([uint8Array], {
+          type: 'audio/mp3',
         });
-        persistAudioBase64IDB(processId!, files[0].file!);
+
+        console.log({ type: uploadFile.type });
+
+        console.log({ audioBlob });
+
+        persistAudioBase64IDB(processId!, audioBlob);
         uploadMp3Process_Resumable({
           process_id: processId,
           audioBlob: audioBlob,
@@ -214,8 +292,10 @@ const UploadTranscoderCard = ({}: Props) => {
 
       console.log({ transcodedData: data });
 
-      const uint8Array = new Uint8Array(data.buffer);
-      const audioBlob = new Blob([uint8Array], { type: 'audio/mp3' }); // or 'audio/mp3', etc.
+      const audioBlob = new Blob([data], { type: 'audio/mp3' }); // or 'audio/mp3', etc.
+
+      console.log({ audioBlob });
+
       const audioFile = new File(
         [audioBlob],
         files[0].file?.name || 'transcoded-audio.webm',
@@ -231,10 +311,15 @@ const UploadTranscoderCard = ({}: Props) => {
         fileName: files[0].title || '',
       });
 
-      persistVideoBase64IDB(processId!, files[0].file!);
-      persistAudioBase64IDB(processId!, audioFile);
+      const newAudioBlob = new Blob([audioFile], { type: 'audio/webm' });
+      const newVideoBlob = new Blob([files[0].file!], { type: 'video/webm' });
+
+      persistVideoBase64IDB(processId!, newVideoBlob);
+      persistAudioBase64IDB(processId!, newAudioBlob);
     }
   };
+
+  console.log('time', minutes, seconds);
 
   const submitHandler = (e: any) => {
     e.preventDefault();
@@ -242,8 +327,15 @@ const UploadTranscoderCard = ({}: Props) => {
     // setLoading(true);
     // setisProcessStarted(true);
 
+    console.log('submitHandler');
+
     createProcessID_Resumable();
     start();
+
+    setStatusFn({
+      success: true,
+      message: 'Transcoding',
+    });
   };
 
   const setUploadVideo = ({ file }: { file: File }) => {
@@ -261,8 +353,9 @@ const UploadTranscoderCard = ({}: Props) => {
   // Function to handle video file upload
   // eslint-disable-next-line @typescript-eslint/no-shadow
   const handleVideoFileUpload = (file: File) => {
-    reset();
-    pause();
+    handleReset();
+
+    console.log('handleVideoFileUpload');
 
     setUploadVideo({ file });
 
@@ -382,7 +475,6 @@ const UploadTranscoderCard = ({}: Props) => {
   };
 
   const removeFile = useCallback((id: number) => {
-    // eslint-disable-next-line @typescript-eslint/no-shadow\
     const filtered = files.filter((file: IVid) => file.id !== id);
     setFiles(filtered);
     setError('');
@@ -390,60 +482,30 @@ const UploadTranscoderCard = ({}: Props) => {
     seTtranscodingProgress(0);
     setIsTranscoding(false);
 
-    // setprocessIdState('');
-    // setchunkUploadProgress(0);
-    // setprocessIdState('');
-    // setchunkUploadProgress(0);
-    // settranscodingProgress(0);
-    // setUploadProgress(0);
-    // setuploadIdState('');
-    // // setfileIdState('');
-    // // setroomIdState('');
-    // setchunckParts([]);
-    // setchunks([]);
+    console.log('removeFile');
 
-    // setisCanceled(false);
-    // setisProcessStarted(false);
-    // setisProcessIdtriggered(false);
-    // setuploadIDListenerTriggered(false);
-    // setuploadMp3ListenerTriggered(false);
-    // settranscodeListenerTriggered(false);
-    // sethandleChunkListenerTriggered(false);
-    // setuploadCompletionListenerTriggered(false);
-    // setfileIdListenerTriggered(false);
+    setStatusFn({
+      success: true,
+      message: '',
+    });
 
-    // setuploadManifest({
-    //   id: null,
-    //   filename: null,
-    //   process_id: null,
-    //   upload_id: null,
-    //   file_id: null,
-    //   isTranscoded: false,
-    //   chunks: [],
-    //   video: null,
-    //   audio: {
-    //     uploadURL: null,
-    //     blob: null,
-    //     isUploaded: false,
-    //   },
-    // });
+    ResumableUpload.terminate();
 
-    // seterrorOccured(false);
-    // setcurrentError({ timesRetried: 0, currentProcess: '' });
-    // setprocessLabelTrigger('Ready', false);
-    // setaudioBlobCache(null);
-    // setUploadProgress(0);
-    // settranscodingProgress(0);
-    // ResumableUpload.terminate();
-    // setLoaded(false);
-    // setTimeout(() => {
-    //   load();
-    //   ResumableUpload.reload();
-    //   reset();
-    //   pause();
-    //   setLoading(false);
-    // }, 1500);
+    setTimeout(() => {
+      ResumableUpload.reload();
+      handleReset();
+    }, 150);
   }, []);
+
+  const buttonStatusFn = () => {
+    if (!currentStatus.success) {
+      return 'Retry';
+    }
+    if (transcodingProgress > 0 || isTranscoding) {
+      return 'Please wait...';
+    }
+    return 'Upload';
+  };
 
   useEffect(() => {
     loadFfmpeg();
@@ -575,6 +637,27 @@ const UploadTranscoderCard = ({}: Props) => {
             progress={transcodingProgress}
           />
         ))}
+        {currentStatus.message && (
+          <div className="mb-2 text-xxs flex gap-1 my-2 text-text-paragraph">
+            <p className="flex items-center gap-1 h-[1.2rem]">
+              <ClockIcon className="w-4 h-4" />
+              <span>
+                {minutes.toString().padStart(2, '0')}:
+                {seconds.toString().padStart(2, '0')}
+              </span>
+              {' - '}
+            </p>
+
+            <span
+              className={cn(
+                'text-[.7rem]',
+                !currentStatus?.success && 'text-red-500',
+              )}
+            >
+              {currentStatus?.message}
+            </span>
+          </div>
+        )}
 
         {!!error.length && (
           <BodyText level={5} className="text-red-500 my-2 font-bold">
@@ -586,16 +669,18 @@ const UploadTranscoderCard = ({}: Props) => {
           <Button
             autoFocus
             id="video-upload-btn-video-file"
-            disabled={transcodingProgress > 0 || isTranscoding}
+            disabled={
+              (transcodingProgress > 0 || isTranscoding) &&
+              currentStatus.success
+            }
             className="w-full mt-2"
             type="submit"
             // loading={loading}
           >
-            {transcodingProgress > 0 || isTranscoding
-              ? 'Please wait...'
-              : 'Upload'}
+            {buttonStatusFn()}
           </Button>
         )}
+
         {/* {!!files.length && errorOccured && (
           <Button
             autoFocus

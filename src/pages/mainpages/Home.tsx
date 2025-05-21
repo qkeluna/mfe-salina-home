@@ -129,8 +129,8 @@ const Home = () => {
                 modalChildren: hash.includes('nonresumable') ? (
                   <UploadCardModal />
                 ) : (
-                  <UploadTranscoderCard  />
-                  // <ResumableUploadCardModal />
+                  // <UploadTranscoderCard  />
+                  <ResumableUploadCardModal />
                 ),
 
                 modalOpen: true,
