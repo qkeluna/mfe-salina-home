@@ -1,7 +1,7 @@
 import CircledClose from '@/assets/icons/CircledClose';
+import { Progress } from '@/components/ui/progress';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { cn } from '@/lib/utils';
-import { Progress } from '@/components/ui/progress';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
 import ProgressBar from '../ProgressBar/ProgressBar';
@@ -64,7 +64,9 @@ const SelectedVideo = ({
               color="pink"
               indicatorColor="black"
             />
-            <span>{transcodeProgress || 0}%</span>
+            <span className="w-full max-w-[43px] text-right">
+              {transcodeProgress || 0}%
+            </span>
           </div>
         </div>
       )}

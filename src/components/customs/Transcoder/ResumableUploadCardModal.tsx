@@ -36,22 +36,22 @@ import { IVideo } from '@/schema/video';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { ClockIcon } from '@radix-ui/react-icons';
 // import { useMainStore } from '@/zustand/stores/mainStore';
-import { motion } from 'framer-motion';
-import { LuLoader2 } from 'react-icons/lu';
-import { useMutation } from 'react-query';
-import { useSearchParams } from 'react-router-dom';
-import { useStopwatch } from 'react-timer-hook';
+import TranscoderVModel from '@/core/services/Transcoder';
+import { Transcoder } from '@/core/viewmodel/ResumableUpload';
 import {
   IFileUploadManifest,
   IFileUploadManifestChunk,
 } from '@/zustand/stores/videoStore';
 import axios from 'axios';
+import { motion } from 'framer-motion';
+import { LuLoader2 } from 'react-icons/lu';
+import { useMutation } from 'react-query';
+import { useSearchParams } from 'react-router-dom';
+import { useStopwatch } from 'react-timer-hook';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
-import { Transcoder } from '@/core/viewmodel/ResumableUpload';
-import TranscoderVModel from '@/core/services/Transcoder';
 
 // Define component props
 interface Props {
@@ -284,7 +284,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     video.onloadedmetadata = () => {
       const { duration } = video;
 
-      if (duration === Infinity || isNaN(duration)) {
+      if (duration === Infinity || Number.isNaN(duration)) {
         return setError('Invalid video file.');
       }
 
@@ -1420,7 +1420,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               //   error === modalLang.uploadVideo.err.upload.exist) ||
               loading || uploadProgress > 0
             }
-            className="w-full mt-2"
+            className="w-full mt-2 text-sm"
             type="submit"
             // loading={loading}
           >
@@ -1432,7 +1432,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             autoFocus
             id="video-upload-btn-video-file"
             // disabled={}
-            className="w-full mt-2"
+            className="w-full mt-2 text-sm"
             type="button"
             onClick={() => {
               if (isProcessStarted) {
@@ -1455,7 +1455,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             autoFocus
             id="video-upload-btn-video-file"
             disabled={!errorOccured}
-            className="w-full mt-2"
+            className="w-full mt-2 text-sm"
             onClick={() => {
               if (currentError.timesRetried >= 3) {
                 reset();
