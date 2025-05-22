@@ -1,10 +1,9 @@
 import CircledClose from '@/assets/icons/CircledClose';
-import { Progress } from '@/components/ui/progress';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { cn } from '@/lib/utils';
+import ProgressBar from '../ProgressBar/ProgressBar';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
-import ProgressBar from '../ProgressBar/ProgressBar';
 
 interface Props {
   vidInfo: IVid;
@@ -59,22 +58,23 @@ const SelectedVideo = ({
         <div className="w-full flex flex-col mt-[10px]">
           <span className="text-[12px]">Transcoding</span>
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
-            <Progress
-              value={transcodeProgress || 0}
-              color="pink"
-              indicatorColor="black"
+            <ProgressBar
+              key={vidInfo.id}
+              // progress="20"
+              progress={transcodeProgress?.toString() || '0'}
+              hasStatus
+              className="w-full border-none bg-slate-900/20 dark:bg-slate-50/20"
+              innerClassName="bg-slate-900 transition-all dark:bg-slate-50"
             />
-            <span className="w-full max-w-[43px] text-right">
-              {transcodeProgress || 0}%
-            </span>
           </div>
         </div>
       )}
       {isModal && (
         <div className="w-full flex flex-col">
+          {isResumable && <span className="text-[12px]">Uploading</span>}
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
             <ProgressBar
-              // progress="20"
+              // progress="600"
               progress={progress?.toString() || '0'}
               hasStatus
               className="w-full border-none bg-slate-900/20 dark:bg-slate-50/20"

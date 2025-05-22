@@ -30,13 +30,12 @@ import { useEffect, useRef } from 'react';
 
 import { Close } from '@/assets/icons';
 import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
-import UploadCardModal from '@/components/customs/Transcoder/UploadCardModal';
+import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
+import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useLocation, useNavigate } from 'react-router-dom';
-import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
-import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
 
 const Home = () => {
   // const navigate = useNavigate();
@@ -126,38 +125,17 @@ const Home = () => {
             text="Upload and transcribe a video for me"
             action={() => {
               setModalConfig({
-                modalChildren: hash.includes('nonresumable') ? (
-                  <UploadCardModal />
-                ) : (
-                  // <UploadTranscoderCard  />
+                modalChildren: hash.includes('resumable') ? (
+                  // <UploadCardModal />
                   <ResumableUploadCardModal />
+                ) : (
+                  <UploadTranscoderCard />
                 ),
 
                 modalOpen: true,
                 onClose: () => reset(),
                 modalClass: 'w-full max-w-[570px]',
               });
-
-              // const signedToken = sign(
-              //   { access_token: user.token },
-              //   CONFIG.ACCESS_SECRET
-              // );
-
-              // if (CONFIG.SALINA_TRANSCODER_URL) {
-              //   window.location.href = `${CONFIG.SALINA_TRANSCODER_URL}?token=${signedToken}`;
-              // }
-
-              // if (window.location.origin.includes('ai-dev.salina.app')) {
-              //   window.location.href = `https://ai-dev.salina.app/transcoder?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}`;
-              // } else if (window.location.origin.includes('localhost')) {
-              //   window.location.href = `http://localhost:5173/transcoder?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}`;
-              // } else if (window.location.origin.includes('staging')) {
-              //   window.location.href = `https://ai-staging.salina.app/transcoder?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}`;
-              // } else if (window.location.origin.includes('beta')) {
-              //   window.location.href = `https://ai-beta.salina.app/transcoder?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}`;
-              // }
-
-              // window.location.href = `https://app-staging.salina.app/?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}`;
             }}
           />
           <HomeCard
