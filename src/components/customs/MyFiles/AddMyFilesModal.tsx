@@ -1,37 +1,37 @@
 /* eslint-disable jsx-a11y/control-has-associated-label */
 /* eslint-disable react/button-has-type */
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { CaretDownIcon } from '@radix-ui/react-icons';
-import { getActiveSortName } from '@/lib/helpers/stringHelpers';
-import SortIcon from '@/assets/icons/SortIcon';
-import { useFileStore } from '@/zustand/stores/fileStore';
-import { useSearchParams } from 'react-router-dom';
-import { myFilesLang } from '@/lib/lang/myFilesLang';
-import { Button } from '@/components/ui';
 import { Close } from '@/assets/icons';
-import useMyFilesStore from '@/zustand/stores/myFilesStore';
-import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
-import { IUpdateChatRoomRequestPayload } from '@/lib/typings/IBebotChatroom';
-import { useMutation, useQueryClient } from 'react-query';
-import { toastLang } from '@/lib/lang/toastLang';
-import { toast } from '@/components/ui/use-toast';
-import { errorLang } from '@/lib/lang/errorLang';
-import { useFolderStore } from '@/zustand/stores/folderStore';
 import Back from '@/assets/icons/Back';
+import SortIcon from '@/assets/icons/SortIcon';
+import { Button } from '@/components/ui';
+import { toast } from '@/components/ui/use-toast';
+import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { chatThreadService } from '@/dataServices/buboy/chatThread';
+import { getActiveSortName } from '@/lib/helpers/stringHelpers';
+import { errorLang } from '@/lib/lang/errorLang';
+import { myFilesLang } from '@/lib/lang/myFilesLang';
+import { toastLang } from '@/lib/lang/toastLang';
 import { IUpdateChatThreadFileRequestPayload } from '@/lib/typings/IAgentChatThread';
-import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
+import { IUpdateChatRoomRequestPayload } from '@/lib/typings/IBebotChatroom';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
-import { useMainStore } from '@/zustand/stores/mainStore';
+import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
 import { useChatDashboardStore } from '@/zustand/stores/chatDashboardStore';
-import FileTypeSort from './FileTypeSort';
-import FilesSortComponent from './FilesSortComponent';
-import FilesDashboard from './FilesDashboard';
-import FolderView from './FolderView';
-import Searchbar from '../Searchbar/Searchbar';
+import { useFileStore } from '@/zustand/stores/fileStore';
+import { useFolderStore } from '@/zustand/stores/folderStore';
+import { useMainStore } from '@/zustand/stores/mainStore';
+import useMyFilesStore from '@/zustand/stores/myFilesStore';
+import { CaretDownIcon } from '@radix-ui/react-icons';
+import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { useMutation, useQueryClient } from 'react-query';
+import { useSearchParams } from 'react-router-dom';
 import DropdownSort from '../DropdownSort/DropdownSort';
+import Searchbar from '../Searchbar/Searchbar';
+import FileTypeSort from './FileTypeSort';
+import FilesDashboard from './FilesDashboard';
+import FilesSortComponent from './FilesSortComponent';
+import FolderView from './FolderView';
 
 interface Props {
   refetch?: () => void;
@@ -48,6 +48,7 @@ const AddMyFilesModal = ({ refetch, isInAgents }: Props) => {
   const activeSort = searchParams.get('sort');
   const activeType = searchParams.get('type');
   const chatRoomId = searchParams.get('rid');
+  const chatThreadId = searchParams.get('chatThreadId');
   const folderId = searchParams.get('fid');
 
   const queryClient = useQueryClient();
@@ -277,7 +278,7 @@ const AddMyFilesModal = ({ refetch, isInAgents }: Props) => {
                 if (isInAgents) {
                   // If we're in an agent chat, insert files into the chat thread
                   handleInsertInChatThread({
-                    chat_thread_id: chatBotFile.chatThreadId!, // The ID of the current chat thread
+                    chat_thread_id: chatThreadId || chatBotFile.chatThreadId!, // The ID of the current chat thread
                     file_id: selectedFiles, // Array of selected file IDs
                   });
                 } else {

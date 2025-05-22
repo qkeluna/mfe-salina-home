@@ -1,7 +1,10 @@
 /* eslint-disable no-constant-condition */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable no-underscore-dangle */
+import defaultAvatar from '@/assets/defaultAvatar.png';
+import LikeButton from '@/assets/icons/LikeButton';
 import { Button } from '@/components/ui';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,9 +12,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs } from '@/components/ui/tabs';
 import { toast } from '@/components/ui/use-toast';
 import { agentServices } from '@/dataServices/buboy/agentServices';
+import { chatThreadService } from '@/dataServices/buboy/chatThread';
 import useChatHooks from '@/hooks/useChatHooks';
 import { copyText } from '@/lib/helpers/copyText';
 import { abbreviateNumber } from '@/lib/helpers/numberFormat';
@@ -20,17 +25,11 @@ import {
   IAddAgentRequestPayload,
   IShareAgentRequestPayload,
 } from '@/lib/typings/IAgentShare';
-import { cn } from '@/lib/utils';
-import { useAgentListStore } from '@/zustand/stores/agentStore';
-import { useAuthStore } from '@/zustand/stores/authStore';
-
-import defaultAvatar from '@/assets/defaultAvatar.png';
-import LikeButton from '@/assets/icons/LikeButton';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Skeleton } from '@/components/ui/skeleton';
-import { chatThreadService } from '@/dataServices/buboy/chatThread';
+import { cn, getNewImageUrl } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
+import { useAgentListStore } from '@/zustand/stores/agentStore';
+import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
 import { Icon } from '@iconify/react';
 import { TabsContent, TabsList, TabsTrigger } from '@radix-ui/react-tabs';
@@ -69,7 +68,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
     'setAgentUserId',
     'isShareLoading',
   ]);
-  const { setChatBotFile } = useChatBotResponseStore();
+  const { chatBotFile, setChatBotFile } = useChatBotResponseStore();
   const { user } = useAuthStore();
   const { salinaToken } = useAuthStore.getState();
   const { theme } = useTheme();
@@ -96,17 +95,28 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
     isLoading: isLoadingFiles,
   } = getChatThreadFiles({
     payload: {
-      chat_thread_id: agents[0]?.chat_thread_id,
+      chat_thread_id: chatBotFile.chatThreadId || agents[0]?.chat_thread_id,
       limit: 10,
       page: 1,
       sort: 'date_created-desc',
     },
-    enabled: agents[0]?.chat_thread_id !== undefined,
+    enabled: !!chatBotFile.chatThreadId,
   });
 
   const filesDataMemo = useMemo(() => {
     if (filesData) {
-      return filesData.pages.flatMap((page) => page.data);
+      return filesData.pages.flatMap((page) => {
+        return page.data.map((page_item) => {
+          if (!Object.keys(page_item).includes('file_details')) {
+            return {
+              ...page_item,
+              file_details: [],
+            };
+          }
+
+          return page_item;
+        });
+      });
     }
     return [];
   }, [filesData]);
@@ -155,7 +165,9 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
         description: `Agent ${action} successfully!`,
       });
 
-      queryClient.invalidateQueries('agents_user_all');
+      if (isModal) {
+        queryClient.invalidateQueries('agents_user_all');
+      }
 
       checkAgentsList();
 
@@ -169,7 +181,11 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
 
   const filesIds = useMemo(() => {
     return filesDataMemo.flatMap(
-      (item) => item.file_details?.map((file) => file._id) ?? [],
+      (item) =>
+        item.file_details?.map((file) => ({
+          id: file._id,
+          is_used: file.is_used,
+        })) ?? [],
     );
   }, [filesDataMemo]);
 
@@ -182,10 +198,10 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
 
   useEffect(() => {
     setChatBotFile({
+      ...chatBotFile,
       refetch: refetchFiles,
       isInAgents: true,
-      chatThreadId: agents[0]?.chat_thread_id,
-      multipleFiles: [filesIds],
+      multipleFiles: filesIds,
     });
   }, [filesIds, refetchFiles, agents]);
 
@@ -194,8 +210,6 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
       fetchNextPageFiles();
     }
   }, [bottomInView]);
-
-  // console.log(hasNextPageFiles);
 
   return (
     <div
@@ -228,7 +242,10 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   <AvatarImage
                     src={
                       agents.length > 0 && agents[0].avatar
-                        ? `${window.location.origin}/resources/u/r/load/?url=${encodeURIComponent(agents[0].avatar as string)}&token=${salinaToken.access_token}`
+                        ? getNewImageUrl({
+                            token: salinaToken.access_token,
+                            imageUrl: agents[0].avatar as string,
+                          })
                         : defaultAvatar
                     }
                     className="rounded-full"
@@ -290,7 +307,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       id="remove-agent-button-chat"
                       variant="outline"
                       size="sm"
-                      className={`bg-background-main border-stroke-card hover:bg-hover-card hover:text-text-paragraph ${
+                      className={`bg-background-main border-stroke-card hover:bg-hover-main hover:text-text-paragraph ${
                         user?._id ===
                           (agents.length > 0 ? agents[0].user_id : '') &&
                         'hidden'
@@ -310,7 +327,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       variant="outline"
                       size="sm"
                       className={cn(
-                        'bg-background-main border-stroke-card hover:bg-hover-card hover:text-text-paragraph',
+                        'bg-background-main border-stroke-card hover:bg-hover-main hover:text-text-paragraph',
                         user?._id ===
                           (agents.length > 0 ? agents[0].user_id : '') &&
                           'hidden',
@@ -328,7 +345,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                     id="add-agent-button-chat"
                     variant="outline"
                     size="sm"
-                    className={`bg-background-main border-stroke-card hover:bg-hover-card hover:text-text-paragraph ${
+                    className={`bg-background-main border-stroke-card hover:bg-hover-main hover:text-text-paragraph ${
                       user?._id ===
                         (agents.length > 0 ? agents[0].user_id : '') && 'hidden'
                     }`}
@@ -347,26 +364,54 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   </Button>
                 )}
 
-                {agents[0].share_id && (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger
-                      id="share-dropdown-agentchat"
-                      className="flex items-center border-stroke-card border  justify-center bg-background-main hover:bg-hover-card px-3 py-[7px] shadow-sm font-medium text-text-main text-xs duration-300  rounded-md "
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    id="share-dropdown-agentchat"
+                    className={cn(
+                      'flex items-center border-stroke-card border  justify-center bg-background-main hover:bg-hover-main px-3 py-[7px] shadow-sm font-medium text-text-main text-xs duration-300 rounded-md',
+                      !agents[0].share_id && 'hidden',
+                    )}
+                  >
+                    <PiShareNetwork size={15} className="mr-2" />
+                    Share
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    align="start"
+                    className={cn(
+                      'p-1 text-gray-700',
+                      theme !== 'light' && 'text-text-paragraph',
+                    )}
+                    // className="p-1 text-gray-700 "
+                  >
+                    {agents[0].is_public === true && agents[0].share_id && (
+                      <>
+                        <DropdownMenuItem
+                          id="copy-link-item-agentchat"
+                          className="gap-1 text-xs"
+                          onClick={() => {
+                            handleShareButtonClick({
+                              share_id: agents[0].share_id,
+                              agent_type: agents[0].agent_type,
+                            });
+                            handleShareStats(agents[0]._id);
+                          }}
+                        >
+                          <IoIosLink size={15} /> Copy link
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                      </>
+                    )}
+                    <DropdownMenuItem
+                      id="share-on-twitter-agentchat"
+                      className="gap-2 text-xs"
                     >
-                      <PiShareNetwork size={15} className="mr-2" />
-                      Share
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      align="start"
-                      className={cn(
-                        'p-1 text-gray-700',
-                        theme !== 'light' && 'text-text-paragraph',
-                      )}
-                      // className="p-1 text-gray-700 "
-                    >
-                      <DropdownMenuItem
-                        id="copy-link-item-agentchat"
-                        className="gap-1 text-xs"
+                      <a
+                        className="flex gap-2"
+                        href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
+                          shareLink,
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         onClick={() => {
                           handleShareButtonClick({
                             share_id: agents[0].share_id,
@@ -375,57 +420,33 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                           handleShareStats(agents[0]._id);
                         }}
                       >
-                        <IoIosLink size={15} /> Copy link
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        id="share-on-twitter-agentchat"
-                        className="gap-2 text-xs"
+                        <IoLogoTwitter size={15} /> Share on Twitter
+                      </a>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      id="share-on-facebook-item-agentchat"
+                      className="flex gap-2 text-xs"
+                    >
+                      <a
+                        className="flex gap-2"
+                        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                          shareLink,
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          handleShareButtonClick({
+                            share_id: agents[0].share_id,
+                            agent_type: agents[0].agent_type,
+                          });
+                          handleShareStats(agents[0]._id);
+                        }}
                       >
-                        <a
-                          className="flex gap-2"
-                          href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
-                            shareLink,
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => {
-                            handleShareButtonClick({
-                              share_id: agents[0].share_id,
-                              agent_type: agents[0].agent_type,
-                            });
-                            handleShareStats(agents[0]._id);
-                          }}
-                        >
-                          <IoLogoTwitter size={15} /> Share on Twitter
-                        </a>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        id="share-on-facebook-item-agentchat"
-                        className="flex gap-2 text-xs"
-                      >
-                        <a
-                          className="flex gap-2"
-                          href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                            shareLink,
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => {
-                            handleShareButtonClick({
-                              share_id: agents[0].share_id,
-                              agent_type: agents[0].agent_type,
-                            });
-                            handleShareStats(agents[0]._id);
-                          }}
-                        >
-                          <IoLogoFacebook size={15} /> Share on Facebook
-                        </a>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                )}
-
+                        <IoLogoFacebook size={15} /> Share on Facebook
+                      </a>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 {user?._id === (agents.length > 0 ? agents[0].user_id : '') && (
                   <Button
                     id="embed-agent-button-chat"
@@ -446,7 +467,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                     }}
                     className={cn(
                       'duration-300 bg-secondary-500 hover:bg-secondary-400',
-                      theme !== 'light' && 'hover:bg-hover-card',
+                      theme !== 'light' && 'hover:bg-hover-main',
                     )}
                   >
                     <p className="flex items-center gap-2">
@@ -462,12 +483,6 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                 userId={agents.length > 0 ? agents[0].user_id : ''}
               />
             </Flex>
-            {/* sharelink and api endpoint with agent statistics */}
-            {/* {agents.length > 0
-        ? agents[0].agent_type === 'chat_bot' || hide === 'chatbot'
-          ? 'Chat'
-          : 'Instruct'
-        : ''} */}
             {agents.length > 0 ? (
               agents[0].agent_type === 'chat_bot' || hide === 'chat_bot' ? (
                 <Tabs defaultValue="links" className="w-full rounded-md">
@@ -495,13 +510,13 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                             <p className="text-xs font-semibold">Share link</p>
                             <Flex className="items-center h-full space-x-2">
                               <p className="w-auto p-2 text-xs truncate bg-background-main border rounded-md border-stroke-card">
-                                {`${window.location.origin}/shared?agents=${agents[0].agent_type}&agentId`}
+                                {`${window.location.origin}/my-agents/shared?agents=${agents[0].agent_type}&agentId=${agents[0]._id}`}
                               </p>
                               <Button
                                 id="copy-link-button-chat"
                                 variant="outline"
                                 size="sm"
-                                className="bg-background-main"
+                                className="bg-background-main hover:bg-hover-main hover:text-text-paragraph"
                                 disabled={isShareLoading}
                                 onClick={() => {
                                   handleShareButtonClick({
@@ -516,28 +531,6 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                             </Flex>
                           </div>
                         )}
-
-                        {/* <div className="space-y-1">
-                      <p className="text-xs font-semibold">API Endpoint</p>
-                      <Flex className="items-center h-full space-x-2">
-                        <p className="w-auto p-2 text-xs truncate bg-white border-2 rounded-md border-borderColor-400">
-                          {agents.length > 0 ? agents[0].commercial_url : ''}
-                        </p>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="bg-white"
-                          onClick={() => {
-                            copyText(
-                              agents.length > 0 ? agents[0].commercial_url : '',
-                              'API Endpoint link copied!',
-                            );
-                          }}
-                        >
-                          Copy link
-                        </Button>
-                      </Flex>
-                    </div> */}
                       </div>
                       <div className="w-full pt-3 space-y-2">
                         <p className="text-sm font-semibold">Overview</p>
@@ -601,7 +594,10 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                                     key={file._id}
                                     file={file}
                                     is_used={file.is_used}
-                                    chat_thread_id={agents[0].chat_thread_id!}
+                                    chat_thread_id={
+                                      chatBotFile.chatThreadId ||
+                                      agents[0].chat_thread_id!
+                                    }
                                   />
                                 ))
                               ) : (
@@ -632,18 +628,18 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
               ) : (
                 <div className="w-full rounded-md ">
                   <div className="space-y-3">
-                    {agents[0].is_public === true && agents[0].share_id && (
+                    {agents[0].is_public === true && (
                       <div className="space-y-1">
                         <p className="text-xs font-semibold">Share link</p>
                         <Flex className="items-center h-full space-x-2">
                           <p className="w-full p-2 pr-3 text-xs truncate bg-background-main border-2 rounded-md border-stroke-card">
-                            {`${window.location.origin}/shared?agent=${agents[0].agent_type}&chatThreadId=${agents[0].chat_thread_id}`}
+                            {`${window.location.origin}/shared?agent=${agents[0].agent_type}&chatThreadId=${chatBotFile.chatThreadId || agents[0].chat_thread_id}`}
                           </p>
                           <Button
                             id="copy-public-link-button-chat"
                             variant="outline"
                             size="sm"
-                            className="bg-background-main border-stroke-card hover:bg-hover-card hover:text-text-paragraph"
+                            className="bg-background-main border-stroke-card hover:bg-hover-main hover:text-text-paragraph"
                             disabled={isShareLoading}
                             onClick={() => {
                               handleShareButtonClick({
@@ -658,28 +654,6 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                         </Flex>
                       </div>
                     )}
-
-                    {/* <div className="space-y-1">
-                  <p className="text-xs font-semibold">API Endpoint</p>
-                  <Flex className="items-center h-full space-x-2">
-                    <p className="w-full p-2 text-xs truncate bg-white border-2 rounded-md border-borderColor-400">
-                      {agents.length > 0 ? agents[0].commercial_url : ''}
-                    </p>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="bg-white"
-                      onClick={() => {
-                        copyText(
-                          agents.length > 0 ? agents[0].commercial_url : '',
-                          'API Endpoint link copied!',
-                        );
-                      }}
-                    >
-                      Copy link
-                    </Button>
-                  </Flex>
-                </div> */}
                   </div>
                   <div className="w-full pt-3 space-y-2 ">
                     <p className="text-sm font-semibold">Overview</p>

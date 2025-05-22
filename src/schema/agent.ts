@@ -63,8 +63,16 @@ export const TopicsData = z
     }
   });
 
+export const messageAgentSchema = z.object({
+  _id: z.string(),
+  id: z.string().optional(),
+  agent_name: z.string(),
+  agent_description: z.string(),
+});
+
 export const agentSchema = z.object({
   _id: z.string(),
+  agent: messageAgentSchema.optional(),
   agent_name: z.string(),
   agent_description: z.string(),
   prompt: z.string(),
@@ -142,6 +150,7 @@ export const agentHomepageRequestSchema = z.object({
   is_public: z.boolean().optional().or(z.string()).optional(),
   agent_type: z.enum(['chat_bot', 'instruct_bot']).optional(),
   _id: z.string().optional(),
+  id: z.string().optional(),
   folder_id: z.string().optional(),
   my_agents: z.boolean().optional(),
 });
@@ -173,7 +182,8 @@ export const agentTagRequestSchema = z.object({
 
 export const agentTagResponseSchema = z.object({
   success: z.boolean(),
-  tag_counts: z.record(z.string()),
+  tag_counts: z.record(z.string()).optional(),
+  data: z.array(z.any()),
 });
 
 export const agentsFilter = z.object({
@@ -215,6 +225,7 @@ export const createAgentSchema = z.object({
 
 export const createAgentResponseSchema = z.object({
   _id: z.string(),
+  id: z.string().optional(),
   agent_name: z.string(),
   agent_description: z.string(),
   prompt: z.string(),
@@ -330,14 +341,10 @@ export const agentIconSchema = z.object({
   s3_link: z.string(),
 });
 
-export const messageAgentSchema = z.object({
-  _id: z.string(),
-  agent_name: z.string(),
-});
-
 export const messageChatThreadSchema = z.object({
   _id: z.string(),
-  agent: z.array(messageAgentSchema),
+  id: z.string().optional(),
+  agent: messageAgentSchema,
   user_id: z.string(),
   date_created: z.string(),
   date_updated: z.string().nullable(),
@@ -345,7 +352,8 @@ export const messageChatThreadSchema = z.object({
 
 export const messageSchema = z.object({
   _id: z.string(),
-  chat_thread_id: z.array(messageChatThreadSchema),
+  id: z.string().optional(),
+  chat_thread_id: messageChatThreadSchema,
   role: z.enum(['user', 'assistant']),
   content: z.string().nullable(),
   suggested_replies: z.array(z.string()),
@@ -380,6 +388,7 @@ export const messageUpdatePayloadSchema = z.object({
 
 export const messageDeletePayloadSchema = z.object({
   _id: z.string(),
+  id: z.string().optional(),
 });
 
 export const messageResponsePayloadSchema = z.object({
@@ -429,6 +438,7 @@ export const shareAgentResponseSchema = z.object({
   success: z.boolean(),
   data: z.array(shareAgentDataSchema),
   meta: ResponseMetaSchema,
+  _id: z.string(),
 });
 
 export const addAgentSchema = z.object({
@@ -488,6 +498,7 @@ export const getGuestAgentSchema = z.object({
 
 export const getGuestMessagesData = z.object({
   _id: z.string(),
+  id: z.string().optional(),
   chat_thread_id: z.array(
     z.object({
       _id: z.string(),

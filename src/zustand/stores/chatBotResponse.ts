@@ -15,7 +15,7 @@ type ChatBotFileProps = {
   refetch?: () => void;
   isInAgents?: boolean;
   chatThreadId?: string;
-  multipleFiles?: string[][];
+  multipleFiles?: { id: string; is_used: boolean }[];
   currentFileId?: string;
   isSummarizing?: boolean;
   isDoneUpload?: boolean;

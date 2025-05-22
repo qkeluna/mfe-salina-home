@@ -25,28 +25,10 @@ const ProgressBar = ({
 
   const progressDivNumber = Math.min(Math.max(Number(progress), 0), 100);
 
-  console.log({ progressDivNumber });
-
   const bar = useRef<HTMLDivElement>(null);
   gsap.registerPlugin(CSSPlugin);
 
-  // useEffect(() => {
-  //   const timeline = gsap.timeline();
-  //   timeline.to(bar.current, {
-  //     width: `${progress}%`,
-  //     duration: 4,
-  //     ease: 'power1.inOut',
-  //   });
-  // }, [progress]);
-
-  // const a = () => {
-  //   if (progressBar > 90) return 1000;
-
-  //   return 10;
-  // };
-
   useEffect(() => {
-    // if (progressBar < 1) return;
     const countInterval = setInterval(() => {
       const currentProgress = Math.min(Math.max(Number(progress), 0), 100);
       if (progressBar === currentProgress) {
@@ -62,13 +44,6 @@ const ProgressBar = ({
         return newProgress;
       });
     }, 10);
-
-    // const timeline = gsap.timeline();
-    // timeline.to(bar.current, {
-    //   width: `${progress}%`,
-    //   duration: 0.8,
-    //   ease: 'power1.inOut',
-    // });
 
     return () => {
       clearInterval(countInterval);

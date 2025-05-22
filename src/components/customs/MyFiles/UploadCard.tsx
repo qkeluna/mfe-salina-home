@@ -31,8 +31,11 @@ import { cn } from '@/lib/utils';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { SALINA } from '@/shared/endpoints/endpoints';
 // import { socket } from '@/socket';
+import { chatLang } from '@/lib/lang/chatLang';
 import { useTheme } from '@/providers/ThemeProvider';
+import { useWebSocket } from '@/providers/WebsocketProvider';
 import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
+import { useChatStore } from '@/zustand/stores/chatStore';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
@@ -40,9 +43,6 @@ import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { useEffect, useState } from 'react';
 import { useMutation } from 'react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { chatLang } from '@/lib/lang/chatLang';
-import { useWebSocket } from '@/providers/WebsocketProvider';
-import { useChatStore } from '@/zustand/stores/chatStore';
 import Avatar from '../Chat/Avatar';
 import ProgressBar from '../ProgressBar/ProgressBar';
 import BodyText from '../Typography/BodyText';
@@ -89,7 +89,7 @@ const UploadCard = ({
   const { setUploadToApp, uploadToApp } = useUploadStore();
   const { singleFile, setCurrentFileId } = useFileStore();
   const { setIsUploadingFile } = useChatStore(['setIsUploadingFile']);
-  const { setChatBotFile, setIsRefetch, setIsFileUploading } =
+  const { chatBotFile, setChatBotFile, setIsRefetch, setIsFileUploading } =
     useChatBotResponseStore();
   const [uploadedInfo, setUploadedInfo] = useState<ITranscribeSchema>();
   const { setOpenUploadVideoModal } = useMainStore(['setOpenUploadVideoModal']);
@@ -616,7 +616,7 @@ const UploadCard = ({
         // handleFilterUploads();
 
         if (upload.fileId) {
-          setChatBotFile({ currentFileId: upload.fileId });
+          setChatBotFile({ ...chatBotFile, currentFileId: upload.fileId });
           setIsRefetch(true);
         }
       }
