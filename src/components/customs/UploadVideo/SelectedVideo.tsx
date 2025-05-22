@@ -81,14 +81,6 @@ const SelectedVideo = ({
               innerClassName="bg-slate-900 transition-all dark:bg-slate-50"
             />
           </div>
-          {/* <span
-            className={cn(
-              'text-[.8rem]',
-              !currentStatus?.success && 'text-red-500',
-            )}
-          >
-            {currentStatus?.message}
-          </span> */}
         </div>
       )}
     </div>
