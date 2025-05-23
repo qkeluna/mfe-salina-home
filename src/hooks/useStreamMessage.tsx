@@ -17,6 +17,7 @@ import { useSearchParams } from 'react-router-dom';
 
 export interface NewStreamMessagePayloads {
   file_id?: string[][] | string;
+  files?: { id: string; is_used: boolean }[];
   chat_room_id?: string;
   chat_thread_id?: string;
   user_id?: string;
@@ -448,7 +449,18 @@ const useStreamMessage = () => {
 
     if (payload.timezone) formData.append('timezone', payload.timezone);
 
-    if (payload.file_id) formData.append('file_id', payload.file_id.toString());
+    if (payload.files) {
+      const usedFiles = payload.files
+        .filter((file) => file.is_used)
+        .map((file) => file.id);
+
+      if (usedFiles.length > 0) {
+        formData.append(
+          'file_id',
+          JSON.stringify(usedFiles).replace(/"/g, '').replace(/,/g, ', '),
+        );
+      }
+    }
 
     if (payload.user_id) formData.append('user_id', payload.user_id);
 
@@ -591,6 +603,7 @@ const useStreamMessage = () => {
     const formData = new FormData();
 
     if (payload.agent_id) formData.append('agent_id', payload.agent_id);
+    if (payload.agent_name) formData.append('agent_name', payload.agent_name);
     if (payload.chat_thread_id)
       formData.append('chat_thread_id', payload.chat_thread_id);
     if (payload.file_id) formData.append('file_id', payload.file_id.toString());

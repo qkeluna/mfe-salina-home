@@ -97,11 +97,10 @@ const ChatBotModal = ({ agent }: Props) => {
 
   const isPortrait = useMediaQuery('(orientation: portrait');
 
-  const {
-    data: progressData,
-    // isError: progressError,
-    // error: progressError,
-  } = getFileProgress(chatBotFile.currentFileId, isRefetch);
+  const { data: progressData } = getFileProgress(
+    chatBotFile.currentFileId,
+    isRefetch,
+  );
 
   const { isLoading: agentsLoading, data: agents } = getAgents({
     initialPayload: {
@@ -154,13 +153,13 @@ const ChatBotModal = ({ agent }: Props) => {
   const handleCheckShare = (checked: CheckedState, chatData: any) => {
     if (checked) {
       if (selectedChatIds) {
-        setSelectedChatIds([...selectedChatIds, chatData?._id!]);
+        setSelectedChatIds([...selectedChatIds, chatData?.id!]);
       } else {
-        setSelectedChatIds([chatData?._id!]);
+        setSelectedChatIds([chatData?.id!]);
       }
     } else if (selectedChatIds && !checked) {
       const filteredArray = selectedChatIds.filter(
-        (item) => item !== chatData?._id,
+        (item) => item !== chatData?.id,
       );
       setSelectedChatIds(filteredArray);
     } else {
@@ -378,15 +377,19 @@ const ChatBotModal = ({ agent }: Props) => {
       isRefetch
     ) {
       setChatBotFile({
+        ...chatBotFile,
         isDoneUpload: true,
         isSummarizing: true,
       });
       setFileList([]);
       resetUploadState();
       setIsRefetch(false);
+
       handleShortSummarize(
         {
           agent_id: agent._id!,
+          agent_name:
+            chat.activeBot?.agent_name || chat.activeBot?.agent?.agent_name,
           chat_thread_id: threadId!,
           file_id: chatBotFile.currentFileId,
           user_id: user?._id,
@@ -404,6 +407,7 @@ const ChatBotModal = ({ agent }: Props) => {
               botIsTyping: true,
             });
             setChatBotFile({
+              ...chatBotFile,
               isDoneUpload: false,
               isSummarizing: true,
             });
@@ -417,7 +421,7 @@ const ChatBotModal = ({ agent }: Props) => {
 
               if (historyData.length > 0) {
                 setChat({ ...chat, botIsTyping: false });
-                setChatBotFile({ isSummarizing: false });
+                setChatBotFile({ ...chatBotFile, isSummarizing: false });
                 handlePromptStats(agent?._id);
                 setIsFileUploading(false);
               }
@@ -429,7 +433,7 @@ const ChatBotModal = ({ agent }: Props) => {
               chatJoinedTextResponse: '',
               botIsTyping: false,
             });
-            setChatBotFile({ currentFileId: '' });
+            setChatBotFile({ ...chatBotFile, currentFileId: '' });
             setIsRefetch(false);
           },
         },
@@ -441,18 +445,26 @@ const ChatBotModal = ({ agent }: Props) => {
     const fetchData = async () => {
       try {
         if (
-          messageThreadMemo[0]?.chat_thread_id[0]?._id === null ||
-          messageThreadMemo[0]?.chat_thread_id[0]?._id === undefined ||
-          messageThreadMemo[0]?.chat_thread_id[0]?._id === ''
+          messageThreadMemo[0]?.chat_thread_id?._id === null ||
+          messageThreadMemo[0]?.chat_thread_id?._id === undefined ||
+          messageThreadMemo[0]?.chat_thread_id?._id === ''
         ) {
           const createChatThreadResponse = await createChatThreadMutation({
             agent_id: agent._id,
           });
 
           const chatThreadId = createChatThreadResponse._id;
+          setChatBotFile({
+            ...chatBotFile,
+            chatThreadId,
+          });
           setThreadId(chatThreadId);
         } else {
           setThreadId(messageThreadMemo[0]._id);
+          setChatBotFile({
+            ...chatBotFile,
+            chatThreadId: messageThreadMemo[0]._id,
+          });
         }
       } catch (error) {
         const { message } = extractServerErrorMessage(error);
@@ -482,20 +494,17 @@ const ChatBotModal = ({ agent }: Props) => {
       variant="centeredStart"
       className="w-full h-[calc(100vh-160px)] border border-stroke-card rounded-md"
     >
-      <div className="bg-input-and-foreground-main w-[600px] h-full rounded-bl-md rounded-tl-md ">
+      <div className="bg-input-and-foreground-main w-[600px] h-full  rounded-bl-md rounded-tl-md ">
         <div
           ref={chatRef}
           onScroll={handleScroll}
           className={cn(
-            'w-full h-full flex flex-col items-center justify-start relative overflow-y-auto scrollbar pt-4',
-            isPortrait && 'justify-end overflow-hidden',
+            'w-full h-full flex flex-col-reverse items-center justify-start relative overflow-y-auto scrollbar pt-4',
+            isPortrait && 'flex-col justify-end overflow-hidden',
           )}
           style={{ paddingBottom: `${isPortrait ? 0 : clientHeight + 140}px` }}
         >
           <div
-            // className={`w-full pl-3 pr-5 relative ${
-            //   messageThreadMemo.length ? '' : 'h-full'
-            // }`}
             className={cn(
               'w-full pl-3 pr-5 relative',
               !messageThreadMemo.length && 'h-full',
@@ -518,7 +527,7 @@ const ChatBotModal = ({ agent }: Props) => {
 
                     return (
                       <Flex
-                        key={`chatcard-container-${chatData._id}-${index}`}
+                        key={`chatcard-container-${chatData.id}-${index}`}
                         variant="centered"
                         className="gap-2"
                       >
@@ -531,7 +540,7 @@ const ChatBotModal = ({ agent }: Props) => {
                           />
                         )}
                         <Flex
-                          key={`${chatData._id}-${index}`}
+                          key={`${chatData.id}-${index}`}
                           variant="centered"
                           className="flex-col w-full gap-2 my-2"
                         >
@@ -618,7 +627,12 @@ const ChatBotModal = ({ agent }: Props) => {
                             callBackFunc={async ({ clearUpload }) => {
                               await getChatHistoryRefetch();
                               queryClient.invalidateQueries({
-                                queryKey: ['chat_thread_files'],
+                                queryKey: [
+                                  'chat_thread_files',
+                                  {
+                                    chat_thread_id: threadId,
+                                  },
+                                ],
                               });
                               clearUpload();
                             }}
@@ -637,9 +651,6 @@ const ChatBotModal = ({ agent }: Props) => {
           </div>
 
           <div
-            // className={`lg:fixed sticky bottom-14 mx-5 max-w-[560px] justify-center w-full ${
-            //   share.isShareMode && 'ml-5'
-            // } `}
             className={cn(
               'lg:fixed sticky bottom-14 mx-5 max-w-[560px] justify-center w-full',
               share.isShareMode && 'ml-5',
@@ -661,7 +672,6 @@ const ChatBotModal = ({ agent }: Props) => {
       </div>
       <AgentModule
         agents={agentsDataMemo}
-        // refetch={refetchAgents}
         isModal
         isAgentsLoading={agentsLoading}
       />

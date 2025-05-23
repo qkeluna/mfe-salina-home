@@ -1,7 +1,7 @@
 import CircledClose from '@/assets/icons/CircledClose';
-import { Progress } from '@/components/ui/progress';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { cn } from '@/lib/utils';
+import ProgressBar from '../ProgressBar/ProgressBar';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
 
@@ -38,7 +38,7 @@ const SelectedVideo = ({
           >
             <BodyText
               level={4}
-              className="font-bold truncate w-full group-hover:underline"
+              className="font-bold truncate w-full group-hover:underline mb-1"
             >
               {/* {ellipseText(vidInfo.title, 35)} */}
               {vidInfo.title}
@@ -58,29 +58,28 @@ const SelectedVideo = ({
         <div className="w-full flex flex-col mt-[10px]">
           <span className="text-[12px]">Transcoding</span>
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
-            <Progress
-              value={transcodeProgress || 0}
-              color="pink"
-              indicatorColor="black"
+            <ProgressBar
+              key={vidInfo.id}
+              // progress="20"
+              progress={transcodeProgress?.toString() || '0'}
+              hasStatus
+              className="w-full border-none bg-slate-900/20 dark:bg-slate-50/20"
+              innerClassName="bg-slate-900 transition-all dark:bg-slate-50"
             />
-            <span className="w-full max-w-[43px] text-right">
-              {transcodeProgress || 0}%
-            </span>
           </div>
         </div>
       )}
       {isModal && (
         <div className="w-full flex flex-col">
-          <span className="text-[12px]">Uploading</span>
+          {isResumable && <span className="text-[12px]">Uploading</span>}
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
-            <Progress
-              value={progress || 0}
-              color="pink"
-              indicatorColor="black"
+            <ProgressBar
+              // progress="600"
+              progress={progress?.toString() || '0'}
+              hasStatus
+              className="w-full border-none bg-slate-900/20 dark:bg-slate-50/20"
+              innerClassName="bg-slate-900 transition-all dark:bg-slate-50"
             />
-            <span className="w-full max-w-[43px] text-right">
-              {progress || 0}%
-            </span>
           </div>
         </div>
       )}

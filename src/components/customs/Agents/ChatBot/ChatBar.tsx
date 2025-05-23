@@ -164,7 +164,7 @@ const ChatBar = ({
       agent_id: payloads.agentId!,
       access_token: user?.token,
       timezone: logsParameter?.timezone,
-      file_id: chatBotFile?.multipleFiles,
+      files: chatBotFile?.multipleFiles,
     };
 
     setMessage('');

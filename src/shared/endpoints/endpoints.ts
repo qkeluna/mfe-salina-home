@@ -81,12 +81,12 @@ export const BUBOY = {
     MESSAGE: {
       ALL: `${CONFIG.BUBOY_API_URL_V2}/messages/`,
       ALL_LOGOUT: `${CONFIG.BUBOY_API_URL}/agents/guest/messages`,
-      SHARE_CREATE_CHAT: `${CONFIG.BUBOY_API_URL}/agents/guest/chat_thread/create`,
-      SHARE_CREATE: `${CONFIG.BUBOY_API_URL}/messages/share/create`,
+      SHARE_CREATE_CHAT: `${CONFIG.BUBOY_API_URL_V2}/agents/guest/chat_thread/create`,
+      SHARE_CREATE: `${CONFIG.BUBOY_API_URL_V2}/buboy/shared/message`,
       DECRYPT_MESSAGE: `${CONFIG.BUBOY_API_URL}/messages/share/decrypt_url`,
-      SHARED_MESSAGE: `${CONFIG.BUBOY_API_URL}/messages/share`,
-      DELETE: `${CONFIG.BUBOY_API_URL}/messages/delete`,
-      UPDATE: `${CONFIG.BUBOY_API_URL}/messages/update`,
+      SHARED_MESSAGE: `${CONFIG.BUBOY_API_URL_V2}/messages/share`,
+      DELETE: `${CONFIG.BUBOY_API_URL_V2}/messages/`,
+      UPDATE: `${CONFIG.BUBOY_API_URL_V2}/messages/`,
       CONTINUE_CHAT: `${CONFIG.BUBOY_API_URL}/messages/share/chat`,
     },
     LLM: {
@@ -161,7 +161,8 @@ export const BEBOT = {
     ON_DEMAND: `${CONFIG.BEBOT_LLM_API_URL}/input/unified/on-demand-search-query`,
     MAKE_WITH_AI: `${CONFIG.BEBOT_LLM_API_URL}/agents/make-with-ai`,
     CHAT_BOT: `${CONFIG.BEBOT_LLM_API_URL_V1}/agents/chatbot/chat`,
-    CHAT_BOT_SUMMARY: `${CONFIG.BEBOT_LLM_API_URL}/agents/chatbot/summary`,
+    CHAT_WITH_FILE: `${CONFIG.BEBOT_LLM_API_URL}/v1/files/chat`,
+    CHAT_BOT_SUMMARY: `${CONFIG.BEBOT_LLM_API_URL}/v1/agents/chatbot/microsummarize`,
   },
   SUMMARIZER: {
     CREATE: '/summarizer/create',

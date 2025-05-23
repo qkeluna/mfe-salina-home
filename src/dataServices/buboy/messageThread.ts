@@ -65,13 +65,9 @@ export const messageThreadService = () => {
   };
 
   const deleteMessage = async (payload: IMessageDeletePayload) => {
-    const transformedPayload = transformPayload<IMessageDeletePayload>(payload);
-
     const response = await DELETE({
       url: BUBOY.AGENTS.MESSAGE.DELETE,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };

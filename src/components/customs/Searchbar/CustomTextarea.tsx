@@ -245,7 +245,17 @@ const CustomTextArea = ({
         ...prev,
         {
           _id: prev.length.toString(),
-          chat_thread_id: [],
+          chat_thread_id: {
+            _id: '',
+            agent: {
+              _id: '',
+              agent_name: '',
+              agent_description: '',
+            },
+            user_id: '',
+            date_created: '',
+            date_updated: null,
+          },
           role: 'user',
           content: query,
           suggested_replies: [],

@@ -159,7 +159,7 @@ const getVideoBase64IDB = async (processId: string) => {
 
 const persistVideoBase64IDB = async (
   processId: string,
-  video_base64: string | ArrayBuffer | Blob,
+  video_base64: string | ArrayBuffer | Blob | File,
 ) => {
   const localforage = localforagemain.createInstance({
     name: 'salina',
@@ -186,7 +186,7 @@ const getAudioBase64IDB = async (processId: string) => {
 
 const persistAudioBase64IDB = async (
   processId: string,
-  audio_base64: string | ArrayBuffer | Blob,
+  audio_base64: string | ArrayBuffer | Blob | File,
 ) => {
   const localforage = localforagemain.createInstance({
     name: 'salina',

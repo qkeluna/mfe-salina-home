@@ -7,13 +7,16 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { markDownElements } from '@/hooks/useMarkDown';
 import { ellipseText } from '@/lib/helpers/ellipseText';
 import { getUserAvatar } from '@/lib/helpers/getUserAvatar';
+import { displayFootNote } from '@/lib/helpers/stringHelpers';
 import { FileItem, IChat } from '@/lib/typings/IBebotChatHistory';
-import { cn } from '@/lib/utils';
+import { cn, formatTimeAgoCompact } from '@/lib/utils';
+import { useWebSocket } from '@/providers/WebsocketProvider';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { Icon } from '@iconify/react';
 import { EyeIcon } from 'lucide-react';
-import { useMemo, useRef } from 'react';
+import { DateTime } from 'luxon';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Img } from 'react-image';
 import ReactMarkdown from 'react-markdown';
 import { useLocation } from 'react-router-dom';
@@ -43,15 +46,17 @@ const ChatCard = ({
   refetch,
   welcomeMessage,
 }: Props) => {
+  const { socket } = useWebSocket();
   const currentRef = useRef<HTMLDivElement>(null);
   const isUser = chat?.role === 'user' || custom?.position === 'right';
 
   const { chat: chatDetails } = useChatStore(['chat']);
-  // const { fileList, setFileList } = useFileStore();
   const { user } = useAuthStore();
   const { salinaToken } = useAuthStore.getState();
   const { pathname } = useLocation();
   const sharedMessages = pathname.includes('/messages');
+
+  const [parsedFootnotes, setParsedFootnotes] = useState<any[]>([]);
 
   const file = chat?.files?.[0];
   const selectedFile: FileItem = {
@@ -76,9 +81,26 @@ const ChatCard = ({
     document.body.removeChild(a);
   };
 
+  const relativeDateCreated = formatTimeAgoCompact(chat?.date_created || '');
+
+  const duration = DateTime.now().diff(
+    DateTime.fromFormat(chat?.date_created || '', 'yyyy-MM-dd HH:mm:ss').plus({
+      hour: 8,
+    }),
+    'days',
+  ).days;
+
   const imageUrl = useMemo(() => {
     return getUserAvatar(user.profile_image, salinaToken.access_token);
   }, [user.profile_image, salinaToken.access_token]);
+
+  useEffect(() => {
+    socket.emit('join_room', chat?.chat_room_id || '');
+    socket.on('footnotes', (data: string) => {
+      const parseFootnotes = JSON.parse(data);
+      setParsedFootnotes(parseFootnotes.sources);
+    });
+  }, []);
 
   return (
     <div
@@ -127,7 +149,7 @@ const ChatCard = ({
       <div className="flex items-center w-full gap-2">
         <div
           className={cn(
-            'flex w-full max-w-[560px] flex-col gap-4 rounded-md p-4',
+            'flex w-full max-w-[560px] flex-col gap-4 rounded-md p-2',
             isUser
               ? file
                 ? 'items-end self-end bg-transparent ml-10'
@@ -146,7 +168,10 @@ const ChatCard = ({
               className="w-full break-words truncate whitespace-normal"
             >
               <ReactMarkdown
-                children={message as string}
+                children={displayFootNote({
+                  content: message as string,
+                  sources: parsedFootnotes,
+                })}
                 remarkPlugins={[remarkGfm]}
                 components={markDownElements({
                   id: chat?._id,
@@ -189,7 +214,7 @@ const ChatCard = ({
               )}
               {!chatDetails.botIsTyping && !sharedMessages && (
                 <ChatActions
-                  chatId={chat?._id!}
+                  chatId={chat?.id! ?? chat?._id}
                   innerText={currentRef?.current?.innerText}
                   refetch={refetch}
                   welcomeMessage={welcomeMessage}
@@ -199,6 +224,13 @@ const ChatCard = ({
           )}
         </div>
       </div>
+      <span className="text-right text-xxs opacity-40 text-text-paragraph px-1 mt-1">
+        {duration > 7
+          ? DateTime.fromFormat(chat?.date_created || '', 'yyyy-MM-dd HH:mm:ss')
+              .plus({ hour: 8 })
+              .toLocaleString()
+          : relativeDateCreated}
+      </span>
     </div>
   );
 };
