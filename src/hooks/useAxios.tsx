@@ -12,6 +12,8 @@ import { useAuthStore } from '@/zustand/stores/authStore';
 import axios, { AxiosResponse } from 'axios'; // AxiosRequestConfig
 // import { newTokenService } from '@/dataServices/auth/newToken';
 
+const RETRY_COUNT = 10;
+
 const URL_WITHOUT_TOAST = [
   SALINA.TRANSCRIBE.GET_INFO,
   SALINA.TRANSCRIBE.UPLOAD_LINK,
@@ -74,21 +76,35 @@ export const useAxios = () => {
       return response;
     },
     async (error) => {
-      const tokenErrors = [
-        'Token expired',
-        'Token not provided',
-        'Invalid token signature',
-        'Token invalid',
-        'Could not validate credentials',
-        'Token has expired',
-      ];
+      const config = error.config;
+
+      // ADD retry logic when the request is timedout for responding to long requests
 
       if (
-        error.response?.status === 401 &&
-        (tokenErrors.includes(error.response?.data?.error) ||
-          tokenErrors.includes(error.response?.data?.detail) ||
-          tokenErrors.includes(error.response?.data?.server_response))
+        error.code === 'ECONNABORTED' &&
+        error.message.includes('timeout') &&
+        (!config._retryCount || config._retryCount < RETRY_COUNT)
       ) {
+        // this will add '_retryCount' to the config and increment the object key
+        config._retryCount = (config._retryCount || 0) + 1;
+        console.warn(`Timeout. Retrying attempt ${config._retryCount}...`);
+
+        // Wait for 1 second before retrying
+        await new Promise((res) => setTimeout(res, 1000));
+
+        return await instance(config);
+      }
+
+      // const tokenErrors = [
+      //   'Token expired',
+      //   'Token not provided',
+      //   'Invalid token signature',
+      //   'Token invalid',
+      //   'Could not validate credentials',
+      //   'Token has expired',
+      // ];
+
+      if (error.response?.status === 401) {
         try {
           const newToken = await newTokenService().getNewToken();
 

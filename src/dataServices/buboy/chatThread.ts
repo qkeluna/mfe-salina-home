@@ -56,13 +56,9 @@ export const chatThreadService = () => {
   const createGuestChatThread = async (
     payload?: IGuestChatThreadCreateRequestPayload,
   ) => {
-    const transformedPayload =
-      transformPayload<IGuestChatThreadCreateRequestPayload>(payload);
-    const formData = new FormData();
-    formData.append('token', transformedPayload);
     const response = await POST<IGuestChatThreadCreateResponsePayload>({
       url: BUBOY.AGENTS.MESSAGE.SHARE_CREATE_CHAT,
-      data: formData,
+      data: payload,
     });
     return response.data;
   };
@@ -114,25 +110,33 @@ export const chatThreadService = () => {
   const shareAgentMessages = async (
     payload?: IShareAgentMessagesRequestPayload,
   ) => {
-    const transformedPayload = transformPayload(payload);
+    const formData = new FormData();
+
+    if (payload?.agent_id) {
+      formData.append('agent_id', payload.agent_id);
+    }
+
+    if (payload?.messages_id) {
+      payload.messages_id.forEach((messageId) => {
+        formData.append('messages_id', messageId);
+      });
+    }
 
     const response = await POST<IShareAgentMessagesResponsePayload>({
       url: BUBOY.AGENTS.MESSAGE.SHARE_CREATE,
-      params: {
-        token: transformedPayload,
+      data: formData,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
       },
     });
+
     return response.data;
   };
 
   const shareContinueChat = async (payload?: IShareNewChatRequestPayload) => {
-    const transformedPayload = transformPayload(payload);
-
     const response = await POST<IShareNewChatResponsePayload>({
       url: BUBOY.AGENTS.MESSAGE.CONTINUE_CHAT,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };

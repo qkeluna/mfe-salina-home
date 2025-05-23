@@ -685,6 +685,8 @@ export const displayFootNote = ({
   sources: any[];
   isSharedInPublic?: boolean;
 }) => {
+  if (!content) return '';
+
   const replacedContent = content
     .replace(FOOTNOTES_REGEX, '')
     .replace(/\s*"marker":\s*"End of Sources"*/, '');

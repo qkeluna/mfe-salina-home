@@ -105,6 +105,7 @@ export const scrapedLinkSchema = z.object({
 
 export const chatHistorySchema = z.object({
   _id: z.string(),
+  id: z.string().optional(),
   chat_room_id: z.string(),
   user_id: z.string(),
   role: z.enum(['assistant', 'user']),
