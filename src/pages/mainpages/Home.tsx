@@ -3,7 +3,7 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import PopularAgents from '@/components/customs/Agents/PopularAgents';
-// import Onboarding from '@/components/customs/Onboarding/Onboarding';
+import Onboarding from '@/components/customs/Onboarding/Onboarding';
 import Heading from '@/components/customs/Typography/Heading';
 import SubHeading from '@/components/customs/Typography/SubHeading';
 // import { useGetUserDetails } from '@/dataServices/salina';
@@ -30,12 +30,12 @@ import { useEffect, useRef } from 'react';
 
 import { Close } from '@/assets/icons';
 import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
+import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
 import UploadCardModal from '@/components/customs/Transcoder/UploadCardModal';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useLocation, useNavigate } from 'react-router-dom';
-import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
 
 const Home = () => {
   // const navigate = useNavigate();
@@ -65,6 +65,9 @@ const Home = () => {
   const goTo = searchParams.get('goto');
   const navigate = useNavigate();
 
+  // const { modalConfig } = useMainStore(['modalConfig']);
+  // console.log('Modal Config:', modalConfig);
+
   useEffect(() => {
     if (goTo) {
       setTimeout(() => {
@@ -75,6 +78,9 @@ const Home = () => {
 
   // Get user details
   const { data: userDetailsResponse } = getUserDetails().displayUserDetails();
+
+  // console.log('User Details:', userDetailsResponse);
+  // console.log('Walkthrough Status:', userDetailsResponse?.salina_walkthrough);
 
   // Clear upload to app on mount
   useEffect(() => {
@@ -88,13 +94,13 @@ const Home = () => {
       setCurrentRoomId('');
     }
 
-    // if (!userDetailsResponse?.salina_walkthrough && userDetailsResponse) {
-    //   setModalConfig({
-    //     modalOpen: true,
-    //     modalChildren: <Onboarding />,
-    //     modalClass: 'w-[min(100%,38rem)] p-10 overflow-hidden',
-    //   });
-    // }
+    if (!userDetailsResponse?.salina_walkthrough && userDetailsResponse) {
+      setModalConfig({
+        modalOpen: true,
+        modalChildren: <Onboarding />,
+        modalClass: 'w-[min(100%,38rem)] p-10 overflow-hidden',
+      });
+    }
   }, [onBoardingValues, userDetailsResponse]);
 
   // Set user on mount

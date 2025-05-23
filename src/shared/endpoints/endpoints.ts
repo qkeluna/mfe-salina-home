@@ -14,6 +14,19 @@ export const AUTH = {
   UPDATE_PROFILE: `${CONFIG.API_URL}/auth/v1/user/update-profile`,
 };
 
+export const ENDPOINTS = {
+  GET_USER_DETAILS: `${CONFIG.API_URL}/user/me`,
+  NEW_TOKEN: `${CONFIG.API_URL}/auth/v1/auth/new_tokens`,
+  ONBOARDING_VIDEO: `${CONFIG.API_URL}/salina_v1/onboarding-video-sample/`, // need dis one for video sample upload
+};
+
+export const TRANSCODER = {
+  CREATE_PROCESS_ID: `${CONFIG.API_URL}/transcribed/process_id`,
+  UPLOAD_VIDEO: `${CONFIG.API_URL}/transcribed/upload_file`,
+  COMPLETE_UPLOAD: `${CONFIG.API_URL}/transcribed/complete_upload`,
+  PROCESS_VDEO: `${CONFIG.API_URL}/transcribed/process_video`,
+};
+
 export const GOOGLE = {
   USER_INFO: import.meta.env.VITE_APP_GOOGLE_USERINFO_API,
 };

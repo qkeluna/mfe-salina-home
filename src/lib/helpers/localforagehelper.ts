@@ -448,5 +448,5 @@ export {
   persistVideoThumbnailIDB,
   getFileUploadManifest,
   persistFileUploadManifest,
-  removeFileUploadManifest
+  removeFileUploadManifest,
 };

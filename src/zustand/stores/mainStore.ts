@@ -1,7 +1,7 @@
 import { shareInitialValues } from '@/lib/static/defaultValues';
 // import { AiFillAlipaySquare } from 'react-icons/ai';
 import { create, StateCreator } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStoreWithSelectors } from './createStoreWithSelectors';
 
 interface ContentItem {
@@ -213,7 +213,7 @@ const middleWare: StateCreator<MainStoreState> = (set) => ({
   setIsReferenceClicked: (value: boolean) => set({ isReferenceClicked: value }),
 });
 
-const mainStore = create<MainStoreState>()(
+export const mainStore = create<MainStoreState>()(
   persist(middleWare, {
     name: 'salina-mainStore',
     storage: createJSONStorage(() => sessionStorage),

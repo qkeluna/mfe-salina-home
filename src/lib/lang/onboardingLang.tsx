@@ -20,7 +20,8 @@ import { FirstPage } from '@/components/customs/Onboarding';
 
 export const ONBOARDING = {
   FirstPage: {
-    Heading: 'Welcome to Salina!',
+    Heading1: 'Hi there,',
+    Heading2: 'Welcome to Salina!',
     SubHeading:
       "Hi, I'm Salina! Here to help with video transcription and translation.",
     SubHeading2: 'How do you want to use Salina?',

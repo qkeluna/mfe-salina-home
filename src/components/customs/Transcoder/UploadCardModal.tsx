@@ -5,7 +5,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import { modalLang } from '@/lib/lang/modalLang';
 import { useTheme } from '@/providers/ThemeProvider';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import UploadCircle from '@/assets/icons/UploadCircle';
 import { Button } from '@/components/ui';
@@ -28,10 +28,10 @@ import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn, getFileExtension } from '@/lib/utils';
 import { IVideo } from '@/schema/video';
 import { useAuthStore } from '@/zustand/stores/authStore';
+import { useMainStore } from '@/zustand/stores/mainStore';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { ClockIcon } from '@radix-ui/react-icons';
-import { useMainStore } from '@/zustand/stores/mainStore';
 import { motion } from 'framer-motion';
 import { LuLoader2 } from 'react-icons/lu';
 import { useMutation } from 'react-query';
@@ -46,6 +46,9 @@ import SelectedVideo from '../UploadVideo/SelectedVideo';
 interface Props {
   fromChat?: boolean;
   callBackFunc?: () => void;
+  disabled?: boolean;
+  onUploadStart?: () => void;
+  onUploadComplete?: () => void;
 }
 
 interface ICurrentError {
@@ -53,7 +56,13 @@ interface ICurrentError {
   currentProcess: string;
 }
 
-const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
+const UploadCardModal = ({
+  fromChat,
+  callBackFunc,
+  disabled,
+  onUploadStart,
+  onUploadComplete,
+}: Props) => {
   // Refs for video element and FFmpeg instance
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const ffmpegRef = useRef(new FFmpeg());
@@ -207,21 +216,12 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   };
 
   // Function to handle video file upload
-  // eslint-disable-next-line @typescript-eslint/no-shadow
   const handleVideoFileUpload = (file: any) => {
+    if (onUploadStart) {
+      onUploadStart();
+    }
     reset();
     pause();
-    // if (!videoFileTypeChecker(file.name)) {
-    //   setError(modalLang.uploadVideo.err.upload.fileType);
-    //   return;
-    // }
-
-    // const isAlreadyUploaded = files.filter(
-    //   (uploaded: IVid) => uploaded.title === file.name,
-    // ).length;
-
-    // if (isAlreadyUploaded)
-    //   return setError(modalLang.uploadVideo.err.upload.exist);
 
     setUploadVideo({ file });
 
@@ -239,13 +239,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         file,
       };
 
-      //   if (isInMyFiles || isInHomeCard) {
-      //     newVid.to_be_summarized = true;
-      //   }
-
-      // setFiles([newVid]);
-      // * uncomment the bottom line and comment the top line if you want to
-      // * make multiple upload.
       setFiles((prev) => [...prev, newVid]);
       return;
     }
@@ -260,6 +253,9 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       const { duration } = video;
 
       if (video.duration < 30) {
+        if (onUploadComplete) {
+          onUploadComplete();
+        }
         return setError(
           'Please ensure that the video duration is a minimum of 30 seconds or longer.',
         );
@@ -274,13 +270,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         type: 'video',
       };
 
-      //   if (isInMyFiles || isInHomeCard) {
-      //     newVid.to_be_summarized = true;
-      //   }
-
-      // setFiles([newVid]);
-      // * uncomment the bottom line and comment the top line if you want to
-      // * make multiple upload.
       setFiles((prev) => [...prev, newVid]);
     };
   };
@@ -352,30 +341,12 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   };
 
   // Function to remove a file
-  const removeFile = useCallback(
-    (id: number) => {
-      // eslint-disable-next-line @typescript-eslint/no-shadow
-      const filtered = files.filter((file: IVid) => file.id !== id);
-      setFiles(filtered);
-      setError('');
-
-      seterrorOccured(false);
-      setcurrentError({ timesRetried: 0, currentProcess: '' });
-      setprocessLabelTrigger('Ready', false);
-      setaudioBlobCache(null);
-      setUploadProgress(0);
-      ffmpegRef.current.terminate();
-      setLoaded(false);
-      setTimeout(() => {
-        load();
-        reset();
-        pause();
-        setLoading(false);
-        // window.location.reload();
-      }, 1500);
-    },
-    [ffmpegRef],
-  );
+  const removeFile = (id: number) => {
+    setFiles((prev) => prev.filter((item) => item.id !== id));
+    if (onUploadComplete) {
+      onUploadComplete();
+    }
+  };
 
   const handleChunkProcess = (
     params: {
@@ -679,59 +650,6 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     }
   };
 
-  // Function to push audio to sieve
-  // const PushToSieveProcess = async ({
-  //   presigned_url,
-  //   fileId,
-  //   processId: process_id,
-  // }: {
-  //   presigned_url: string;
-  //   processId: string;
-  //   fileId: string;
-  // }) => {
-  //   await pushAudioToSieve({
-  //     process_id,
-  //     url: presigned_url,
-  //     file_id: fileId,
-  //   })
-  //     .then(async () => {
-  //       if (videoBase64 && audioBase64) {
-  //         const videoUrl = URL.createObjectURL(videoBase64 as Blob);
-  //         const audioUrl = URL.createObjectURL(audioBase64 as Blob);
-  //         Promise.all([
-  //           await persistVideoDataIDB(processId!, {
-  //             id: processId!,
-  //             audio_url: audioUrl,
-  //             file_name: files[0].title || 'input.mp4',
-  //             source_file_type: files[0].type || 'video',
-  //             created_at: '',
-  //             thumbnail: '',
-  //             video_url: videoUrl,
-  //           }),
-  //           await persistVideoBase64IDB(processId!, videoBase64),
-  //           await persistAudioBase64IDB(processId!, audioBase64),
-  //         ]).then(() => {
-  //           setTimeout(() => {
-  //             // if (CONFIG.SALINA_URL) {
-  //             //   window.location.href = `${CONFIG.SALINA_URL}/${fromChat === 'chat' ? `chat?rid=${rid}&processId=${processID}` : `video/transcription?processId=${processID}`}`;
-  //             // }
-  //             if (fromChat) {
-  //               if (callBackFunc) {
-  //                 callBackFunc();
-  //               }
-  //             } else {
-  //               // window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${processId}`;
-  //               window.location.href = `http://localhost:5174/transcriptions/transcription?processId=${processId}`;
-  //             }
-  //           }, 2000);
-  //         });
-  //       }
-  //     })
-  //     .catch(async (err) => {
-  //       console.log(err);
-  //     });
-  // };
-
   // Function to get file URL process
   const GetFileURLProcess = ({
     fileId,
@@ -943,6 +861,7 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                   'flex flex-col items-center justify-center gap-3 w-full mb-2 cursor-pointer rounded-lg border border-dashed px-4 py-6 transition-colors hover:border-primary-500 border-gray-500 group',
                   dragging && 'border-primary-500',
                   !loaded && 'opacity-[0.5] pointer-events-none',
+                  disabled && 'opacity-50 pointer-events-none',
                 )}
                 onDragOver={(e) => dragOver(e, true)}
                 onDragLeave={(e) => dragOver(e, false)}
@@ -979,7 +898,8 @@ const UploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 </p>
 
                 <input
-                  disabled={!loaded}
+                  id="transcoder-input-file-upload"
+                  disabled={!loaded || disabled}
                   type="file"
                   name="file"
                   accept="audio/aac, .aac, .avi, .ogg, video/x-flv, video/quicktime, video/mp4, audio/mpeg, audio/mp3, audio/wav, audio/webm, audio/ogg, video/webm, video/ogg"

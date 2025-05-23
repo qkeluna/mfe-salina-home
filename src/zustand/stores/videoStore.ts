@@ -4,7 +4,7 @@
 
 // import { SetState, create } from 'zustand';
 // import { createStoreWithSelectors } from './createStoreWithSelectors';
-import { StoreApi, UseBoundStore, SetState, create } from 'zustand';
+import { SetState, StoreApi, UseBoundStore, create } from 'zustand';
 import { shallow } from 'zustand/shallow';
 
 type GenericState = Record<string, any>;
@@ -158,6 +158,37 @@ export interface IVideoTranscriptionDB {
 export interface ICachedTranscriptions {
   [key: string]: Object[];
 }
+
+export interface ICompleteUploadResponse {
+  success: boolean;
+}
+
+export interface ICreateProcessIDResponse {
+  success: boolean;
+  server_response: string;
+  process_id: string;
+  is_transcript_generated: boolean;
+}
+
+export interface IGetUploadLinksResponse {
+  success: boolean;
+  server_response: string;
+  upload_id: string | null;
+  presigned_url: string[];
+  is_multipart: boolean;
+}
+
+export interface IProcessVideoResponse {
+  success: boolean;
+  data: {
+    presigned_url: {
+      raw: string;
+      converted: string;
+    };
+    file_name: string;
+  };
+}
+
 export interface StoreState {
   uploadedVideos: IVideo[];
   setUploadedVideos: (value: IVideo[]) => void;

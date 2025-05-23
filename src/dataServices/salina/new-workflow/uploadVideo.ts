@@ -15,8 +15,8 @@ import {
 } from '@/lib/typings/ISalina';
 import { BEBOT, SALINA } from '@/shared/endpoints/endpoints';
 import { IWaveform } from '@/zustand/stores/videoStore';
-import { useMutation, useQuery } from 'react-query';
 import axios from 'axios';
+import { useMutation, useQuery } from 'react-query';
 
 type PushJobPayload = {
   process_id: string;

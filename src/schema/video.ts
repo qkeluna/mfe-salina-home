@@ -10,3 +10,17 @@ export interface IVideo {
   thumbnail?: string;
   bebot_room_id?: string;
 }
+
+export interface IOnboardingVideo {
+  _id: string;
+  sample_id: string;
+  length_duration: number;
+  file_size: number;
+  chat_room_id: string;
+  file_id: string;
+  presigned_urls: {
+    raw: string;
+    converted: string;
+  };
+  file_name: string;
+}

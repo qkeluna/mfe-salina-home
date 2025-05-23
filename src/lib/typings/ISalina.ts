@@ -1,33 +1,33 @@
 import {
+  ChapterGetResponseSchema,
+  ChapterPostResponseSchema,
+  CommonServerResponseSchema,
+  CreateProcessIdRequestPayload,
+  DocumentGetResponseSchema,
+  GenerateSummaryRequestSchema,
   StreamUrlRequest,
   StreamUrlResponseSchema,
+  SyncTranscriptionRequestSchema,
   TranscribeExportRequestSchema,
   TranscribeGetRequestSchema,
   TranscribeGetResponseSchema,
   TranscribeSchema,
-  TranscriptTimestamps,
-  sharePayload,
-  transcribeWords,
   TranscribeSchemaResponseSchema,
-  UpdateTimestampSchema,
-  TranslatedTranscriptResponseSchema,
-  UrlMedaDataSchemaResponse,
-  UrlMetadataSchema,
-  CreateProcessIdRequestPayload,
+  TranscribeTimestampIdiom,
   TranscribeTimestampIdiomResponseSchema,
   TranscribeTimestampSentence,
-  TranscribeTimestampIdiom,
-  CommonServerResponseSchema,
+  TranscribeWordTimestamp,
+  TranscriptTimestamps,
+  TranslatedTranscriptResponseSchema,
   UpdateSegmentSchema,
-  ChapterGetResponseSchema,
-  ChapterPostResponseSchema,
-  GenerateSummaryRequestSchema,
-  SyncTranscriptionRequestSchema,
-  DocumentGetResponseSchema,
   UpdateSentenceRequestSchema,
   UpdateSentenceResponseSchema,
-  TranscribeWordTimestamp,
+  UpdateTimestampSchema,
+  UrlMedaDataSchemaResponse,
+  UrlMetadataSchema,
   abortUploadRequestPayload,
+  sharePayload,
+  transcribeWords,
 } from '@/schema/salina';
 // import { IWordSegments } from '@/zustand/stores/videoStore';
 import { z } from 'zod';
@@ -189,3 +189,11 @@ export type IUpdateSentenceRequest = z.infer<
 export type IUpdateSentenceResponse = z.infer<
   typeof UpdateSentenceResponseSchema
 >;
+
+export type IPushAudioToSieve = {
+  process_id: string;
+  transcriber: 'assemblyai';
+  url: string;
+  diarized: boolean;
+  file_id: string;
+};

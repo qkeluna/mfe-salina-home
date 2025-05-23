@@ -1,0 +1,125 @@
+import { CheckCircle } from '@/assets/icons';
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { allLanguage } from '@/lib/static/languages';
+import {
+  RenderLanguageProps,
+  SelectedLanguage,
+} from '@/lib/typings/ISelectedLanguage';
+import { cn } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
+import { useSampleVideoStore } from '@/zustand/stores/sampleVideoStore';
+import { useSearchParams } from 'react-router-dom';
+
+const LanguageDropdown = () => {
+  const [, setSearchParams] = useSearchParams();
+  const { selectedLanguage, setSelectedLanguage } = useSampleVideoStore([
+    'selectedLanguage',
+    'setSelectedLanguage',
+  ]);
+  const { theme } = useTheme();
+  const languages = allLanguage as SelectedLanguage[];
+
+  const sortedLanguages = languages
+    .slice()
+    .sort((a, b) => a.label.localeCompare(b.label)) as RenderLanguageProps[];
+
+  const groupedByFirstLetter = sortedLanguages.reduce(
+    (result, language) => {
+      const firstLetter = language.label.charAt(0).toUpperCase();
+      result[firstLetter] = [...(result[firstLetter] || []), language];
+      return result;
+    },
+    {} as Record<string, RenderLanguageProps[]>,
+  );
+
+  const calculateColumns = () => {
+    const totalLanguages = languages.length;
+    const columns = Math.ceil(totalLanguages / 15);
+    return columns;
+  };
+
+  const columnsArray: RenderLanguageProps[][] = Array.from(
+    { length: calculateColumns() },
+    () => [],
+  );
+
+  let columnIndex = 0;
+  let languagesAdded = 0;
+
+  Object.entries(groupedByFirstLetter).forEach(([firstLetter, group]) => {
+    group.forEach((language, index) => {
+      const languageWithIndex = {
+        ...language,
+        firstLetter,
+        index,
+      } as RenderLanguageProps & { firstLetter: string; index: number };
+
+      columnsArray[columnIndex].push(languageWithIndex);
+      languagesAdded++;
+
+      if (languagesAdded === 15) {
+        languagesAdded = 0;
+        columnIndex++;
+      }
+    });
+  });
+
+  return columnsArray.map((column, columnIndex) => (
+    <div key={columnIndex} className="flex px-1">
+      <div className="flex flex-col">
+        {column.map((language) => {
+          return (
+            <DropdownMenuItem
+              id={`${language.value}-item-column`}
+              key={language.value}
+              className={cn(
+                'px-2 py-1 rounded-lg flex flex-row cursor-pointer text-sm w-[120px] focus:bg-hover-main',
+                selectedLanguage === language.label && 'bg-[#E3FFE7]',
+              )}
+              onClick={() => {
+                setSearchParams(
+                  (prevParams) => {
+                    prevParams.set('tl', language.value.toLocaleLowerCase());
+
+                    return prevParams;
+                  },
+                  { replace: true },
+                );
+                setSelectedLanguage(language.label);
+              }} // selectedPlatform
+            >
+              {language.index === 0 && (
+                <span
+                  className={cn(
+                    'pr-3 text-[#A4A39F] items-center font-bold w-[20px]',
+                    theme === 'light' && 'text-[#27286D]',
+                  )}
+                >
+                  {language.firstLetter}
+                </span>
+              )}
+              {language.index > 0 && (
+                <span className="pr-3 invisible font-bold w-[20px]">
+                  {language.firstLetter}
+                </span>
+              )}
+              <div className="flex items-center justify-between w-[90px]">
+                <span className="truncate">{language.label}</span>
+                {selectedLanguage === language.label && (
+                  <div className="items-end">
+                    <CheckCircle
+                      checkColor="rgb(34 197 94)"
+                      className="w-4 text-green-500 ml-2 h-full "
+                    />
+                  </div>
+                )}
+              </div>
+            </DropdownMenuItem>
+          );
+        })}
+      </div>
+    </div>
+  ));
+};
+
+export { LanguageDropdown };

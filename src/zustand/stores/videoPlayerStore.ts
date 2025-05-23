@@ -239,7 +239,35 @@ const zustandVideoPlayerStore = (set: SetState<VideoPlayerState>) => ({
 });
 
 export const usevideoPlayerStore = create<VideoPlayerState>(
-  zustandVideoPlayerStore
+  zustandVideoPlayerStore,
 );
+
+// export const videoPlayerStore = create<VideoPlayerState>()((set) => {
+//   return {
+//     playerRef: { current: null },
+//     setPlayerRef: (playerRef: MutableRefObject<ReactPlayer | null>) =>
+//       set({ playerRef }),
+
+//     videoPlayer: videoPlayerDefault,
+//     setVideoPlayer: (videoPlayer: VideoPlayerActions) => set({ videoPlayer }),
+
+//     activeTranscript: undefined,
+//     setActiveTranscript: (value: string) => set({ activeTranscript: value }),
+
+//     showPip: false,
+//     setShowPip: (value: boolean) => set({ showPip: value }),
+
+//     showVideo: true,
+//     setShowVideo: (value: boolean) => set({ showVideo: value }),
+
+//     showClosCaption: false,
+//     setShowClosCaption: (value: boolean) => set({ showClosCaption: value }),
+
+//     isFullscreen: false,
+//     setIsFullscreen: (value: boolean) => set({ isFullscreen: value }),
+
+//     setResetPlayerState: () => set({ videoPlayer: videoPlayerDefault }),
+//   };
+// });
 
 export const videoPlayerStore = createStoreWithSelectors(usevideoPlayerStore);

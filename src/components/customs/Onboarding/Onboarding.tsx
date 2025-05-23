@@ -2,26 +2,29 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable react/no-array-index-key */
 import { Button } from '@/components/ui';
-import { toast } from '@/components/ui/use-toast';
 import { onBoardingService } from '@/dataServices/salina/onBoardingService';
-import { extractServerErrorMessage } from '@/lib/helpers/stringHelpers';
 import { ONBOARDING } from '@/lib/lang/onboardingLang';
-import { toastLang } from '@/lib/lang/toastLang';
 import { useMainStore } from '@/zustand/stores/mainStore';
-import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
+// import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
+import UploadModal from '@/components/customs/Onboarding/UploadModal';
+import { useState } from 'react';
 import { useMutation } from 'react-query';
 
 const Onboarding = () => {
   // const [activeIndex, setActiveIndex] = useState(0);
 
   // const { user } = useAuthStore();
-  const { onBoardingValues } = useOnboardingStore();
+  // const { onBoardingValues } = useOnboardingStore();
 
   const { postOnboardingDetails } = onBoardingService();
-  const { mutateAsync: onboardingMutation, isLoading: onboardingLoading } =
-    useMutation(postOnboardingDetails);
+  const { isLoading: onboardingLoading } = useMutation(postOnboardingDetails);
 
   const { closeModal } = useMainStore(['closeModal']);
+
+  // Add step state: 0 = name input, 1 = sample video upload
+  const [step, setStep] = useState(0);
+
+  const { setModalConfig } = useMainStore(['setModalConfig']);
 
   // const updateIndex = (newIndex: number) => {
   //   if (newIndex < 0) {
@@ -47,60 +50,76 @@ const Onboarding = () => {
   // };
 
   const handleWalkthroughDone = async () => {
-    const { firstName, userType } = onBoardingValues;
+    // const { firstName, userType } = onBoardingValues;
 
-    const onBoardingPayload = {
-      first_name: firstName,
-      user_account_type: userType,
-      // work_info: {
-      //   company_name: companyName,
-      //   role,
-      //   work,
-      // },
-      // interests,
-      // discovered_from_platform: platforms,
-    };
+    // const onBoardingPayload = {
+    //   first_name: firstName,
+    //   user_account_type: userType,
+    // work_info: {
+    //   company_name: companyName,
+    //   role,
+    //   work,
+    // },
+    // interests,
+    // discovered_from_platform: platforms,
+    // };
+
+    // console.log('Onboarding Payload:', onBoardingPayload);
 
     // const { clearStorage } = useOnboardingStore.persist;
 
-    try {
-      await onboardingMutation(onBoardingPayload);
-      // handleNavigate();
+    // try {
+    //   await onboardingMutation(onBoardingPayload);
+    //   // Instead of closeModal(), go to next step
+    //   setStep(1);
+    // } catch (errorResponse) {
+    //   const { message, serverResponse } =
+    //     extractServerErrorMessage(errorResponse);
 
-      // setUser(newUsername);
-
-      // clearStorage();
-
-      closeModal();
-    } catch (errorResponse) {
-      const { message, serverResponse } =
-        extractServerErrorMessage(errorResponse);
-
-      toast({
-        variant: 'destructive',
-        title: toastLang.error,
-        description: message || serverResponse || 'Onboarding Error',
-      });
-    }
+    //   toast({
+    //     variant: 'destructive',
+    //     title: toastLang.error,
+    //     description: message || serverResponse || 'Onboarding Error',
+    //   });
+    // }
+    setStep(1);
+    setModalConfig({
+      modalOpen: true,
+      modalChildren: <UploadModal />,
+      modalClass:
+        'w-[calc(100%-10rem)] h-[calc(100%-10rem)] rounded-[8px] p-10 overflow-hidden',
+    });
   };
 
   return (
-    <div className="mt-2 max-h-[80vh] scrollbar">
-      {ONBOARDING.PAGES.length > 0 && (
-        <div key={`Onboarding-item-${ONBOARDING.PAGES[0].id}`} className="">
-          {ONBOARDING.PAGES[0].page}
-        </div>
+    <div className="mt-2 max-h-[80vh]">
+      {step === 0 && (
+        <>
+          {ONBOARDING.PAGES.length > 0 && (
+            <div key={`Onboarding-item-${ONBOARDING.PAGES[0].id}`} className="">
+              {ONBOARDING.PAGES[0].page}
+            </div>
+          )}
+          <div className="flex justify-center items-center mt-6 space-x-4">
+            <Button
+              id="skip-button-onboarding"
+              variant="outline"
+              onClick={() => closeModal()}
+              disabled={onboardingLoading}
+            >
+              Skip
+            </Button>
+            <Button
+              id="next-button-onboarding"
+              onClick={handleWalkthroughDone}
+              disabled={onboardingLoading}
+            >
+              Continue
+            </Button>
+          </div>
+        </>
       )}
-
-      <div className="flex justify-center items-center mt-6">
-        <Button
-          id="next-button-onboarding"
-          onClick={handleWalkthroughDone}
-          disabled={onboardingLoading}
-        >
-          Continue
-        </Button>
-      </div>
+      {step === 1 && <UploadModal />}
     </div>
   );
 };
