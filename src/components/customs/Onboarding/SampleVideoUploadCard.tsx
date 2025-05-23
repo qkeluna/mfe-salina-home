@@ -32,7 +32,7 @@ const SampleVideoUploadCard = ({
   onSampleSelect,
   onSampleComplete,
 }: Props) => {
-  const [imageError, setImageError] = useState(false);
+  const [, setImageError] = useState(false);
   // const [searchParams] = useSearchParams();
   const { selectedLanguage } = useSampleVideoStore(['selectedLanguage']);
   const { onboardingVideo } = useOnboardingVideoService();
