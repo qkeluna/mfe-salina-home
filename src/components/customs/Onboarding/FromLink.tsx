@@ -100,7 +100,7 @@ const FromLink = ({
   // const isInMakeWithAi = pathname.includes("makewithai");
   const isInHome = pathname.includes('/home');
 
-  const [downloadProgress, setProgress] = useState(0);
+  const [, setProgress] = useState(0);
   const [progressBar, setProgressBar] = useState({
     transcribeProgress: 0,
     transcriptProgress: 0,

@@ -7,17 +7,22 @@ import { ONBOARDING } from '@/lib/lang/onboardingLang';
 import { useMainStore } from '@/zustand/stores/mainStore';
 // import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import UploadModal from '@/components/customs/Onboarding/UploadModal';
+import { updateUserDetailService } from '@/dataServices/auth/updateUserDetails';
+import { useAuthStore } from '@/zustand/stores/authStore';
 import { useState } from 'react';
 import { useMutation } from 'react-query';
 
 const Onboarding = () => {
   // const [activeIndex, setActiveIndex] = useState(0);
 
-  // const { user } = useAuthStore();
   // const { onBoardingValues } = useOnboardingStore();
 
+  const { user, setUser } = useAuthStore();
   const { postOnboardingDetails } = onBoardingService();
   const { isLoading: onboardingLoading } = useMutation(postOnboardingDetails);
+
+  const { updateUserDetails } = updateUserDetailService();
+  const { mutateAsync: userDetailsMutation } = useMutation(updateUserDetails);
 
   const { closeModal } = useMainStore(['closeModal']);
 
@@ -25,29 +30,6 @@ const Onboarding = () => {
   const [step, setStep] = useState(0);
 
   const { setModalConfig } = useMainStore(['setModalConfig']);
-
-  // const updateIndex = (newIndex: number) => {
-  //   if (newIndex < 0) {
-  //     setActiveIndex(0);
-  //     return;
-  //   }
-  //   if (newIndex >= ONBOARDING.PAGES.length) {
-  //     setActiveIndex(ONBOARDING.PAGES.length - 1);
-  //     return;
-  //   }
-  //   setActiveIndex(newIndex);
-  // };
-
-  // const handleNavigate = () => {
-  //   const signedToken = sign(
-  //     { access_token: user.token },
-  //     CONFIG.ACCESS_SECRET,
-  //   );
-
-  //   if (CONFIG.SALINA_TRANSCODER_URL) {
-  //     window.location.href = `${CONFIG.SALINA_TRANSCODER_URL}?token=${signedToken}`;
-  //   }
-  // };
 
   const handleWalkthroughDone = async () => {
     // const { firstName, userType } = onBoardingValues;
@@ -87,7 +69,7 @@ const Onboarding = () => {
       modalOpen: true,
       modalChildren: <UploadModal />,
       modalClass:
-        'w-[calc(100%-10rem)] h-[calc(100%-10rem)] rounded-[8px] p-10 overflow-hidden',
+        'w-[calc(100%-30rem)] h-[calc(100%-10rem)] rounded-[8px] p-10 overflow-hidden',
     });
   };
 
@@ -104,7 +86,14 @@ const Onboarding = () => {
             <Button
               id="skip-button-onboarding"
               variant="outline"
-              onClick={() => closeModal()}
+              onClick={() => {
+                userDetailsMutation({ salina_walkthrough: true });
+
+                const updatedUser = { ...user, salina_walkthrough: true };
+                setUser(updatedUser);
+
+                closeModal();
+              }}
               disabled={onboardingLoading}
             >
               Skip

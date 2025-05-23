@@ -1,8 +1,8 @@
-import UploadCardModal from '@/components/customs/Transcoder/UploadCardModal';
 import Button from '@/components/ui/button';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useState } from 'react';
 import SampleVideoUploadCard from './SampleVideoUploadCard';
+import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 
 const UploadModal = () => {
   const { closeModal } = useMainStore(['closeModal']);
@@ -40,13 +40,11 @@ const UploadModal = () => {
       <div className="flex flex-col md:flex-row gap-6 md:gap-8 w-full items-stretch justify-center">
         {/* Left Card: Upload File */}
         <div
-          className={`flex-[2] min-w-[350px] min-h-[450px] bg-card-main border border-stroke-card rounded-lg p-6 flex flex-col justify-between shadow-sm ${activeCard === 'sample' ? 'opacity-50 pointer-events-none' : ''}`}
+          className={`flex-[2] min-w-[350px] min-h-[450px] bg-card-main border border-stroke-card rounded-lg p-6 flex items-center justify-center shadow-sm ${activeCard === 'sample' ? 'opacity-50 pointer-events-none' : ''}`}
         >
-          <UploadCardModal
-            fromChat={false}
-            onUploadStart={handleUploadActive}
-            onUploadComplete={handleReset}
+          <UploadTranscoderCard
             disabled={activeCard === 'sample'}
+            callBackFunc={handleUploadActive}
           />
         </div>
         {/* Right Card: Sample Video */}

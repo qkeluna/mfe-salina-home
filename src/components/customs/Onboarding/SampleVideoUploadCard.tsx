@@ -206,7 +206,10 @@ const SampleVideoUploadCard = ({
               {selectedLanguage || 'Select Language'}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="flex w-full translate-x-4 language-dropdown bg-background-main">
+          <DropdownMenuContent
+            className="flex w-full translate-x-4 language-dropdown bg-background-main"
+            align="end"
+          >
             <LanguageDropdown />
           </DropdownMenuContent>
         </DropdownMenu>
