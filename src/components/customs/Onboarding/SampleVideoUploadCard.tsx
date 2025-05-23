@@ -127,10 +127,18 @@ const SampleVideoUploadCard = ({
     if (onSampleSelect) {
       onSampleSelect();
     }
+
+    const baseUrl = `${window.location.origin}/transcriptions/transcription`;
     // eslint-disable-next-line no-underscore-dangle
-    window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${onboardingVideoDetails?._id}&tmpFileId=${onboardingVideoDetails?.file_id}&rid=${onboardingVideoDetails?.chat_room_id}&translationLanguage=${translationLanguage}&translationService=gpt&onboarding=true`;
-    // eslint-disable-next-line no-underscore-dangle
-    // window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${onboardingVideoDetails?._id}${translationLanguage === null ? '' : `&translationLanguage=${translationLanguage}&translationService=gpt`}&sv`;
+    const params = `processId=${onboardingVideoDetails?._id}&rid=${onboardingVideoDetails?.chat_room_id}&fileId=${onboardingVideoDetails?.file_id}`;
+
+    // Use different URLs based on whether translation language is selected
+    const url = translationLanguage
+      ? `${baseUrl}?${params}&translationLanguage=${translationLanguage}&translationService=gpt&onboarding=true`
+      : `${baseUrl}?${params}`;
+
+    window.location.href = url;
+
     if (onSampleComplete) {
       onSampleComplete();
     }
