@@ -52,6 +52,7 @@ interface ICurrentStatus {
 interface Props {
   callBackFunc?: () => void;
   disabled?: boolean;
+  onReset?: () => void;
 }
 
 interface ICurrentError {
@@ -59,7 +60,7 @@ interface ICurrentError {
   currentProcess: string;
 }
 
-const UploadTranscoderCard = ({ disabled, callBackFunc }: Props) => {
+const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { theme } = useTheme();
 
@@ -617,6 +618,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc }: Props) => {
             remove={removeFile}
             isModal
             progress={transcodingProgress}
+            reset={onReset}
           />
         ))}
         {currentStatus.message && (

@@ -1,8 +1,8 @@
 import Button from '@/components/ui/button';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useState } from 'react';
-import SampleVideoUploadCard from './SampleVideoUploadCard';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
+import SampleVideoUploadCard from './SampleVideoUploadCard';
 
 const UploadModal = () => {
   const { closeModal } = useMainStore(['closeModal']);
@@ -44,6 +44,7 @@ const UploadModal = () => {
         >
           <UploadTranscoderCard
             disabled={activeCard === 'sample'}
+            reset={handleReset}
             callBackFunc={handleUploadActive}
           />
         </div>

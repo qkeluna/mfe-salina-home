@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import ProgressBar from '../ProgressBar/ProgressBar';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
+import { progress } from 'framer-motion';
 
 interface Props {
   vidInfo: IVid;
@@ -14,6 +15,7 @@ interface Props {
   isModal?: boolean;
   isResumable?: boolean;
   transcodeProgress?: number;
+  reset?: () => void;
 }
 
 const SelectedVideo = ({
@@ -25,6 +27,7 @@ const SelectedVideo = ({
   isModal,
   isResumable,
   transcodeProgress,
+  reset,
 }: Props) => {
   return (
     <div className="w-full rounded-md mb-2 py-2 px-4 border border-stroke-card  relative bg-background-main text-text-paragraph">
@@ -51,7 +54,12 @@ const SelectedVideo = ({
             'w-4 cursor-pointer hover:fill-red-400 duration-300 transition-colors fill-text-paragraph',
             (isLoading || isUploadingFile) && 'pointer-events-none opacity-50',
           )}
-          onClick={() => remove(vidInfo.id)}
+          onClick={() => {
+            remove(vidInfo.id);
+            if (reset) {
+              reset();
+            }
+          }}
         />
       </Flex>
       {isResumable && (
