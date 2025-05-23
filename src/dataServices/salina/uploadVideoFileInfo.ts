@@ -6,7 +6,7 @@ import {
   IGetLinksResponse,
   IPushAudioToSieve,
 } from '@/lib/typings/ISalina';
-import { NEW_WORKFLOW, SALINA } from '@/shared/endpoints/endpoints';
+import { SALINA } from '@/shared/endpoints/endpoints';
 
 const { GET, POST, DELETE } = useAxios();
 
@@ -31,15 +31,12 @@ const useUploadVideoFileService = () => {
   const getVideoLinks = async (payload: IGetLinks) => {
     const transformedPayload = transformPayload(payload);
 
-    const response = await GET<IGetLinksResponse>(
-      {
-        url: NEW_WORKFLOW.GET_FILE_URL,
-        params: {
-          token: transformedPayload,
-        },
+    const response = await GET<IGetLinksResponse>({
+      url: SALINA.NEW_WORKFLOW.GET_FILE_URL,
+      params: {
+        token: transformedPayload,
       },
-      payload.newAccessToken,
-    );
+    });
     return response.data;
   };
 
@@ -58,9 +55,8 @@ const useUploadVideoFileService = () => {
   // };
 
   const pushAudioToSieve = async (payload: IPushAudioToSieve) => {
-    console.log('payload', NEW_WORKFLOW.SIEVE);
     const response = await POST<any>({
-      url: NEW_WORKFLOW.SIEVE,
+      url: SALINA.NEW_WORKFLOW.SIEVE,
       data: {
         process_id: payload.process_id,
         transcriber: 'assemblyai',
@@ -79,7 +75,7 @@ const useUploadVideoFileService = () => {
   const abortUpload = async (payload: IAbortUploadRequestPayload) => {
     const transformedPayload = transformPayload(payload);
     const response = await DELETE({
-      url: NEW_WORKFLOW.ABORT_UPLOAD,
+      url: SALINA.NEW_WORKFLOW.ABORT_UPLOAD,
       params: {
         token: transformedPayload,
       },

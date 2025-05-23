@@ -1,9 +1,9 @@
+import { user } from '@/lib/static/defaultValues';
+import { IToken } from '@/lib/typings/IAuth';
 import { IUser } from '@/lib/typings/IUser';
 import { COMMON } from '@/shared/common/common';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { user } from '@/lib/static/defaultValues';
-import { IToken } from '@/lib/typings/IAuth';
 
 export interface StoreState {
   user: IUser;
@@ -29,6 +29,6 @@ export const useAuthStore = create<StoreState>()(
     {
       name: COMMON.USER,
       storage: createJSONStorage(() => localStorage),
-    }
-  )
+    },
+  ),
 );

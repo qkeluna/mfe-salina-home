@@ -1,11 +1,8 @@
 /* eslint-disable import/no-cycle */
 import PersonOnboard from '@/assets/onboarding/PersonOnboard.svg';
-import { Input, Label } from '@/components/ui';
 import { ONBOARDING } from '@/lib/lang/onboardingLang';
-import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 
 const Page1 = () => {
-  const { setOnboardingValues } = useOnboardingStore();
   // const { theme } = useTheme();
 
   return (

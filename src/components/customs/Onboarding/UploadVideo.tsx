@@ -34,7 +34,6 @@ import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
 import { useAuthStore } from '@/zustand/stores/authStore';
-import { IVideo } from '@/zustand/stores/videoStore';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { ClockIcon } from '@radix-ui/react-icons';
@@ -78,20 +77,8 @@ const UploadVideo = () => {
   const [videoBase64, setVideoBase64] = useState<
     string | ArrayBuffer | Blob | null
   >();
-  const [transcodedData, setTranscodedData] = useState<IVideo>({
-    id: '',
-    video_url: '',
-    audio_url: '',
-    file_name: 'input.mp3',
-    source_file_type: 'video/mp4',
-    created_at: '',
-    video_base64: '',
-    audio_base64: '',
-    thumbnail: '',
-    video_source: new File([], 'input.mp3'),
-  });
   const [file, setFile] = useState<File>();
-  const [isTranscoded, setIsTranscoded] = useState(false);
+  const [, setIsTranscoded] = useState(false);
   const [chunckParts, setchunckParts] = useState<IPart[]>([]);
   const [totalChunkSize, settotalChunkSize] = useState<number>(0);
 
@@ -105,13 +92,10 @@ const UploadVideo = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const processIdFromPrams = searchParams.get('processId');
   const uploadIdFromPrams = searchParams.get('uploadId');
-  const fileIdFromPrams = searchParams.get('fileId');
   const fromChat = searchParams.get('from');
   const rid = searchParams.get('rid');
 
-  const [activeMode, setActiveMode] = useState<'none' | 'upload' | 'link'>(
-    'none',
-  );
+  const [, setActiveMode] = useState<'none' | 'upload' | 'link'>('none');
 
   const reducer = (current: any, update: any) => ({
     ...current,
@@ -169,8 +153,8 @@ const UploadVideo = () => {
 
   const load = async () => {
     const ffmpeg = ffmpegRef.current;
-    ffmpeg.on('log', ({ message }) => {
-      console.log(message);
+    ffmpeg.on('log', () => {
+      // console.log(message);
     });
 
     ffmpeg.on('progress', ({ progress: ffmpegProgress }) => {
@@ -306,7 +290,6 @@ const UploadVideo = () => {
         response.presigned_url,
         setchunckParts,
       ).then((value) => {
-        console.log('Chunking upload response', value);
         settotalChunkSize(value);
         setfileuploadstatus((prev) => ({
           ...prev,
@@ -359,8 +342,7 @@ const UploadVideo = () => {
       await PromisedUploadRequest(
         uploadResponse.presigned_url[0],
         params.audioBlob,
-      ).then((uploadResult) => {
-        console.log(uploadResult);
+      ).then(() => {
         setfileuploadstatus((prev) => ({
           ...prev,
           audio: true,
@@ -390,24 +372,10 @@ const UploadVideo = () => {
     const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
 
     if (videoRef.current) {
-      // pause(); //stop stopwatch
-      const audioURL = URL.createObjectURL(
-        new Blob([data.buffer], { type: 'audio/mp3' }),
-      );
-
-      // const downloadLink = document.createElement("a");
-      // downloadLink.href = audioURL;
-      // downloadLink.download = "output.mp3";
-      // document.body.appendChild(downloadLink);
-      // downloadLink.click();
-      // document.body.removeChild(downloadLink);
-
       setAudioBase64(audioBlob);
       setVideoBase64(videoBlob);
 
       const decodedToken = user.token;
-
-      console.log({ title: videoRef.current.title });
 
       uploadMp3Process({
         process_id: process_id_param,
@@ -448,19 +416,6 @@ const UploadVideo = () => {
       const audioReader = new FileReader();
       audioReader.readAsDataURL(audioBlob);
       audioReader.addEventListener('load', () => {});
-
-      setTranscodedData({
-        id: Math.floor(Math.random() * 100).toString(),
-        video_url: videoURL,
-        audio_url: audioURL,
-        file_name: files[0].title || 'input.mp3',
-        source_file_type: file?.type || 'video/mp4',
-        created_at: new Date().toISOString(),
-        video_source: new File([], 'input.mp3'),
-        video_base64: '',
-        audio_base64: '',
-        thumbnail: '',
-      });
     }
   };
 
@@ -500,7 +455,6 @@ const UploadVideo = () => {
 
   const submitHandler = (e: any) => {
     e.preventDefault();
-    console.log(e);
     // transcode video
 
     setLoading(true);
