@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import ProgressBar from '../ProgressBar/ProgressBar';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
-import { progress } from 'framer-motion';
+// import { progress } from 'framer-motion';
 
 interface Props {
   vidInfo: IVid;

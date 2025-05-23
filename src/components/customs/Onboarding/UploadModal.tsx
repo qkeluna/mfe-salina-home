@@ -44,7 +44,7 @@ const UploadModal = () => {
         >
           <UploadTranscoderCard
             disabled={activeCard === 'sample'}
-            reset={handleReset}
+            onReset={handleReset}
             callBackFunc={handleUploadActive}
           />
         </div>
