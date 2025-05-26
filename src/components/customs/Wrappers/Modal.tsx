@@ -1,12 +1,15 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 import Close from '@/assets/icons/Close';
+import { updateUserDetailService } from '@/dataServices/auth/updateUserDetails';
 import { useAnimation } from '@/hooks/useAnimation';
 import { ls } from '@/lib/ls';
 import { cn } from '@/lib/utils';
+import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useFolderStore } from '@/zustand/stores/folderStore';
 import { useEffect } from 'react';
+import { useMutation } from 'react-query';
 
 interface Props {
   children: React.ReactNode;
@@ -27,6 +30,9 @@ const Modal = ({
 }: Props) => {
   const { fadeIn, fadeOut, scaleIn, scaleOut } = useAnimation();
   const { resetFolder } = useFolderStore();
+  const { updateUserDetails } = updateUserDetailService();
+  const { mutateAsync: userDetailsMutation } = useMutation(updateUserDetails);
+  const { user: userDetails, setUser: setUserDetails } = useAuthStore();
 
   const { isUploadingFile, isVideoAttaching } = useChatStore([
     'isUploadingFile',
@@ -83,7 +89,12 @@ const Modal = ({
         {/* bg-[#FFFFFF] scale scale-0 absolute top-1/2 left-1/2 -translate-y-1/2  -translate-x-1/2  rounded-md p-2 child ${className} */}
         <div
           id="modal-close-button"
-          onClick={closeModal}
+          onClick={() => {
+            userDetailsMutation({ salina_walkthrough: true });
+            const updatedUser = { ...userDetails, salina_walkthrough: true };
+            setUserDetails(updatedUser);
+            closeModal();
+          }}
           className={cn(
             'absolute top-4 right-4 cursor-pointer',
             isUploadingFile && isVideoAttaching && 'pointer-events-none',

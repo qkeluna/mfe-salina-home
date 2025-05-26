@@ -70,10 +70,13 @@ const SampleVideoUploadCard = ({
     <div
       className={`w-full space-y-6 ${isDisabled ? 'opacity-50 pointer-events-none' : ''}`}
     >
-      <p className="text-[1.875rem] font-semibold text-text-paragraph">
+      <p className="text-xl md:text-2xl font-semibold text-text-paragraph">
         Try a sample video
       </p>
-      <div className="flex items-center gap-4 border border-stroke-card border-solid rounded-lg bg-background-main">
+      <div
+        className="flex flex-col sm:flex-row items-center w-full gap-4 border border-stroke-card border-solid rounded-lg bg-background-main min-[1000
+      px]:flex-wrap flex-nowrap"
+      >
         {/* {onboardingVideoLoading || imageError ? (
           <ThumbnailGenerator
             videoUrl="https://www.youtube.com/embed/cS5hCD-CddY"
@@ -84,20 +87,21 @@ const SampleVideoUploadCard = ({
           src={PodcastThumbnail}
           alt="thumbnail"
           onError={() => setImageError(true)}
-          className="rounded-tl-lg rounded-bl-lg w-36 object-cover"
+          className="w-full sm:w-28 min-[1000px]:w-28 
+           rounded-t-lg sm:rounded-tr-none sm:rounded-l-lg object-cover"
         />
         {/* )} */}
 
-        <div>
+        <div className="w-full">
           {/* {onboardingVideoLoading ? (
             <Skeleton className="w-full h-16" />
           ) : ( */}
           <p className="font-semibold text-text-paragraph">Podcast Show.mp4</p>
-          <div className="flex items-center text-sm text-text-paragraph">
+          <div className="flex items-center text-xs text-text-paragraph w-full">
             {/* <p>{onboardingVideoDetails?.file_size} MB</p> */}
-            <p>93.3 MB</p>
+            <p className="w-fit">93.3 MB</p>
             <Dot className="size-8" />
-            <p>
+            <p className="w-fit">
               {/* {secondsToDuration(onboardingVideoDetails?.length_duration!)}{' '} */}
               3 mins 5 sec
             </p>
@@ -125,6 +129,7 @@ const SampleVideoUploadCard = ({
           <DropdownMenuContent
             className="flex w-full translate-x-4 language-dropdown bg-background-main"
             align="end"
+            side="bottom"
           >
             <LanguageDropdown />
           </DropdownMenuContent>

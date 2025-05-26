@@ -8,6 +8,7 @@ import { useMainStore } from '@/zustand/stores/mainStore';
 // import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import UploadModal from '@/components/customs/Onboarding/UploadModal';
 import { updateUserDetailService } from '@/dataServices/auth/updateUserDetails';
+import useMediaQuery from '@/hooks/useMediaQuery';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useState } from 'react';
 import { useMutation } from 'react-query';
@@ -30,6 +31,7 @@ const Onboarding = () => {
   const [step, setStep] = useState(0);
 
   const { setModalConfig } = useMainStore(['setModalConfig']);
+  const isIpadView = useMediaQuery('(max-width: 820px)');
 
   const handleWalkthroughDone = async () => {
     // const { firstName, userType } = onBoardingValues;
@@ -68,8 +70,10 @@ const Onboarding = () => {
     setModalConfig({
       modalOpen: true,
       modalChildren: <UploadModal />,
-      modalClass:
-        'w-[calc(100%-30rem)] h-[calc(100%-10rem)] rounded-[8px] p-10 overflow-hidden',
+      modalClass: `h-[calc(100%-10rem)] rounded-[8px] p-6 sm:p-10 overflow-auto ${
+        // eslint-disable-next-line no-nested-ternary
+        isIpadView && 'h-[calc(100%-10rem)] !w-[850px]'
+      }`,
     });
   };
 

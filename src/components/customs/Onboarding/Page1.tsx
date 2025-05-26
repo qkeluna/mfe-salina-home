@@ -1,5 +1,5 @@
 /* eslint-disable import/no-cycle */
-import PersonOnboard from '@/assets/onboarding/PersonOnboard.svg';
+import PersonOnBoard from '@/assets/icons/PersonOnBoard';
 import { ONBOARDING } from '@/lib/lang/onboardingLang';
 
 const Page1 = () => {
@@ -7,11 +7,7 @@ const Page1 = () => {
 
   return (
     <div className="flex flex-col items-center justify-center w-full gap-6">
-      <img
-        src={PersonOnboard}
-        alt="Person Waving"
-        className="fixed bottom-0 left-0"
-      />
+      <PersonOnBoard className="fixed bottom-0 left-0 text-icon-main" />
 
       <div className="space-y-2 text-center">
         <div className="gap-y-0">

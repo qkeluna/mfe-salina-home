@@ -422,6 +422,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
     if (videoFileTypeChecker(file.name)) {
       handleVideoFileUpload(file);
+      callBackFunc?.();
       setError('');
     }
   };
