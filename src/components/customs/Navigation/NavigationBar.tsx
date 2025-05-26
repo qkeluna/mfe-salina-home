@@ -1,11 +1,9 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-import Menu from '@/assets/icons/Menu';
-import { cn } from '@/lib/utils';
-import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { ProfileAvatar } from '@/assets/icons';
-import SalinaLogo from '@/assets/icons/SalinaLogo';
+import Menu from '@/assets/icons/Menu';
+import SalinaLogoBeta from '@/assets/icons/SalinaLogoBeta';
 import { Button } from '@/components/ui';
 import {
   AvatarFallback,
@@ -23,7 +21,9 @@ import {
 import { ellipseText } from '@/lib/helpers/ellipseText';
 import { getUserAvatar } from '@/lib/helpers/getUserAvatar';
 import { mainLang } from '@/lib/lang/mainLang';
+import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
+import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/routings/publicRoutes';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useAuthStore } from '@/zustand/stores/authStore';
@@ -255,7 +255,7 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
           }}
           alt="unified-salina-logo-word"
         /> */}
-        <SalinaLogo className="text-text-main" />
+        <SalinaLogoBeta className="text-text-main" />
       </a>
       {/* </Link> */}
       <div className="flex items-center justify-end">
