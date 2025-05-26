@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable react/no-unstable-nested-components */
 import Closable from '@/assets/icons/Closable';
-import SalinaLogo from '@/assets/icons/SalinaLogo';
+import SalinaLogoBeta from '@/assets/icons/SalinaLogoBeta';
 import Logo from '@/assets/New_Salina_WebP.webp';
 import NotificationBanner from '@/components/customs/Banner/NotificationBanner';
 import NavigationBar from '@/components/customs/Navigation/NavigationBar';
@@ -237,7 +237,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
                             }}
                             alt="unified-salina-logo-word"
                           /> */}
-                          <SalinaLogo className="w-14 h-14 text-icon-main" />
+                          <SalinaLogoBeta width='100' height='55' className="text-icon-main" />
                         </a>
                       </div>
                       <div
