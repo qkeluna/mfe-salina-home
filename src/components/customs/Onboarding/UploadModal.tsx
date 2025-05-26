@@ -1,14 +1,21 @@
 import Button from '@/components/ui/button';
+import { updateUserDetailService } from '@/dataServices/auth/updateUserDetails';
+import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useState } from 'react';
+import { useMutation } from 'react-query';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import SampleVideoUploadCard from './SampleVideoUploadCard';
 
 const UploadModal = () => {
   const { closeModal } = useMainStore(['closeModal']);
+  const { user, setUser } = useAuthStore();
   const [activeCard, setActiveCard] = useState<'upload' | 'sample' | null>(
     null,
   );
+
+  const { updateUserDetails } = updateUserDetailService();
+  const { mutateAsync: userDetailsMutation } = useMutation(updateUserDetails);
 
   const handleUploadActive = () => {
     setActiveCard('upload');
@@ -26,7 +33,7 @@ const UploadModal = () => {
     <div className="p-6 sm:p-10 bg-background-main rounded-lg flex flex-col gap-8">
       {/* Modal Title and Subtitle */}
       <div className="text-center mb-2">
-        <h2 className="text-4xl font-bold text-text-paragraph mb-1">
+        <h2 className="sm:text-base md:text-xl lg:text-4xl font-bold text-text-paragraph mb-1">
           Upload Your Video or Try a Sample
         </h2>
         <p className="text-lg text-text-paragraph/80">
@@ -37,10 +44,9 @@ const UploadModal = () => {
         </p>
       </div>
       {/* Cards Layout */}
-      <div className="flex flex-col md:flex-row gap-6 md:gap-8 w-full items-stretch justify-center">
-        {/* Left Card: Upload File */}
+      <div className="flex xl:flex-row flex-col gap-4 w-full">
         <div
-          className={`flex-[2] min-w-[350px] min-h-[450px] bg-card-main border border-stroke-card rounded-lg p-6 flex items-center justify-center shadow-sm ${activeCard === 'sample' ? 'opacity-50 pointer-events-none' : ''}`}
+          className={`xl:flex-[2] w-full min-h-[450px] bg-card-main border border-stroke-card rounded-lg p-6 flex items-center justify-center shadow-sm ${activeCard === 'sample' ? 'opacity-50 pointer-events-none' : ''}`}
         >
           <UploadTranscoderCard
             disabled={activeCard === 'sample'}
@@ -50,7 +56,7 @@ const UploadModal = () => {
         </div>
         {/* Right Card: Sample Video */}
         <div
-          className={`flex-[1] min-w-[350px] min-h-[450px] bg-card-main border border-stroke-card rounded-lg p-6 flex flex-col justify-between shadow-sm ${activeCard === 'upload' ? 'opacity-50 pointer-events-none' : ''}`}
+          className={`xl:flex-[1] w-full min-h-[450px] bg-card-main border border-stroke-card rounded-lg p-6 flex flex-col justify-between shadow-sm ${activeCard === 'upload' ? 'opacity-50 pointer-events-none' : ''}`}
         >
           <SampleVideoUploadCard
             onSampleSelect={handleSampleActive}
@@ -63,7 +69,12 @@ const UploadModal = () => {
       <div className="flex justify-end mt-6">
         <Button
           variant="outline"
-          onClick={() => closeModal()}
+          onClick={() => {
+            userDetailsMutation({ salina_walkthrough: true });
+            const updatedUser = { ...user, salina_walkthrough: true };
+            setUser(updatedUser);
+            closeModal();
+          }}
           className="min-w-[120px]"
         >
           Cancel
