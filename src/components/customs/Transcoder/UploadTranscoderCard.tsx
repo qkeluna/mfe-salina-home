@@ -64,8 +64,13 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { theme } = useTheme();
 
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const abortBooleanRef = useRef<boolean>(false);
+
   const { createProcessId, getUploadLinks, promisedUploadRequest } =
     useUploadVideo();
+
+  // const [ffmpegStatus, setFfmpegStatus] = useState<TranscoderStatus>('');
 
   const ResumableUpload: Transcoder = useMemo(() => new TranscoderVModel(), []);
 
@@ -118,6 +123,9 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     fileName: string;
   }) => {
     try {
+      // if (abortBooleanRef.current) {
+      //   return;
+      // }
       setStatusFn({
         success: true,
         message: 'Uploading',
@@ -127,12 +135,17 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
       // setuploadMp3ListenerTriggered(true);
       // setprocessLabelTrigger('Uploading audio', false);
-      await getUploadLinks({
-        process_id: params.process_id,
-        extension: 'mp3',
-        // extension: getFileExtension(params.fileName),
-        file_size: fileSize,
-      }).then((response) => {
+      abortControllerRef.current = new AbortController();
+
+      await getUploadLinks(
+        {
+          process_id: params.process_id,
+          extension: 'mp3',
+          // extension: getFileExtension(params.fileName),
+          file_size: fileSize,
+        },
+        { signal: abortControllerRef.current?.signal },
+      ).then((response) => {
         setStatusFn({
           success: true,
           message: 'Uploading',
@@ -148,7 +161,8 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         promisedUploadRequest(
           response.presigned_url[0],
           params.audioBlob,
-          // cancelSource,
+          null,
+          abortControllerRef.current?.signal,
         ).then(() => {
           setStatusFn({
             success: true,
@@ -163,6 +177,11 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     } catch (err) {
       console.log(err);
     }
+  };
+
+  const abortApiCall = () => {
+    abortControllerRef.current?.abort();
+    abortBooleanRef.current = true;
   };
 
   const loadFfmpeg = async () => {
@@ -191,14 +210,22 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
       },
     );
 
-    // setLoaded(true);
-    const intervalLoadChecker = setInterval(() => {
-      setIsFfmpedLoaded(ResumableUpload.isLoaded);
-
-      if (ResumableUpload.isLoaded) {
-        clearInterval(intervalLoadChecker);
+    ResumableUpload.onStatusChange((status) => {
+      // setFfmpegStatus(status);
+      if (status === 'loaded') {
+        setIsFfmpedLoaded(ResumableUpload.isLoaded);
+      } else if (status === 'terminated') {
+        abortApiCall();
+        setIsFfmpedLoaded(false);
       }
-    }, 1000);
+    });
+
+    // // setLoaded(true);
+    // const intervalLoadChecker = setInterval(() => {
+    //   if (ResumableUpload.isLoaded) {
+    //     clearInterval(intervalLoadChecker);
+    //   }
+    // }, 1000);
   };
 
   const handleTranscoding = async ({ processId }: { processId: string }) => {
@@ -472,12 +499,16 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
       message: '',
     });
 
-    ResumableUpload.terminate();
+    ResumableUpload.terminate(false);
+    setIsFfmpedLoaded(false);
+    abortApiCall();
 
     setTimeout(() => {
       ResumableUpload.reload();
       handleReset();
-    }, 150);
+      abortControllerRef.current = null;
+      abortBooleanRef.current = false;
+    }, 1000);
   }, []);
 
   const buttonStatusFn = () => {

@@ -36,6 +36,7 @@ import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const Home = () => {
   // const navigate = useNavigate();
@@ -139,7 +140,10 @@ const Home = () => {
                 ),
 
                 modalOpen: true,
-                onClose: () => reset(),
+                onClose: () => {
+                  reset();
+                  terminateAllActiveTranscoder();
+                },
                 modalClass: 'w-full max-w-[570px]',
               });
             }}

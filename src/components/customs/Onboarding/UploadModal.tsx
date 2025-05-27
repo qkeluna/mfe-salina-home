@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useMutation } from 'react-query';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import SampleVideoUploadCard from './SampleVideoUploadCard';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const UploadModal = () => {
   const { closeModal } = useMainStore(['closeModal']);
@@ -70,6 +71,7 @@ const UploadModal = () => {
         <Button
           variant="outline"
           onClick={() => {
+            terminateAllActiveTranscoder();
             userDetailsMutation({ salina_walkthrough: true });
             const updatedUser = { ...user, salina_walkthrough: true };
             setUser(updatedUser);

@@ -12,6 +12,7 @@ import useMediaQuery from '@/hooks/useMediaQuery';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useState } from 'react';
 import { useMutation } from 'react-query';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const Onboarding = () => {
   // const [activeIndex, setActiveIndex] = useState(0);
@@ -74,6 +75,9 @@ const Onboarding = () => {
         // eslint-disable-next-line no-nested-ternary
         isIpadView && 'h-[calc(100%-10rem)] !w-[850px]'
       }`,
+      onClose: () => {
+        terminateAllActiveTranscoder();
+      },
     });
   };
 

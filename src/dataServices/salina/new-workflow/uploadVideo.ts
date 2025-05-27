@@ -55,10 +55,14 @@ export const useUploadVideo = () => {
     return response.data;
   };
 
-  const getUploadLinks = async (payload: ICreateUploadLinksRequestPayload) => {
+  const getUploadLinks = async (
+    payload: ICreateUploadLinksRequestPayload,
+    options?: { signal?: AbortSignal },
+  ) => {
     const response = await GET<ICreateUploadLinksResponsePayload>({
       url: SALINA.NEW_WORKFLOW.UPLOAD_VIDEO,
       params: payload,
+      signal: options?.signal,
     });
     return response.data;
   };
@@ -89,20 +93,23 @@ export const useUploadVideo = () => {
     url: string,
     file: any,
     cancelSource?: any,
+    signal?: AbortSignal,
   ) => {
     try {
-      const response = cancelSource
-        ? await axios.put(`${url}`, file, {
-            headers: {
-              'Content-Type': 'application/binary',
-            },
-            cancelToken: cancelSource.token,
-          })
-        : await axios.put(`${url}`, file, {
-            headers: {
-              'Content-Type': 'application/binary',
-            },
-          });
+      const response =
+        cancelSource || signal
+          ? await axios.put(`${url}`, file, {
+              headers: {
+                'Content-Type': 'application/binary',
+              },
+              ...(!signal && { cancelToken: cancelSource.token }),
+              ...(signal && { signal }),
+            })
+          : await axios.put(`${url}`, file, {
+              headers: {
+                'Content-Type': 'application/binary',
+              },
+            });
 
       if (response.headers) {
         return response.headers.etag;
