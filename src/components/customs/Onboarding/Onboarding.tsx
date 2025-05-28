@@ -26,12 +26,13 @@ const Onboarding = () => {
   const { updateUserDetails } = updateUserDetailService();
   const { mutateAsync: userDetailsMutation } = useMutation(updateUserDetails);
 
-  const { closeModal } = useMainStore(['closeModal']);
+  const { closeModal, setModalConfig } = useMainStore([
+    'closeModal',
+    'setModalConfig',
+  ]);
 
   // Add step state: 0 = name input, 1 = sample video upload
   const [step, setStep] = useState(0);
-
-  const { setModalConfig } = useMainStore(['setModalConfig']);
   const isIpadView = useMediaQuery('(max-width: 820px)');
 
   const handleWalkthroughDone = async () => {
@@ -71,10 +72,9 @@ const Onboarding = () => {
     setModalConfig({
       modalOpen: true,
       modalChildren: <UploadModal />,
-      modalClass: `h-[calc(100%-10rem)] rounded-[8px] p-6 sm:p-10 overflow-auto ${
-        // eslint-disable-next-line no-nested-ternary
-        isIpadView && 'h-[calc(100%-10rem)] !w-[850px]'
-      }`,
+      modalClass: `h-[calc(100%-10rem)] w-4/5 rounded-[8px] p-6 sm:p-10 overflow-auto 
+      ${isIpadView && 'h-[calc(100%-10rem)] !w-5/6 sm:p-10'}`,
+      isOnboarding: true,
       onClose: () => {
         terminateAllActiveTranscoder();
       },
@@ -96,10 +96,8 @@ const Onboarding = () => {
               variant="outline"
               onClick={() => {
                 userDetailsMutation({ salina_walkthrough: true });
-
                 const updatedUser = { ...user, salina_walkthrough: true };
                 setUser(updatedUser);
-
                 closeModal();
               }}
               disabled={onboardingLoading}
@@ -116,7 +114,7 @@ const Onboarding = () => {
           </div>
         </>
       )}
-      {step === 1 && <UploadModal />}
+      {/* {step === 1 && <UploadModal />} */}
     </div>
   );
 };
