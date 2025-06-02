@@ -4,9 +4,9 @@ import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useState } from 'react';
 import { useMutation } from 'react-query';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import SampleVideoUploadCard from './SampleVideoUploadCard';
-import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const UploadModal = () => {
   const { closeModal } = useMainStore(['closeModal']);

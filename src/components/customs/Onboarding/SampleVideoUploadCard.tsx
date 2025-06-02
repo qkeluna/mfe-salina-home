@@ -1,4 +1,4 @@
-import Button from '@/components/ui/button';
+import Button, { buttonVariants } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,6 +18,7 @@ import { useState } from 'react';
 // } from './LanguageDropdown';
 // import { useCreateVideoChatService } from '@/dataServices/salina';
 // import { IPushAudioToSieve } from '@/lib/typings/ISalina';
+import { cn } from '@/lib/utils';
 import { useSearchParams } from 'react-router-dom';
 import { LanguageDropdown } from './LanguageDropdown';
 
@@ -115,16 +116,21 @@ const SampleVideoUploadCard = ({
           Do you want to translate? (optional)
         </p>
         <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center w-full gap-2 focus-visible:outline-none disabled:opacity-50 disabled:pointer-events-none">
-            <Button
-              variant="outline"
-              icon={<ArrowDownHalfTriangle className="w-4" />}
-              childClass="flex-row-reverse justify-between"
-              className="w-full text-text-paragraph bg-background-main hover:bg-hover-card border-stroke-card hover:text-text-paragraph"
-              disabled={isDisabled}
+          <DropdownMenuTrigger asChild disabled={isDisabled}>
+            <div
+              className={cn(
+                buttonVariants({
+                  variant: 'outline',
+                  className:
+                    'w-full text-text-paragraph bg-background-main hover:bg-hover-card border-stroke-card hover:text-text-paragraph',
+                }),
+                'flex items-center justify-between gap-2',
+                isDisabled && 'opacity-50 pointer-events-none',
+              )}
             >
-              {selectedLanguage || 'Select Language'}
-            </Button>
+              <span>{selectedLanguage || 'Select Language'}</span>
+              <ArrowDownHalfTriangle className="w-4" />
+            </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="flex w-full translate-x-4 language-dropdown bg-background-main"
