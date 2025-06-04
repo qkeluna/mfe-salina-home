@@ -7,12 +7,12 @@ import { ONBOARDING } from '@/lib/lang/onboardingLang';
 import { useMainStore } from '@/zustand/stores/mainStore';
 // import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import UploadModal from '@/components/customs/Onboarding/UploadModal';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 import { updateUserDetailService } from '@/dataServices/auth/updateUserDetails';
 import useMediaQuery from '@/hooks/useMediaQuery';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useState } from 'react';
 import { useMutation } from 'react-query';
-import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const Onboarding = () => {
   // const [activeIndex, setActiveIndex] = useState(0);
@@ -72,8 +72,8 @@ const Onboarding = () => {
     setModalConfig({
       modalOpen: true,
       modalChildren: <UploadModal />,
-      modalClass: `h-[calc(100%-10rem)] w-4/5 rounded-[8px] p-6 sm:p-10 overflow-auto 
-      ${isIpadView && 'h-[calc(100%-10rem)] !w-5/6 sm:p-10'}`,
+      modalClass: `min-h-[400px] max-h-[calc(100%-10rem)] h-[calc(100vh-10rem)] w-5/6 rounded-[8px] p-6 sm:p-10 overflow-auto 
+      ${isIpadView && 'h-[calc(100vh-10rem)] !w-5/6 sm:p-10'}`,
       isOnboarding: true,
       onClose: () => {
         terminateAllActiveTranscoder();

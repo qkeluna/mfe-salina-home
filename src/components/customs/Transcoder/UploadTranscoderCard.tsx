@@ -541,7 +541,10 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
       )}
       {/* HEADINGS */}
       <div className="text-center">
-        <Heading level={3} className="text-center font-bold mb-2 text-[#000]">
+        <Heading
+          level={3}
+          className="text-center font-bold mb-2 sm:pt-12 md:pt-12 lg:pt-0 pt-0 text-[#000]"
+        >
           {modalLang.uploadFiles.heading}
         </Heading>
 

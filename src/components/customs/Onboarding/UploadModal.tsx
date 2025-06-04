@@ -1,10 +1,10 @@
 import Button from '@/components/ui/button';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 import { updateUserDetailService } from '@/dataServices/auth/updateUserDetails';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useState } from 'react';
 import { useMutation } from 'react-query';
-import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import SampleVideoUploadCard from './SampleVideoUploadCard';
 
@@ -31,23 +31,25 @@ const UploadModal = () => {
   };
 
   return (
-    <div className="p-6 sm:p-10 bg-background-main rounded-lg flex flex-col gap-8">
+    <div className="flex flex-col h-full">
       {/* Modal Title and Subtitle */}
-      <div className="text-center mb-2">
-        <h2 className="sm:text-base md:text-xl lg:text-4xl font-bold text-text-paragraph mb-1">
+      <div className="text-center mb-8">
+        <h2 className="text-2xl font-bold text-text-paragraph mb-1">
           Upload Your Video or Try a Sample
         </h2>
-        <p className="text-lg text-text-paragraph/80">
+        <p className="sm:text-[16px] xl:text-[18px] text-text-paragraph/80">
           Showcase your content by uploading a video,
         </p>
-        <p className="text-lg text-text-paragraph/80">
+        <p className="sm:text-[16px] xl:text-[18px] text-text-paragraph/80">
           or see how it works with one of our samples.
         </p>
       </div>
       {/* Cards Layout */}
-      <div className="flex xl:flex-row flex-col gap-4 w-full">
+      <div className="flex-1 flex xl:flex-row flex-col gap-4 w-full">
         <div
-          className={`xl:flex-[2] w-full min-h-[450px] bg-card-main border border-stroke-card rounded-lg p-6 flex items-center justify-center shadow-sm ${activeCard === 'sample' ? 'opacity-50 pointer-events-none' : ''}`}
+          className={`xl:flex-[2] w-full min-h-[361px] h-full bg-card-main border border-stroke-card rounded-lg p-4 flex items-center justify-center shadow-sm ${
+            activeCard === 'sample' ? 'opacity-50 pointer-events-none' : ''
+          }`}
         >
           <UploadTranscoderCard
             disabled={activeCard === 'sample'}
@@ -57,7 +59,9 @@ const UploadModal = () => {
         </div>
         {/* Right Card: Sample Video */}
         <div
-          className={`xl:flex-[1] w-full min-h-[450px] bg-card-main border border-stroke-card rounded-lg p-6 flex flex-col justify-between shadow-sm ${activeCard === 'upload' ? 'opacity-50 pointer-events-none' : ''}`}
+          className={`xl:flex-[1] w-full min-h-[361px] h-full bg-card-main border border-stroke-card rounded-lg p-4 flex flex-col items-center justify-center shadow-sm ${
+            activeCard === 'upload' ? 'opacity-50 pointer-events-none' : ''
+          }`}
         >
           <SampleVideoUploadCard
             onSampleSelect={handleSampleActive}
@@ -67,7 +71,7 @@ const UploadModal = () => {
         </div>
       </div>
       {/* Footer: Cancel Button */}
-      <div className="flex justify-end mt-6">
+      <div className="flex justify-end">
         <Button
           variant="outline"
           onClick={() => {
@@ -77,7 +81,7 @@ const UploadModal = () => {
             setUser(updatedUser);
             closeModal();
           }}
-          className="min-w-[120px]"
+          className="min-w-[120px] my-5"
         >
           Cancel
         </Button>
