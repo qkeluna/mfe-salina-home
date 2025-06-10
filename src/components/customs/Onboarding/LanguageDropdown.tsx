@@ -42,6 +42,7 @@ const LanguageDropdown = () => {
     { length: calculateColumns() },
     () => [],
   );
+  
 
   let columnIndex = 0;
   let languagesAdded = 0;
@@ -74,7 +75,7 @@ const LanguageDropdown = () => {
               key={language.value}
               className={cn(
                 'px-2 py-1 rounded-lg flex flex-row cursor-pointer text-sm w-[120px] focus:bg-hover-main',
-                selectedLanguage === language.label && 'bg-[#E3FFE7]',
+                selectedLanguage === language.label && 'bg-[#E8F3FF] text-black focus:text-black',
               )}
               onClick={() => {
                 setSearchParams(

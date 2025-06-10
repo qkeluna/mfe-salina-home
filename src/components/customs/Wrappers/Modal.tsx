@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useFolderStore } from '@/zustand/stores/folderStore';
+import { useMainStore } from '@/zustand/stores/mainStore';
 import { useEffect } from 'react';
 import { useMutation } from 'react-query';
 
@@ -18,6 +19,7 @@ interface Props {
   open: boolean;
   onClose: () => void;
   closeButtonClassName?: string;
+  isOnboarding?: boolean;
 }
 
 const Modal = ({
@@ -27,12 +29,14 @@ const Modal = ({
   open,
   onClose,
   closeButtonClassName,
+  isOnboarding = false,
 }: Props) => {
   const { fadeIn, fadeOut, scaleIn, scaleOut } = useAnimation();
   const { resetFolder } = useFolderStore();
   const { updateUserDetails } = updateUserDetailService();
   const { mutateAsync: userDetailsMutation } = useMutation(updateUserDetails);
   const { user: userDetails, setUser: setUserDetails } = useAuthStore();
+  const { modalConfig } = useMainStore(['modalConfig']);
 
   const { isUploadingFile, isVideoAttaching } = useChatStore([
     'isUploadingFile',
@@ -58,6 +62,9 @@ const Modal = ({
     onClose();
     resetFolder();
   };
+
+  // Use isOnboarding from props or modalConfig
+  const shouldHandleOnboarding = isOnboarding || modalConfig?.isOnboarding;
 
   return (
     <div
@@ -90,9 +97,11 @@ const Modal = ({
         <div
           id="modal-close-button"
           onClick={() => {
-            userDetailsMutation({ salina_walkthrough: true });
-            const updatedUser = { ...userDetails, salina_walkthrough: true };
-            setUserDetails(updatedUser);
+            if (shouldHandleOnboarding) {
+              userDetailsMutation({ salina_walkthrough: true });
+              const updatedUser = { ...userDetails, salina_walkthrough: true };
+              setUserDetails(updatedUser);
+            }
             closeModal();
           }}
           className={cn(

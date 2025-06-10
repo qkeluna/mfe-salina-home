@@ -17,6 +17,7 @@ interface ModalConfig {
   modalClass: string;
   onClose?: () => void;
   modalButtonClassName?: string;
+  isOnboarding?: boolean;
 }
 
 export const modalConfigInitial = {
@@ -25,6 +26,7 @@ export const modalConfigInitial = {
   modalClass: 'w-[46rem] pt-4 px-6 pb-8',
   onClose: undefined,
   modalButtonClassName: '',
+  isOnboarding: false,
 };
 
 interface Share {

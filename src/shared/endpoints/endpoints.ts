@@ -17,7 +17,7 @@ export const AUTH = {
 export const ENDPOINTS = {
   GET_USER_DETAILS: `${CONFIG.API_URL}/user/me`,
   NEW_TOKEN: `${CONFIG.API_URL}/auth/v1/auth/new_tokens`,
-  ONBOARDING_VIDEO: `${CONFIG.API_URL}/salina_v1/onboarding-video-sample/`, // need dis one for video sample upload
+  ONBOARDING_VIDEO: `${CONFIG.API_URL}/salina_v1/onboarding-video-sample/`,
 };
 
 export const TRANSCODER = {
