@@ -451,7 +451,10 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
       handleVideoFileUpload(file);
       callBackFunc?.();
       setError('');
+      return;
     }
+
+    setError('Invalid file type');
   };
 
   // Function to handle file drop
@@ -676,7 +679,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         )}
 
         {!!error.length && (
-          <BodyText level={5} className="text-red-500 my-2 font-bold">
+          <BodyText level={5} className="!text-red-500 my-2 font-bold">
             {error}
           </BodyText>
         )}
