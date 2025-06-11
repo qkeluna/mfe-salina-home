@@ -11,7 +11,16 @@ class TranscoderVModel implements Transcoder {
   private ffmpeg = new FFmpeg();
   private statusListeners: ((status: TranscoderStatus) => void)[] = [];
 
-  private loadffmpeg = async () => {
+  private maxRetriesFfmpeg = 10;
+  private retryDelayFfmpeg = 1000;
+
+  private loadffmpeg = async ({
+    retryCount = 0,
+    onError,
+  }: {
+    retryCount?: number;
+    onError?: () => void;
+  } = {}) => {
     try {
       await this.ffmpeg.load({
         coreURL: await toBlobURL(`/home/ffmpeg-core.js`, 'text/javascript'),
@@ -25,7 +34,21 @@ class TranscoderVModel implements Transcoder {
       this.notifyStatus('loaded');
       registerTranscoder(this);
     } catch (error) {
-      console.log('FFmpeg load error:', error);
+      const currentCount = retryCount + 1;
+      console.log(`FFmpeg load error: retry count ${currentCount}`, error);
+
+      if (retryCount < this.maxRetriesFfmpeg - 1) {
+        setTimeout(
+          () => this.loadffmpeg({ retryCount: currentCount, onError }),
+          this.retryDelayFfmpeg,
+        );
+      } else {
+        if (onError) {
+          onError();
+        }
+        console.error('FFmpeg failed to load after multiple attempts.');
+        this.notifyStatus('terminated'); // Optional: notify failure
+      }
     }
   };
 
@@ -38,7 +61,7 @@ class TranscoderVModel implements Transcoder {
     }
   }
 
-  constructor() {
+  constructor({ onError }: { onError?: () => void } = {}) {
     // super();
     this.crossOriginIsolationCheckerWorker = new Worker(
       '/ffmpeg/app.worker.js',
@@ -47,7 +70,7 @@ class TranscoderVModel implements Transcoder {
       console.log({ crossOriginIsolated: event.data });
     };
 
-    this.loadffmpeg();
+    this.loadffmpeg({ onError });
   }
 
   public checkLogs = (

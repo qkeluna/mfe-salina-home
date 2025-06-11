@@ -32,6 +32,8 @@ import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
+import { useMainStore } from '@/zustand/stores/mainStore';
+import { toast } from '@/components/ui/use-toast';
 
 // Define component props
 
@@ -64,6 +66,8 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { theme } = useTheme();
 
+  const { closeModal } = useMainStore(['closeModal']);
+
   const abortControllerRef = useRef<AbortController | null>(null);
   const abortBooleanRef = useRef<boolean>(false);
 
@@ -72,7 +76,20 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
   // const [ffmpegStatus, setFfmpegStatus] = useState<TranscoderStatus>('');
 
-  const ResumableUpload: Transcoder = useMemo(() => new TranscoderVModel(), []);
+  const ResumableUpload: Transcoder = useMemo(
+    () =>
+      new TranscoderVModel({
+        onError: () => {
+          closeModal();
+          toast({
+            title: 'Error',
+            description: 'Failed to load ffmpeg, please try again.',
+            variant: 'destructive',
+          });
+        },
+      }),
+    [],
+  );
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoURL, setVideoURL] = useState('');
