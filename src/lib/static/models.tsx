@@ -1,3 +1,5 @@
+
+import Deepseek from '@/assets/icons/Deepseek';
 import { AiFillThunderbolt } from 'react-icons/ai';
 // import { Icon } from '@iconify/react';
 
@@ -77,6 +79,11 @@ export const selectOptions = [
         width={12}
       />
     ),
+  },
+  {
+    label: 'Deepseek Chat',
+    value: 'deepseek-chat',
+    icon: <Deepseek className="size-3" />,
   },
   // {
   //   label: 'Claude 4 - Sonnet',
