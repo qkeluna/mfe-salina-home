@@ -2,6 +2,7 @@ import { useAxios } from '@/hooks/useAxios';
 import {
   IAddNotesToChatRequestPayload,
   IAddNotesToChatResponsePayload,
+  IChatModelsResponse,
   IChatRoomAutoGenerateResponsePayload,
   IChatRoomRequestPayload,
   IChatRoomResponsePayload,
@@ -14,11 +15,17 @@ import {
   IUpdateChatRoomResponsePayload,
 } from '@/lib/typings/IBebotChatroom';
 import { BEBOT } from '@/shared/endpoints/endpoints';
+import { useMainStore } from '@/zustand/stores/mainStore';
 import { useInfiniteQuery, useQuery } from 'react-query';
 
 const { GET, POST, DELETE } = useAxios();
 
 export const bebotChatroomService = () => {
+  const { setSelectedModelObject, selectedModel } = useMainStore([
+    'setSelectedModelObject',
+    'selectedModel',
+  ]);
+
   const getChatRoomDao = async (payload?: IChatRoomRequestPayload) => {
     const response = await GET<IChatRoomResponsePayload>({
       url: BEBOT.CHATROOM.ROOMS,
@@ -125,6 +132,29 @@ export const bebotChatroomService = () => {
     return response.data;
   };
 
+  const getChatModels = async () => {
+    const response = await GET<IChatModelsResponse>({
+      url: BEBOT.LLM.CHAT_MODELS,
+    });
+    return response.data;
+  };
+
+  const getChatModelsQuery = () => {
+    return useQuery({
+      queryKey: ['chat_models'],
+      queryFn: getChatModels,
+      staleTime: Infinity,
+      select: (data) => {
+        if (selectedModel) {
+          setSelectedModelObject(
+            data.data.find((item) => item.model === selectedModel),
+          );
+        }
+        return data.data.sort((a, b) => a.name.localeCompare(b.name));
+      },
+    });
+  };
+
   return {
     getChatRoom,
     createChatRoom,
@@ -133,5 +163,7 @@ export const bebotChatroomService = () => {
     deleteChatRoom,
     autoGenerateChatroomName,
     addNotesToChatroom,
+    getChatModels,
+    getChatModelsQuery,
   };
 };

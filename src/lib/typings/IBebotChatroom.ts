@@ -1,11 +1,13 @@
 import {
   addNotesToChatSchema,
+  ChatRoomModelSchemaType,
   chatroomRequestSchema,
   chatroomResponseSchema,
   createChatroomRequestSchema,
   updateChatroomRequestSchema,
   updateChatroomResponseSchema,
 } from '@/schema/bebot';
+import { ResponseMetaPaginationSchema } from '@/schema/common';
 import { z } from 'zod';
 
 export type IChatRoomRequestPayload = z.infer<typeof chatroomRequestSchema>;
@@ -62,4 +64,11 @@ export interface IQueryParams {
   query: string;
   mode: string;
   source: string;
+}
+
+export interface IChatModelsResponse {
+  success: boolean;
+  server_response: boolean;
+  data: ChatRoomModelSchemaType[];
+  metadata: z.infer<typeof ResponseMetaPaginationSchema>;
 }

@@ -18,19 +18,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import useUpload from '@/hooks/useUpload';
 import { homeLang } from '@/lib/lang/homeLang';
-import { selectOptions } from '@/lib/static/models';
 import { cn } from '@/lib/utils';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
@@ -42,6 +32,7 @@ import HorizontalScrollContainer from '../HorizontalScroll/HorizontalScrollConta
 import UploadCardModal from '../Transcoder/UploadCardModal';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
 import CustomTextArea from './CustomTextarea';
+import ModelSelection from './ModelSelection';
 import SearchContent from './SearchContent';
 import UploadFileCards from './UploadFileCards';
 
@@ -53,15 +44,11 @@ const HomeSearchBar = () => {
     selectedSearchSource,
     generateImage,
     setGenerateImage,
-    selectedModel,
-    setSelectedModel,
     setModalConfig,
   } = useMainStore([
     'selectedSearchSource',
     'generateImage',
     'setGenerateImage',
-    'selectedModel',
-    'setSelectedModel',
     'setModalConfig',
   ]);
 
@@ -144,47 +131,7 @@ const HomeSearchBar = () => {
           <div ref={rightRef} />
         </HorizontalScrollContainer>
         <div className="flex items-center justify-start gap-2 mt-2 bg-red-500/0 h-[2rem]">
-          <Select
-            value={selectedModel}
-            onValueChange={(value) => setSelectedModel(value)}
-          >
-            <HoverCard openDelay={1} closeDelay={1}>
-              <HoverCardTrigger asChild>
-                <SelectTrigger
-                  id="select-model-home"
-                  className="w-fit h-8 bg-card-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main"
-                  disabled={!!generateImage}
-                >
-                  <SelectValue />
-                </SelectTrigger>
-              </HoverCardTrigger>
-              <HoverCardContent className="w-fit py-1 px-2" align="center">
-                <p>Select Model</p>
-              </HoverCardContent>
-            </HoverCard>
-
-            <SelectContent className="">
-              <SelectGroup className="group">
-                <SelectLabel>Select Model</SelectLabel>
-                {selectOptions.map((item) => {
-                  return (
-                    <SelectItem
-                      id={`homeroute-model-${item.label}`}
-                      value={item.value}
-                      key={item.value}
-                    >
-                      <div className="flex items-center">
-                        <span className="size-5 p-1 rounded-full bg-single-folder group-hover:bg-hover-card-main mr-4 flex items-center justify-center">
-                          {item.icon}
-                        </span>
-                        <span className="mr-1">{item.label}</span>
-                      </div>
-                    </SelectItem>
-                  );
-                })}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+          <ModelSelection />
 
           <Popover>
             <TooltipWrapper side="bottom" content="Select Focus">

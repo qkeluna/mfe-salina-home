@@ -140,6 +140,7 @@ export const BEBOT = {
     AUTO_GENERATE: `${CONFIG.BEBOT_API_URL_V2}/chatroom/auto-generate-title`,
     ADD_REFERENCE: `${CONFIG.BEBOT_API_URL_V2}/chatroom/add_reference`,
   },
+
   CHAT: {
     HISTORY: `${CONFIG.BEBOT_API_URL_V2}/chat/history`,
     DELETE: (chatId: string) =>
@@ -163,6 +164,7 @@ export const BEBOT = {
     CHAT_BOT: `${CONFIG.BEBOT_LLM_API_URL_V1}/agents/chatbot/chat`,
     CHAT_WITH_FILE: `${CONFIG.BEBOT_LLM_API_URL}/v1/files/chat`,
     CHAT_BOT_SUMMARY: `${CONFIG.BEBOT_LLM_API_URL}/v1/agents/chatbot/microsummarize`,
+    CHAT_MODELS: `${CONFIG.BEBOT_API_URL_V2}/llm/models`,
   },
   SUMMARIZER: {
     CREATE: '/summarizer/create',

@@ -167,6 +167,19 @@ export const chatHistoryResponseSchema = z.object({
   metadata: ResponseMetaPaginationSchema,
 });
 
+export const chatroomUsedModelSchema = z.object({
+  _id: z.string(),
+  context_window_token: z.number(),
+  description: z.string(),
+  is_active: z.boolean(),
+  max_token: z.number(),
+  model: z.string(),
+  name: z.string(),
+  provider: z.string(),
+});
+
+export type ChatRoomModelSchemaType = z.infer<typeof chatroomUsedModelSchema>;
+
 export const createChatroomRequestSchema = z.object({
   file_id: z.string().optional(),
   note_id: z.string().optional(),
@@ -175,6 +188,7 @@ export const createChatroomRequestSchema = z.object({
   is_ai_search: z.boolean().optional(),
   platform: z.string().optional(),
   used_in: z.enum(['make_with_ai']).optional(),
+  chatroom_used_model: chatroomUsedModelSchema.optional(),
 });
 
 export const updateChatroomRequestSchema = z.object({

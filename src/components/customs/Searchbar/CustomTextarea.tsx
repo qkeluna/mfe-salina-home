@@ -74,6 +74,7 @@ const CustomTextArea = ({
     setShowFilesSidebar,
     selectedSearchSource,
     generateImage,
+    selectedModelObject,
   } = useMainStore([
     'setSearchPopoverOpen',
     'setSelectedPlatform',
@@ -81,6 +82,7 @@ const CustomTextArea = ({
     'setShowFilesSidebar',
     'selectedSearchSource',
     'generateImage',
+    'selectedModelObject',
   ]);
   const { isChatBotBuilderCreated } = useChatBotBuilderStore();
   const { setVideoLink } = transcribeStore(['setVideoLink']);
@@ -145,7 +147,12 @@ const CustomTextArea = ({
 
   const handleCreateChatroom = async (url?: string) => {
     try {
-      const response = await createChatroomMutation({ is_ai_search: true });
+      const response = await createChatroomMutation({
+        is_ai_search: true,
+        ...(selectedModelObject && {
+          chatroom_used_model: selectedModelObject,
+        }),
+      });
       setSelectedPlatform('salina');
       if (url) {
         setIsUploadingFile(true);
