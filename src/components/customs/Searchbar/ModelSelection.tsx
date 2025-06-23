@@ -23,13 +23,11 @@ const ModelSelection = () => {
     generateImage,
     selectedModel,
     setSelectedModel,
-    selectedModelObject,
     setSelectedModelObject,
   } = useMainStore([
     'generateImage',
     'selectedModel',
     'setSelectedModel',
-    'selectedModelObject',
     'setSelectedModelObject',
   ]);
 
