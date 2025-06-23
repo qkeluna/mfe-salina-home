@@ -27,18 +27,22 @@ import { useMainStore } from '@/zustand/stores/mainStore';
 import { useRef } from 'react';
 import { FiX } from 'react-icons/fi';
 import { useInView } from 'react-intersection-observer';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import HorizontalScrollContainer from '../HorizontalScroll/HorizontalScrollContainer';
-import UploadCardModal from '../Transcoder/UploadCardModal';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
 import CustomTextArea from './CustomTextarea';
 import ModelSelection from './ModelSelection';
 import SearchContent from './SearchContent';
 import UploadFileCards from './UploadFileCards';
+import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
+import ResumableUploadCardModal from '../Transcoder/ResumableUploadCardModal';
+import { useAppEvents } from '@/zustand/stores/AppEvents';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const HomeSearchBar = () => {
-  // const { reset } = useAppEvents();
   // const { setResetPlayerState } = videoPlayerStore();
+  const { hash } = useLocation();
+  const { reset } = useAppEvents(['reset']);
   const hiddenFileInput = useRef<HTMLInputElement>(null);
   const {
     selectedSearchSource,
@@ -83,10 +87,18 @@ const HomeSearchBar = () => {
 
   const uploadVideo = () => {
     setModalConfig({
-      modalChildren: <UploadCardModal />,
+      modalChildren: hash.includes('resumable') ? (
+        // <UploadCardModal />
+        <ResumableUploadCardModal />
+      ) : (
+        <UploadTranscoderCard />
+      ),
 
       modalOpen: true,
-      // onClose: () => reset(),
+      onClose: () => {
+        reset();
+        terminateAllActiveTranscoder();
+      },
       modalClass: 'w-full max-w-[570px]',
     });
   };

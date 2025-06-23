@@ -33,8 +33,6 @@ const ModelSelection = () => {
     'setSelectedModelObject',
   ]);
 
-  console.log({ selectedModelObject });
-
   const { getChatModelsQuery } = bebotChatroomService();
   const { data: chatModels } = getChatModelsQuery();
 
