@@ -176,6 +176,7 @@ export const chatroomUsedModelSchema = z.object({
   model: z.string(),
   name: z.string(),
   provider: z.string(),
+  provider_image_url: z.string().nullable(),
 });
 
 export type ChatRoomModelSchemaType = z.infer<typeof chatroomUsedModelSchema>;

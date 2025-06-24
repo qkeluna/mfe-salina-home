@@ -5,15 +5,37 @@ import { registerTranscoder, unregisterTranscoder } from './TranscoderRegistry';
 
 export type TranscoderStatus = 'loaded' | 'terminated' | '';
 
+/**
+ * TranscoderVModel - A class that handles media transcoding using FFmpeg
+ * Implements the Transcoder interface for media processing
+ * 
+ * 
+ * Usage: Goto the UploadTranscoderCard.tsx file and see the usage of the TranscoderVModel class
+ */
 class TranscoderVModel implements Transcoder {
+  /** Indicates whether FFmpeg is successfully loaded */
   public isLoaded: boolean = false;
+
+  /** Worker for checking cross-origin isolation */
   private crossOriginIsolationCheckerWorker;
+
+  /** FFmpeg instance for media processing */
   private ffmpeg = new FFmpeg();
+
+  /** Array of listeners for status changes */
   private statusListeners: ((status: TranscoderStatus) => void)[] = [];
 
+  /** Maximum number of retries for loading FFmpeg */
   private maxRetriesFfmpeg = 10;
+
+  /** Delay between retry attempts in milliseconds */
   private retryDelayFfmpeg = 1000;
 
+  /**
+   * Loads FFmpeg core with retry mechanism
+   * @param retryCount - Current retry attempt count
+   * @param onError - Callback function to execute on final failure
+   */
   private loadffmpeg = async ({
     retryCount = 0,
     onError,
@@ -47,22 +69,32 @@ class TranscoderVModel implements Transcoder {
           onError();
         }
         console.error('FFmpeg failed to load after multiple attempts.');
-        this.notifyStatus('terminated'); // Optional: notify failure
+        this.notifyStatus('terminated');
       }
     }
   };
 
+  /**
+   * Notifies all status listeners about the current status
+   * @param status - Current transcoder status
+   */
   private notifyStatus(status: TranscoderStatus) {
     this.statusListeners.forEach((listener) => listener(status));
 
-    // Optionally clear listeners if you only want one-time use:
+    // Clear listeners if status is terminated
     if (status === 'terminated') {
       this.statusListeners = [];
     }
   }
 
+  /**
+   * this constructor is used to create a new instance of the
+     transcoderVModel class when the class is called.
+   * 
+   * @param onError - Optional callback for error handling
+   * 
+   */
   constructor({ onError }: { onError?: () => void } = {}) {
-    // super();
     this.crossOriginIsolationCheckerWorker = new Worker(
       '/ffmpeg/app.worker.js',
     );
@@ -73,6 +105,12 @@ class TranscoderVModel implements Transcoder {
     this.loadffmpeg({ onError });
   }
 
+  /**
+   * Sets up logging and progress callbacks
+   * @param progress_callback - Callback for progress updates
+   * @param message_callback - Callback for log messages
+   * @param error_callback - Callback for error messages
+   */
   public checkLogs = (
     progress_callback: (count: number) => void,
     message_callback: (text: string) => void,
@@ -98,15 +136,23 @@ class TranscoderVModel implements Transcoder {
     });
   };
 
+  /**
+   * Registers a callback for status changes
+   * @param callback - Function to call when status changes
+   */
   public onStatusChange(callback: (status: TranscoderStatus) => void) {
-    // If already loaded, notify immediately
     if (this.isLoaded) {
       callback('loaded');
     }
-
     this.statusListeners.push(callback);
   }
 
+  /**
+   * Processes a media file by transcoding it to MP3
+   * @param file - The file to process
+   * @returns Promise that resolves to the processed audio data
+   * @throws Error if transcoding fails
+   */
   public processMedia = async (file: File) => {
     try {
       const slicedfile = file;
@@ -116,19 +162,16 @@ class TranscoderVModel implements Transcoder {
       await this.ffmpeg.exec([
         '-i',
         'input.mp4',
-        // explicitly select the first audio stream from the first input file
         '-map',
         '0:a:0',
         '-af',
         'highpass=f=200, lowpass=f=3000, afftdn=nf=-80:rf=-80',
         '-b:a',
         '64k',
-        // handle high frame rate videos
         '-vsync',
         'vfr',
         '-fps_mode',
         'vfr',
-        // output only audio (no video)
         '-vn',
         'output.mp3',
       ]);
@@ -142,18 +185,24 @@ class TranscoderVModel implements Transcoder {
     }
   };
 
+  /**
+   * Reloads the FFmpeg core
+   */
   public reload = async () => {
-    // this.ffmpeg = new FFmpeg(); // 🔁 Create new instance
-    await this.loadffmpeg(); // Reload FFmpeg core
+    await this.loadffmpeg();
   };
 
+  /**
+   * Terminates the transcoder instance
+   * @param deleteInstance - Whether to clean up the instance
+   */
   public terminate = (deleteInstance = true) => {
     this.ffmpeg.terminate();
     this.isLoaded = false;
 
     if (deleteInstance) {
       this.notifyStatus('terminated');
-      unregisterTranscoder(this); // Clean up
+      unregisterTranscoder(this);
     }
   };
 }

@@ -6,8 +6,18 @@ import { IPart } from '@/lib/typings/ISalina';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
 import { IFileUploadManifest } from '@/zustand/stores/videoStore';
 
+/**
+ * Custom hook for handling video chunking and upload operations
+ * Provides utilities for file conversion and chunked uploads
+ */
 export const useVideoChunk = () => {
   const { promisedUploadRequest } = useUploadVideo();
+
+  /**
+   * Converts a Blob file to Base64 string
+   * @param file - The Blob file to convert
+   * @returns Promise that resolves with the Base64 string
+   */
   const fileToBase64 = (file: Blob) => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -23,7 +33,12 @@ export const useVideoChunk = () => {
     });
   };
 
-  // Helper function to convert a Base64 string to a Blob
+  /**
+   * Converts a Base64 string back to a Blob
+   * @param base64 - The Base64 string to convert
+   * @param mimeType - The MIME type of the resulting Blob
+   * @returns Blob created from the Base64 string
+   */
   const base64ToBlob = (base64: string, mimeType: string) => {
     const byteCharacters = atob(base64);
     const byteNumbers = new Array(byteCharacters.length);
@@ -34,6 +49,17 @@ export const useVideoChunk = () => {
     return new Blob([byteArray], { type: mimeType });
   };
 
+  /**
+   * Handles chunking and uploading of video files
+   * @param file - The video file to upload
+   * @param urls - Array of presigned URLs for each chunk
+   * @param setchunckParts - State setter for tracking uploaded parts
+   * @param setuploadManifest - Optional state setter for upload manifest
+   * @param cancelSource - Optional cancellation source for aborting uploads
+   * @param isCanceled - Optional flag indicating if upload is canceled
+   * @param setisCanceled - Optional state setter for cancel status
+   * @returns Promise that resolves with the total number of chunks
+   */
   const handleChunkVideo = async (
     file: File,
     urls: string[],
@@ -45,7 +71,7 @@ export const useVideoChunk = () => {
   ) => {
     console.log(isCanceled);
     const parts: IPart[] = [];
-    // new chunking block
+    // Configure chunk size based on file size and network conditions
     const maxChunkSize = 10 * 1024 * 1024; // 10MB
     const divisor = 10; // Adjust this divisor as needed
     const minChunkSize = 5 * 1024 * 1024;
@@ -53,16 +79,12 @@ export const useVideoChunk = () => {
     const CHUNK_SIZE = Math.min(
       maxChunkSize,
       Math.max(minChunkSize, Math.ceil(file.size / divisor)),
-    ); // was fixed to 10MB (10 * 1024 * 1024) chunks
+    );
 
-    // console.log(CHUNK_SIZE);
-    // end of new chunking block
     const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     let currentChunk = 0;
 
     try {
-      // const urls = await Promise.all(presigned_url);
       const windowConnection =
         window.navigator.connection ||
         window.navigator.mozConnection ||
@@ -75,24 +97,10 @@ export const useVideoChunk = () => {
         window.navigator.connection?.effectiveType as any,
       );
 
+      // Recursive function for sequential upload
       const uploadOneByOne = async (i_prop: number) => {
         const i = i_prop;
         const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-
-        // if (setuploadManifest) {
-        //   setuploadManifest((prev) => ({
-        //     ...prev,
-        //     chunks: [
-        //       ...prev.chunks,
-        //       {
-        //         index: i + 1,
-        //         blob: chunk,
-        //         uploadURL: urls[i],
-        //         isUploaded: false,
-        //       },
-        //     ],
-        //   }));
-        // }
 
         await promisedUploadRequest(urls[i], chunk, cancelSource)
           .then((etag_value: any) => {
@@ -117,11 +125,7 @@ export const useVideoChunk = () => {
               }));
             }
 
-            // console.log("PARTS: ", parts);
-            // console.log({ PartNumber: new_i, ETag: etag_value });
-            currentChunk++; // Increment counter for each successfully uploaded chunk
-            //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
-            // console.log('Length Check', i, urls.length);
+            currentChunk++;
             if (i !== urls.length - 1) {
               uploadOneByOne(i + 1);
             }
@@ -133,6 +137,7 @@ export const useVideoChunk = () => {
           });
       };
 
+      // Parallel upload for 4G or unknown connections
       if (
         (windowConnection?.effectiveType as any) === '4g' ||
         (windowConnection?.effectiveType as any) === undefined
@@ -179,24 +184,17 @@ export const useVideoChunk = () => {
                     ],
                   }));
                 }
-                // console.log("PARTS: ", parts);
-                // console.log({ PartNumber: new_i, ETag: etag_value });
-                currentChunk++; // Increment counter for each successfully uploaded chunk
-                //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
+                currentChunk++;
               })
               .catch((err) => {
                 if (err.message.includes('canceled') && setisCanceled) {
                   setisCanceled(true);
                 }
-              }),
-            // sendChunk(urls[i], chunk).then((etag_value) => {
-            //   parts.push({ PartNumber: i + 1, ETag: etag_value });
-            //   currentChunk++; // Increment counter for each successfully uploaded chunk
-            //   //   progressElement.innerHTML = `${currentChunk} / ${totalChunks}`; // Update progress element
-            // }),
+              })
           );
         }
       } else {
+        // Sequential upload for slower connections
         for (let i = 0; i < totalChunks; i++) {
           const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
 
@@ -219,7 +217,6 @@ export const useVideoChunk = () => {
         uploadOneByOne(0);
       }
 
-      // setchunckParts(parts);
     } catch (ex: any) {
       throw new Error(ex);
     }

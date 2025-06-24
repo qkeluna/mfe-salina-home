@@ -107,9 +107,7 @@ export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
     },
   };
 
-  const modelIcon = notificationTypeMap[item.model]?.icon ?? (
-    <AiFillThunderbolt className="text-primary-500 size-full" />
-  );
+  const modelIcon = item.provider_image_url;
 
   return (
     <SelectItem
@@ -118,10 +116,15 @@ export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
       value={item.model}
       key={item.model}
     >
-      <div className="flex items-center">
-        <span className="size-5 p-1 rounded-full bg-single-folder group-hover:bg-hover-card-main mr-4 flex items-center justify-center">
-          {modelIcon}
+      <div className="flex items-center gap-2">
+        <span className="rounded-full bg-single-folder group-hover:bg-hover-card-main flex items-center justify-center">
+          {modelIcon ? (
+            <img src={modelIcon} alt={item.name} className="size-5" />
+          ) : (
+            <AiFillThunderbolt className="text-primary-500 size-full" />
+          )}
         </span>
+
         <span className="mr-1">{item.name}</span>
       </div>
     </SelectItem>
