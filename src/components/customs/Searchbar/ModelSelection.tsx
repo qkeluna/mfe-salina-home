@@ -13,7 +13,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
+import { getNewImageUrl } from '@/lib/utils';
 import { ChatRoomModelSchemaType } from '@/schema/bebot';
+import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { AiFillThunderbolt } from 'react-icons/ai';
 
@@ -74,6 +76,7 @@ const ModelSelection = () => {
 export default ModelSelection;
 
 export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
+  const { salinaToken } = useAuthStore();
   // const notificationTypeMap: Record<string, { icon: JSX.Element }> = {
   //   'anthropic/claude-3-5-sonnet-20240620': {
   //     icon: (
@@ -106,7 +109,12 @@ export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
   //   },
   // };
 
-  const modelIcon = item.provider_image_url;
+  const modelIcon = item.provider_image_url
+    ? getNewImageUrl({
+        imageUrl: item.provider_image_url,
+        token: salinaToken.access_token || '',
+      })
+    : null;
 
   return (
     <SelectItem
