@@ -22,7 +22,7 @@ import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { CheckCircle2Icon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation } from 'react-query';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
 import MicButton from '../Mic/MicButton';
 import BodyText from '../Typography/BodyText';
@@ -53,7 +53,6 @@ const CustomTextArea = ({
   setClientHeight,
 }: Props) => {
   // const { toast } = useToast();
-  const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { logsParameter: geoInfo } = useLogStore();
@@ -98,7 +97,6 @@ const CustomTextArea = ({
   const isLinkOnHold = isDLPLinkOnHold(query);
 
   const {
-    getVideoMetadata,
     result,
     isLoadingLinkMetaData,
     isSuccess,
@@ -359,7 +357,7 @@ const CustomTextArea = ({
           tabIndex={0}
           rows={1}
           placeholder={placeholder || homeLang.placeholders.searchBar}
-          className="p-[10px] pl-4 pr-[95px] text-start w-full max-h-[130px] min-h-[55px] m-0 resize-none text-sm leading-[22px] text-text-paragraph placeholder-placeholder-main border-b border-stroke-main rounded-b-lg focus:ring-0 focus-visible:ring-0 scrollbar"
+          className="p-[10px] pl-4 pr-[95px] text-start w-full max-h-[130px] min-h-[55px] m-0 resize-none text-sm leading-[22px] text-text-paragraph placeholder-placeholder-main border-b border-stroke-main rounded-b-lg focus:ring-0 focus-visible:ring-0 scrollbar bg-input-custom-textarea"
           style={{
             overflowX: 'hidden',
             fontFamily: 'Inter',
@@ -416,7 +414,7 @@ const CustomTextArea = ({
           <MicButton
             loaderClassName="absolute bg-[#F4F4F5] pointer-events-none right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
             stopClassName="absolute bg-red-500 hover:bg-red-700 right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
-            playClassName="absolute bg-placeholder-dark/20 hover:bg-icon-main right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
+            playClassName="absolute bg-placeholder-dark opacity-20 hover:opacity-100 right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
             height={24}
             width={24}
             stopOnClick={handleStopRecord}
@@ -431,11 +429,29 @@ const CustomTextArea = ({
               (isAgentChat && agentStatus !== 'Success')
             }
           />
+
+          <button
+            className={cn(
+              'absolute bottom-3 p-0 rounded-full size-10 right-3 md:bottom-[0.95rem] md:p-2 bg-placeholder-dark opacity-20 hover:opacity-100 transition duration-200',
+            )}
+          >
+            {isLoading ? (
+              <AnimatedLoader
+                className="max-md:h-[24px] max-md:w-[24px] text-text-paragraph"
+                width="16"
+                height="16"
+              />
+            ) : (
+              <Navigation className="text-white max-md:size-[32px]" />
+            )}
+          </button>
+          {/* 
           <button
             data-testid="send-button-home-test"
             id="send-button-home"
             className={cn(
-              'absolute bottom-3 p-0 rounded-full size-10 md:bottom-[0.95rem] md:p-2 duration-200 transition bg-placeholder-dark/20 hover:bg-icon-main right-3 border-0',
+              // 'absolute bottom-3 p-0 rounded-full size-10 md:bottom-[0.95rem] md:p-2 duration-200 transition bg-placeholder-dark/20 hover:bg-icon-main right-3 border-0',
+              'absolute bg-red-500',
               (isLoading ||
                 (fileList.length === 0 && query.trim() === '') ||
                 isCreatingChatroom ||
@@ -474,7 +490,7 @@ const CustomTextArea = ({
             ) : (
               <Navigation className="text-white size-5" />
             )}
-          </button>
+          </button> */}
         </div>
       </div>
       {(isLinkOnHold ||

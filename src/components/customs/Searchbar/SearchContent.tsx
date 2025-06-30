@@ -9,6 +9,7 @@ import { Icon } from '@iconify/react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { PopoverClose } from '@radix-ui/react-popover';
 import SubHeading from '../Typography/SubHeading';
+import { cn } from '@/lib/utils';
 
 interface ContentItems {
   key: string;
@@ -94,15 +95,13 @@ const SearchContent = () => {
       {contentItems.map((item) => (
         <PopoverClose asChild>
           <div
-            className={`flex flex-col items-start justify-start gap-2 max-w-[145px] px-4 py-2 ${
-              item.disabled
-                ? 'cursor-not-allowed bg-home-card/40'
-                : 'cursor-pointer hover:bg-home-card'
-            } ${
+            className={cn(
+              'flex flex-col items-start justify-start gap-2 max-w-[145px] px-4 py-2 rounded-md cursor-pointer hover:bg-home-card',
+              item.disabled && 'cursor-not-allowed bg-home-card/40',
               selectedSearchSource &&
-              selectedSearchSource.key === item.key &&
-              'bg-home-card'
-            } rounded-md`}
+                selectedSearchSource.key === item.key &&
+                'bg-home-card',
+            )}
             key={item.key}
             onClick={() => {
               if (!item.disabled) {
@@ -131,7 +130,9 @@ const SearchContent = () => {
             <SubHeading level={5} className="font-semibold">
               {item.title}
             </SubHeading>
-            <SubHeading level={6}>{item.description}</SubHeading>
+            <SubHeading level={6} className="text-placeholder-dark font-normal">
+              {item.description}
+            </SubHeading>
           </div>
         </PopoverClose>
       ))}

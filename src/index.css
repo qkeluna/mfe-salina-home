@@ -23,7 +23,7 @@
     border-radius: 50%;
     animation: load8 1.1s infinite linear;
   }
-  
+
   @keyframes load8 {
     0% {
       transform: rotate(0deg);
@@ -56,6 +56,7 @@
     --color-lighter-gray: 234 234 234;
     --color-mid-gray: 185 185 185;
     --color-dark-gray: 113 113 122;
+    --color-dark-gray-dark: 181 181 190;
     --color-neutral-tooltip: 250 249 246;
 
     /* Accent Colors */
@@ -93,7 +94,7 @@
     --color-info-circle: 3 49 89;
 
     /* stroke */
-    --color-stroke-main:var(--color-neutral-stroke);
+    --color-stroke-main: var(--color-neutral-stroke);
     --color-stroke-public-nav: 226 232 240;
     --color-stroke-auth-nav: 228 228 231;
     --color-stroke-card: 228 228 231;
@@ -156,7 +157,7 @@
 
     /* text */
     --color-placeholder-main: 164 163 159;
-    --color-placeholder-dark: var(--color-dark-gray);
+    --color-placeholder-dark: var(--color-dark-gray-dark);
     --color-text-main: 314 100% 100%;
     --color-text-heading: 250 250 250;
     --color-text-paragraph: 250 250 250;

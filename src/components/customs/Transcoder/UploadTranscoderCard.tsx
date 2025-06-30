@@ -574,10 +574,10 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         </SubHeading> */}
         {/* <br /> */}
         <div className="flex flex-col items-center justify-center">
-          <p className="text-xs text-[#5D5D5D] font-normal">
+          <p className="text-xs text-placeholder-dark font-normal">
             {modalLang.uploadVideo.subSubHeading1}
           </p>
-          <p className="text-xs text-[#5D5D5D] font-normal">
+          <p className="text-xs text-placeholder-dark font-normal">
             {modalLang.uploadVideo.subSubHeading2}
           </p>
         </div>
@@ -592,11 +592,18 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
               <div
                 id="transcoder-input-file-upload"
                 className={cn(
-                  'flex flex-col items-center justify-center gap-4 w-full mb-2 cursor-pointer rounded-lg border border-dashed p-10 transition-colors hover:border-primary-500 border-gray-500 group',
-                  isDragging && 'border-primary-500',
+                  'flex flex-col items-center justify-center gap-4 w-full mb-2 cursor-pointer rounded-lg border border-dashed p-10 transition-colors hover:border-primary-500 border-gray-500 group duration-200 hover:bg-home-card',
+                  isDragging && 'border-primary-500 bg-home-card',
                   !isFfmpedLoaded && 'opacity-[0.5] pointer-events-none',
                   disabled && 'opacity-50 pointer-events-none',
                 )}
+                style={
+                  {
+                    '--transision-value': '200',
+                    '--hover-translate-x': '1.8rem',
+                    '--hover-translate-y': '0.5rem',
+                  } as React.CSSProperties
+                }
                 onDragOver={(e) => dragOver(e, true)}
                 onDragLeave={(e) => dragOver(e, false)}
                 onDrop={dropHandler}
@@ -609,11 +616,12 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                 /> */}
 
                 <UploadFileCard
+                  isDraggingFile={isDragging}
                   cardBackgroundColor={
                     theme === 'light' ? '#FFFFFF' : '#2B2A27'
                   }
                   cardBorderColor={theme === 'light' ? '#EDEDED' : '#6C6A60'}
-                  arrowColor={theme === 'light' ? '#333333' : '#FAFAFA'}
+                  iconColor={theme === 'light' ? '#333333' : '#FAFAFA'}
                 />
 
                 <div className="flex flex-col items-center justify-center gap-1">

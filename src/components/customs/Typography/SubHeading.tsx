@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import { ReactNode, createElement } from 'react';
 
 interface Typography {
@@ -31,7 +32,7 @@ const SubHeading = ({ children, level = 1, className }: Typography) => {
   return createElement(
     spanTag,
     {
-      className: `${classes} ${className}`,
+      className: cn(classes, className),
     },
     children,
   );
