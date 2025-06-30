@@ -77,37 +77,6 @@ export default ModelSelection;
 
 export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
   const { salinaToken } = useAuthStore();
-  // const notificationTypeMap: Record<string, { icon: JSX.Element }> = {
-  //   'anthropic/claude-3-5-sonnet-20240620': {
-  //     icon: (
-  //       <img
-  //         src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.anthropic.com&size=128"
-  //         alt="sonnet"
-  //         height={12}
-  //         width={12}
-  //       />
-  //     ),
-  //   },
-  //   'gpt-4o': {
-  //     icon: <AiFillThunderbolt className="text-primary-500 size-full" />,
-  //   },
-  //   'gpt-4.1': {
-  //     icon: <AiFillThunderbolt className="text-primary-500 size-full" />,
-  //   },
-  //   'anthropic/claude-sonnet-4-20250514': {
-  //     icon: (
-  //       <img
-  //         src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.anthropic.com&size=128"
-  //         alt="sonnet"
-  //         height={12}
-  //         width={12}
-  //       />
-  //     ),
-  //   },
-  //   'deepseek-chat': {
-  //     icon: <Deepseek className="size-3" />,
-  //   },
-  // };
 
   const modelIcon = item.provider_image_url
     ? getNewImageUrl({

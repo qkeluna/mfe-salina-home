@@ -34,6 +34,7 @@ import SubHeading from '../Typography/SubHeading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { toast } from '@/components/ui/use-toast';
+import { useLocation } from 'react-router-dom';
 
 // Define component props
 
@@ -65,6 +66,7 @@ interface ICurrentError {
 const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { theme } = useTheme();
+  const { hash } = useLocation();
 
   const { closeModal } = useMainStore(['closeModal']);
 
@@ -256,7 +258,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     if (fileType === 'video') {
       const uploadFileType = uploadFileTypeChecker(files[0].title);
 
-      if (uploadFileType === 'audio') {
+      if (uploadFileType === 'audio' && hash !== '#audio') {
         const uploadFile = files[0].file;
 
         if (!uploadFile) return;
