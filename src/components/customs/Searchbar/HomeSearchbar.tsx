@@ -9,19 +9,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from '@/components/ui/hover-card';
-import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 import useUpload from '@/hooks/useUpload';
 import { homeLang } from '@/lib/lang/homeLang';
 import { cn } from '@/lib/utils';
+import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useRef } from 'react';
@@ -29,15 +26,13 @@ import { FiX } from 'react-icons/fi';
 import { useInView } from 'react-intersection-observer';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import HorizontalScrollContainer from '../HorizontalScroll/HorizontalScrollContainer';
+import ResumableUploadCardModal from '../Transcoder/ResumableUploadCardModal';
+import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
 import CustomTextArea from './CustomTextarea';
 import ModelSelection from './ModelSelection';
 import SearchContent from './SearchContent';
 import UploadFileCards from './UploadFileCards';
-import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
-import ResumableUploadCardModal from '../Transcoder/ResumableUploadCardModal';
-import { useAppEvents } from '@/zustand/stores/AppEvents';
-import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const HomeSearchBar = () => {
   // const { setResetPlayerState } = videoPlayerStore();
@@ -62,9 +57,6 @@ const HomeSearchBar = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // const [showLeft, setShowLeft] = useState(false);
-  // const [showRight, setShowRight] = useState(false);
-
   const isFileSelected = fileList.length > 0;
 
   const handleClick = () => {
@@ -81,14 +73,9 @@ const HomeSearchBar = () => {
     threshold: 0,
   });
 
-  // useEffect(() => {
-  //   console.log(hiddenFileInput);
-  // }, [hiddenFileInput]);
-
   const uploadVideo = () => {
     setModalConfig({
       modalChildren: hash.includes('resumable') ? (
-        // <UploadCardModal />
         <ResumableUploadCardModal />
       ) : (
         <UploadTranscoderCard />
@@ -103,14 +90,6 @@ const HomeSearchBar = () => {
     });
   };
 
-  // const handleResetInput = (name?: string) => {
-  //   if (hiddenFileInput && hiddenFileInput.current) {
-  //     hiddenFileInput.current.value = '';
-  //     const filter = fileList.filter((item) => item.name !== name);
-  //     setFileList(filter);
-  //   }
-  // };
-
   const handleRemoveFile = (name: string) => {
     const filteredFiles = fileList.filter((f) => f.name !== name);
     setFileList([...filteredFiles]);
@@ -120,7 +99,7 @@ const HomeSearchBar = () => {
   };
 
   return (
-    <div className="w-full bg-nav-main rounded-md my-10 p-4">
+    <div className="w-full bg-card-main rounded-lg my-10 p-4">
       <CustomTextArea />
 
       <div className="flex flex-col relative">
@@ -159,8 +138,7 @@ const HomeSearchBar = () => {
                   }
                   size="sm"
                   variant="outline"
-                  className="bg-card-main border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
-                  // onClick={() => setSearchPopoverOpen(!searchPopoverOpen)}
+                  className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
                   disabled={!!generateImage || fileList.length >= 3}
                 >
                   {/* {selectedSearchSource
@@ -175,25 +153,20 @@ const HomeSearchBar = () => {
           </Popover>
 
           <DropdownMenu>
-            <HoverCard openDelay={1} closeDelay={1}>
-              <HoverCardTrigger asChild>
-                <DropdownMenuTrigger className="ml-auto" asChild>
-                  <Button
-                    id="attachments-button-home"
-                    variant="outline"
-                    icon={<FiX className="rotate-45" size={16} />}
-                    size="sm"
-                    className="bg-card-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main hover:text-text-paragraph"
-                    disabled={fileList.length >= 3 || !!generateImage}
-                  >
-                    {/* Media */}
-                  </Button>
-                </DropdownMenuTrigger>
-              </HoverCardTrigger>
-              <HoverCardContent className="w-fit py-1 px-2" align="center">
-                <p>Select Attachments</p>
-              </HoverCardContent>
-            </HoverCard>
+            <TooltipWrapper side="bottom" content="Select Attachments">
+              <DropdownMenuTrigger className="ml-auto" asChild>
+                <Button
+                  id="attachments-button-home"
+                  variant="outline"
+                  icon={<FiX className="rotate-45" size={16} />}
+                  size="sm"
+                  className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main hover:text-text-paragraph"
+                  disabled={fileList.length >= 3 || !!generateImage}
+                >
+                  {/* Media */}
+                </Button>
+              </DropdownMenuTrigger>
+            </TooltipWrapper>
             <DropdownMenuContent align="start">
               <DropdownMenuGroup>
                 <DropdownMenuItem
@@ -202,17 +175,8 @@ const HomeSearchBar = () => {
                   disabled={fileList.length >= 3 || !!generateImage}
                   className="gap-2"
                 >
-                  {/* <Button
-                    icon={}
-                    variant="outline"
-                    size="sm"
-                    className="bg-white rounded-md"
-
-                    // disabled={fileList.length >= 3}
-                  > */}
                   <File width={20} height={20} color="#050505" />
                   {homeLang.searchBar.fileLabel}
-                  {/* </Button> */}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   id="upload-video-button-home"
@@ -244,7 +208,7 @@ const HomeSearchBar = () => {
                     <ThreeVerticalDots className={cn('w-[1rem] rotate-90')} />
                   }
                   size="sm"
-                  className="bg-card-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main hover:text-text-paragraph"
+                  className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main hover:text-text-paragraph"
                 >
                   {/* Media */}
                 </Button>

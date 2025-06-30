@@ -1,23 +1,17 @@
 /* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable jsx-a11y/control-has-associated-label */
-import { BroomIcon, Navigation } from '@/assets/icons';
-import { useTheme } from '@/providers/ThemeProvider';
-import { useToast } from '@/components/ui/use-toast';
+import { Navigation } from '@/assets/icons';
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
-import { useContextClearService } from '@/dataServices/buboy/contextClear';
+import useAudioRecorder from '@/hooks/useAudioRecorder';
 import { useUrlValidator } from '@/hooks/useUrlValidator';
 import { hasLink, isDLPLinkOnHold } from '@/lib/helpers/hasLink';
-import { errorLang } from '@/lib/lang/errorLang';
 import { homeLang } from '@/lib/lang/homeLang';
 import { modalLang } from '@/lib/lang/modalLang';
-import { toastLang } from '@/lib/lang/toastLang';
 import { IMessages } from '@/lib/typings/IAgentChatThread';
-import { IContextClearRequestPayload } from '@/lib/typings/IBuboyContextClear';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
-import { useChatBotBuilderStore } from '@/zustand/stores/chatBotBuilderStore';
 import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useFileStore } from '@/zustand/stores/fileStore';
@@ -27,12 +21,11 @@ import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { CheckCircle2Icon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { useMutation, useQueryClient } from 'react-query';
+import { useMutation } from 'react-query';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import useAudioRecorder from '@/hooks/useAudioRecorder';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
-import BodyText from '../Typography/BodyText';
 import MicButton from '../Mic/MicButton';
+import BodyText from '../Typography/BodyText';
 
 interface Props {
   placeholder?: string;
@@ -42,7 +35,7 @@ interface Props {
   isEditMode?: boolean;
   isDisabled?: boolean;
   isBotTyping?: boolean;
-  refetch?: () => void;
+  // refetch?: () => void;
   agentStatus?: string;
   setClientHeight?: (height: number) => void;
 }
@@ -55,11 +48,11 @@ const CustomTextArea = ({
   isEditMode,
   isDisabled,
   isBotTyping,
-  refetch,
+  // refetch,
   agentStatus,
   setClientHeight,
 }: Props) => {
-  const { toast } = useToast();
+  // const { toast } = useToast();
   const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -84,13 +77,13 @@ const CustomTextArea = ({
     'generateImage',
     'selectedModelObject',
   ]);
-  const { isChatBotBuilderCreated } = useChatBotBuilderStore();
+  // const { isChatBotBuilderCreated } = useChatBotBuilderStore();
   const { setVideoLink } = transcribeStore(['setVideoLink']);
-  const { clearContext } = useContextClearService();
-  const { messageId } = useChatStore(['messageId']);
-  const threadId = searchParams.get('thread');
+  // const { clearContext } = useContextClearService();
+  // const { messageId } = useChatStore(['messageId']);
+  // const threadId = searchParams.get('thread');
   const fileName = searchParams.get('file');
-  const { theme } = useTheme();
+  // const { theme } = useTheme();
 
   const { upload } = bebotUploadService();
   const { setUploadToApp } = useUploadStore();
@@ -113,10 +106,10 @@ const CustomTextArea = ({
     reset,
   } = useUrlValidator();
 
-  const queryClient = useQueryClient();
+  // const queryClient = useQueryClient();
 
-  const { mutateAsync: clearContextMutation, isLoading: isClearingContext } =
-    useMutation(clearContext);
+  // const { mutateAsync: clearContextMutation, isLoading: isClearingContext } =
+  //   useMutation(clearContext);
 
   const {
     isAudioRecording,
@@ -127,23 +120,23 @@ const CustomTextArea = ({
     setTranscription,
   } = useAudioRecorder();
 
-  const handleClearContext = (payload: IContextClearRequestPayload) => {
-    clearContextMutation(payload, {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['message_thread']);
-        if (refetch) {
-          refetch();
-        }
-      },
-      onError: (error: any) => {
-        toast({
-          variant: 'destructive',
-          title: toastLang.error,
-          description: error.response?.data.message || errorLang.tryAgain,
-        });
-      },
-    });
-  };
+  // const handleClearContext = (payload: IContextClearRequestPayload) => {
+  //   clearContextMutation(payload, {
+  //     onSuccess: () => {
+  //       queryClient.invalidateQueries(['message_thread']);
+  //       if (refetch) {
+  //         refetch();
+  //       }
+  //     },
+  //     onError: (error: any) => {
+  //       toast({
+  //         variant: 'destructive',
+  //         title: toastLang.error,
+  //         description: error.response?.data.message || errorLang.tryAgain,
+  //       });
+  //     },
+  //   });
+  // };
 
   const handleCreateChatroom = async (url?: string) => {
     try {
@@ -304,34 +297,10 @@ const CustomTextArea = ({
       ) {
         return;
       }
-      // if (isQueryHasLink.url) {
-      //   if (!isSuccess || result?.is_live) {
-      //     return;
-      //   }
-      //   resetUploadStore();
-      //   setSelectedPlatform('salina');
-      //   setVideoLink('');
-      //   setIsVideoAttaching(true);
-      //   handleCreateChatroom(isQueryHasLink.url);
-
-      //   // navigate('/video/chat', {
-      //   //   state: { link: isQueryHasLink.url, selectedModel },
-      //   // });
-      // } else {
-      //   setVideoLink('');
-      //   setSelectedPlatform('bebot');
-      //   handleCreateChatroom();
-      // }
 
       setVideoLink('');
       setSelectedPlatform('bebot');
       handleCreateChatroom();
-      // toast({
-      //   variant: 'default',
-      //   title: 'Coming Soon',
-      //   description:
-      //     'This feature is in development and will be available soon.',
-      // });
     }
     setSearchPopoverOpen(false);
     setQuery('');
@@ -346,7 +315,6 @@ const CustomTextArea = ({
       textareaRef.current.style.height = `${newHeight}px`;
       textareaRef.current.style.overflowY =
         textareaRef.current.scrollHeight > maxHeight ? 'auto' : 'hidden';
-      // console.log({ message });
 
       if (setClientHeight) {
         if (textareaRef.current.clientHeight > 52 && query !== '') {
@@ -378,38 +346,12 @@ const CustomTextArea = ({
   }, [isSuccess, isValidationSuccess]);
 
   return (
-    <div className="flex flex-col justify-start mb-1">
+    <div className="flex flex-col justify-start mb-1 bg-input-custom-textarea border-t border-x border-stroke-main rounded-lg">
       <div
         className={`${
           isAgentChat ? 'w-full' : 'w-full'
         } relative flex items-center justify-center mt-3`}
       >
-        {!pathname.includes('/home') && (
-          <button
-            id="context-clear-button-custom"
-            className={`absolute bottom-3 p-0 duration-300 transition rounded-md md:bottom-[0.56rem] md:p-2 bg-transparent left-3 md:left-2 border-0 ${
-              (isBotTyping || isClearingContext || !isChatBotBuilderCreated) &&
-              'opacity-50'
-            }`}
-            type="button"
-            onClick={() => {
-              handleClearContext({
-                _id: messageId!,
-                chat_thread_id: threadId!,
-                is_context_cleared: true,
-              });
-            }}
-            disabled={
-              !isChatBotBuilderCreated || isBotTyping || isClearingContext
-            }
-          >
-            <BroomIcon
-              height={24}
-              width={24}
-              className="text-placeholder-main"
-            />
-          </button>
-        )}
         <textarea
           id="query-area-home"
           ref={textareaRef}
@@ -417,18 +359,10 @@ const CustomTextArea = ({
           tabIndex={0}
           rows={1}
           placeholder={placeholder || homeLang.placeholders.searchBar}
-          className={cn(
-            'bg-input-and-foreground-main p-4 pl-4 pr-20 rounded-md text-start w-full max-h-[130px] min-h-[55px] m-0 resize-none text-text-paragraph placeholder-placeholder-main focus:ring-0 focus-visible:ring-0 text-[16px] md:text-sm scrollbar',
-            pathname.includes('/chat') && 'pl-14 pr-16',
-            theme === 'light' && 'border border-solid border-stroke-card',
-            placeholder &&
-              placeholder.includes('Test your chatbot here') &&
-              'border border-solid border-stroke-card',
-          )}
+          className="p-[10px] pl-4 pr-[95px] text-start w-full max-h-[130px] min-h-[55px] m-0 resize-none text-sm leading-[22px] text-text-paragraph placeholder-placeholder-main border-b border-stroke-main rounded-b-lg focus:ring-0 focus-visible:ring-0 scrollbar"
           style={{
             overflowX: 'hidden',
             fontFamily: 'Inter',
-            // backgroundColor: 'var(--color-input-and-foreground-main)',
             outlineWidth: '0px',
           }}
           spellCheck="false"
@@ -462,12 +396,6 @@ const CustomTextArea = ({
                 isLoading
               )
                 return;
-
-              // if (isQueryHasLink.hasLink) {
-              //   await getVideoMetadata(isQueryHasLink.url || '');
-              // } else {
-              //   sendMessage();
-              // }
               sendMessage();
             }
           }}
@@ -486,9 +414,9 @@ const CustomTextArea = ({
 
         <div>
           <MicButton
-            loaderClassName="absolute bg-[#F4F4F5] pointer-events-none right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.38rem] p-1 md:p-2 rounded-full transition duration-200"
-            stopClassName="absolute bg-red-500 hover:bg-red-700 right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.38rem] p-1 md:p-2 rounded-full transition duration-200"
-            playClassName="absolute bg-placeholder-main/20 hover:bg-icon-main right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.38rem] p-1 md:p-2 rounded-full transition duration-200"
+            loaderClassName="absolute bg-[#F4F4F5] pointer-events-none right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
+            stopClassName="absolute bg-red-500 hover:bg-red-700 right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
+            playClassName="absolute bg-placeholder-dark/20 hover:bg-icon-main right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
             height={24}
             width={24}
             stopOnClick={handleStopRecord}
@@ -507,7 +435,7 @@ const CustomTextArea = ({
             data-testid="send-button-home-test"
             id="send-button-home"
             className={cn(
-              'absolute bottom-3 p-0 rounded-full md:bottom-[0.38rem] md:p-2 duration-200 transition bg-icon-main right-3 md:right-2 border-0',
+              'absolute bottom-3 p-0 rounded-full size-10 md:bottom-[0.95rem] md:p-2 duration-200 transition bg-placeholder-dark/20 hover:bg-icon-main right-3 border-0',
               (isLoading ||
                 (fileList.length === 0 && query.trim() === '') ||
                 isCreatingChatroom ||
@@ -516,29 +444,9 @@ const CustomTextArea = ({
                 isLoadingLinkMetaData ||
                 (isSuccess && isValidationSuccess && !result?.is_live) ||
                 (isAgentChat && agentStatus !== 'Success')) &&
-                'bg-placeholder-main/20',
+                'bg-placeholder-dark/20',
               pathname.includes('/home') && 'p-1 bottom-3',
             )}
-            // className={`absolute bottom-3 p-0 rounded-full md:bottom-[0.38rem] md:p-2 duration-200 transition ${
-            //   isLoading ||
-            //   (fileList.length === 0 && query.trim() === '') ||
-            //   isCreatingChatroom ||
-            //   isBotTyping ||
-            //   isDisabled ||
-            //   isLoadingLinkMetaData ||
-            //   (isSuccess && isValidationSuccess && !result?.is_live) ||
-            //   (isAgentChat && agentStatus !== 'Success')
-            //     ? 'bg-[#717171]/20'
-            //     : 'bg-gray-900'
-            // }   right-3 md:right-2 border-0 `}
-            // ${
-            //   isDisabled ||
-            //   (fileList.length === 0 && query.trim() === '') ||
-            //   isBotTyping ||
-            //   isLoadingLinkMetaData
-            //     ? 'bg-[#717171]/20'
-            //     : 'bg-gray-900'
-            // }
             type="button"
             disabled={
               isLoading ||
@@ -560,11 +468,11 @@ const CustomTextArea = ({
             {isLoading ? (
               <AnimatedLoader
                 className="max-md:h-[24px] max-md:w-[24px] text-text-paragraph"
-                width="21"
-                height="21"
+                width="16"
+                height="16"
               />
             ) : (
-              <Navigation className="text-card-main" />
+              <Navigation className="text-white size-5" />
             )}
           </button>
         </div>

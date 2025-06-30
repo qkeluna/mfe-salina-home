@@ -34,10 +34,9 @@ const MicButton = ({
     return (
       <div className={loaderClassName}>
         <AnimatedLoader
-          className="!me-0 flex-shrink-0"
-          color="#C4C4C4"
-          height={24}
-          width={24}
+          className="!me-0 flex-shrink-0 text-text-paragraph"
+          height={20}
+          width={20}
         />
       </div>
     );
@@ -61,7 +60,7 @@ const MicButton = ({
         >
           <Icon
             icon="material-symbols:mic"
-            className="text-card-main"
+            className="text-white"
             height={24}
             width={24}
           />

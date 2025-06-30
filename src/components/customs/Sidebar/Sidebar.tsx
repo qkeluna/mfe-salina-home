@@ -1,18 +1,10 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
-
-import { CONFIG } from '@/config/config';
-import { cn } from '@/lib/utils';
-import { MAIN_ROUTES } from '@/routings/mainRoutes';
-// import { BsChatRightDots } from 'react-icons/bs';
-// import { IoBookOutline } from 'react-icons/io5';
-// import { FiEdit3 } from 'react-icons/fi';
-// import { PiFileText } from 'react-icons/pi';
 import {
   Astronaut,
   ChatBubbleIcon,
   Connect,
   Feedback,
-  Folder,
+  File,
 } from '@/assets/icons';
 import Note from '@/assets/icons/Note';
 import {
@@ -21,13 +13,9 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-// import { useAppEvents } from '@/zustand/stores/AppEvents';
-// import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
-// import { useChatStore } from '@/zustand/stores/chatStore';
-// import { useChatWithVideo } from '@/zustand/stores/chatWithVideoStore';
-// import { useFileStore } from '@/zustand/stores/fileStore';
-// import { useMainStore } from '@/zustand/stores/mainStore';
-// import { transcribeStore } from '@/zustand/stores/transcribeStore';
+import { CONFIG } from '@/config/config';
+import { cn } from '@/lib/utils';
+import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 type Props = {
@@ -39,34 +27,12 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { pathname } = location;
-  // const { resetMainStore, setShowPdfViewer, setActivePdfID } = useMainStore([
-  //   'resetMainStore',
-  //   'setShowPdfViewer',
-  //   'setActivePdfID',
-  // ]);
-  // const { reset } = useAppEvents(['reset']);
-  // const { resetChatWithVideo } = useChatWithVideo();
-  // const { setIsVideoAttaching } = useChatStore(['setIsVideoAttaching']);
-  // const { setVideoDetails } = transcribeStore(['setVideoDetails']);
-  // const { reset: resetChatroom } = useChatroomStore();
-  // const { resetValues: resetFiles } = useFileStore();
 
   const sidebarItems = [
     {
       key: 'chats',
       label: 'Chats',
       onClick: () => {
-        // setVideoDetails(undefined);
-        // resetMainStore();
-        // resetChatroom();
-        // resetFiles();
-        // reset();
-        // resetChatWithVideo();
-        // setIsVideoAttaching(false);
-        // navigate(MAIN_ROUTES.CHAT_HOMEPAGE);
-        // setShowPdfViewer(false);
-        // setActivePdfID(undefined);
-
         window.location.href = `${window.location.origin}/chats`;
       },
       icon: <ChatBubbleIcon className="text-icon-main stroke-icon-main" />,
@@ -76,20 +42,9 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
       key: 'files',
       label: 'Files',
       onClick: () => {
-        // setVideoDetails(undefined);
-        // resetMainStore();
-        // resetChatroom();
-        // resetFiles();
-        // reset();
-        // resetChatWithVideo();
-        // setIsVideoAttaching(false);
-        // navigate(MAIN_ROUTES.FILES);
-        // setShowPdfViewer(false);
-        // setActivePdfID(undefined);
-
         window.location.href = `${window.location.origin}/files`;
       },
-      icon: <Folder className="text-icon-main stroke-icon-main" />,
+      icon: <File className="size-5 text-icon-main stroke-icon-main" />,
       disabled: false,
       route: MAIN_ROUTES.FILES,
     },
@@ -97,17 +52,6 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
       key: 'agents',
       label: 'Agents',
       onClick: () => {
-        // setVideoDetails(undefined);
-        // resetMainStore();
-        // resetChatroom();
-        // resetFiles();
-        // reset();
-        // resetChatWithVideo();
-        // setIsVideoAttaching(false);
-        // setShowPdfViewer(false);
-        // setActivePdfID(undefined);
-        // navigate(MAIN_ROUTES.AGENTS.MY_AGENTS);
-
         window.location.href = `${window.location.origin}/my-agents`;
       },
       icon: <Astronaut className="text-icon-main" />,
@@ -117,21 +61,10 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
       key: 'notes',
       label: 'Notes',
       onClick: () => {
-        // setVideoDetails(undefined);
-        // resetMainStore();
-        // resetChatroom();
-        // resetFiles();
-        // reset();
-        // resetChatWithVideo();
-        // setIsVideoAttaching(false);
-        // setShowPdfViewer(false);
-        // setActivePdfID(undefined);
-        // navigate(MAIN_ROUTES.NOTES);
-
         window.location.href = `${window.location.origin}/notes`;
       },
       route: MAIN_ROUTES.NOTES,
-      icon: <Note className="w-5 h-5 text-icon-main" />,
+      icon: <Note className="size-5 text-icon-main" />,
     },
     // {
     //   key: 'docs',
@@ -162,7 +95,7 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
           <div
             id={`${item.key}-button-sidebar`}
             className={cn(
-              'flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-hover-icon duration-500 p-2 rounded-md w-[54px] my-1',
+              'flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-hover-icon duration-500 p-2 py-[11px] rounded-md w-[54px] my-1',
               item.disabled && 'pointer-events-none opacity-50',
               pathname.includes(item.route) && 'bg-hover-icon',
               isSidebarOpen && 'w-full flex-row justify-start px-4',
@@ -193,7 +126,7 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
         <div
           id="connect-button-sidebar"
           className={cn(
-            'flex flex-col items-center justify-center gap-1 cursor-pointer p-2 rounded-md w-[55px] hover:bg-hover-icon duration-500 m-1',
+            'flex flex-col items-center justify-center gap-1 cursor-pointer p-2 py-[11px] rounded-md w-[55px] hover:bg-hover-icon duration-500 m-1',
             isSidebarOpen && 'w-full flex-row justify-start px-4',
             'hidden',
           )}
@@ -206,7 +139,7 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
         <div
           id="credits-button-sidebar"
           className={cn(
-            'flex flex-col items-center justify-center gap-1 cursor-pointer p-2 rounded-md w-[55px] hover:bg-hover-icon duration-500 m-1',
+            'flex flex-col items-center justify-center gap-1 cursor-pointer p-2 py-[11px] rounded-md w-[55px] hover:bg-hover-icon duration-500 m-1',
             isSidebarOpen && 'w-full flex-row justify-start px-4',
           )}
           key="credits"

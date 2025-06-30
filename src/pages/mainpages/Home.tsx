@@ -27,7 +27,6 @@ import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { useEffect, useRef } from 'react';
-
 import { Close } from '@/assets/icons';
 import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
 import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
@@ -39,8 +38,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const Home = () => {
-  // const navigate = useNavigate();
-
   // Ref for hidden file input
   const hiddenFileInput = useRef<HTMLInputElement>(null);
 
@@ -66,9 +63,6 @@ const Home = () => {
   const goTo = searchParams.get('goto');
   const navigate = useNavigate();
 
-  // const { modalConfig } = useMainStore(['modalConfig']);
-  // console.log('Modal Config:', modalConfig);
-
   useEffect(() => {
     if (goTo) {
       setTimeout(() => {
@@ -79,9 +73,6 @@ const Home = () => {
 
   // Get user details
   const { data: userDetailsResponse } = getUserDetails().displayUserDetails();
-
-  // console.log('User Details:', userDetailsResponse);
-  // console.log('Walkthrough Status:', userDetailsResponse?.salina_walkthrough);
 
   // Clear upload to app on mount
   useEffect(() => {
@@ -114,10 +105,10 @@ const Home = () => {
   }, [userDetailsResponse]);
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center bg-background-main rounded-lg">
       <div className="w-full px-4 md:px-0 md:w-[706px] h-full md:h-[719px]">
         <div className="text-left mt-12">
-          <Heading className="font-semibold !leading-[48.41px] text-3xl md:text-4xl lg:text-[40px] text">
+          <Heading className="font-semibold !leading-[1.2] text-3xl md:text-4xl lg:text-[40px] text">
             Hello {ellipseText(user?.username, 20)}
             {user?.username?.length < 20 && ','}
             <br />
@@ -175,34 +166,10 @@ const Home = () => {
         {/* Search Bar */}
         <div className=" pb-10">
           <HomeSearchBar />
-          {/* Agents */}
-          {/* <div className="w-full grid grid-cols-2 gap-4">
-            <AgentsComponent
-              heading={homeLang.agents.firstHeading}
-              subHeading={homeLang.agents.firstSubheading}
-              icon={<Compass className="mt-2.5 w-[37px]" />}
-              onClick={() =>
-                navigate(`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`)
-              }
-            />
-            <AgentsComponent
-              heading={homeLang.agents.secondHeading}
-              subHeading={homeLang.agents.secondSubHeading}
-              icon={<PlusCircleIcon className="mt-2.5 w-[37px]" />}
-              // onClick={() => navigate(MAIN_ROUTES.AGENTS.CREATE_CHAT)}
-              onClick={() =>
-                setModalConfig({
-                  modalOpen: true,
-                  modalChildren: <CreateAgentModalContent />,
-                  modalClass: modalConfigInitial.modalClass,
-                })
-              }
-            />
-          </div> */}
         </div>
       </div>
       {/* Popular Agents */}
-      <div className="bg-background-home-agents w-full py-6 px-4 md:px-24">
+      <div className="bg-input-and-foreground-main w-full py-6 px-4 md:px-24">
         <div className="flex items-center justify-between w-full my-8 ">
           <Heading className="font-semibold" level={3}>
             Popular Agents

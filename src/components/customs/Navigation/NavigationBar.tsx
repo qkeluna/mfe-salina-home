@@ -220,14 +220,7 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
   ];
 
   return (
-    <nav
-      className={cn(
-        'select-none bg-background-main h-14 px-4 w-full flex items-center justify-between border-b border-stroke-auth-nav',
-        // (isInChatHomeRoute || isFilesRoute) &&
-        //   'border-b border-stroke-card',
-        // isInEmbedAgentCustomizePage && 'bg-background-500',
-      )}
-    >
+    <nav className="select-none bg-nav-main h-14 px-4 w-full flex items-center justify-between">
       <div
         className="min-[850px]:hidden flex cursor-pointer items-center"
         onClick={() => setSidebarOpen(!isSidebarOpen)}
@@ -238,23 +231,8 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
       <a
         href={MAIN_ROUTES.HOME}
         className="hidden min-[850px]:flex justify-center items-center cursor-pointer"
-        // onContextMenu={(e) => {
-        //   e.preventDefault(); // Prevent default right-click behavior
-        //   window.open(
-        //     MAIN_ROUTES.HOME,
-        //     '_blank',
-        //     'noopener,noreferrer',
-        //   ); // Open link in a new tab
-        // }}
       >
-        {/* <img
-          id="unified-salina-logo-word"
-          src={LogoWord}
-          onClick={() => {
-            window.location.href = MAIN_ROUTES.HOME;
-          }}
-          alt="unified-salina-logo-word"
-        /> */}
+        <p className="text-text-paragraph sr-only">Salina Logo</p>
         <SalinaLogoBeta className="text-text-main" />
       </a>
       {/* </Link> */}
@@ -274,8 +252,6 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
             size="sm"
             icon={<PlusIcon height={14} width={14} color="white" />}
             onClick={() => {
-              // window.location.href = MAIN_ROUTES.HOME;
-              // navigate('asd');
               resetMainStore();
               reset();
               resetChatroom();
@@ -299,7 +275,6 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
                 hasChevron={false}
                 className="bg-transparent hover:bg-transparent focus:bg-transparent dark:bg-transparent dark:hover:bg-transparent dark:focus:bg-transparent dark:data-[active]:bg-transparent dark:data-[state=open]:bg-transparent"
                 onPointerMove={(event) => event.preventDefault()}
-                // onPointerLeave={(event) => event.preventDefault()}
               >
                 <ImageAvatar className="h-7 w-7 !border-0">
                   <AvatarImage
@@ -316,7 +291,6 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
               <NavigationMenuContent
                 className="z-[50] relative"
                 onPointerEnter={(event) => event.preventDefault()}
-                // onPointerLeave={(event) => event.preventDefault()}
               >
                 <ul className="grid w-[400px] p-4 pt-2 md:w-[170px]">
                   <p className="pl-2 hidden font-semibold mb-2 text-[.8rem]">

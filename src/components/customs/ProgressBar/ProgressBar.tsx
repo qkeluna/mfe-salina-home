@@ -71,7 +71,7 @@ const ProgressBar = ({
       {hasStatus && (
         <p
           className={cn(
-            'flex items-center justify-end bg-red-500/0 transition-all duration-1000 ease-in tabular-nums', // w-[2.5rem]
+            'flex items-center justify-end bg-red-500/0 transition-all duration-1000 ease-in tabular-nums text-xs', // w-[2.5rem]
             statusClassname,
           )}
         >

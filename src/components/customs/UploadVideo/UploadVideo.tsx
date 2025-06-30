@@ -59,7 +59,7 @@ const UploadVideo = ({
             <br />
             <div className="mt-3 space-y-[.1rem]">
               <p className="text-[.77rem] text-[#697586CC] font-normal">
-                {modalLang.uploadVideo.subSubHeading}
+                {modalLang.uploadVideo.subSubHeading1}
               </p>
             </div>
             <br />

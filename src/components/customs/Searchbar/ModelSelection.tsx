@@ -1,9 +1,4 @@
 import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from '@/components/ui/hover-card';
-import {
   Select,
   SelectContent,
   SelectGroup,
@@ -18,6 +13,7 @@ import { ChatRoomModelSchemaType } from '@/schema/bebot';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { AiFillThunderbolt } from 'react-icons/ai';
+import { TooltipWrapper } from '../Wrappers';
 
 const ModelSelection = () => {
   const {
@@ -46,20 +42,15 @@ const ModelSelection = () => {
         );
       }}
     >
-      <HoverCard openDelay={1} closeDelay={1}>
-        <HoverCardTrigger asChild>
-          <SelectTrigger
-            id="select-model-home"
-            className="w-fit h-8 bg-card-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main"
-            disabled={!!generateImage}
-          >
-            <SelectValue />
-          </SelectTrigger>
-        </HoverCardTrigger>
-        <HoverCardContent className="w-fit py-1 px-2" align="center">
-          <p>Select Model</p>
-        </HoverCardContent>
-      </HoverCard>
+      <TooltipWrapper side="bottom" content="Select Model">
+        <SelectTrigger
+          id="select-model-home"
+          className="w-fit h-8 bg-input-and-foreground-main border-stroke-main focus:stroke-main text-xs leading-[1.6] text-text-paragraph hover:bg-hover-main"
+          disabled={!!generateImage}
+        >
+          <SelectValue />
+        </SelectTrigger>
+      </TooltipWrapper>
 
       <SelectContent className="">
         <SelectGroup className="group">
@@ -123,7 +114,7 @@ export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
       value={item.model}
       key={item.model}
     >
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 text-xs leading-[1.6]">
         <span className="rounded-full bg-single-folder group-hover:bg-hover-card-main flex items-center justify-center">
           {modelIcon ? (
             <img src={modelIcon} alt={item.name} className="size-5" />

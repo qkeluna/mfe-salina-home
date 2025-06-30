@@ -3,12 +3,9 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import { modalLang } from '@/lib/lang/modalLang';
-import { useTheme } from '@/providers/ThemeProvider';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-
-import UploadCircle from '@/assets/icons/UploadCircle';
+import UploadFileCard from '@/assets/icons/UploadFileCard';
 import { Button } from '@/components/ui';
+import { toast } from '@/components/ui/use-toast';
 import TranscoderVModel from '@/core/services/Transcoder';
 import { Transcoder } from '@/core/viewmodel/ResumableUpload';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
@@ -21,19 +18,20 @@ import {
   uploadFileTypeChecker,
   videoFileTypeChecker,
 } from '@/lib/helpers/stringHelpers';
+import { modalLang } from '@/lib/lang/modalLang';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
+import { useMainStore } from '@/zustand/stores/mainStore';
 import { motion } from 'framer-motion';
 import { ClockIcon } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LuLoader2 } from 'react-icons/lu';
 import { useStopwatch } from 'react-timer-hook';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
-import SubHeading from '../Typography/SubHeading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
-import { useMainStore } from '@/zustand/stores/mainStore';
-import { toast } from '@/components/ui/use-toast';
 
 // Define component props
 
@@ -562,26 +560,30 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
       {/* HEADINGS */}
       <div className="text-center">
         <Heading
-          level={3}
-          className="text-center font-bold mb-2 sm:pt-12 md:pt-12 lg:pt-0 pt-0 text-[#000]"
+          level={2}
+          className="text-center !text-2xl !lg:text-2xl leading-[1.4] font-semibold mb-2 sm:pt-12 md:pt-12 lg:pt-0 pt-0"
         >
           {modalLang.uploadFiles.heading}
         </Heading>
 
-        <SubHeading
-          level={3}
+        {/* <SubHeading
+          level={5}
           className="text-center mb-2 text-[#697586] font-medium"
         >
           {modalLang.uploadVideo.subHeading}
-        </SubHeading>
-        <br />
-        <div className="mt-3 space-y-[.1rem]">
-          <p className="text-[.77rem] text-[#697586CC] font-normal">
-            Please note that you can only upload 1 video at this time.
+        </SubHeading> */}
+        {/* <br /> */}
+        <div className="flex flex-col items-center justify-center">
+          <p className="text-xs text-[#5D5D5D] font-normal">
+            {modalLang.uploadVideo.subSubHeading1}
+          </p>
+          <p className="text-xs text-[#5D5D5D] font-normal">
+            {modalLang.uploadVideo.subSubHeading2}
           </p>
         </div>
         <br />
       </div>
+
       {/* UPLOAD FROM COMPUTER */}
       <form onSubmit={submitHandler}>
         {files.length === 0 && (
@@ -590,7 +592,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
               <div
                 id="transcoder-input-file-upload"
                 className={cn(
-                  'flex flex-col items-center justify-center gap-3 w-full mb-2 cursor-pointer rounded-lg border border-dashed px-4 py-6 transition-colors hover:border-primary-500 border-gray-500 group',
+                  'flex flex-col items-center justify-center gap-4 w-full mb-2 cursor-pointer rounded-lg border border-dashed p-10 transition-colors hover:border-primary-500 border-gray-500 group',
                   isDragging && 'border-primary-500',
                   !isFfmpedLoaded && 'opacity-[0.5] pointer-events-none',
                   disabled && 'opacity-50 pointer-events-none',
@@ -599,35 +601,38 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                 onDragLeave={(e) => dragOver(e, false)}
                 onDrop={dropHandler}
               >
-                {/* <Upload
-                className={cn(
-                  "w-[5rem] [&>path]:fill-black"
-                  //   uploadFrom === "/chat" && "[&>path]:fill-primary-500"
-                )} // [&>path]:fill-primary-500
-              /> */}
-                <UploadCircle
+                {/* <UploadCircle
                   className={cn(
                     'text-[#141B34]',
                     theme !== 'light' && 'text-icon-main',
                   )}
+                /> */}
+
+                <UploadFileCard
+                  cardBackgroundColor={
+                    theme === 'light' ? '#FFFFFF' : '#2B2A27'
+                  }
+                  cardBorderColor={theme === 'light' ? '#EDEDED' : '#6C6A60'}
+                  arrowColor={theme === 'light' ? '#333333' : '#FAFAFA'}
                 />
 
-                <div className=" flex flex-col min-[365px]:flex-row items-center gap-1 font-medium text-text-paragraph text-base">
-                  <span className="underline underline-offset-4">
-                    Click to upload
-                  </span>
-                  <span>or Drop files here</span>
+                <div className="flex flex-col items-center justify-center gap-1">
+                  <p className="text-base font-medium leading-[1.8]">
+                    Upload file
+                  </p>
+                  <p className="text-sm leading-[1.8]">
+                    Click to browse or or drag and drop files here
+                  </p>
+                  <p
+                    className={cn(
+                      '!text-xxs uppercase text-[#697586CC] break-words text-center mt-1',
+                      theme !== 'light' && 'text-placeholder-main',
+                    )}
+                  >
+                    AAC, AVI, FLAC, FLV, M4A, M4V, MOV, MP3, MP4, OGG, OGV, WAV,
+                    WEBM, WMV
+                  </p>
                 </div>
-
-                <p
-                  className={cn(
-                    'text-sm uppercase text-[#697586CC] w-[80%] break-words text-center',
-                    theme !== 'light' && 'text-placeholder-main',
-                  )}
-                >
-                  AAC, AVI, FLAC, FLV, M4A, M4V, MOV, MP3, MP4, OGG, OGV, WAV,
-                  WEBM, WMV
-                </p>
 
                 <input
                   disabled={!isFfmpedLoaded || disabled}
@@ -676,8 +681,9 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
             reset={onReset}
           />
         ))}
+
         {currentStatus.message && (
-          <div className="mb-2 text-xxs flex gap-1 my-2 text-text-paragraph">
+          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark">
             <p className="flex items-center gap-1 h-[1.2rem]">
               <ClockIcon className="w-4 h-4" />
               <span>

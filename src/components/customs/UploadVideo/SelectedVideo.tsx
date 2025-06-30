@@ -30,8 +30,8 @@ const SelectedVideo = ({
   reset,
 }: Props) => {
   return (
-    <div className="w-full rounded-md mb-2 py-2 px-4 border border-stroke-card  relative bg-background-main text-text-paragraph">
-      <Flex variant="betweenCentered" className="gap-2">
+    <div className="w-full rounded-md mb-2 p-4 border border-stroke-card  relative bg-background-main text-text-paragraph">
+      <Flex variant="betweenCentered" className="gap-2 items-start">
         <div className="w-11/12">
           <a
             href={vidInfo.blobLink}
@@ -41,7 +41,7 @@ const SelectedVideo = ({
           >
             <BodyText
               level={4}
-              className="font-bold truncate w-full group-hover:underline mb-1"
+              className="font-semibold truncate w-full group-hover:underline mb-1"
             >
               {/* {ellipseText(vidInfo.title, 35)} */}
               {vidInfo.title}
@@ -78,7 +78,7 @@ const SelectedVideo = ({
         </div>
       )}
       {isModal && (
-        <div className="w-full flex flex-col">
+        <div className="w-full flex flex-col mt-2">
           {isResumable && <span className="text-[12px]">Uploading</span>}
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
             <ProgressBar

@@ -57,28 +57,21 @@ const HomeCard = ({ img, text, action, id }: Props) => {
         alt="image"
         onLoad={handleImageLoad}
       />
-      {/* <img
-        src={img}
-        alt="sample"
-        className="object-cover rounded-t-[10px]"
-        height={100}
-        width={220}
-      /> */}
       <div
         className={cn(
           'p-4 pt-0 flex flex-col h-full w-full items-end gap-0',
           isMobileView && 'pt-4 gap-2',
         )}
       >
-        <span className="text-xs md:text-sm lg:text-base font-normal text-left text-text-paragraph">
+        <span className="text-xs md:text-sm leading-[1.8] font-normal text-left text-text-paragraph">
           {text}
         </span>
         <Button
           id={`next-button-homecard-${id}`}
           variant="ghost"
-          className="rounded-full h-6 w-6 p-0 flex items-center justify-center bg-white"
+          className="rounded-full h-6 w-6 p-0 flex items-center justify-center bg-white hover:bg-white/80"
         >
-          <CaretRightIcon height={20} width={20} />
+          <CaretRightIcon height={15} width={15} />
         </Button>
       </div>
     </motion.div>
