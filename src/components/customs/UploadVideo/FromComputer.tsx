@@ -7,41 +7,46 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import Upload from '@/assets/icons/Upload';
 import { Button } from '@/components/ui';
-import { MAXIMUM_UPLOADS } from '@/lib/constants';
-import { modalLang } from '@/lib/lang/modalLang';
-import { IVid } from '@/lib/typings/ILinkUpload';
-import { cn } from '@/lib/utils';
-import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
-import { useChatStore } from '@/zustand/stores/chatStore';
-import { useChatWithVideo } from '@/zustand/stores/chatWithVideo';
-import { useMainStore } from '@/zustand/stores/mainStore';
-import { transcribeStore } from '@/zustand/stores/transcribeStore';
-import { useUploadStore } from '@/zustand/stores/uploadStore';
-import { CaretRightIcon } from '@radix-ui/react-icons';
-import { ChangeEvent, useEffect, useState } from 'react';
-import { useMutation } from 'react-query';
-import { useLocation } from 'react-router-dom';
-// import { useUploadVideoFile } from '@/dataServices/salina';
-// import useUploadFile from '@/hooks/useUploadFile';
-// import { MessageType } from '@/lib/typings/IBebotChatHistory';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { CONFIG } from '@/config/config';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
+import { MAXIMUM_UPLOADS } from '@/lib/constants';
 import {
   extractServerErrorMessage,
   fileTypeChecker,
 } from '@/lib/helpers/stringHelpers';
+import { modalLang } from '@/lib/lang/modalLang';
+import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
+import { cn } from '@/lib/utils';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
+import { useAgentListStore } from '@/zustand/stores/agentStore';
 import { useAuthStore } from '@/zustand/stores/authStore';
+import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
 import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
+import { useChatStore } from '@/zustand/stores/chatStore';
+import { useChatWithVideo } from '@/zustand/stores/chatWithVideo';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
+import { useMainStore } from '@/zustand/stores/mainStore';
+import { transcribeStore } from '@/zustand/stores/transcribeStore';
+import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { videoPlayerStore } from '@/zustand/stores/videoPlayerStore';
+import { CaretRightIcon } from '@radix-ui/react-icons';
 import sign from 'jwt-encode';
-import { useAgentListStore } from '@/zustand/stores/agentStore';
-import SelectedVideo from './SelectedVideo';
+import { ChangeEvent, useEffect, useState } from 'react';
+import { useMutation } from 'react-query';
+import { useLocation } from 'react-router-dom';
+import CreateProjectModal from '../Project/CreateProjectModal';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
+import SelectedVideo from './SelectedVideo';
 
 interface Props {
   setActiveMode: (mode: 'none' | 'upload' | 'link') => void;
@@ -51,6 +56,11 @@ interface Props {
   canUploadVideos?: boolean;
   multipleFiles?: boolean;
   uploadFrom?: '/chat';
+}
+
+interface ProjectOption {
+  id: string;
+  title: string;
 }
 
 const FromComputer = ({
@@ -127,6 +137,17 @@ const FromComputer = ({
   const { pathname } = location;
   const isInMyFiles = pathname === '/files';
   const isInHome = pathname.includes('/home');
+
+  const [selectedProject, setSelectedProject] = useState<string>('');
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [lastSelectedProject, setLastSelectedProject] = useState<string>('');
+
+  const projectOptions: ProjectOption[] = [
+    { id: 'Salina', title: 'Salina' },
+    { id: 'gen-ai', title: 'Gen AI Solutions Architecture' },
+    { id: 'scoup', title: 'SCOUP' },
+    { id: 'prompt-eng', title: 'Prompt Engineering' },
+  ];
 
   const handleUpload = async (file: File[]) => {
     try {
@@ -527,6 +548,20 @@ const FromComputer = ({
     }
   }, [files.length]);
 
+  const handleProjectSelect = (projectId: string) => {
+    if (projectId === 'new-project') {
+      setLastSelectedProject(selectedProject); // Store the last selection
+      setIsCreateModalOpen(true);
+      return;
+    }
+    setSelectedProject(projectId);
+  };
+
+  const handleModalClose = () => {
+    setIsCreateModalOpen(false);
+    setSelectedProject(lastSelectedProject); // Restore the last selection
+  };
+
   return (
     <form onSubmit={submitHandler}>
       <label className={cn('', isVerifyingLink && 'pointer-events-none')}>
@@ -631,6 +666,36 @@ const FromComputer = ({
         <BodyText level={5} className="my-2 font-bold text-red-500">
           {error}
         </BodyText>
+      )}
+
+      {/* Use a Project */}
+      {files.length > 0 && (
+        <div className="flex flex-col gap-2 mb-2">
+          <p className="text-sm text-text-paragraph">Use a Project</p>
+          <Select value={selectedProject} onValueChange={handleProjectSelect}>
+            <SelectTrigger className="w-[240px] mb-2">
+              <SelectValue placeholder="Select a project" />
+            </SelectTrigger>
+            <SelectContent>
+              {projectOptions.map((project) => (
+                <SelectItem key={project.id} value={project.id}>
+                  {project.title}
+                </SelectItem>
+              ))}
+              <SelectItem
+                value="new-project"
+                className="border-t border-stroke-main mt-1 pt-1"
+              >
+                Start a new project
+              </SelectItem>
+            </SelectContent>
+          </Select>
+
+          <CreateProjectModal
+            isOpen={isCreateModalOpen}
+            onClose={handleModalClose}
+          />
+        </div>
       )}
 
       {!!files.length && (

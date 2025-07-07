@@ -5,6 +5,13 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import UploadFileCard from '@/assets/icons/UploadFileCard';
 import { Button } from '@/components/ui';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { toast } from '@/components/ui/use-toast';
 import TranscoderVModel from '@/core/services/Transcoder';
 import { Transcoder } from '@/core/viewmodel/ResumableUpload';
@@ -29,6 +36,7 @@ import { ClockIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LuLoader2 } from 'react-icons/lu';
 import { useStopwatch } from 'react-timer-hook';
+import CreateProjectModal from '../Project/CreateProjectModal';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
@@ -43,6 +51,11 @@ type MessageType =
   | 'Failed to create process id'
   | 'Failed to upload audio'
   | 'Initializing process';
+
+interface ProjectOption {
+  id: string;
+  title: string;
+}
 
 interface ICurrentStatus {
   success: boolean;
@@ -112,6 +125,17 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   });
 
   const [isDragging, setDragging] = useState(false);
+
+  const [selectedProject, setSelectedProject] = useState<string>('');
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [lastSelectedProject, setLastSelectedProject] = useState<string>('');
+
+  const projectOptions: ProjectOption[] = [
+    { id: 'Salina', title: 'Salina' },
+    { id: 'gen-ai', title: 'Gen AI Solutions Architecture' },
+    { id: 'scoup', title: 'SCOUP' },
+    { id: 'prompt-eng', title: 'Prompt Engineering' },
+  ];
 
   const setStatusFn = ({
     success,
@@ -539,6 +563,20 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     return 'Upload';
   };
 
+  const handleProjectSelect = (projectId: string) => {
+    if (projectId === 'new-project') {
+      setLastSelectedProject(selectedProject); // Store the last selection
+      setIsCreateModalOpen(true);
+      return;
+    }
+    setSelectedProject(projectId);
+  };
+
+  const handleModalClose = () => {
+    setIsCreateModalOpen(false);
+    setSelectedProject(lastSelectedProject); // Restore the last selection
+  };
+
   useEffect(() => {
     loadFfmpeg();
   }, []);
@@ -689,6 +727,36 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
             reset={onReset}
           />
         ))}
+
+        {/* Use a Project */}
+        {files.length > 0 && (
+          <div className="flex flex-col gap-2 mb-2">
+            <p className="text-sm text-text-paragraph">Use a Project</p>
+            <Select value={selectedProject} onValueChange={handleProjectSelect}>
+              <SelectTrigger className="w-[240px]">
+                <SelectValue placeholder="Select a project" />
+              </SelectTrigger>
+              <SelectContent>
+                {projectOptions.map((project) => (
+                  <SelectItem key={project.id} value={project.id}>
+                    {project.title}
+                  </SelectItem>
+                ))}
+                <SelectItem
+                  value="new-project"
+                  className="focus:border-[#EBEAE9] focus-visible:ring-0 focus-visible:border-2 mt-1 pt-1"
+                >
+                  Start a new project
+                </SelectItem>
+              </SelectContent>
+            </Select>
+
+            <CreateProjectModal
+              isOpen={isCreateModalOpen}
+              onClose={handleModalClose}
+            />
+          </div>
+        )}
 
         {currentStatus.message && (
           <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark">

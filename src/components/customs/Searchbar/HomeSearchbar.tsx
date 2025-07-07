@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { File, Playlist, SalinaBot, ThreeVerticalDots } from '@/assets/icons';
+import ProjectLibrary from '@/assets/icons/ProjectLibrary';
 import { Button, Input } from '@/components/ui';
 import {
   DropdownMenu,
@@ -21,7 +22,7 @@ import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { FiX } from 'react-icons/fi';
 import { useInView } from 'react-intersection-observer';
 import { useLocation, useSearchParams } from 'react-router-dom';
@@ -31,6 +32,7 @@ import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
 import CustomTextArea from './CustomTextarea';
 import ModelSelection from './ModelSelection';
+import ProjectContent from './ProjectContent';
 import SearchContent from './SearchContent';
 import UploadFileCards from './UploadFileCards';
 
@@ -52,6 +54,11 @@ const HomeSearchBar = () => {
   ]);
 
   const { fileList, setFileList } = useFileStore();
+  const [selectedProject, setSelectedProject] = useState<{
+    id: string;
+    title: string;
+  } | null>(null);
+  const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
 
   const { handleSelectFile } = useUpload();
 
@@ -96,6 +103,10 @@ const HomeSearchBar = () => {
     if (hiddenFileInput && hiddenFileInput.current) {
       hiddenFileInput.current.value = '';
     }
+  };
+
+  const handleProjectSelect = (project: { id: string; title: string }) => {
+    setSelectedProject(project);
   };
 
   return (
@@ -151,6 +162,55 @@ const HomeSearchBar = () => {
               <SearchContent />
             </PopoverContent>
           </Popover>
+
+          <Popover
+            open={isProjectPopoverOpen}
+            onOpenChange={setIsProjectPopoverOpen}
+          >
+            <TooltipWrapper side="bottom" content="Use a project">
+              <PopoverTrigger asChild>
+                <Button
+                  id="project-button-home"
+                  icon={<ProjectLibrary className="h-4 w-4" />}
+                  size="sm"
+                  variant="outline"
+                  className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
+                  disabled={!!generateImage || fileList.length >= 3}
+                >
+                  {/* {selectedSearchSource
+                    ? selectedSearchSource.title
+                    : homeLang.searchBar.searchLabel} */}
+                </Button>
+              </PopoverTrigger>
+            </TooltipWrapper>
+            <PopoverContent
+              className="p-2 w-[240px] border border-[1px] border-stroke-main rounded-lg"
+              side="top"
+            >
+              <ProjectContent
+                onProjectSelect={handleProjectSelect}
+                onClose={() => setIsProjectPopoverOpen(false)}
+              />
+            </PopoverContent>
+          </Popover>
+
+          {/* selected project */}
+          {selectedProject && (
+            <div className="flex items-center gap-2 px-3 py-1 bg-icon-project border-2 border-icon-library rounded-lg">
+              <ProjectLibrary className="h-4 w-4 text-icon-library" />
+              <span className="text-sm text-icon-library">
+                {selectedProject.title}
+              </span>
+              <button
+                type="button"
+                aria-label="Remove selected project"
+                onClick={() => setSelectedProject(null)}
+                className="text-icon-library hover:text-icon-library/80"
+              >
+                <FiX size={14} />
+              </button>
+            </div>
+          )}
 
           <DropdownMenu>
             <TooltipWrapper side="bottom" content="Select Attachments">
