@@ -31,19 +31,10 @@ export interface IProjectRequestPayload {
   per_page: number;
 }
 
-// export interface IFolderResponsePayload {
-//   success: boolean;
-//   data: IFolder[];
-//   metadata: z.infer<typeof ResponseMetaPaginationSchema>;
-// }
-
 export interface IAddProjectRequestPayload {
   project_name: string;
+  description?: string;
 }
-
-// export interface IAddFolderResponsePayload {
-//   success: boolean;
-// }
 
 export interface IUpdateFolderRequestPayload {
   folder_id: string;
@@ -67,4 +58,14 @@ export interface IDeleteFolderRequestPayload {
 
 export interface IDeleteFolderResponsePayload {
   success: boolean;
+}
+
+export interface IProject {
+  id: string;
+  name: string;
+  files: string[];
+  chat_room_ids: string[];
+  description: string;
+  created_at: string;
+  updated_at: string;
 }

@@ -111,7 +111,7 @@ const HomeSearchBar = () => {
 
   return (
     <div className="w-full bg-card-main rounded-lg my-10 p-4">
-      <CustomTextArea />
+      <CustomTextArea selectedProject={selectedProject} />
 
       <div className="flex flex-col relative">
         <HorizontalScrollContainer>

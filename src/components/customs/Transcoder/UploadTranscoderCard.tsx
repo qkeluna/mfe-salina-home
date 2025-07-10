@@ -5,13 +5,6 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import UploadFileCard from '@/assets/icons/UploadFileCard';
 import { Button } from '@/components/ui';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { toast } from '@/components/ui/use-toast';
 import TranscoderVModel from '@/core/services/Transcoder';
 import { Transcoder } from '@/core/viewmodel/ResumableUpload';
@@ -31,12 +24,13 @@ import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
 import { useMainStore } from '@/zustand/stores/mainStore';
+import { useProjectStore } from '@/zustand/stores/projectStore';
 import { motion } from 'framer-motion';
 import { ClockIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LuLoader2 } from 'react-icons/lu';
 import { useStopwatch } from 'react-timer-hook';
-import CreateProjectModal from '../Project/CreateProjectModal';
+import ProjectSelector from '../Project/ProjectSelector';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
@@ -51,11 +45,6 @@ type MessageType =
   | 'Failed to create process id'
   | 'Failed to upload audio'
   | 'Initializing process';
-
-interface ProjectOption {
-  id: string;
-  title: string;
-}
 
 interface ICurrentStatus {
   success: boolean;
@@ -78,6 +67,9 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { theme } = useTheme();
 
   const { closeModal } = useMainStore(['closeModal']);
+  const projectStore = useProjectStore(['selectedProject']);
+
+  const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const abortBooleanRef = useRef<boolean>(false);
@@ -126,17 +118,6 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
   const [isDragging, setDragging] = useState(false);
 
-  const [selectedProject, setSelectedProject] = useState<string>('');
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [lastSelectedProject, setLastSelectedProject] = useState<string>('');
-
-  const projectOptions: ProjectOption[] = [
-    { id: 'Salina', title: 'Salina' },
-    { id: 'gen-ai', title: 'Gen AI Solutions Architecture' },
-    { id: 'scoup', title: 'SCOUP' },
-    { id: 'prompt-eng', title: 'Prompt Engineering' },
-  ];
-
   const setStatusFn = ({
     success,
     message,
@@ -174,6 +155,8 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
       // setuploadMp3ListenerTriggered(true);
       // setprocessLabelTrigger('Uploading audio', false);
+      const currentProjectId =
+        projectStore.selectedProject?.id || localSelectedProject;
       abortControllerRef.current = new AbortController();
 
       await getUploadLinks(
@@ -209,7 +192,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           });
 
           setTimeout(() => {
-            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}`;
+            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}&projectId=${currentProjectId || ''}`;
           }, 500);
         });
       });
@@ -375,12 +358,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
   const submitHandler = (e: any) => {
     e.preventDefault();
-
     callBackFunc?.();
-
-    // setLoading(true);
-    // setisProcessStarted(true);
-
     createProcessID_Resumable();
     start();
 
@@ -563,20 +541,6 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     return 'Upload';
   };
 
-  const handleProjectSelect = (projectId: string) => {
-    if (projectId === 'new-project') {
-      setLastSelectedProject(selectedProject); // Store the last selection
-      setIsCreateModalOpen(true);
-      return;
-    }
-    setSelectedProject(projectId);
-  };
-
-  const handleModalClose = () => {
-    setIsCreateModalOpen(false);
-    setSelectedProject(lastSelectedProject); // Restore the last selection
-  };
-
   useEffect(() => {
     loadFfmpeg();
   }, []);
@@ -730,32 +694,11 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
         {/* Use a Project */}
         {files.length > 0 && (
-          <div className="flex flex-col gap-2 mb-2">
-            <p className="text-sm text-text-paragraph">Use a Project</p>
-            <Select value={selectedProject} onValueChange={handleProjectSelect}>
-              <SelectTrigger className="w-[240px]">
-                <SelectValue placeholder="Select a project" />
-              </SelectTrigger>
-              <SelectContent>
-                {projectOptions.map((project) => (
-                  <SelectItem key={project.id} value={project.id}>
-                    {project.title}
-                  </SelectItem>
-                ))}
-                <SelectItem
-                  value="new-project"
-                  className="focus:border-[#EBEAE9] focus-visible:ring-0 focus-visible:border-2 mt-1 pt-1"
-                >
-                  Start a new project
-                </SelectItem>
-              </SelectContent>
-            </Select>
-
-            <CreateProjectModal
-              isOpen={isCreateModalOpen}
-              onClose={handleModalClose}
-            />
-          </div>
+          <ProjectSelector
+            selectedProject={localSelectedProject}
+            onProjectSelect={setLocalSelectedProject}
+            className="mb-2"
+          />
         )}
 
         {currentStatus.message && (
@@ -796,7 +739,6 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
             }
             className="w-full mt-2"
             type="submit"
-            // loading={loading}
           >
             {buttonStatusFn()}
           </Button>

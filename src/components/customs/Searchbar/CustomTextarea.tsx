@@ -38,6 +38,10 @@ interface Props {
   // refetch?: () => void;
   agentStatus?: string;
   setClientHeight?: (height: number) => void;
+  selectedProject?: {
+    id: string;
+    title: string;
+  } | null;
 }
 
 const CustomTextArea = ({
@@ -51,6 +55,7 @@ const CustomTextArea = ({
   // refetch,
   agentStatus,
   setClientHeight,
+  selectedProject,
 }: Props) => {
   // const { toast } = useToast();
   const [searchParams] = useSearchParams();
@@ -143,7 +148,11 @@ const CustomTextArea = ({
         ...(selectedModelObject && {
           chatroom_used_model: selectedModelObject,
         }),
+        ...(selectedProject && {
+          project_id: selectedProject.id,
+        }),
       });
+
       setSelectedPlatform('salina');
       if (url) {
         setIsUploadingFile(true);
@@ -183,6 +192,7 @@ const CustomTextArea = ({
       const response = await uploadMutation({
         file_upload: file,
         platform: 'unified',
+        ...(selectedProject && { project_id: selectedProject.id }),
         logs_parameter: geoInfo
           ? {
               ip: geoInfo.ip,
@@ -431,6 +441,17 @@ const CustomTextArea = ({
           />
 
           <button
+            type="button"
+            onClick={sendMessage}
+            disabled={
+              isLoading ||
+              !!isDisabled ||
+              isBotTyping ||
+              isLoadingLinkMetaData ||
+              isCreatingChatroom ||
+              (isSuccess && isValidationSuccess && !result?.is_live) ||
+              (isAgentChat && agentStatus !== 'Success')
+            }
             className={cn(
               'absolute bottom-3 p-0 rounded-full size-10 right-3 md:bottom-[0.95rem] md:p-2 bg-placeholder-dark opacity-20 hover:opacity-100 transition duration-200',
             )}

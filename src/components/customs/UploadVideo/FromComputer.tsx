@@ -7,13 +7,6 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import Upload from '@/assets/icons/Upload';
 import { Button } from '@/components/ui';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { CONFIG } from '@/config/config';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
 import { MAXIMUM_UPLOADS } from '@/lib/constants';
@@ -43,7 +36,7 @@ import sign from 'jwt-encode';
 import { ChangeEvent, useEffect, useState } from 'react';
 import { useMutation } from 'react-query';
 import { useLocation } from 'react-router-dom';
-import CreateProjectModal from '../Project/CreateProjectModal';
+import ProjectSelector from '../Project/ProjectSelector';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
 import SelectedVideo from './SelectedVideo';
@@ -58,11 +51,6 @@ interface Props {
   uploadFrom?: '/chat';
 }
 
-interface ProjectOption {
-  id: string;
-  title: string;
-}
-
 const FromComputer = ({
   setActiveMode,
   isInHomeCard,
@@ -71,6 +59,8 @@ const FromComputer = ({
   multipleFiles,
   uploadFrom,
 }: Props) => {
+  // const queryClient = useQueryClient();
+  // const scrollRef = useRef<HTMLDivElement>(null);
   const {
     closeModal,
     setSelectedPlatform,
@@ -139,21 +129,13 @@ const FromComputer = ({
   const isInHome = pathname.includes('/home');
 
   const [selectedProject, setSelectedProject] = useState<string>('');
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [lastSelectedProject, setLastSelectedProject] = useState<string>('');
-
-  const projectOptions: ProjectOption[] = [
-    { id: 'Salina', title: 'Salina' },
-    { id: 'gen-ai', title: 'Gen AI Solutions Architecture' },
-    { id: 'scoup', title: 'SCOUP' },
-    { id: 'prompt-eng', title: 'Prompt Engineering' },
-  ];
 
   const handleUpload = async (file: File[]) => {
     try {
       const response = await uploadMutation({
         file_upload: file,
         platform: 'unified',
+        ...(selectedProject && { project_id: selectedProject }),
         logs_parameter: geoInfo
           ? {
               ip: geoInfo.ip,
@@ -548,20 +530,6 @@ const FromComputer = ({
     }
   }, [files.length]);
 
-  const handleProjectSelect = (projectId: string) => {
-    if (projectId === 'new-project') {
-      setLastSelectedProject(selectedProject); // Store the last selection
-      setIsCreateModalOpen(true);
-      return;
-    }
-    setSelectedProject(projectId);
-  };
-
-  const handleModalClose = () => {
-    setIsCreateModalOpen(false);
-    setSelectedProject(lastSelectedProject); // Restore the last selection
-  };
-
   return (
     <form onSubmit={submitHandler}>
       <label className={cn('', isVerifyingLink && 'pointer-events-none')}>
@@ -670,32 +638,11 @@ const FromComputer = ({
 
       {/* Use a Project */}
       {files.length > 0 && (
-        <div className="flex flex-col gap-2 mb-2">
-          <p className="text-sm text-text-paragraph">Use a Project</p>
-          <Select value={selectedProject} onValueChange={handleProjectSelect}>
-            <SelectTrigger className="w-[240px] mb-2">
-              <SelectValue placeholder="Select a project" />
-            </SelectTrigger>
-            <SelectContent>
-              {projectOptions.map((project) => (
-                <SelectItem key={project.id} value={project.id}>
-                  {project.title}
-                </SelectItem>
-              ))}
-              <SelectItem
-                value="new-project"
-                className="border-t border-stroke-main mt-1 pt-1"
-              >
-                Start a new project
-              </SelectItem>
-            </SelectContent>
-          </Select>
-
-          <CreateProjectModal
-            isOpen={isCreateModalOpen}
-            onClose={handleModalClose}
-          />
-        </div>
+        <ProjectSelector
+          selectedProject={selectedProject}
+          onProjectSelect={setSelectedProject}
+          className="mb-2"
+        />
       )}
 
       {!!files.length && (

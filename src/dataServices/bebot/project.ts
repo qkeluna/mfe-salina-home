@@ -1,91 +1,87 @@
 import { useAxios } from '@/hooks/useAxios';
-import {
-  IAddFolderRequestPayload,
-  IFolderRequestPayload,
-  IFolderResponsePayload,
-  IUpdateFolderRequestPayload,
-} from '@/lib/typings/IBebotFolder';
+import { IAddProjectRequestPayload } from '@/lib/typings/IBebotProject';
 import { IResponse } from '@/lib/typings/ICommon';
 import { BEBOT } from '@/shared/endpoints/endpoints';
-import { useInfiniteQuery, useQuery } from 'react-query';
+import { useInfiniteQuery, useMutation, useQuery } from 'react-query';
 
 const { GET, POST, DELETE } = useAxios();
 
-export const useFolderService = () => {
-  const addFolder = async (payload: IAddFolderRequestPayload) => {
+export const useProjectService = () => {
+  const createProject = async (payload: IAddProjectRequestPayload) => {
     const response = await POST<IResponse>({
-      url: BEBOT.FOLDER.CREATE,
-      params: payload,
-    });
-    return response.data;
-  };
-
-  const getFoldersDao = async (payload: IFolderRequestPayload) => {
-    const response = await GET<IFolderResponsePayload>({
-      url: BEBOT.FOLDER.FOLDER,
-      params: payload,
-    });
-    return response.data;
-  };
-
-  const getFolders = (payload: IFolderRequestPayload, enabled: boolean) => {
-    return useQuery<IFolderResponsePayload, Error>(
-      ['folders', payload],
-      () => getFoldersDao(payload),
-      { enabled },
-    );
-  };
-
-  const getInfiniteFolders = (
-    payload: IFolderRequestPayload,
-    enabled: boolean,
-    queryKeyName: string = 'infinite_folders',
-    staleTime: number = Infinity,
-  ) => {
-    return useInfiniteQuery<IFolderResponsePayload, Error>(
-      [queryKeyName, payload],
-      async ({ pageParam }: any) => {
-        const pagePayload = {
-          ...payload,
-          page: pageParam,
-        };
-        const response = await getFoldersDao(pagePayload);
-
-        return response;
+      url: BEBOT.PROJECT.CREATE,
+      data: {
+        name: payload.project_name,
+        description: payload.description || '',
+        files: [],
+        chat_room_ids: [],
       },
+    });
+    return response.data;
+  };
+
+  const useCreateProject = () => {
+    return useMutation(createProject);
+  };
+
+  const getProjects = async (params: { page: number; per_page: number }) => {
+    const response = await GET<IResponse>({
+      url: BEBOT.PROJECT.GET,
+      params,
+    });
+    return response.data;
+  };
+
+  const useGetProjects = (params: { page: number; per_page: number }) => {
+    return useQuery(['projects', params], () => getProjects(params));
+  };
+
+  const useGetInfiniteProjects = (per_page: number) => {
+    return useInfiniteQuery(
+      ['infiniteProjects'],
+      ({ pageParam = 1 }) => getProjects({ page: pageParam, per_page }),
       {
-        enabled,
-        getNextPageParam: (lastPage: IFolderResponsePayload) => {
-          const nextPage = (lastPage?.metadata?.current_page || 0) + 1;
-          return nextPage <= lastPage?.metadata?.total_pages ? nextPage : null;
+        getNextPageParam: (lastPage, pages) => {
+          if (!lastPage?.data || lastPage.data.length < per_page)
+            return undefined;
+          return pages.length + 1;
         },
-
-        keepPreviousData: true,
-        staleTime,
       },
     );
   };
 
-  const updateFolder = async (payload: IUpdateFolderRequestPayload) => {
+  const deleteProject = async (projectId: string) => {
+    const response = await DELETE<any, IResponse>({
+      url: BEBOT.PROJECT.DELETE,
+      params: { project_id: projectId },
+    });
+    return response.data;
+  };
+
+  const useDeleteProject = () => {
+    return useMutation(deleteProject);
+  };
+
+  const updateProject = async (payload: {
+    project_id: string;
+    project_name: string;
+  }) => {
     const response = await POST<IResponse>({
-      url: BEBOT.FOLDER.UPDATE,
+      url: BEBOT.PROJECT.UPDATE,
       data: payload,
     });
     return response.data;
   };
 
-  const deleteFolder = async (folderId: string) => {
-    const response = await DELETE<any, IResponse>({
-      url: BEBOT.FOLDER.DELETE(folderId),
-    });
-    return response.data;
+  const useUpdateProject = () => {
+    return useMutation(updateProject);
   };
 
   return {
-    addFolder,
-    getFolders,
-    getInfiniteFolders,
-    updateFolder,
-    deleteFolder,
+    useCreateProject,
+    useGetProjects,
+    useGetInfiniteProjects,
+    useDeleteProject,
+    useUpdateProject,
   };
 };

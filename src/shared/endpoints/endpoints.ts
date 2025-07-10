@@ -206,9 +206,9 @@ export const BEBOT = {
   },
   PROJECT: {
     CREATE: `${CONFIG.BEBOT_API_URL_V2}/project/create`,
+    GET: `${CONFIG.BEBOT_API_URL_V2}/project/`,
     UPDATE: `${CONFIG.BEBOT_API_URL_V2}/project/update`,
     DELETE: `${CONFIG.BEBOT_API_URL_V2}/project/delete`,
-    GET: `${CONFIG.BEBOT_API_URL_V2}/project`,
   },
 };
 
