@@ -261,8 +261,8 @@ const AccountSettings = () => {
   };
   // console.log(user);
   return (
-    <div className="rounded-lg p-4 sm:p-12 md:p-16 lg:p-20 bg-red-500/0 w-full">
-      <div className="">
+    <div className="bg-input-and-foreground-main rounded-lg p-4 sm:p-12 md:p-16 lg:p-20 w-full">
+      <div>
         <Heading level={3} className="font-semibold mb-8">
           {ACCOUNT_SETTINGS.heading}
         </Heading>

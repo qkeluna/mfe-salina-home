@@ -115,7 +115,7 @@ const TermsOfService = () => {
   };
 
   return (
-    <div className="bg-input-and-foreground-main w-full h-full overflow-y-auto scrollbar px-10 py-10 min-[850px]:py-20 flex justify-center">
+    <div className="bg-input-and-foreground-main rounded-lg w-full h-full overflow-y-auto scrollbar px-10 py-10 min-[850px]:py-20 flex justify-center">
       <div className="w-full max-w-none min-[850px]:max-w-[50%] text-text-paragraph">
         <Heading className="font-bold mb-8" level={2}>
           {termsOfServiceLang.title}

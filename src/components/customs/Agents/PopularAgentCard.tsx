@@ -211,7 +211,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
             disabled={isCheckingList}
           >
             <TooltipWrapper side="bottom" content="Add to list">
-              <PlusCircledIcon className="w-[24px]  h-[24px] text-black" />
+              <PlusCircledIcon className="w-[24px]  h-[24px] text-text-paragraph" />
             </TooltipWrapper>
           </Button>
         )}

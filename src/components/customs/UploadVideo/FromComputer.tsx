@@ -554,20 +554,7 @@ const FromComputer = ({
                 pathname === '/chat' ? `&from=chat&rid=${currentRoomId}` : ''
               }`;
             }
-
-            // if (window.location.origin.includes('ai-dev.salina.app')) {
-            //   window.location.href = `https://ai-dev.salina.app/transcoder?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}${pathname === '/chat' ? `&from=chat&rid=${currentRoomId}` : ''}`;
-            // } else if (window.location.origin.includes('localhost')) {
-            //   window.location.href = `http://localhost:5173/transcoder?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}${pathname === '/chat' ? `&from=chat&rid=${currentRoomId}` : ''}`;
-            // } else if (window.location.origin.includes('staging')) {
-            //   window.location.href = `https://ai-staging.salina.app/transcoder?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}${pathname === '/chat' ? `&from=chat&rid=${currentRoomId}` : ''}`;
-            // } else if (window.location.origin.includes('beta')) {
-            //   window.location.href = `https://ai-beta.salina.app/transcoder?token=${sign({ access_token: user.token }, CONFIG.ACCESS_SECRET)}${pathname === '/chat' ? `&from=chat&rid=${currentRoomId}` : ''}`;
-            // }
           }}
-          // onDragOver={(e) => dragOver(e, true)}
-          // onDragLeave={(e) => dragOver(e, false)}
-          // onDrop={dropHandler}
         >
           <Flex variant="startCentered" className="w-full gap-2">
             <Upload
@@ -577,12 +564,12 @@ const FromComputer = ({
               )} // [&>path]:fill-primary-500
             />
             <div>
-              <p className="text-base font-semibold text-text-paragraph">
+              <p className="text-sm font-semibold text-text-paragraph">
                 {uploadFrom === '/chat'
                   ? 'Supported Files'
                   : 'From your local device'}
               </p>
-              <p className="text-sm uppercase text-placeholder-main">
+              <p className="text-xs uppercase text-placeholder-dark">
                 {canUploadVideos && modalLang.uploadVideo.validVids}
                 {canUploadDocuments && modalLang.uploadFiles.validFiles}
               </p>

@@ -45,20 +45,23 @@ const UploadVideo = ({
     <div className="w-full py-4 px-4 pb-6 sm:px-6 xs:px-10 min-w-0">
       {/* HEADINGS */}
       <div className="text-center">
-        <Heading level={3} className="text-center font-bold mb-2 text-[#000]">
+        <Heading
+          level={2}
+          className="text-center !text-2xl !lg:text-2xl leading-[1.4] font-semibold mb-2"
+        >
           {modalLang.uploadFiles.heading}
         </Heading>
         {canUploadVideos && (
           <>
             <SubHeading
               level={3}
-              className="text-center mb-2 text-[#697586] font-medium"
+              className="text-center text-xs text-placeholder-dark mb-2 font-medium"
             >
               {modalLang.uploadVideo.subHeading}
             </SubHeading>
             <br />
             <div className="mt-3 space-y-[.1rem]">
-              <p className="text-[.77rem] text-[#697586CC] font-normal">
+              <p className="text-xs text-placeholder-dark font-normal">
                 {modalLang.uploadVideo.subSubHeading1}
               </p>
             </div>
@@ -68,7 +71,7 @@ const UploadVideo = ({
 
         {canUploadDocuments && (
           <div className="mt-4 mb-6">
-            <p className="text-sm text-[#697586CC] font-normal !m-0">
+            <p className="text-xs text-placeholder-dark font-normal !m-0">
               {modalLang.uploadFiles.subHeading}
             </p>
           </div>

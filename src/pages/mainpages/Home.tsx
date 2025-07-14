@@ -169,7 +169,7 @@ const Home = () => {
         </div>
       </div>
       {/* Popular Agents */}
-      <div className="bg-input-and-foreground-main w-full py-6 px-4 md:px-24">
+      <div className="bg-background-main w-full py-6 px-4 md:px-24">
         <div className="flex items-center justify-between w-full my-8 ">
           <Heading className="font-semibold" level={3}>
             Popular Agents
