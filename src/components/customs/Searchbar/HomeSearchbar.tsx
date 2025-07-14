@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { File, Playlist, SalinaBot, ThreeVerticalDots } from '@/assets/icons';
+import { File, Playlist, SalinaBot } from '@/assets/icons';
 import { Button, Input } from '@/components/ui';
 import {
   DropdownMenu,
@@ -13,18 +13,16 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { Switch } from '@/components/ui/switch';
 import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 import useUpload from '@/hooks/useUpload';
 import { homeLang } from '@/lib/lang/homeLang';
-import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useRef } from 'react';
 import { FiX } from 'react-icons/fi';
 import { useInView } from 'react-intersection-observer';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import HorizontalScrollContainer from '../HorizontalScroll/HorizontalScrollContainer';
 import ResumableUploadCardModal from '../Transcoder/ResumableUploadCardModal';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
@@ -35,29 +33,18 @@ import SearchContent from './SearchContent';
 import UploadFileCards from './UploadFileCards';
 
 const HomeSearchBar = () => {
-  // const { setResetPlayerState } = videoPlayerStore();
   const { hash } = useLocation();
   const { reset } = useAppEvents(['reset']);
   const hiddenFileInput = useRef<HTMLInputElement>(null);
-  const {
-    selectedSearchSource,
-    generateImage,
-    setGenerateImage,
-    setModalConfig,
-  } = useMainStore([
+  const { selectedSearchSource, generateImage, setModalConfig } = useMainStore([
     'selectedSearchSource',
     'generateImage',
-    'setGenerateImage',
     'setModalConfig',
   ]);
 
   const { fileList, setFileList } = useFileStore();
 
   const { handleSelectFile } = useUpload();
-
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const isFileSelected = fileList.length > 0;
 
   const handleClick = () => {
     if (hiddenFileInput && hiddenFileInput.current) {
@@ -198,7 +185,8 @@ const HomeSearchBar = () => {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <DropdownMenu>
+          {/* Generate image toggle button is disabled for now; not in use */}
+          {/* <DropdownMenu>
             <TooltipWrapper side="bottom" content="More Options">
               <DropdownMenuTrigger className="" asChild>
                 <Button
@@ -210,7 +198,7 @@ const HomeSearchBar = () => {
                   size="sm"
                   className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main hover:text-text-paragraph"
                 >
-                  {/* Media */}
+                  Media
                 </Button>
               </DropdownMenuTrigger>
             </TooltipWrapper>
@@ -251,7 +239,7 @@ const HomeSearchBar = () => {
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
-          </DropdownMenu>
+          </DropdownMenu> */}
 
           <Input
             id="search-input-custom"
