@@ -28,13 +28,11 @@ import { motion } from 'framer-motion';
 import { ClockIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LuLoader2 } from 'react-icons/lu';
+import { useLocation } from 'react-router-dom';
 import { useStopwatch } from 'react-timer-hook';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
-import { useMainStore } from '@/zustand/stores/mainStore';
-import { toast } from '@/components/ui/use-toast';
-import { useLocation } from 'react-router-dom';
 
 // Define component props
 
