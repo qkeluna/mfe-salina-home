@@ -6,6 +6,7 @@ import {
   Feedback,
   File,
 } from '@/assets/icons';
+import FolderLibrary from '@/assets/icons/FolderLibrary';
 import Note from '@/assets/icons/Note';
 import {
   Tooltip,
@@ -47,6 +48,18 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
       icon: <File className="size-5 text-icon-main stroke-icon-main" />,
       disabled: false,
       route: MAIN_ROUTES.FILES,
+    },
+    {
+      key: 'projects',
+      label: 'Projects',
+      onClick: () => {
+        window.location.href = `${window.location.origin}${MAIN_ROUTES.PROJECTS.DASHBOARD}`;
+      },
+      icon: (
+        <FolderLibrary className="size-5 text-icon-main stroke-icon-main" />
+      ),
+      disabled: false,
+      route: MAIN_ROUTES.PROJECTS.DASHBOARD,
     },
     {
       key: 'agents',

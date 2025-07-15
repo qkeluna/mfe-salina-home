@@ -11,6 +11,12 @@ export const MAIN_ROUTES = {
     MAKE_WITH_AI: 'makewithai',
   },
 
+  // Projects
+  PROJECTS: {
+    DASHBOARD: '/chats/projects',
+    WORKSPACE: ':id',
+  },
+
   DOCUMENT_VIEW: '/document',
   CHAT_WITH_DOCUMENT: 'chat',
   FILES: '/files',
