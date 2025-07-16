@@ -1,10 +1,11 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-import '@testing-library/jest-dom';
-import { render, screen, fireEvent } from '@testing-library/react';
-import { vi } from 'vitest';
-import { ThemeProvider } from '@/providers';
 import { Home } from '@/pages/mainpages';
+import '@testing-library/jest-dom';
+import { fireEvent, screen } from '@testing-library/react';
+import { vi } from 'vitest';
+// Use the custom render with providers
+import { render } from '../test-utils';
 
 // Mock necessary dependencies
 vi.mock('react-router-dom', () => ({
@@ -31,8 +32,8 @@ vi.mock('@/components/customs/Home/HomeCard', () => ({
   ),
 }));
 
-vi.mock('@/components/customs/Searchbar/HomeSearchbar', () => ({
-  default: () => <div data-testid="home-searchbar">Search Bar</div>,
+vi.mock('@/components/customs/MessageBar/MessageBar', () => ({
+  default: () => <div data-testid="home-searchbar">Message Bar</div>,
 }));
 
 vi.mock('@/components/customs/Agents/PopularAgents', () => ({
@@ -117,11 +118,7 @@ vi.mock('@/zustand/stores/mainStore', () => ({
 
 describe('Home Page', () => {
   const renderComponent = () => {
-    return render(
-      <ThemeProvider defaultTheme="dark" storageKey="theme">
-        <Home />
-      </ThemeProvider>,
-    );
+    return render(<Home />);
   };
 
   it('renders the home page with greeting', () => {
@@ -143,11 +140,7 @@ describe('Home Page', () => {
   });
 
   it('opens modal when clicking on first HomeCard', () => {
-    render(
-      <ThemeProvider defaultTheme="dark" storageKey="theme">
-        <Home />
-      </ThemeProvider>,
-    );
+    render(<Home />);
 
     const firstCard = screen.getByTestId('first-block');
     fireEvent.click(firstCard);

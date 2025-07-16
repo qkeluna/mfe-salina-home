@@ -153,3 +153,4 @@ export { default as Gemini } from './Gemini';
 export { default as Voice } from './Voice';
 export { default as Google } from './Google';
 export { default as UploadCircle } from './UploadCircle';
+export { default as Plus } from './Plus';

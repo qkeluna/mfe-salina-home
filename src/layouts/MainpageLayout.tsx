@@ -71,7 +71,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
   const chat = 'bg-nav-main w-full overflow-y-auto rounded-lg p-1';
   const chatHome = 'bg-nav-main overflow-hidden w-full rounded-lg p-2';
   const agents = 'h-screen grid grid-cols-1 w-full overflow-hidden';
-  const defaultClass = `overflow-y-auto h-[calc(100vh-54px)] w-full p-1 ${!isDocumentChatView && 'flex flex-col scrollbar p-2 bg-nav-main'}`;
+  const defaultClass = `overflow-y-auto h-[calc(100vh-54px)] w-full ${!isDocumentChatView && 'flex flex-col scrollbar bg-nav-main'}`;
 
   const handleClassName = () => {
     return isInChatPage &&

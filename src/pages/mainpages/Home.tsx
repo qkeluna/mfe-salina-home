@@ -2,16 +2,17 @@
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
+import SampleCard3 from '@/assets/agents.webp';
+import SampleCard2 from '@/assets/document.webp';
+import { Close } from '@/assets/icons';
+import SampleCard1 from '@/assets/transcribe.webp';
 import PopularAgents from '@/components/customs/Agents/PopularAgents';
+import HomeCard from '@/components/customs/Home/HomeCard';
+import MessageBar from '@/components/customs/MessageBar/MessageBar';
+import UploadCard from '@/components/customs/MyFiles/UploadCard';
 import Onboarding from '@/components/customs/Onboarding/Onboarding';
 import Heading from '@/components/customs/Typography/Heading';
 import SubHeading from '@/components/customs/Typography/SubHeading';
-// import { useGetUserDetails } from '@/dataServices/salina';
-import SampleCard3 from '@/assets/agents.webp';
-import SampleCard2 from '@/assets/document.webp';
-import SampleCard1 from '@/assets/transcribe.webp';
-import HomeCard from '@/components/customs/Home/HomeCard';
-import UploadCard from '@/components/customs/MyFiles/UploadCard';
 import { Button, Input } from '@/components/ui';
 import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog';
 import getUserDetails from '@/dataServices/salina/getUserDetails';
@@ -27,15 +28,14 @@ import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { useEffect, useRef } from 'react';
-import { Close } from '@/assets/icons';
-import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
+// import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
 import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
 import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 
 const Home = () => {
   // Ref for hidden file input
@@ -116,7 +116,7 @@ const Home = () => {
           </Heading>
         </div>
 
-        <div className="my-6 flex flex-col min-[540px]:flex-row items-center justify-center gap-4">
+        <div className="my-10 flex flex-col min-[540px]:flex-row items-center justify-center gap-4">
           <HomeCard
             id="first-block"
             img={SampleCard1}
@@ -157,28 +157,24 @@ const Home = () => {
             img={SampleCard3}
             text="Explore and chat with our agents"
             action={() => {
-              // navigate(`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`);
               window.location.href = `${window.location.origin}/my-agents/agents?sort=top_all_time`;
             }}
           />
         </div>
 
         {/* Search Bar */}
-        <div className=" pb-10">
-          <HomeSearchBar />
+        <div className="pb-10">
+          {/* <HomeSearchBar /> */}
+          <MessageBar />
         </div>
       </div>
+
       {/* Popular Agents */}
       <div className="bg-background-main w-full py-6 px-4 md:px-24">
         <div className="flex items-center justify-between w-full my-8 ">
           <Heading className="font-semibold" level={3}>
             Popular Agents
           </Heading>
-          {/* <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`}>
-            <SubHeading className="font-medium cursor-pointer !text-primary-500">
-              View All
-            </SubHeading>
-          </Link> */}
           <div
             onClick={() => {
               window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=top_all_time`;
@@ -199,11 +195,6 @@ const Home = () => {
           <Heading className="font-semibold" level={3}>
             New Agents
           </Heading>
-          {/* <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=rising`}>
-            <SubHeading className="font-medium cursor-pointer !text-primary-500">
-              View All
-            </SubHeading>
-          </Link> */}
           <div
             onClick={() => {
               window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=rising`;
@@ -224,11 +215,6 @@ const Home = () => {
           <Heading className="font-semibold" level={3}>
             Hot Agents
           </Heading>
-          {/* <Link to={`${MAIN_ROUTES.AGENTS.DEFAULT}?sort=hot_agents`}>
-            <SubHeading className="font-medium cursor-pointer !text-primary-500">
-              View All
-            </SubHeading>
-          </Link> */}
           <div
             onClick={() => {
               window.location.href = `${MAIN_ROUTES.AGENTS.DEFAULT}?sort=hot_agents`;
@@ -246,14 +232,7 @@ const Home = () => {
       </div>
 
       {/* Video Transcription Modal */}
-      <Dialog
-        open={openUploadVideoModal} // openUploadVideoModal
-        // onOpenChange={(e) => {
-        //   console.log(e);
-        //   clearUploadToApp();
-        //   setOpenUploadVideoModal(false);
-        // }}
-      >
+      <Dialog open={openUploadVideoModal}>
         <DialogContent
           className="border-stroke-card"
           onInteractOutside={(e) => {
@@ -284,24 +263,6 @@ const Home = () => {
             }}
           />
 
-          {/* <UploadedFiles isInHomeCard /> */}
-
-          {/* <UploadCard
-            callBackFunc={() => setOpenUploadVideoModal(false)}
-            key=""
-            uploadFrom="homeBlock"
-            upload={{
-              type: '',
-              title: 'https://www.youtube.com/watch?v=PgS19rn1rMc',
-              duration: '',
-              id: 1282.7354572178572,
-              link: 'https://www.youtube.com/watch?v=PgS19rn1rMc',
-              to_be_summarized: true,
-              processId: '663c1cf2b17dd474bb0c1344',
-              currentStatus: 'dlp',
-            }}
-          /> */}
-
           {uploadToApp.UploadedFiles &&
             uploadToApp.UploadedFiles.length !== 0 &&
             uploadToApp.UploadedFiles.map((item) => {
@@ -314,10 +275,6 @@ const Home = () => {
                 />
               );
             })}
-
-          {/* <UploadVideo setMessages={setMessages} /> */}
-
-          {/* <UploadFile refetch={refetch} /> */}
         </DialogContent>
       </Dialog>
 

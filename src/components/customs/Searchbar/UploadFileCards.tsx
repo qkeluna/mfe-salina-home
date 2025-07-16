@@ -3,9 +3,10 @@
 
 import { File } from '@/assets/icons';
 import { ellipseText } from '@/lib/helpers/ellipseText';
-import { bytesToMB } from '@/lib/helpers/numberFormat';
+import { getFileExtension } from '@/lib/utils';
 import { useMainStore } from '@/zustand/stores/mainStore';
-import { Dot, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { X } from 'lucide-react';
 import { LuFileVideo } from 'react-icons/lu';
 import { PiFileAudioBold } from 'react-icons/pi';
 
@@ -16,6 +17,7 @@ interface Props {
 
 const UploadFileCards = ({ data, handleResetInput }: Props) => {
   const { isFileUploadLoading } = useMainStore(['isFileUploadLoading']);
+
   const getFileTypeIcon = (file: File) => {
     const fileName = file.name.toLowerCase();
     if (fileName.endsWith('.pdf'))
@@ -30,24 +32,55 @@ const UploadFileCards = ({ data, handleResetInput }: Props) => {
   };
 
   return (
-    <div
+    <motion.div
+      id={`upload-file-card-${data.name}`}
       key={`upload-file-card-${data.name}`}
-      className="relative bg-input-and-foreground-main text-text-paragraph flex gap-2 items-center border px-2 pr-4 border-stroke-card w-fit p-1 rounded-md mt-2"
+      layout
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{
+        duration: 0.2,
+        ease: 'easeOut',
+      }}
+      whileHover={{ scale: 1.02 }}
+      className="relative bg-card-main text-text-paragraph flex gap-2 items-center p-2 rounded-md mt-2 min-w-[150px]"
     >
-      {getFileTypeIcon(data)}
-      <p className="text-xs flex items-center font-medium">
-        {ellipseText(data.name, 25)} <Dot /> {bytesToMB(data?.size)}mb
-      </p>
-      {/* <Button variant="ghost" size="sm" className="px-1 py-0"> */}
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ delay: 0.05, duration: 0.2, ease: 'easeInOut' }}
+      >
+        {getFileTypeIcon(data)}
+      </motion.div>
+
+      <motion.div
+        className="text-xs flex flex-col items-start font-medium"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.1, duration: 0.2, ease: 'easeInOut' }}
+      >
+        <p>{ellipseText(data.name, 25)}</p>
+        <span className="text-xxs text-text-paragraph font-normal uppercase">
+          {getFileExtension(data.name)}
+        </span>
+      </motion.div>
+
       {!isFileUploadLoading && (
-        <div
-          className="bg-black hover:cursor-pointer absolute -right-[6px] -top-[6px] rounded-full p-[2px]"
+        <motion.div
+          id={`upload-file-card-${data.name}-close-button`}
+          initial={{ opacity: 0, scale: 0 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.15, duration: 0.1, ease: 'easeOut' }}
+          whileHover={{ scale: 1.4 }}
+          whileTap={{ scale: 0.9 }}
+          className="bg-black hover:cursor-pointer hover:bg-black/70 absolute -right-[6px] -top-[6px] rounded-full p-[3px] transition-colors duration-200"
           onClick={() => handleResetInput(data.name)}
         >
-          <X size={8} className="text-white" />
-        </div>
+          <X size={10} className="text-white" />
+        </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 };
 

@@ -110,11 +110,11 @@ const CustomTextArea = ({
   //   useMutation(clearContext);
 
   const {
-    isAudioRecording,
-    isSTTLoading,
+    // isAudioRecording,
+    // isSTTLoading,
     transcription,
-    handleRecord,
-    handleStopRecord,
+    // handleRecord,
+    // handleStopRecord,
     setTranscription,
   } = useAudioRecorder();
 
@@ -412,15 +412,16 @@ const CustomTextArea = ({
 
         <div>
           <MicButton
+            id="mic-button-home"
             loaderClassName="absolute bg-[#F4F4F5] pointer-events-none right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
             stopClassName="absolute bg-red-500 hover:bg-red-700 right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
             playClassName="absolute bg-placeholder-dark opacity-20 hover:opacity-100 right-[3.25rem] md:right-14 border-0 bottom-3 md:bottom-[0.95rem] p-1 md:p-2 rounded-full transition duration-200"
             height={24}
             width={24}
-            stopOnClick={handleStopRecord}
-            playOnClick={handleRecord}
-            isRecording={isAudioRecording}
-            isLoading={isSTTLoading}
+            // stopOnClick={handleStopRecord}
+            // playOnClick={handleRecord}
+            // isRecording={isAudioRecording}
+            // isLoading={isSTTLoading}
             isDisabled={
               isLoading ||
               !!isDisabled ||
@@ -431,6 +432,7 @@ const CustomTextArea = ({
           />
 
           <button
+            type="button"
             className={cn(
               'absolute bottom-3 p-0 rounded-full size-10 right-3 md:bottom-[0.95rem] md:p-2 bg-placeholder-dark opacity-20 hover:opacity-100 transition duration-200',
             )}

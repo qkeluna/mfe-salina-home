@@ -1,6 +1,19 @@
 import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { vi } from 'vitest';
+// Use the custom render with providers
+import { render } from '../test-utils';
+
+// Mock React Router hooks
+vi.mock('react-router-dom', () => ({
+  useLocation: () => ({
+    pathname: '/',
+    search: '',
+    hash: '',
+    state: null,
+  }),
+  useNavigate: () => vi.fn(),
+}));
 
 // Mock the TranscoderVModel class
 vi.mock('@/core/services/Transcoder', () => {
@@ -11,7 +24,10 @@ vi.mock('@/core/services/Transcoder', () => {
 
       checkLogs = vi.fn();
 
-      onStatusChange = vi.fn((callback) => callback('loaded'));
+      onStatusChange = vi.fn((callback) => {
+        // Simulate the loaded status immediately
+        setTimeout(() => callback('loaded'), 0);
+      });
 
       processMedia = vi.fn();
 
@@ -33,19 +49,21 @@ vi.mock('react-timer-hook', () => ({
   }),
 }));
 
-// Mock ThemeProvider
-vi.mock('@/providers/ThemeProvider', () => ({
-  useTheme: () => ({
-    theme: 'light',
-  }),
-}));
-
 // Mock useUploadVideo hook
 vi.mock('@/dataServices/salina/new-workflow/uploadVideo', () => ({
   useUploadVideo: () => ({
     createProcessId: vi.fn(),
     getUploadLinks: vi.fn(),
     promisedUploadRequest: vi.fn(),
+  }),
+}));
+
+// Mock zustand stores that might be used
+vi.mock('@/zustand/stores/mainStore', () => ({
+  useMainStore: () => ({
+    setModalConfig: vi.fn(),
+    openUploadVideoModal: false,
+    setOpenUploadVideoModal: vi.fn(),
   }),
 }));
 
@@ -56,15 +74,18 @@ describe('UploadTranscoderCard', () => {
     expect(screen.getByText('Upload file')).toBeInTheDocument();
   });
 
-  it('should render the upload area after FFmpeg loads', () => {
+  it('should render the upload area after FFmpeg loads', async () => {
     render(<UploadTranscoderCard />);
 
-    // The component should initially show a loading spinner
-    // expect(screen.getByTestId('loading-spinner')).toBeInTheDocument();
-
-    // After FFmpeg loads (mocked to be loaded), the upload area should be visible
-    expect(screen.getByText('Click to upload')).toBeInTheDocument();
-    expect(screen.getByText('or Drop files here')).toBeInTheDocument();
-    expect(screen.getByText(/AAC, AVI, FLAC, FLV/)).toBeInTheDocument();
+    // Wait for the FFmpeg loaded state to be set
+    expect(await screen.findByText('Upload file')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Please note that you can only upload one file this time.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Salina supports multiple file formats.'),
+    ).toBeInTheDocument();
   });
 });

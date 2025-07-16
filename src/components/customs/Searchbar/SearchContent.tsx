@@ -3,13 +3,13 @@
 import { RedditNew, SalinaBot, YoutubeNew } from '@/assets/icons';
 import Arxiv from '@/assets/icons/Arxiv';
 import WikipediaLogo from '@/assets/icons/WikipediaLogo';
+import { cn } from '@/lib/utils';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { Icon } from '@iconify/react';
-import { useLocation, useSearchParams } from 'react-router-dom';
 import { PopoverClose } from '@radix-ui/react-popover';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import SubHeading from '../Typography/SubHeading';
-import { cn } from '@/lib/utils';
 
 interface ContentItems {
   key: string;
@@ -96,11 +96,11 @@ const SearchContent = () => {
         <PopoverClose asChild>
           <div
             className={cn(
-              'flex flex-col items-start justify-start gap-2 max-w-[145px] px-4 py-2 rounded-md cursor-pointer hover:bg-home-card',
+              'flex flex-col items-start justify-start gap-2 max-w-[145px] px-4 py-2 rounded-md cursor-pointer hover:bg-hover-source-option',
               item.disabled && 'cursor-not-allowed bg-home-card/40',
               selectedSearchSource &&
                 selectedSearchSource.key === item.key &&
-                'bg-home-card',
+                'bg-hover-source-option',
             )}
             key={item.key}
             onClick={() => {
