@@ -117,7 +117,7 @@ const HomeSearchBar = () => {
       modalChildren: hash.includes('resumable') ? (
         <ResumableUploadCardModal />
       ) : (
-        <UploadTranscoderCard projectsData={projectsData} />
+        <UploadTranscoderCard />
       ),
 
       modalOpen: true,

@@ -62,7 +62,16 @@ interface Props {
 
 interface Project {
   id: string;
-  title: string;
+  name: string;
+}
+
+interface ProjectContentData {
+  pages: Array<{
+    success: boolean;
+    server_response: string;
+    message?: string;
+    data?: Project[];
+  }>;
 }
 
 const FromComputer = ({
@@ -149,7 +158,7 @@ const FromComputer = ({
 
   const handleProjectSelect = (projectId: string, projectName: string) => {
     setLocalSelectedProject(projectId);
-    setSelectedProject({ id: projectId, title: projectName });
+    setSelectedProject({ id: projectId, name: projectName });
   };
 
   const handleUpload = async (file: File[]) => {
@@ -687,7 +696,7 @@ const FromComputer = ({
                   selectedProject={localSelectedProject}
                   onProjectSelect={handleProjectSelect}
                   onClose={() => setIsProjectPopoverOpen(false)}
-                  projectsData={projectsData}
+                  projectsData={projectsData as ProjectContentData}
                   isLoading={!projectsData}
                   fetchNextPage={undefined}
                   hasNextPage={false}
@@ -700,7 +709,7 @@ const FromComputer = ({
               <div className="flex items-center gap-1 px-1 h-9 bg-icon-project border-2 border-icon-library rounded-lg">
                 <ProjectLibrary className="h-4 w-4 text-icon-library" />
                 <span className="text-sm text-icon-library">
-                  {selectedProject.title}
+                  {selectedProject.name}
                 </span>
                 <button
                   type="button"
