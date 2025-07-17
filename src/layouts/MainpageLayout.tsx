@@ -138,7 +138,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
             {/* Sidebar Desktop */}
             <div
               className={cn(
-                'hidden cursor-pointer w-[64px] bg-nav-main h-full pb-6 min-[850px]:flex flex-col items-center select-none',
+                'hidden cursor-pointer bg-nav-main h-full pb-6 min-[850px]:flex flex-col items-center select-none',
                 theme !== 'light' && 'border-stroke-card/50',
               )}
             >
@@ -147,7 +147,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
                   id="unified-salina-logo"
                   src={Logo}
                   alt="unified-salina-logo"
-                  className="mt-3 mb-1 h-10 w-10"
+                  className="mt-3 mb-1 size-8"
                 />
               </a>
 
