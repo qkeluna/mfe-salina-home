@@ -16,6 +16,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { CONFIG } from '@/config/config';
+import { useProjectService } from '@/dataServices/bebot/project';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
 import { MAXIMUM_UPLOADS } from '@/lib/constants';
 import {
@@ -65,14 +66,14 @@ interface Project {
   name: string;
 }
 
-interface ProjectContentData {
-  pages: Array<{
-    success: boolean;
-    server_response: string;
-    message?: string;
-    data?: Project[];
-  }>;
-}
+// interface ProjectContentData {
+//   pages: Array<{
+//     success: boolean;
+//     server_response: string;
+//     message?: string;
+//     data?: Project[];
+//   }>;
+// }
 
 const FromComputer = ({
   setActiveMode,
@@ -154,7 +155,23 @@ const FromComputer = ({
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
   const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
-  const { projectsData } = useProjectStore();
+
+  // Add infinite projects fetching
+  const { useGetInfiniteProjects } = useProjectService();
+  const {
+    data: projectsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetInfiniteProjects(10);
+  const { setProjectsData } = useProjectStore();
+
+  // Store projects data in zustand when it changes
+  useEffect(() => {
+    if (projectsData) {
+      setProjectsData(projectsData);
+    }
+  }, [projectsData, setProjectsData]);
 
   const handleProjectSelect = (projectId: string, projectName: string) => {
     setLocalSelectedProject(projectId);
@@ -683,11 +700,11 @@ const FromComputer = ({
                   selectedProject={localSelectedProject}
                   onProjectSelect={handleProjectSelect}
                   onClose={() => setIsProjectPopoverOpen(false)}
-                  projectsData={projectsData as ProjectContentData}
+                  projectsData={projectsData}
                   isLoading={!projectsData}
-                  fetchNextPage={undefined}
-                  hasNextPage={false}
-                  isFetchingNextPage={false}
+                  fetchNextPage={fetchNextPage}
+                  hasNextPage={hasNextPage}
+                  isFetchingNextPage={isFetchingNextPage}
                 />
               </PopoverContent>
             </Popover>

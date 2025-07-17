@@ -9,6 +9,7 @@ import { Button } from '@/components/ui';
 import { toast } from '@/components/ui/use-toast';
 import TranscoderVModel from '@/core/services/Transcoder';
 import { Transcoder } from '@/core/viewmodel/ResumableUpload';
+import { useProjectService } from '@/dataServices/bebot/project';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
 import {
   persistAudioBase64IDB,
@@ -77,8 +78,29 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { hash } = useLocation();
 
   const { closeModal } = useMainStore(['closeModal']);
-  const { selectedProject: storeSelectedProject, projectsData } =
-    useProjectStore();
+  const {
+    selectedProject: storeSelectedProject,
+    // projectsData: storeProjectsData,
+    // fetchNextPage: storeFetchNextPage,
+    // hasNextPage: storeHasNextPage,
+    // isFetchingNextPage: storeIsFetchingNextPage,
+    setProjectsData,
+  } = useProjectStore();
+
+  const { useGetInfiniteProjects } = useProjectService();
+  const {
+    data: projectsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetInfiniteProjects(10);
+
+  // Store projects data in zustand when it changes
+  useEffect(() => {
+    if (projectsData) {
+      setProjectsData(projectsData);
+    }
+  }, [projectsData, setProjectsData]);
 
   // Convert null to undefined for compatibility with ProjectContent props
   const projectDataForComponent = projectsData || undefined;
@@ -780,9 +802,9 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                     onClose={() => setIsProjectPopoverOpen(false)}
                     projectsData={projectDataForComponent}
                     isLoading={!projectsData}
-                    fetchNextPage={undefined}
-                    hasNextPage={false}
-                    isFetchingNextPage={false}
+                    fetchNextPage={fetchNextPage}
+                    hasNextPage={hasNextPage}
+                    isFetchingNextPage={isFetchingNextPage}
                   />
                 </PopoverContent>
               </Popover>
