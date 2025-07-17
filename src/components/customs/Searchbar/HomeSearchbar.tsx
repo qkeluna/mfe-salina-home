@@ -16,13 +16,15 @@ import {
 } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
 import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
+import { useProjectService } from '@/dataServices/bebot/project';
 import useUpload from '@/hooks/useUpload';
 import { homeLang } from '@/lib/lang/homeLang';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
-import { useRef, useState } from 'react';
+import { useProjectStore } from '@/zustand/stores/projectStore';
+import { useEffect, useRef, useState } from 'react';
 import { FiX } from 'react-icons/fi';
 import { useInView } from 'react-intersection-observer';
 import { useLocation, useSearchParams } from 'react-router-dom';
@@ -66,6 +68,36 @@ const HomeSearchBar = () => {
 
   const isFileSelected = fileList.length > 0;
 
+  // project selection
+  const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+  const { useGetInfiniteProjects } = useProjectService();
+  const {
+    data: projectsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetInfiniteProjects(5);
+  const { setProjectsData } = useProjectStore();
+
+  // Store projects data in zustand when it changes
+  useEffect(() => {
+    if (projectsData) {
+      setProjectsData(projectsData);
+    }
+  }, [projectsData, setProjectsData]);
+
+  const handleProjectSelect = (projectId: string) => {
+    // console.log('Project ID received in UploadTranscoderCard:', projectId);
+    setLocalSelectedProject(projectId);
+    // Find the project title from the data
+    const allProjects =
+      projectsData?.pages.flatMap((page) => page.data || []) || [];
+    const project = allProjects.find((p) => p.id === projectId);
+    if (project) {
+      setSelectedProject({ id: projectId, title: project.name });
+    }
+  };
+
   const handleClick = () => {
     if (hiddenFileInput && hiddenFileInput.current) {
       hiddenFileInput.current.click();
@@ -85,7 +117,7 @@ const HomeSearchBar = () => {
       modalChildren: hash.includes('resumable') ? (
         <ResumableUploadCardModal />
       ) : (
-        <UploadTranscoderCard />
+        <UploadTranscoderCard projectsData={projectsData} />
       ),
 
       modalOpen: true,
@@ -103,10 +135,6 @@ const HomeSearchBar = () => {
     if (hiddenFileInput && hiddenFileInput.current) {
       hiddenFileInput.current.value = '';
     }
-  };
-
-  const handleProjectSelect = (project: { id: string; title: string }) => {
-    setSelectedProject(project);
   };
 
   return (
@@ -171,7 +199,9 @@ const HomeSearchBar = () => {
               <PopoverTrigger asChild>
                 <Button
                   id="project-button-home"
-                  icon={<ProjectLibrary className="h-4 w-4" />}
+                  icon={
+                    <ProjectLibrary className="h-4 w-4 text-text-paragraph" />
+                  }
                   size="sm"
                   variant="outline"
                   className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
@@ -184,12 +214,18 @@ const HomeSearchBar = () => {
               </PopoverTrigger>
             </TooltipWrapper>
             <PopoverContent
-              className="p-2 w-[240px] border border-[1px] border-stroke-main rounded-lg"
+              className="p-2 w-[240px] border border-stroke-main rounded-lg"
               side="top"
             >
               <ProjectContent
+                selectedProject={localSelectedProject}
                 onProjectSelect={handleProjectSelect}
                 onClose={() => setIsProjectPopoverOpen(false)}
+                projectsData={projectsData}
+                isLoading={projectsData === undefined}
+                fetchNextPage={fetchNextPage}
+                hasNextPage={hasNextPage}
+                isFetchingNextPage={isFetchingNextPage}
               />
             </PopoverContent>
           </Popover>

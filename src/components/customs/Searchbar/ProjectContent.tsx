@@ -1,6 +1,6 @@
-import { useProjectService } from '@/dataServices/bebot/project';
 import { cn } from '@/lib/utils';
 import '@/styles/scrollbar.css';
+import { useProjectStore } from '@/zustand/stores/projectStore';
 import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from 'react-query';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
@@ -19,26 +19,44 @@ interface Project {
 }
 
 interface ProjectContentProps {
-  onProjectSelect: (project: { id: string; title: string }) => void;
+  onProjectSelect: (projectId: string, projectName: string) => void;
+  selectedProject?: string;
   onClose?: () => void;
+  projectsData?: {
+    pages: Array<{
+      success: boolean;
+      server_response: string;
+      message?: string;
+      data?: Project[];
+    }>;
+  };
+  isLoading?: boolean;
+  fetchNextPage?: () => void;
+  hasNextPage?: boolean;
+  isFetchingNextPage?: boolean;
 }
 
-const ProjectContent = ({ onProjectSelect, onClose }: ProjectContentProps) => {
+const ProjectContent = ({
+  onProjectSelect,
+  onClose,
+  selectedProject,
+  projectsData: propProjectsData,
+  isLoading: propIsLoading,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage,
+}: ProjectContentProps) => {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const queryClient = useQueryClient();
   const containerRef = useRef<HTMLDivElement>(null);
-  const { useGetInfiniteProjects } = useProjectService();
+  const { projectsData: storeProjectsData } = useProjectStore();
 
-  const {
-    data: projectsData,
-    isLoading,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-  } = useGetInfiniteProjects(5);
+  // Use store data if props data is not provided
+  const projectsData = propProjectsData || storeProjectsData;
+  const isLoading = propIsLoading || !storeProjectsData;
 
   const handleProjectClick = (project: { id: string; title: string }) => {
-    onProjectSelect(project);
+    onProjectSelect(project.id, project.title);
     onClose?.();
   };
 
@@ -55,7 +73,12 @@ const ProjectContent = ({ onProjectSelect, onClose }: ProjectContentProps) => {
     const observer = new IntersectionObserver(
       (entries) => {
         const [entry] = entries;
-        if (entry.isIntersecting && hasNextPage && !isFetchingNextPage) {
+        if (
+          entry.isIntersecting &&
+          hasNextPage &&
+          !isFetchingNextPage &&
+          fetchNextPage
+        ) {
           fetchNextPage();
         }
       },
@@ -72,8 +95,7 @@ const ProjectContent = ({ onProjectSelect, onClose }: ProjectContentProps) => {
     return cleanup;
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  // Flatten all projects from all pages
-  const projects = projectsData?.pages.flatMap((page) => page.data) || [];
+  const projects = projectsData?.pages.flatMap((page) => page.data || []) || [];
 
   const projectOptions: ProjectOption[] = [
     // Map API projects to options
@@ -87,7 +109,7 @@ const ProjectContent = ({ onProjectSelect, onClose }: ProjectContentProps) => {
 
   return (
     <>
-      <div className="flex flex-col w-[224px] gap-1 rounded-sm">
+      <div className="flex flex-col w-[224px] gap-1 rounded-sm ">
         {/* Scrollable projects list section */}
         <div className="max-h-[140px] overflow-y-auto scrollbar">
           {isLoading ? (
@@ -103,6 +125,7 @@ const ProjectContent = ({ onProjectSelect, onClose }: ProjectContentProps) => {
                     className={cn(
                       'w-full text-left px-3 py-2 text-sm rounded-md',
                       'hover:bg-hover-main transition-colors duration-200',
+                      selectedProject === option.id && 'bg-hover-main',
                     )}
                     onClick={option.onClick}
                   >
@@ -121,7 +144,7 @@ const ProjectContent = ({ onProjectSelect, onClose }: ProjectContentProps) => {
         </div>
 
         {/* Divider */}
-        <div className="h-[1px] bg-button-tertiary-hover" />
+        <div className="h-[1px] bg-stroke-main" />
 
         {/* Start new project button - always visible */}
         <button

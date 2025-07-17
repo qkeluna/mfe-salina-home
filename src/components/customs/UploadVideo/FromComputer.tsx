@@ -5,8 +5,16 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable prefer-destructuring */
 /* eslint-disable jsx-a11y/label-has-associated-control */
+import ProjectLibrary from '@/assets/icons/ProjectLibrary';
 import Upload from '@/assets/icons/Upload';
+import ProjectContent from '@/components/customs/Searchbar/ProjectContent';
+import { TooltipWrapper } from '@/components/customs/Wrappers';
 import { Button } from '@/components/ui';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import { CONFIG } from '@/config/config';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
 import { MAXIMUM_UPLOADS } from '@/lib/constants';
@@ -28,15 +36,16 @@ import { useChatWithVideo } from '@/zustand/stores/chatWithVideo';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
+import { useProjectStore } from '@/zustand/stores/projectStore';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { videoPlayerStore } from '@/zustand/stores/videoPlayerStore';
 import { CaretRightIcon } from '@radix-ui/react-icons';
 import sign from 'jwt-encode';
 import { ChangeEvent, useEffect, useState } from 'react';
+import { FiX } from 'react-icons/fi';
 import { useMutation } from 'react-query';
 import { useLocation } from 'react-router-dom';
-import ProjectSelector from '../Project/ProjectSelector';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
 import SelectedVideo from './SelectedVideo';
@@ -49,6 +58,11 @@ interface Props {
   canUploadVideos?: boolean;
   multipleFiles?: boolean;
   uploadFrom?: '/chat';
+}
+
+interface Project {
+  id: string;
+  title: string;
 }
 
 const FromComputer = ({
@@ -128,14 +142,22 @@ const FromComputer = ({
   const isInMyFiles = pathname === '/files';
   const isInHome = pathname.includes('/home');
 
-  const [selectedProject, setSelectedProject] = useState<string>('');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
+  const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+  const { projectsData } = useProjectStore();
+
+  const handleProjectSelect = (projectId: string, projectName: string) => {
+    setLocalSelectedProject(projectId);
+    setSelectedProject({ id: projectId, title: projectName });
+  };
 
   const handleUpload = async (file: File[]) => {
     try {
       const response = await uploadMutation({
         file_upload: file,
         platform: 'unified',
-        ...(selectedProject && { project_id: selectedProject }),
+        ...(selectedProject && { project_id: selectedProject.id }),
         logs_parameter: geoInfo
           ? {
               ip: geoInfo.ip,
@@ -637,29 +659,72 @@ const FromComputer = ({
       )}
 
       {/* Use a Project */}
-      {files.length > 0 && (
-        <ProjectSelector
-          selectedProject={selectedProject}
-          onProjectSelect={setSelectedProject}
-          className="mb-2"
-        />
-      )}
-
       {!!files.length && (
-        <Button
-          autoFocus
-          id="video-upload-btn-video-file"
-          disabled={
-            // (!!error.length &&
-            //   error === modalLang.uploadVideo.err.upload.exist) ||
-            loading
-          }
-          className="w-full"
-          type="submit"
-          loading={loading}
-        >
-          {modalLang.uploadVideo.btn}
-        </Button>
+        <div className="flex items-center justify-between gap-4 mt-4">
+          <div className="flex items-center gap-2">
+            <Popover
+              open={isProjectPopoverOpen}
+              onOpenChange={setIsProjectPopoverOpen}
+            >
+              <TooltipWrapper side="bottom" content="Use a project">
+                <PopoverTrigger asChild>
+                  <Button
+                    id="project-button-home"
+                    icon={
+                      <ProjectLibrary className="h-6 w-6 text-text-paragraph" />
+                    }
+                    size="sm"
+                    variant="outline"
+                    className="bg-input-and-foreground-main h-9 border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
+                  />
+                </PopoverTrigger>
+              </TooltipWrapper>
+              <PopoverContent
+                className="p-2 w-[240px] border mt-2 border-stroke-main rounded-lg bg-background-main"
+                side="bottom"
+              >
+                <ProjectContent
+                  selectedProject={localSelectedProject}
+                  onProjectSelect={handleProjectSelect}
+                  onClose={() => setIsProjectPopoverOpen(false)}
+                  projectsData={projectsData}
+                  isLoading={!projectsData}
+                  fetchNextPage={undefined}
+                  hasNextPage={false}
+                  isFetchingNextPage={false}
+                />
+              </PopoverContent>
+            </Popover>
+
+            {selectedProject && (
+              <div className="flex items-center gap-1 px-1 h-9 bg-icon-project border-2 border-icon-library rounded-lg">
+                <ProjectLibrary className="h-4 w-4 text-icon-library" />
+                <span className="text-sm text-icon-library">
+                  {selectedProject.title}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Remove selected project"
+                  onClick={() => setSelectedProject(null)}
+                  className="text-icon-library hover:text-icon-library/80"
+                >
+                  <FiX size={14} />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <Button
+            autoFocus
+            id="video-upload-btn-video-file"
+            disabled={loading}
+            className="flex-1"
+            type="submit"
+            loading={loading}
+          >
+            {modalLang.uploadVideo.btn}
+          </Button>
+        </div>
       )}
     </form>
   );

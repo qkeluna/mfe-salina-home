@@ -1,51 +1,29 @@
-import { IProject } from '@/lib/typings/IBebotProject';
 import { create } from 'zustand';
-import { createStoreWithSelectors } from './createStoreWithSelectors';
 
-export interface ProjectStoreState {
-  isCreateProjectModalOpen: boolean;
-  setIsCreateProjectModalOpen: (value: boolean) => void;
-
-  isDeleteProjectModalOpen: boolean;
-  setIsDeleteProjectModalOpen: (value: boolean) => void;
-
-  projects: IProject[];
-  setProjects: (projects: IProject[]) => void;
-
-  selectedProject: IProject | null;
-  setSelectedProject: (value: IProject | null) => void;
-
-  getProjectById: (id: string) => IProject | undefined;
-  getSelectedProjectId: () => string | undefined;
+interface Project {
+  id: string;
+  name: string;
 }
 
-const projectStore = create<ProjectStoreState>()((set, get) => {
-  return {
-    isCreateProjectModalOpen: false,
-    setIsCreateProjectModalOpen: (value: boolean) =>
-      set({ isCreateProjectModalOpen: value }),
+interface ProjectResponse {
+  success: boolean;
+  server_response: string;
+  message?: string;
+  data?: Project[];
+}
 
-    isDeleteProjectModalOpen: false,
-    setIsDeleteProjectModalOpen: (value: boolean) =>
-      set({ isDeleteProjectModalOpen: value }),
+interface ProjectState {
+  selectedProject: { id: string; name: string } | null;
+  projectsData: {
+    pages: ProjectResponse[];
+  } | null;
+  setSelectedProject: (project: { id: string; name: string } | null) => void;
+  setProjectsData: (data: { pages: ProjectResponse[] } | null) => void;
+}
 
-    projects: [],
-    setProjects: (projects: IProject[]) => set({ projects }),
-
-    selectedProject: null,
-    setSelectedProject: (value: IProject | null) =>
-      set({ selectedProject: value }),
-
-    getProjectById: (id: string) => {
-      const { projects } = get();
-      return projects.find((project) => project.id === id);
-    },
-
-    getSelectedProjectId: () => {
-      const { selectedProject } = get();
-      return selectedProject?.id;
-    },
-  };
-});
-
-export const useProjectStore = createStoreWithSelectors(projectStore);
+export const useProjectStore = create<ProjectState>((set) => ({
+  selectedProject: null,
+  projectsData: null,
+  setSelectedProject: (project) => set({ selectedProject: project }),
+  setProjectsData: (data) => set({ projectsData: data }),
+}));

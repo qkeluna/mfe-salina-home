@@ -1,3 +1,4 @@
+import FolderLibrary from '@/assets/icons/FolderLibrary';
 import {
   Select,
   SelectContent,
@@ -28,8 +29,8 @@ const ProjectSelector = ({
   placeholder = 'Select a project',
   className,
   triggerClassName = 'w-[240px]',
-  label = 'Use a Project',
-  showLabel = true,
+  // label = 'Use a Project',
+  // showLabel = true,
 }: ProjectSelectorProps) => {
   const queryClient = useQueryClient();
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -81,7 +82,8 @@ const ProjectSelector = ({
 
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      {showLabel && <p className="text-sm text-text-paragraph">{label}</p>}
+      {/* {showLabel && <p className="text-sm text-text-paragraph">{label}</p>} */}
+      <FolderLibrary className="size-5 text-icon-main stroke-icon-main" />
 
       <Select value={selectedProject} onValueChange={handleProjectSelect}>
         <SelectTrigger className={triggerClassName}>
@@ -94,7 +96,7 @@ const ProjectSelector = ({
             onScroll={handleScroll}
           >
             {isLoadingInfiniteProjects ? (
-              <div className="p-4 text-center text-gray-500">
+              <div className="p-4 flex justify-center items-center">
                 <AnimatedLoader height={20} width={20} />
               </div>
             ) : (
@@ -107,7 +109,7 @@ const ProjectSelector = ({
                     </SelectItem>
                   ))}
                 {isFetchingNextPage && (
-                  <div className="p-2 text-center text-gray-500 text-sm">
+                  <div className="p-4 flex justify-center items-center">
                     <AnimatedLoader height={20} width={20} />
                   </div>
                 )}
