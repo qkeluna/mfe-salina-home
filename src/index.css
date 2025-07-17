@@ -117,6 +117,7 @@
     --color-hover-card: var(--color-neutral-white);
     --color-hover-collection-modal: 246 248 252;
     --color-hover-source-option: var(--color-button-tertiary-hover);
+    --color-hover-button-chat: var(--color-lighter-gray);
 
     /* shadow */
     --color-shadow-main: 0 0 0;
@@ -173,6 +174,7 @@
     --color-hover-card: 44 44 43;
     --color-hover-collection-modal: 45 45 45;
     --color-hover-source-option: 45 45 45;
+    --color-hover-button-chat: 43 42 39;
 
     /* shadow */
     --color-shadow-main: 0 0 0;

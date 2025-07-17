@@ -326,7 +326,7 @@ const MessageBar = () => {
                   }
                   size="sm"
                   variant="ghost"
-                  className="text-text-paragraph rounded-lg px-2 hover:bg-single-folder"
+                  className="text-text-paragraph rounded-lg px-2 hover:bg-hover-button-chat"
                 />
               </PopoverTrigger>
             </TooltipWrapper>
@@ -342,20 +342,23 @@ const MessageBar = () => {
             icon={
               <FolderLibrary className="text-text-paragraph rounded-lg cursor-pointer size-4" />
             }
-            className="text-text-paragraph rounded-lg px-2 hover:bg-single-folder"
+            className="text-text-paragraph rounded-lg px-2 hover:bg-hover-button-chat"
           />
 
           {/* File Attachment Button */}
           <DropdownMenu>
-            <DropdownMenuTrigger className="ml-auto">
+            <DropdownMenuTrigger
+              className="ml-auto"
+              disabled={fileList.length >= 3}
+            >
               <TooltipWrapper side="bottom" content="Select attachment">
                 <Button
                   id="attachments-button-home"
                   variant="ghost"
                   icon={<Plus className="text-text-paragraph size-[18px]" />}
                   size="sm"
-                  className="text-text-paragraph rounded-lg px-[6px] hover:bg-single-folder focus-visible:ring-0 focus-visible:ring-transparent focus-visible:outline-none focus:ring-0 focus:outline-none"
-                  disabled={fileList.length > 3}
+                  className="text-text-paragraph rounded-lg px-[6px] hover:bg-hover-button-chat focus-visible:ring-0 focus-visible:ring-transparent focus-visible:outline-none focus:ring-0 focus:outline-none"
+                  disabled={fileList.length >= 3}
                 />
               </TooltipWrapper>
             </DropdownMenuTrigger>
@@ -365,7 +368,7 @@ const MessageBar = () => {
                   id="add-file-button-home"
                   onClick={handleFileAttachment}
                   disabled={fileList.length > 3}
-                  className="gap-2 cursor-pointer hover:bg-single-folder"
+                  className="gap-2 cursor-pointer hover:bg-hover-button-chat"
                 >
                   <File width={20} height={20} color="#050505" />
                   {homeLang.searchBar.fileLabel}
@@ -373,7 +376,7 @@ const MessageBar = () => {
                 <DropdownMenuItem
                   id="upload-video-button-home"
                   onClick={handleUploadVideo}
-                  className="gap-2 cursor-pointer hover:bg-single-folder"
+                  className="gap-2 cursor-pointer hover:bg-hover-button-chat"
                 >
                   <Playlist width={20} height={20} color="#050505" />
                   {homeLang.searchBar.videoLabel}
@@ -398,6 +401,7 @@ const MessageBar = () => {
 
           {/* Send Button */}
           <button
+            id="send-button-home"
             type="button"
             className={cn(
               'w-8 h-8 rounded-full transition-all duration-300 bg-accent-main hover:bg-accent-main/80 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed flex items-center justify-center',
