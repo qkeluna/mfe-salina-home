@@ -232,6 +232,11 @@ const UploadCard = ({
       commonPayload.chat_room_id = currentChatRoomId!;
     }
 
+    // Add project_id if it exists in the upload object
+    if (upload.project_id) {
+      commonPayload.project_id = upload.project_id;
+    }
+
     try {
       const response = await uploadMutation(commonPayload);
 

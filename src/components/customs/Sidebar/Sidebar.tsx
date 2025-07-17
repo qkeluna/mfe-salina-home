@@ -53,7 +53,7 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
       key: 'projects',
       label: 'Projects',
       onClick: () => {
-        window.location.href = `${window.location.origin}${MAIN_ROUTES.PROJECTS.DASHBOARD}`;
+        navigate(MAIN_ROUTES.PROJECTS.DASHBOARD);
       },
       icon: (
         <FolderLibrary className="size-5 text-icon-main stroke-icon-main" />

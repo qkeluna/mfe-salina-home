@@ -204,6 +204,12 @@ export const BEBOT = {
     DOWNLOAD_AS_DOC: `${CONFIG.BEBOT_API_URL}/document/download_as_doc`,
     DOWNLOAD_AS_TEXT: `${CONFIG.BEBOT_API_URL}/document/download_as_text`,
   },
+  PROJECT: {
+    CREATE: `${CONFIG.BEBOT_API_URL_V2}/project/create`,
+    GET: `${CONFIG.BEBOT_API_URL_V2}/project/`,
+    UPDATE: `${CONFIG.BEBOT_API_URL_V2}/project/update`,
+    DELETE: `${CONFIG.BEBOT_API_URL_V2}/project/delete`,
+  },
 };
 
 export const SALINA = {
