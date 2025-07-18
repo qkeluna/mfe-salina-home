@@ -37,6 +37,7 @@ import { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ChatIconSection from './ChatIconSection';
 import ListItem from './ListItem';
+import { CONFIG } from '@/config/config';
 
 type Props = {
   setSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -228,13 +229,18 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
         <Menu className="text-text-main" />
       </div>
 
-      <a
-        href={MAIN_ROUTES.HOME}
-        className="hidden min-[850px]:flex justify-center items-center cursor-pointer"
-      >
-        <p className="text-text-paragraph sr-only">Salina Logo</p>
-        <SalinaLogoBeta className="text-text-main" />
-      </a>
+      <div className="flex items-center gap-2">
+        <a
+          href={MAIN_ROUTES.HOME}
+          className="hidden min-[850px]:flex justify-center items-center cursor-pointer"
+        >
+          <p className="text-text-paragraph sr-only">Salina Logo</p>
+          <SalinaLogoBeta className="text-text-main" />
+        </a>
+        <p className="text-icon-main/40 text-xxs">
+          {CONFIG.APP_VERSION.replace('-alpha', '')}
+        </p>
+      </div>
       {/* </Link> */}
       <div className="flex items-center justify-end">
         {isInChat && (

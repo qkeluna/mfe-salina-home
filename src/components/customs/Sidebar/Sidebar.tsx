@@ -1,10 +1,5 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
-import {
-  Astronaut,
-  ChatBubbleIcon,
-  Feedback,
-  File
-} from '@/assets/icons';
+import { Astronaut, ChatBubbleIcon, Feedback, File } from '@/assets/icons';
 import FolderLibrary from '@/assets/icons/FolderLibrary';
 import Note from '@/assets/icons/Note';
 import { CONFIG } from '@/config/config';
@@ -119,7 +114,7 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
         ))}
       </div>
 
-      <div className="w-full">
+      <div className="w-full hidden">
         <div
           className={cn(
             'flex justify-center items-center',
@@ -127,15 +122,12 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
           )}
         >
           <span
-            className={`text-xxs text-center text-icon-main/40 m-0 ${
+            className={`text-[.5rem] text-center text-icon-main/40 m-0 break-all ${
               isSidebarOpen ? 'mt-2' : ''
             }`}
-            // className={cn(
-            //   'text-xxs text-center text-black/40 m-0 mt-4',
-            //   isSidebarOpen && 'mt-2',
-            // )}
           >
             {CONFIG.APP_VERSION}
+            {/* v3.0.32-alpha */}
           </span>
         </div>
       </div>

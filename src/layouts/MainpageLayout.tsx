@@ -22,6 +22,7 @@ import {
   AlertDialogHeader,
 } from '@/components/ui/alert-dialog';
 import { Toaster } from '@/components/ui/toaster';
+import { CONFIG } from '@/config/config';
 import useIdleTimeout from '@/hooks/useIdleTimeout';
 import { mainLang } from '@/lib/lang/mainLang';
 import { ILayout } from '@/lib/typings/ILayout';
@@ -194,6 +195,9 @@ const MainpageLayout = ({ className, children }: ILayout) => {
                             height="55"
                             className="text-icon-main"
                           />
+                          <p className="text-text-paragraph">
+                            {CONFIG.APP_VERSION}
+                          </p>
                         </a>
                       </div>
                       <div
