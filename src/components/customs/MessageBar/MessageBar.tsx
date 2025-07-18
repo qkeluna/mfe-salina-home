@@ -17,6 +17,7 @@ import {
 import { toast } from '@/components/ui/use-toast';
 import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
+import { useProjectService } from '@/dataServices/bebot/project';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
 import useAudioRecorder from '@/hooks/useAudioRecorder';
 import useUpload from '@/hooks/useUpload';
@@ -28,18 +29,27 @@ import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
+import { useProjectStore } from '@/zustand/stores/projectStore';
 import { AnimatePresence, motion } from 'framer-motion';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FiX } from 'react-icons/fi';
 import { useMutation } from 'react-query';
 import { useLocation } from 'react-router-dom';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
 import MicButton from '../Mic/MicButton';
 import ModelSelection from '../Searchbar/ModelSelection';
+import ProjectContent from '../Searchbar/ProjectContent';
 import SearchContent from '../Searchbar/SearchContent';
 import UploadFileCards from '../Searchbar/UploadFileCards';
 import ResumableUploadCardModal from '../Transcoder/ResumableUploadCardModal';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
+
+// interface Project {
+//   id: string;
+//   title: string;
+//   name: string;
+// }
 
 const MessageBar = () => {
   // Stores
@@ -58,6 +68,47 @@ const MessageBar = () => {
   const [isFocused, setIsFocused] = useState(false);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
+  const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<{
+    id: string;
+    title: string;
+  } | null>(null);
+  const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+
+  // Project data fetching
+  const { useGetInfiniteProjects } = useProjectService();
+  const {
+    data: projectsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetInfiniteProjects(10);
+  const { setProjectsData } = useProjectStore();
+
+  // Store projects data in zustand when it changes
+  useEffect(() => {
+    if (projectsData) {
+      setProjectsData(projectsData);
+    }
+  }, [projectsData, setProjectsData]);
+
+  // Project handlers
+  const handleProjectSelect = (projectId: string) => {
+    setLocalSelectedProject(projectId);
+    // Find the project title from the data
+    const allProjects =
+      projectsData?.pages.flatMap((page) => page.data || []) || [];
+    const project = allProjects.find((p) => p.id === projectId);
+    if (project) {
+      setSelectedProject({ id: projectId, title: project.name });
+    }
+    setIsProjectPopoverOpen(false);
+  };
+
+  const handleRemoveProject = () => {
+    setSelectedProject(null);
+    setLocalSelectedProject('');
+  };
 
   // Refs
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -115,6 +166,7 @@ const MessageBar = () => {
       const response = await uploadMutation({
         file_upload: file,
         platform: 'unified',
+        ...(selectedProject && { project_id: selectedProject.id }),
         logs_parameter: geoInfo
           ? {
               ip: geoInfo.ip,
@@ -153,6 +205,9 @@ const MessageBar = () => {
         is_ai_search: true,
         ...(selectedModelObject && {
           chatroom_used_model: selectedModelObject,
+        }),
+        ...(selectedProject && {
+          project_id: selectedProject.id,
         }),
       });
 
@@ -336,14 +391,38 @@ const MessageBar = () => {
           </Popover>
 
           {/* Placeholder for Projects */}
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={
-              <FolderLibrary className="text-text-paragraph rounded-lg cursor-pointer size-4" />
-            }
-            className="text-text-paragraph rounded-lg px-2 hover:bg-hover-button-chat"
-          />
+          <Popover
+            open={isProjectPopoverOpen}
+            onOpenChange={setIsProjectPopoverOpen}
+          >
+            <TooltipWrapper side="bottom" content="Use a project">
+              <PopoverTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  icon={
+                    <FolderLibrary className="text-text-paragraph rounded-lg cursor-pointer size-4" />
+                  }
+                  className="text-text-paragraph rounded-lg px-2 hover:bg-hover-button-chat"
+                />
+              </PopoverTrigger>
+            </TooltipWrapper>
+            <PopoverContent
+              className="p-2 w-[240px] border border-stroke-main rounded-lg"
+              side="top"
+            >
+              <ProjectContent
+                selectedProject={localSelectedProject}
+                onProjectSelect={handleProjectSelect}
+                onClose={() => setIsProjectPopoverOpen(false)}
+                projectsData={projectsData}
+                isLoading={projectsData === undefined}
+                fetchNextPage={fetchNextPage}
+                hasNextPage={hasNextPage}
+                isFetchingNextPage={isFetchingNextPage}
+              />
+            </PopoverContent>
+          </Popover>
 
           {/* File Attachment Button */}
           <DropdownMenu>
@@ -388,6 +467,23 @@ const MessageBar = () => {
 
         {/* Model Selection, Mic, and Send Button */}
         <div className="flex items-center gap-1">
+          {/* selected project */}
+          {selectedProject && (
+            <div className="flex items-center gap-2 px-3 py-1 bg-icon-project border-2 border-icon-library rounded-lg">
+              <FolderLibrary className="size-4 text-icon-library" />
+              <span className="text-sm text-icon-library">
+                {selectedProject.title}
+              </span>
+              <button
+                type="button"
+                aria-label="Remove selected project"
+                onClick={handleRemoveProject}
+                className="text-icon-library hover:text-icon-library/80"
+              >
+                <FiX size={14} />
+              </button>
+            </div>
+          )}
           {/* Chat Model Selection */}
           <ModelSelection />
 

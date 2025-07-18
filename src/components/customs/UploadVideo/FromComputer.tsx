@@ -5,43 +5,51 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable prefer-destructuring */
 /* eslint-disable jsx-a11y/label-has-associated-control */
+import ProjectLibrary from '@/assets/icons/ProjectLibrary';
 import Upload from '@/assets/icons/Upload';
+import ProjectContent from '@/components/customs/Searchbar/ProjectContent';
+import { TooltipWrapper } from '@/components/customs/Wrappers';
 import { Button } from '@/components/ui';
-import { MAXIMUM_UPLOADS } from '@/lib/constants';
-import { modalLang } from '@/lib/lang/modalLang';
-import { IVid } from '@/lib/typings/ILinkUpload';
-import { cn } from '@/lib/utils';
-import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
-import { useChatStore } from '@/zustand/stores/chatStore';
-import { useChatWithVideo } from '@/zustand/stores/chatWithVideo';
-import { useMainStore } from '@/zustand/stores/mainStore';
-import { transcribeStore } from '@/zustand/stores/transcribeStore';
-import { useUploadStore } from '@/zustand/stores/uploadStore';
-import { CaretRightIcon } from '@radix-ui/react-icons';
-import { ChangeEvent, useEffect, useState } from 'react';
-import { useMutation } from 'react-query';
-import { useLocation } from 'react-router-dom';
-// import { useUploadVideoFile } from '@/dataServices/salina';
-// import useUploadFile from '@/hooks/useUploadFile';
-// import { MessageType } from '@/lib/typings/IBebotChatHistory';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import { CONFIG } from '@/config/config';
+import { useProjectService } from '@/dataServices/bebot/project';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
+import { MAXIMUM_UPLOADS } from '@/lib/constants';
 import {
   extractServerErrorMessage,
   fileTypeChecker,
 } from '@/lib/helpers/stringHelpers';
+import { modalLang } from '@/lib/lang/modalLang';
+import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
+import { cn } from '@/lib/utils';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
+import { useAgentListStore } from '@/zustand/stores/agentStore';
 import { useAuthStore } from '@/zustand/stores/authStore';
+import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
 import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
+import { useChatStore } from '@/zustand/stores/chatStore';
+import { useChatWithVideo } from '@/zustand/stores/chatWithVideo';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
+import { useMainStore } from '@/zustand/stores/mainStore';
+import { useProjectStore } from '@/zustand/stores/projectStore';
+import { transcribeStore } from '@/zustand/stores/transcribeStore';
+import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { videoPlayerStore } from '@/zustand/stores/videoPlayerStore';
+import { CaretRightIcon } from '@radix-ui/react-icons';
 import sign from 'jwt-encode';
-import { useAgentListStore } from '@/zustand/stores/agentStore';
-import SelectedVideo from './SelectedVideo';
+import { ChangeEvent, useEffect, useState } from 'react';
+import { FiX } from 'react-icons/fi';
+import { useMutation } from 'react-query';
+import { useLocation } from 'react-router-dom';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
+import SelectedVideo from './SelectedVideo';
 
 interface Props {
   setActiveMode: (mode: 'none' | 'upload' | 'link') => void;
@@ -53,6 +61,20 @@ interface Props {
   uploadFrom?: '/chat';
 }
 
+interface Project {
+  id: string;
+  name: string;
+}
+
+// interface ProjectContentData {
+//   pages: Array<{
+//     success: boolean;
+//     server_response: string;
+//     message?: string;
+//     data?: Project[];
+//   }>;
+// }
+
 const FromComputer = ({
   setActiveMode,
   isInHomeCard,
@@ -61,6 +83,8 @@ const FromComputer = ({
   multipleFiles,
   uploadFrom,
 }: Props) => {
+  // const queryClient = useQueryClient();
+  // const scrollRef = useRef<HTMLDivElement>(null);
   const {
     closeModal,
     setSelectedPlatform,
@@ -128,11 +152,38 @@ const FromComputer = ({
   const isInMyFiles = pathname === '/files';
   const isInHome = pathname.includes('/home');
 
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
+  const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+
+  // Add infinite projects fetching
+  const { useGetInfiniteProjects } = useProjectService();
+  const {
+    data: projectsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetInfiniteProjects(10);
+  const { setProjectsData } = useProjectStore();
+
+  // Store projects data in zustand when it changes
+  useEffect(() => {
+    if (projectsData) {
+      setProjectsData(projectsData);
+    }
+  }, [projectsData, setProjectsData]);
+
+  const handleProjectSelect = (projectId: string, projectName: string) => {
+    setLocalSelectedProject(projectId);
+    setSelectedProject({ id: projectId, name: projectName });
+  };
+
   const handleUpload = async (file: File[]) => {
     try {
       const response = await uploadMutation({
         file_upload: file,
         platform: 'unified',
+        ...(selectedProject && { project_id: selectedProject.id }),
         logs_parameter: geoInfo
           ? {
               ip: geoInfo.ip,
@@ -620,21 +671,73 @@ const FromComputer = ({
         </BodyText>
       )}
 
+      {/* Use a Project */}
       {!!files.length && (
-        <Button
-          autoFocus
-          id="video-upload-btn-video-file"
-          disabled={
-            // (!!error.length &&
-            //   error === modalLang.uploadVideo.err.upload.exist) ||
-            loading
-          }
-          className="w-full"
-          type="submit"
-          loading={loading}
-        >
-          {modalLang.uploadVideo.btn}
-        </Button>
+        <div className="flex items-center justify-between gap-4 mt-4">
+          <div className="flex items-center gap-2">
+            <Popover
+              open={isProjectPopoverOpen}
+              onOpenChange={setIsProjectPopoverOpen}
+            >
+              <TooltipWrapper side="bottom" content="Use a project">
+                <PopoverTrigger asChild>
+                  <Button
+                    id="project-button-home"
+                    icon={
+                      <ProjectLibrary className="h-6 w-6 text-text-paragraph" />
+                    }
+                    size="sm"
+                    variant="outline"
+                    className="bg-input-and-foreground-main h-9 border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
+                  />
+                </PopoverTrigger>
+              </TooltipWrapper>
+              <PopoverContent
+                className="p-2 w-[240px] border mt-2 border-stroke-main rounded-lg bg-background-main"
+                side="bottom"
+              >
+                <ProjectContent
+                  selectedProject={localSelectedProject}
+                  onProjectSelect={handleProjectSelect}
+                  onClose={() => setIsProjectPopoverOpen(false)}
+                  projectsData={projectsData}
+                  isLoading={!projectsData}
+                  fetchNextPage={fetchNextPage}
+                  hasNextPage={hasNextPage}
+                  isFetchingNextPage={isFetchingNextPage}
+                />
+              </PopoverContent>
+            </Popover>
+
+            {selectedProject && (
+              <div className="flex items-center gap-1 px-1 h-9 bg-icon-project border-2 border-icon-library rounded-lg">
+                <ProjectLibrary className="h-4 w-4 text-icon-library" />
+                <span className="text-sm text-icon-library">
+                  {selectedProject.name}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Remove selected project"
+                  onClick={() => setSelectedProject(null)}
+                  className="text-icon-library hover:text-icon-library/80"
+                >
+                  <FiX size={14} />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <Button
+            autoFocus
+            id="video-upload-btn-video-file"
+            disabled={loading}
+            className="flex-1"
+            type="submit"
+            loading={loading}
+          >
+            {modalLang.uploadVideo.btn}
+          </Button>
+        </div>
       )}
     </form>
   );

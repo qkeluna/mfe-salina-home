@@ -81,13 +81,13 @@ import { FiX } from 'react-icons/fi';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
 import AddMyFilesModal from '../MyFiles/AddMyFilesModal';
 import SearchContent from '../Searchbar/SearchContent';
+import UploadCardModal from '../Transcoder/UploadCardModal';
 import BodyText from '../Typography/BodyText';
 import UploadVideo from '../UploadVideo/UploadVideo';
 import { Flex } from '../Wrappers';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
 import FileAttachmentsCard from './FileAttachmentsCard';
 import UploadFile from './UploadFile';
-import UploadCardModal from '../Transcoder/UploadCardModal';
 
 interface Props {
   handleQuery: ({
@@ -1037,7 +1037,6 @@ const MessageBar = ({
                     {selectedModelLabel?.label || 'GPT 4o'}
                   </span>
                 </div>
-
                 <Popover>
                   <TooltipWrapper side="bottom" content="Select Focus">
                     <PopoverTrigger asChild>
@@ -1224,7 +1223,6 @@ const MessageBar = ({
                     </DropdownMenuGroup>
                   </DropdownMenuContent>
                 </DropdownMenu>
-
                 <HoverCard openDelay={1} closeDelay={1}>
                   <HoverCardTrigger asChild>
                     <Button

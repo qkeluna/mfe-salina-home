@@ -120,9 +120,16 @@ module.exports = {
         'note-card': 'rgb(var(--color-note-card) / <alpha-value>)',
         'tooltip-main': 'rgb(var(--color-tooltip-main) / <alpha-value>)',
 
+
+        // button
+        'button-tertiary-hover':
+          'rgb(var(--color-button-tertiary-hover) / <alpha-value>)',
+
         // icon
         'icon-main': 'rgb(var(--color-icon-main) / <alpha-value>)',
         'info-circle': 'rgb(var(--color-info-circle) / <alpha-value>)',
+        'icon-library': 'rgb(var(--color-icon-library) / <alpha-value>)',
+        'icon-project': 'rgb(var(--color-icon-project) / <alpha-value>)',
 
         // stroke
         'stroke-main': 'rgb(var(--color-stroke-main) / <alpha-value>)',

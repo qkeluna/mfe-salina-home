@@ -45,7 +45,7 @@ const ModelSelection = () => {
       <TooltipWrapper side="bottom" content="Select Model">
         <SelectTrigger
           id="select-model-home"
-          className="w-fit h-8 px-1 bg-input-and-foreground-main border-none focus:ring-0 shadow-none text-xs leading-[1.6] text-text-paragraph hover:bg-hover-main"
+          className="w-fit h-8 px-1 bg-input-and-foreground-main border-none focus:ring-0 shadow-none text-xs leading-[1.6] text-text-paragraph hover:bg-hover-button-chat"
           disabled={!!generateImage}
         >
           <SelectValue />

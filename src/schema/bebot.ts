@@ -190,6 +190,7 @@ export const createChatroomRequestSchema = z.object({
   platform: z.string().optional(),
   used_in: z.enum(['make_with_ai']).optional(),
   chatroom_used_model: chatroomUsedModelSchema.optional(),
+  project_id: z.string().optional(),
 });
 
 export const updateChatroomRequestSchema = z.object({

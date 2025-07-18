@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { File, Playlist, SalinaBot } from '@/assets/icons';
+// import ProjectLibrary from '@/assets/icons/ProjectLibrary';
 import { Button, Input } from '@/components/ui';
 import {
   DropdownMenu,
@@ -14,6 +15,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
+// import { useProjectService } from '@/dataServices/bebot/project';
 import useUpload from '@/hooks/useUpload';
 import { homeLang } from '@/lib/lang/homeLang';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
@@ -43,8 +45,47 @@ const HomeSearchBar = () => {
   ]);
 
   const { fileList, setFileList } = useFileStore();
+  // const [selectedProject, setSelectedProject] = useState<{
+  //   id: string;
+  //   title: string;
+  // } | null>(null);
+  // const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
 
   const { handleSelectFile } = useUpload();
+
+  // const [searchParams, setSearchParams] = useSearchParams();
+
+  // const isFileSelected = fileList.length > 0;
+
+  // project selection
+  // const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+  // const { useGetInfiniteProjects } = useProjectService();
+  // const {
+  //   data: projectsData,
+  //   fetchNextPage,
+  //   hasNextPage,
+  //   isFetchingNextPage,
+  // } = useGetInfiniteProjects(5);
+  // const { setProjectsData } = useProjectStore();
+
+  // Store projects data in zustand when it changes
+  // useEffect(() => {
+  //   if (projectsData) {
+  //     setProjectsData(projectsData);
+  //   }
+  // }, [projectsData, setProjectsData]);
+
+  // const handleProjectSelect = (projectId: string) => {
+  //   // console.log('Project ID received in UploadTranscoderCard:', projectId);
+  //   setLocalSelectedProject(projectId);
+  //   // Find the project title from the data
+  //   const allProjects =
+  //     projectsData?.pages.flatMap((page) => page.data || []) || [];
+  //   const project = allProjects.find((p) => p.id === projectId);
+  //   if (project) {
+  //     setSelectedProject({ id: projectId, title: project.name });
+  //   }
+  // };
 
   const handleClick = () => {
     if (hiddenFileInput && hiddenFileInput.current) {
@@ -138,6 +179,59 @@ const HomeSearchBar = () => {
               <SearchContent />
             </PopoverContent>
           </Popover>
+
+          {/* <Popover
+            open={isProjectPopoverOpen}
+            onOpenChange={setIsProjectPopoverOpen}
+          >
+            <TooltipWrapper side="bottom" content="Use a project">
+              <PopoverTrigger asChild>
+                <Button
+                  id="project-button-home"
+                  icon={
+                    <ProjectLibrary className="h-4 w-4 text-text-paragraph" />
+                  }
+                  size="sm"
+                  variant="outline"
+                  className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
+                  disabled={!!generateImage || fileList.length >= 3}
+                />
+              </PopoverTrigger>
+            </TooltipWrapper>
+            <PopoverContent
+              className="p-2 w-[240px] border border-stroke-main rounded-lg"
+              side="top"
+            >
+              <ProjectContent
+                selectedProject={localSelectedProject}
+                onProjectSelect={handleProjectSelect}
+                onClose={() => setIsProjectPopoverOpen(false)}
+                projectsData={projectsData}
+                isLoading={projectsData === undefined}
+                fetchNextPage={fetchNextPage}
+                hasNextPage={hasNextPage}
+                isFetchingNextPage={isFetchingNextPage}
+              />
+            </PopoverContent>
+          </Popover> */}
+
+          {/* selected project */}
+          {/* {selectedProject && (
+            <div className="flex items-center gap-2 px-3 py-1 bg-icon-project border-2 border-icon-library rounded-lg">
+              <ProjectLibrary className="h-4 w-4 text-icon-library" />
+              <span className="text-sm text-icon-library">
+                {selectedProject.title}
+              </span>
+              <button
+                type="button"
+                aria-label="Remove selected project"
+                onClick={() => setSelectedProject(null)}
+                className="text-icon-library hover:text-icon-library/80"
+              >
+                <FiX size={14} />
+              </button>
+            </div>
+          )} */}
 
           <DropdownMenu>
             <TooltipWrapper side="bottom" content="Select Attachments">

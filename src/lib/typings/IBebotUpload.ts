@@ -11,6 +11,7 @@ export interface IUploadRequestPayload extends ILogsParams {
   to_be_summarized?: boolean;
   chat_room_id?: string;
   agent_chat_thread_id?: string;
+  project_id?: string;
 }
 export type IUploadResponsePayload = z.infer<typeof uploadResponseSchema>;
 

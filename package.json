@@ -133,6 +133,8 @@
   "devDependencies": {
     "@iconify/react": "^4.1.1",
     "@jest/globals": "^29.7.0",
+    "@stagewise-plugins/react": "^0.4.9",
+    "@stagewise/toolbar-react": "^0.4.9",
     "@testing-library/jest-dom": "^6.4.2",
     "@testing-library/react": "^15.0.5",
     "@types/dompurify": "^3.0.5",

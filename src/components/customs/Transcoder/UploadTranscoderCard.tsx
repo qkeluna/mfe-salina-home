@@ -3,11 +3,13 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable jsx-a11y/label-has-associated-control */
+import ProjectLibrary from '@/assets/icons/ProjectLibrary';
 import UploadFileCard from '@/assets/icons/UploadFileCard';
 import { Button } from '@/components/ui';
 import { toast } from '@/components/ui/use-toast';
 import TranscoderVModel from '@/core/services/Transcoder';
 import { Transcoder } from '@/core/viewmodel/ResumableUpload';
+import { useProjectService } from '@/dataServices/bebot/project';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
 import {
   persistAudioBase64IDB,
@@ -24,15 +26,24 @@ import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
 import { useMainStore } from '@/zustand/stores/mainStore';
+import { useProjectStore } from '@/zustand/stores/projectStore';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@radix-ui/react-popover';
 import { motion } from 'framer-motion';
 import { ClockIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FiX } from 'react-icons/fi';
 import { LuLoader2 } from 'react-icons/lu';
 import { useLocation } from 'react-router-dom';
 import { useStopwatch } from 'react-timer-hook';
+import ProjectContent from '../Searchbar/ProjectContent';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
+import { TooltipWrapper } from '../Wrappers';
 
 // Define component props
 
@@ -67,6 +78,40 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { hash } = useLocation();
 
   const { closeModal } = useMainStore(['closeModal']);
+  const {
+    selectedProject: storeSelectedProject,
+    // projectsData: storeProjectsData,
+    // fetchNextPage: storeFetchNextPage,
+    // hasNextPage: storeHasNextPage,
+    // isFetchingNextPage: storeIsFetchingNextPage,
+    setProjectsData,
+  } = useProjectStore();
+
+  const { useGetInfiniteProjects } = useProjectService();
+  const {
+    data: projectsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetInfiniteProjects(10);
+
+  // Store projects data in zustand when it changes
+  useEffect(() => {
+    if (projectsData) {
+      setProjectsData(projectsData);
+    }
+  }, [projectsData, setProjectsData]);
+
+  // Convert null to undefined for compatibility with ProjectContent props
+  const projectDataForComponent = projectsData || undefined;
+
+  const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+  const [selectedProject, setSelectedProject] = useState<{
+    id: string;
+    title: string;
+  } | null>(null);
+
+  const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const abortBooleanRef = useRef<boolean>(false);
@@ -152,6 +197,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
       // setuploadMp3ListenerTriggered(true);
       // setprocessLabelTrigger('Uploading audio', false);
+      const currentProjectId = storeSelectedProject?.id || localSelectedProject;
       abortControllerRef.current = new AbortController();
 
       await getUploadLinks(
@@ -187,7 +233,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           });
 
           setTimeout(() => {
-            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}`;
+            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}&projectId=${currentProjectId || ''}`;
           }, 500);
         });
       });
@@ -353,12 +399,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
   const submitHandler = (e: any) => {
     e.preventDefault();
-
     callBackFunc?.();
-
-    // setLoading(true);
-    // setisProcessStarted(true);
-
     createProcessID_Resumable();
     start();
 
@@ -541,6 +582,17 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     return 'Upload';
   };
 
+  const handleProjectSelect = (projectId: string) => {
+    setLocalSelectedProject(projectId);
+    // Find the project title from the data
+    const allProjects =
+      projectsData?.pages.flatMap((page) => page.data || []) || [];
+    const project = allProjects.find((p) => p.id === projectId);
+    if (project) {
+      setSelectedProject({ id: projectId, title: project.name });
+    }
+  };
+
   useEffect(() => {
     loadFfmpeg();
   }, []);
@@ -721,19 +773,73 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         )}
 
         {!!files.length && (
-          <Button
-            autoFocus
-            id="video-upload-btn-video-file"
-            disabled={
-              (transcodingProgress > 0 || isTranscoding) &&
-              currentStatus.success
-            }
-            className="w-full mt-2"
-            type="submit"
-            // loading={loading}
-          >
-            {buttonStatusFn()}
-          </Button>
+          <div className="flex gap-2 mt-6">
+            <div className="flex items-center gap-2">
+              <Popover
+                open={isProjectPopoverOpen}
+                onOpenChange={setIsProjectPopoverOpen}
+              >
+                <TooltipWrapper side="bottom" content="Use a project">
+                  <PopoverTrigger asChild>
+                    <Button
+                      id="project-button-home"
+                      icon={
+                        <ProjectLibrary className="h-6 w-6 text-text-paragraph" />
+                      }
+                      size="sm"
+                      variant="outline"
+                      className="bg-input-and-foreground-main h-9 border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
+                    />
+                  </PopoverTrigger>
+                </TooltipWrapper>
+                <PopoverContent
+                  className="p-2 w-[240px] border mt-2 border-stroke-main rounded-lg bg-background-main"
+                  side="bottom"
+                >
+                  <ProjectContent
+                    selectedProject={localSelectedProject}
+                    onProjectSelect={handleProjectSelect}
+                    onClose={() => setIsProjectPopoverOpen(false)}
+                    projectsData={projectDataForComponent}
+                    isLoading={!projectsData}
+                    fetchNextPage={fetchNextPage}
+                    hasNextPage={hasNextPage}
+                    isFetchingNextPage={isFetchingNextPage}
+                  />
+                </PopoverContent>
+              </Popover>
+
+              {selectedProject && (
+                <div className="flex items-center gap-1 px-1 h-9 bg-icon-project border-2 border-icon-library rounded-lg">
+                  <ProjectLibrary className="h-4 w-4 text-icon-library" />
+                  <span className="text-sm text-icon-library">
+                    {selectedProject.title}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Remove selected project"
+                    onClick={() => setSelectedProject(null)}
+                    className="text-icon-library hover:text-icon-library/80"
+                  >
+                    <FiX size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <Button
+              autoFocus
+              id="video-upload-btn-video-file"
+              disabled={
+                (transcodingProgress > 0 || isTranscoding) &&
+                currentStatus.success
+              }
+              className="flex-1"
+              type="submit"
+            >
+              {buttonStatusFn()}
+            </Button>
+          </div>
         )}
 
         {/* {!!files.length && errorOccured && (
