@@ -19,7 +19,6 @@ import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { useProjectService } from '@/dataServices/bebot/project';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
-import { useAudioRecorder } from '@/hooks/useAudioRecorder';
 import useUpload from '@/hooks/useUpload';
 import { errorLang } from '@/lib/lang/errorLang';
 import { homeLang } from '@/lib/lang/homeLang';

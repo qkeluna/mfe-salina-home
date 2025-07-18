@@ -13,8 +13,7 @@ import { toast } from '@/components/ui/use-toast';
 // API Configuration
 const baseUrl = 'https://api.assemblyai.com/v2';
 const headers = {
-  // authorization: CONFIG.ASSEMBLYAI_API_KEY,
-  authorization: 'd5614b08ab4f42fd9cd702522d832120',
+  authorization: CONFIG.ASSEMBLYAI_API_KEY,
 };
 
 /**
