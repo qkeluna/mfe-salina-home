@@ -10,23 +10,25 @@ import axios from 'axios';
 import { CONFIG } from '@/config/config';
 import { toast } from '@/components/ui/use-toast';
 
+// API Configuration
+const baseUrl = 'https://api.assemblyai.com/v2';
+const headers = {
+  // authorization: CONFIG.ASSEMBLYAI_API_KEY,
+  authorization: 'd5614b08ab4f42fd9cd702522d832120',
+};
+
 /**
  * Custom hook for handling audio recording and transcription using AssemblyAI
  * Provides functionality to record audio, convert it to text, and manage recording states
  */
-const useAudioRecorder = () => {
-  // API Configuration
-  const baseUrl = 'https://api.assemblyai.com/v2';
-  const headers = {
-    authorization: CONFIG.ASSEMBLYAI_API_KEY,
-  };
-
+export const useAudioRecorder = () => {
   // State Management
   const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(
     null,
   );
   const [isAudioRecording, setIsAudioRecording] = useState(false);
   const [transcription, setTranscription] = useState('');
+
   const [isSTTLoading, setIsSTTLoading] = useState(false);
 
   /**
@@ -58,7 +60,7 @@ const useAudioRecorder = () => {
       if (transcriptionResult.status === 'completed') {
         setTranscription(transcriptionResult.text);
         setIsSTTLoading(false);
-        break;
+        return;
       } else if (transcriptionResult.status === 'error') {
         throw new Error(`Transcription failed: ${transcriptionResult.error}`);
       }
@@ -95,6 +97,7 @@ const useAudioRecorder = () => {
         // document.body.removeChild(downloadLink);
 
         await handleTranscription(audioBlob);
+
         audioChunks = []; // Reset for next recording
       });
 
@@ -130,5 +133,3 @@ const useAudioRecorder = () => {
     setTranscription,
   };
 };
-
-export default useAudioRecorder;

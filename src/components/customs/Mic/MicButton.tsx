@@ -2,11 +2,12 @@
 /* eslint-disable no-lonely-if */
 /* eslint-disable no-else-return */
 import { Button } from '@/components/ui';
-import useAudioRecorder from '@/hooks/useAudioRecorder';
+import { useAudioRecorder } from '@/hooks/useAudioRecorder';
 import { cn } from '@/lib/utils';
 import { Icon } from '@iconify/react';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
 import BlinkingMic from './BlinkingMic';
+import { useEffect } from 'react';
 
 type MicButtonProps = {
   id: string;
@@ -16,6 +17,7 @@ type MicButtonProps = {
   loaderClassName?: string;
   stopClassName?: string;
   playClassName?: string;
+  voiceTextResponse?: (text: string) => void;
 };
 
 const MicButton = ({
@@ -26,9 +28,23 @@ const MicButton = ({
   loaderClassName,
   stopClassName,
   playClassName,
+  voiceTextResponse,
 }: MicButtonProps) => {
-  const { isAudioRecording, isSTTLoading, handleRecord, handleStopRecord } =
-    useAudioRecorder();
+  const {
+    isAudioRecording,
+    isSTTLoading,
+    handleRecord,
+    handleStopRecord,
+    transcription,
+    setTranscription,
+  } = useAudioRecorder();
+
+  useEffect(() => {
+    if (voiceTextResponse && transcription) {
+      voiceTextResponse(transcription);
+      setTranscription('');
+    }
+  }, [transcription]);
 
   if (isSTTLoading) {
     return (

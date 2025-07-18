@@ -3,7 +3,7 @@
 import { Navigation } from '@/assets/icons';
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
-import useAudioRecorder from '@/hooks/useAudioRecorder';
+import { useAudioRecorder } from '@/hooks/useAudioRecorder';
 import { useUrlValidator } from '@/hooks/useUrlValidator';
 import { hasLink, isDLPLinkOnHold } from '@/lib/helpers/hasLink';
 import { homeLang } from '@/lib/lang/homeLang';
