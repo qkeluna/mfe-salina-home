@@ -500,7 +500,7 @@ const MessageBar = () => {
             id="send-button-home"
             type="button"
             className={cn(
-              'w-8 h-8 rounded-full transition-all duration-300 bg-accent-main hover:bg-accent-main/80 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed flex items-center justify-center',
+              'w-8 h-8 rounded-full transition-all duration-300 bg-accent-main hover:bg-accent-main/80 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed flex items-center justify-center ml-1',
             )}
             onClick={handleSend}
             disabled={
