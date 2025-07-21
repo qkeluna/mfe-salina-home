@@ -20,7 +20,11 @@ const headers = {
  * Custom hook for handling audio recording and transcription using AssemblyAI
  * Provides functionality to record audio, convert it to text, and manage recording states
  */
-export const useAudioRecorder = () => {
+export const useAudioRecorder = ({
+  onTranscriptionComplete,
+}: {
+  onTranscriptionComplete?: (text: string) => void;
+} = {}) => {
   // State Management
   const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(
     null,
@@ -58,6 +62,10 @@ export const useAudioRecorder = () => {
 
       if (transcriptionResult.status === 'completed') {
         setTranscription(transcriptionResult.text);
+
+        if (onTranscriptionComplete) {
+          onTranscriptionComplete(transcriptionResult.text);
+        }
         setIsSTTLoading(false);
         return;
       } else if (transcriptionResult.status === 'error') {
@@ -71,6 +79,7 @@ export const useAudioRecorder = () => {
    * Initializes and starts the audio recording
    */
   const handleRecord = async () => {
+    setTranscription('');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream);

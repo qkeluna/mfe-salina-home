@@ -36,6 +36,7 @@ import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 
 const Home = () => {
   // Ref for hidden file input
@@ -282,7 +283,7 @@ const Home = () => {
         id="file-input-home"
         type="file"
         multiple={false}
-        onChange={(e) => handleSelectFile(e)}
+        onChange={(e) => handleSelectFile(e, MAXIMUM_FILES_UPLOADS)}
         ref={hiddenFileInput}
         className="hidden"
         accept="application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/plain"

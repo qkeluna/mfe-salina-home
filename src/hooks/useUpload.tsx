@@ -66,34 +66,53 @@ const useUpload = () => {
   //     });
   //   }
   // };
-  const handleSelectFile = (e: any) => {
-    if (e.target.files.length > 3) {
-      const targetArray = Object.values(e.target.files);
-      const slicedArray = targetArray.slice(0, 3);
-      setFileList([...slicedArray] as File[]);
-    } else {
-      const files = Object.values(e.target.files);
-      // const isAlreadyUploaded = files.filter(file => file_id)
-      const updatedFileList = [
-        ...fileList,
-        ...files.filter((file: any) => {
-          return !fileList.some((existingFile) => {
-            return existingFile.name === file.name;
-          });
-        }),
-      ].slice(0, 3) as File[];
+  const handleSelectFile = (e: any, filesLength: number) => {
+    // if (e.target.files.length > filesLength) {
+    //   const targetArray = Object.values(e.target.files);
+    //   const slicedArray = targetArray.slice(0, filesLength);
+    //   setFileList([...slicedArray] as File[]);
+    // } else {
+    //   const files = Object.values(e.target.files);
+    //   // const isAlreadyUploaded = files.filter(file => file_id)
+    //   const updatedFileList = [
+    //     ...fileList,
+    //     ...files.filter((file: any) => {
+    //       return !fileList.some((existingFile) => {
+    //         return existingFile.name === file.name;
+    //       });
+    //     }),
+    //   ].slice(0, filesLength) as File[];
+    //   setFileList(updatedFileList);
+
+    //   // console.log(updatedFileList);
+
+    //   // if (isInHomeCard) {
+    //   //   handleUpload(updatedFileList);
+    //   // }
+    // }
+
+    const files = Object.values(e.target.files);
+
+    if (filesLength === 1) {
+      const updatedFileList = [...files] as File[];
       setFileList(updatedFileList);
-
-      // console.log(updatedFileList);
-
-      // if (isInHomeCard) {
-      //   handleUpload(updatedFileList);
-      // }
+      return;
     }
+
+    const updatedFileList = [
+      ...fileList,
+      ...files.filter((file: any) => {
+        return !fileList.some((existingFile) => {
+          return existingFile.name === file.name;
+        });
+      }),
+    ].slice(0, filesLength) as File[];
+
+    setFileList(updatedFileList);
   };
 
   const createSyntheticChangeEvent = (
-    value: string
+    value: string,
   ): ChangeEvent<HTMLInputElement> => {
     return {
       target: { value } as EventTarget & HTMLInputElement,
@@ -122,7 +141,7 @@ const useUpload = () => {
     e: React.ChangeEvent<HTMLInputElement>,
     index: number,
     setFileAttachment: (files: CustomFile[]) => void,
-    fileAttachment: CustomFile[]
+    fileAttachment: CustomFile[],
   ) => {
     const file = e.target.files?.[0];
     if (!file) return; // Return if no file is selected
@@ -135,7 +154,7 @@ const useUpload = () => {
     if (!validVids.includes(filetype)) {
       if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
         setFileErrorMessage(
-          `File is too large. Please select files smaller than ${MAX_FILE_SIZE_MB}MB.`
+          `File is too large. Please select files smaller than ${MAX_FILE_SIZE_MB}MB.`,
         );
         toast({
           variant: 'destructive',

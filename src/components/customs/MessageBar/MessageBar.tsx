@@ -43,6 +43,7 @@ import UploadFileCards from '../Searchbar/UploadFileCards';
 import ResumableUploadCardModal from '../Transcoder/ResumableUploadCardModal';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
+import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 
 // interface Project {
 //   id: string;
@@ -428,7 +429,11 @@ const MessageBar = () => {
           <DropdownMenu>
             <DropdownMenuTrigger
               className="ml-auto"
-              disabled={fileList.length >= 3}
+              disabled={
+                // when maximum files is 1, you can still chose file but will replace the existing file, otherwise this button is disabled
+                fileList.length >= MAXIMUM_FILES_UPLOADS &&
+                MAXIMUM_FILES_UPLOADS > 1
+              }
             >
               <TooltipWrapper side="bottom" content="Select attachment">
                 <Button
@@ -437,7 +442,10 @@ const MessageBar = () => {
                   icon={<Plus className="text-text-paragraph size-[18px]" />}
                   size="sm"
                   className="text-text-paragraph rounded-lg px-[6px] hover:bg-hover-button-chat focus-visible:ring-0 focus-visible:ring-transparent focus-visible:outline-none focus:ring-0 focus:outline-none"
-                  disabled={fileList.length >= 3}
+                  disabled={
+                    fileList.length >= MAXIMUM_FILES_UPLOADS &&
+                    MAXIMUM_FILES_UPLOADS > 1
+                  }
                 />
               </TooltipWrapper>
             </DropdownMenuTrigger>
@@ -446,7 +454,10 @@ const MessageBar = () => {
                 <DropdownMenuItem
                   id="add-file-button-home"
                   onClick={handleFileAttachment}
-                  disabled={fileList.length > 3}
+                  disabled={
+                    fileList.length > MAXIMUM_FILES_UPLOADS &&
+                    MAXIMUM_FILES_UPLOADS > 1
+                  }
                   className="gap-2 cursor-pointer hover:bg-hover-button-chat"
                 >
                   <File width={20} height={20} color="#050505" />
@@ -549,7 +560,7 @@ const MessageBar = () => {
         id="file-input-home"
         type="file"
         multiple={false}
-        onChange={(e) => handleSelectFile(e)}
+        onChange={(e) => handleSelectFile(e, MAXIMUM_FILES_UPLOADS)}
         ref={hiddenFileInput}
         className="hidden"
         accept="application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/plain"

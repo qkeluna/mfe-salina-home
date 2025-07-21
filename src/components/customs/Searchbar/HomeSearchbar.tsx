@@ -33,6 +33,7 @@ import CustomTextArea from './CustomTextarea';
 import ModelSelection from './ModelSelection';
 import SearchContent from './SearchContent';
 import UploadFileCards from './UploadFileCards';
+import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 
 const HomeSearchBar = () => {
   const { hash } = useLocation();
@@ -339,11 +340,11 @@ const HomeSearchBar = () => {
             id="search-input-custom"
             type="file"
             multiple
-            onChange={handleSelectFile}
+            onChange={(e) => handleSelectFile(e, MAXIMUM_FILES_UPLOADS)}
             ref={hiddenFileInput}
             className="hidden"
             disabled={!!generateImage}
-            max={3}
+            max={MAXIMUM_FILES_UPLOADS}
             accept="application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/plain"
           />
         </div>

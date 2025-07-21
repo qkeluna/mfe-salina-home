@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 import { Icon } from '@iconify/react';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
 import BlinkingMic from './BlinkingMic';
-import { useEffect } from 'react';
 
 type MicButtonProps = {
   id: string;
@@ -30,21 +29,14 @@ const MicButton = ({
   playClassName,
   voiceTextResponse,
 }: MicButtonProps) => {
-  const {
-    isAudioRecording,
-    isSTTLoading,
-    handleRecord,
-    handleStopRecord,
-    transcription,
-    setTranscription,
-  } = useAudioRecorder();
-
-  useEffect(() => {
-    if (voiceTextResponse && transcription) {
-      voiceTextResponse(transcription);
-      setTranscription('');
-    }
-  }, [transcription]);
+  const { isAudioRecording, isSTTLoading, handleRecord, handleStopRecord } =
+    useAudioRecorder({
+      onTranscriptionComplete: (text) => {
+        if (voiceTextResponse) {
+          voiceTextResponse(text);
+        }
+      },
+    });
 
   if (isSTTLoading) {
     return (
