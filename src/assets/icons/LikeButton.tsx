@@ -2,13 +2,13 @@
 /* eslint-disable no-console */
 import { agentServices } from '@/dataServices/buboy/agentServices';
 import { IAgentLikesRequestPayload } from '@/lib/typings/IAgentShare';
+import { cn } from '@/lib/utils';
 import { Register } from '@/pages/auths';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
-
 import { useEffect, useState } from 'react';
-import { AiFillLike, AiOutlineLike } from 'react-icons/ai';
 import { useMutation } from 'react-query';
+import Like from './Like';
 
 interface Props {
   agentId: string;
@@ -87,7 +87,14 @@ const LikeButton = ({ agentId, userId }: Props) => {
       disabled={isLoading}
       className={`${isLoading && 'opacity-40'}`}
     >
-      {isLiked ? <AiFillLike size={25} /> : <AiOutlineLike size={25} />}{' '}
+      <span className="sr-only">Like</span>
+      <Like
+        isLiked={isLiked ?? false}
+        className={cn(
+          'text-icon-main text-base w-[25px] h-[25px]',
+          isLiked && 'text-primary-500',
+        )}
+      />
     </button>
   );
 };

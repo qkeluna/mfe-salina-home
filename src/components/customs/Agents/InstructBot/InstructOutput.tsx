@@ -4,10 +4,10 @@ import { useChatStore } from '@/zustand/stores/chatStore';
 // import { useEffect } from 'react';
 import Result from '@/assets/icons/Result';
 import WorkHistory from '@/assets/icons/WorkHistory';
-import NavBar, { INavRoutes } from './NavBar';
 import { Flex } from '../../Wrappers';
 import InstructHistoryModal from './InstructHistoryModal';
 import InstructResultModal from './InstructResultModal';
+import NavBar, { INavRoutes } from './NavBar';
 
 const InstructOutput = () => {
   const { chat, setChat, isLoading } = useChatStore([
@@ -54,15 +54,11 @@ const InstructOutput = () => {
   ];
 
   return (
-    <Flex className="w-full h-auto flex-col gap-4 pl-4 pt-4 pr-3 border-l border-stroke-card ">
-      <div>
-        <NavBar
-          activeState={chat.instruchPanelActive}
-          containerBg="bg-home-card"
-          navRoutes={navRoutes}
-        />
+    <Flex className="w-full h-auto flex-col gap-4 border-l border-stroke-card ">
+      <div className="w-full border-b border-stroke-card">
+        <NavBar activeState={chat.instruchPanelActive} navRoutes={navRoutes} />
       </div>
-      <div className="h-auto w-full">
+      <div className="h-auto w-full px-4 pt-4">
         {/* card */}
         {chat.instruchPanelActive === 'history' ? (
           <InstructHistoryModal />

@@ -20,6 +20,7 @@ import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { useProjectService } from '@/dataServices/bebot/project';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
 import useUpload from '@/hooks/useUpload';
+import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 import { errorLang } from '@/lib/lang/errorLang';
 import { homeLang } from '@/lib/lang/homeLang';
 import { cn } from '@/lib/utils';
@@ -43,7 +44,6 @@ import UploadFileCards from '../Searchbar/UploadFileCards';
 import ResumableUploadCardModal from '../Transcoder/ResumableUploadCardModal';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
-import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 
 // interface Project {
 //   id: string;
@@ -336,6 +336,7 @@ const MessageBar = () => {
           id="query-bar-textarea-home"
           ref={textareaRef}
           value={query}
+          maxLength={54000}
           onChange={handleQueryChange}
           onKeyDown={handleKeyDown}
           onFocus={handleFocus}
@@ -343,7 +344,7 @@ const MessageBar = () => {
           placeholder={homeLang.placeholders.searchBar}
           rows={1}
           className={cn(
-            'w-full min-h-[38px] resize-none rounded-md border-0 bg-transparent text-sm text-text-paragraph placeholder-placeholder-main focus:outline-none focus:ring-0 scrollbar',
+            'w-full min-h-[38px] resize-none rounded-md border-0 bg-transparent text-sm text-text-paragraph placeholder-placeholder-main focus:outline-none focus:ring-0 scrollbar overflow-x-hidden',
           )}
           style={{
             fontFamily: 'Inter, sans-serif',

@@ -51,7 +51,7 @@ const InstructResultModal = () => {
       {buboyResponse.length > 0 || chat.buboyBotIsTyping ? (
         <Flex className="bg-background-main rounded-md w-auto">
           {buboyResponse.length > 0 ? (
-            <div className="rounded-md border border-stroke-card p-2 flex flex-col gap-2 w-full">
+            <div className="rounded-md border border-stroke-card px-4 py-2 flex flex-col gap-2 w-full">
               <Flex variant="betweenCentered">
                 <Flex variant="startCentered" className="h-full gap-2">
                   <HoverCard openDelay={300}>
@@ -116,7 +116,7 @@ const InstructResultModal = () => {
           <Heading level={5} className="font-bold">
             No Results yet!
           </Heading>
-          <SubHeading level={6} className="text-gray-600 text-center">
+          <SubHeading level={6} className="text-text-paragraph text-center">
             Click on Generate to start generating results
           </SubHeading>
         </Flex>

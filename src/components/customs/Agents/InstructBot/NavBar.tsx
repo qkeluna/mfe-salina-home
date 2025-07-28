@@ -18,17 +18,17 @@ export interface INavRoutes {
 
 interface Props {
   navRoutes: INavRoutes[];
-  containerBg?: string;
   activeState?: any;
 }
 
-const NavBar = ({ navRoutes, containerBg, activeState }: Props) => {
+const NavBar = ({ navRoutes, activeState }: Props) => {
   const { isLoading, chat } = useChatStore(['isLoading', 'chat']);
-  const activeClass = (route: any) => {
-    return activeState === route.key
-      ? 'bg-white shadow-md'
-      : 'hover:bg-gray-400 duration-500';
-  };
+
+  // const activeClass = (route: any) => {
+  //   return activeState === route.key
+  //     ? 'bg-white shadow-md'
+  //     : 'hover:bg-gray-400 duration-500';
+  // };
 
   const pointer = (route: any) => {
     return !route.disable && !isLoading && !chat.buboyBotIsTyping
@@ -36,20 +36,27 @@ const NavBar = ({ navRoutes, containerBg, activeState }: Props) => {
       : 'pointer-events-none opacity-70';
   };
 
-  const iconBgClass = (route: any) => {
-    return activeState === route.key ? 'bg-gray-200 ' : '';
-  };
+  // const iconBgClass = (route: any) => {
+  //   return activeState === route.key ? 'bg-gray-200 ' : '';
+  // };
+
+  // const textColorClass = (route: any) => {
+  //   return activeState === route.key ? 'text-black' : 'text-textPrimary-400';
+  // };
 
   const textColorClass = (route: any) => {
-    return activeState === route.key ? 'text-black' : 'text-textPrimary-400';
+    return activeState === route.key
+      ? 'text-accent-main'
+      : 'text-text-paragraph';
   };
 
   return (
     <Flex
       variant="centered"
-      className={`gap-1 rounded-md ${
-        containerBg || 'bg-home-card w-'
-      }  p-[0.3125rem] w-fit`}
+      // className={`gap-1 rounded-md ${
+      //   containerBg || 'bg-home-card w-'
+      // }  p-[0.3125rem] w-fit`}
+      className="w-fit gap-4 p-4 py-2"
     >
       {navRoutes?.map((route: INavRoutes) => {
         return (
@@ -60,24 +67,29 @@ const NavBar = ({ navRoutes, containerBg, activeState }: Props) => {
           >
             <Flex
               key={route.key}
-              variant="betweenCentered"
-              className={`gap-2 cursor-pointer  w-fit rounded-md ${activeClass(
-                route
-              )} py-1.5 px-3`}
+              variant="centered"
+              // className={`gap-2 cursor-pointer w-fit rounded-md ${activeClass(
+              //   route,
+              // )} py-1.5 px-3`}
+              className="cursor-pointer relative px-1"
             >
-              <Flex
+              {/* <Flex
                 variant="centered"
                 className={`rounded-full w-5 h-5 ${iconBgClass(route)}`}
               >
                 {route.icon}
-              </Flex>
+              </Flex> */}
               <span
-                className={`text-sm font-semibold ${textColorClass(
-                  route
+                className={`text-sm font-normal ${textColorClass(
+                  route,
                 )} select-none`}
               >
                 {route.name}
               </span>
+
+              {activeState === route.key && (
+                <div className="absolute -bottom-[10px] w-full h-[2px] bg-accent-main" />
+              )}
             </Flex>
           </div>
         );

@@ -9,7 +9,7 @@ const LazyLoader = ({ parentClassName }: Props) => {
   return (
     <div
       className={cn(
-        'w-full bg-background-main rounded-[7px] flex flex-col',
+        'w-full bg-transparent rounded-[7px] flex flex-col',
         parentClassName,
       )}
     >

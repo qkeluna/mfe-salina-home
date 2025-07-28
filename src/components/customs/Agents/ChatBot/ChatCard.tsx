@@ -10,6 +10,7 @@ import { getUserAvatar } from '@/lib/helpers/getUserAvatar';
 import { displayFootNote } from '@/lib/helpers/stringHelpers';
 import { FileItem, IChat } from '@/lib/typings/IBebotChatHistory';
 import { cn, formatTimeAgoCompact } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
 import { useWebSocket } from '@/providers/WebsocketProvider';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
@@ -57,6 +58,8 @@ const ChatCard = ({
   const sharedMessages = pathname.includes('/messages');
 
   const [parsedFootnotes, setParsedFootnotes] = useState<any[]>([]);
+
+  const { theme } = useTheme();
 
   const file = chat?.files?.[0];
   const selectedFile: FileItem = {
@@ -153,13 +156,14 @@ const ChatCard = ({
             isUser
               ? file
                 ? 'items-end self-end bg-transparent ml-10'
-                : 'items-end self-end bg-user-chat ml-10'
+                : 'items-end self-end bg-nav-main ml-10'
               : 'items-start self-start mr-10',
+            isUser && !file && theme === 'light' && 'bg-user-chat',
           )}
         >
           {message === '' && !isUser && (
             <div className="w-[30vw]">
-              <LazyLoader parentClassName="bg-input-and-foreground-main" />
+              <LazyLoader />
             </div>
           )}
           {(message || chat?.image_url || file) && (

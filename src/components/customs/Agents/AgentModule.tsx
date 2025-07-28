@@ -2,6 +2,7 @@
 /* eslint-disable no-nested-ternary */
 /* eslint-disable no-underscore-dangle */
 import defaultAvatar from '@/assets/defaultAvatar.png';
+import { Like } from '@/assets/icons';
 import LikeButton from '@/assets/icons/LikeButton';
 import { Button } from '@/components/ui';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -35,7 +36,7 @@ import { Icon } from '@iconify/react';
 import { TabsContent, TabsList, TabsTrigger } from '@radix-ui/react-tabs';
 import { Plus } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { AiOutlineLike, AiOutlineUser } from 'react-icons/ai';
+import { AiOutlineLike } from 'react-icons/ai';
 import { FaCode } from 'react-icons/fa';
 import { IoIosLink, IoLogoFacebook, IoLogoTwitter } from 'react-icons/io';
 import {
@@ -214,16 +215,16 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
   return (
     <div
       className={cn(
-        'grid grid-cols-1 bg-home-card text-text-paragraph',
+        'grid grid-cols-1 bg-input-and-foreground-main text-text-paragraph flex-shrink-0 h-[calc(100vh-3.7rem)]',
         !isModal && agents.length > 0
           ? agents[0].agent_type === 'chat_bot'
-            ? 'h-[calc(100vh-160px)] w-[400px] rounded-md'
-            : 'h-[calc(100vh-50px)] max-w-[280px] pb-2'
+            ? 'h-full w-[400px] rounded-md'
+            : 'max-w-[280px] pb-2 rounded-lg'
           : '',
         isModal && agents.length > 0
           ? agents[0].agent_type === 'chat_bot'
-            ? 'h-[calc(100vh-163px)]'
-            : 'h-[calc(100vh-200px)]'
+            ? 'h-[calc(100vh-163px)] bg-background-main rounded-none'
+            : 'h-[calc(100vh-200px)] rounded-none'
           : '',
         isModal &&
           'xl:w-[380px] w-[300px] h-full rounded-r-md border-l border-stroke-card',
@@ -235,8 +236,8 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
             <AgentModuleSkeleton />
           </div>
         ) : (
-          <div>
-            <div className="flex items-center w-full gap-3 pb-2">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center w-full gap-3">
               <Avatar className="flex-shrink-0 w-10 h-10">
                 <span className="inner-shadow-avatar">
                   <AvatarImage
@@ -257,52 +258,62 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
               </Avatar>
 
               <div className="grid w-full space-y-1">
-                <p className="text-lg font-bold truncate">
+                <p className="text-base font-semibold truncate">
                   {agents.length > 0 ? agents[0].agent_name : ''}
                 </p>
-                <p className="flex w-full gap-2 text-sm truncate">
-                  <AiOutlineUser size={15} />
-                  <span className="-mt-[2px] truncate w-full">
-                    {agents.length > 0 ? agents[0].created_by : ''}
-                  </span>
+
+                {agents.length > 0 && agents[0].created_by && (
+                  <p className="flex w-full gap-2 text-xs font-normal truncate">
+                    By {agents[0].created_by}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <p
+                  className={cn(
+                    'text-xs border px-3 py-0.5 w-fit rounded-md',
+                    agents.length > 0
+                      ? agents[0].agent_type === 'chat_bot' ||
+                        hide === 'chatbot'
+                        ? 'text-[#7D29D1] border-[#7D29D1] bg-[#F1E6FC]'
+                        : 'text-[#1462EC] border-[#1462EC] bg-[#E6ECFC]'
+                      : '',
+                  )}
+                >
+                  {agents.length > 0
+                    ? agents[0].agent_type === 'chat_bot' || hide === 'chatbot'
+                      ? 'Chat'
+                      : 'Instruct'
+                    : ''}
                 </p>
               </div>
             </div>
-            <div className="flex flex-col gap-2">
-              <p
-                title={agents.length > 0 ? agents[0].agent_description : ''}
-                className="text-xs break-words h-fit line-clamp-5"
-              >
-                {agents.length > 0 ? agents[0].agent_description : ''}
-              </p>
-              <p
-                className={cn(
-                  'text-xs border-2 px-3 py-0.5 w-fit rounded-md',
-                  agents.length > 0
-                    ? agents[0].agent_type === 'chat_bot' || hide === 'chatbot'
-                      ? 'text-[#7D29D1] border-[#7D29D1] bg-[#F1E6FC]'
-                      : 'text-[#1462EC] border-[#1462EC] bg-[#E6ECFC]'
-                    : '',
-                )}
-              >
-                {agents.length > 0
-                  ? agents[0].agent_type === 'chat_bot' || hide === 'chatbot'
-                    ? 'Chat'
-                    : 'Instruct'
-                  : ''}
-              </p>
-            </div>
+
+            <p
+              title={agents.length > 0 ? agents[0].agent_description : ''}
+              className="text-xs break-words h-fit line-clamp-5"
+            >
+              {agents.length > 0 ? agents[0].agent_description : ''}
+            </p>
 
             {/* embed and add to list button */}
             <Flex
               variant="centered"
-              className="items-center justify-between py-4 "
+              className="items-center justify-between py-2"
             >
               <div className="flex gap-1">
                 {(agents.length > 0 &&
                   agents[0].shared_with?.includes(user._id)) ||
                 inMyAgents ? (
-                  <Flex className="gap-1">
+                  <Flex
+                    className={cn(
+                      'gap-1',
+                      user?._id ===
+                        (agents.length > 0 ? agents[0].user_id : '') &&
+                        'hidden',
+                    )}
+                  >
                     <Button
                       id="remove-agent-button-chat"
                       variant="outline"
@@ -368,7 +379,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   <DropdownMenuTrigger
                     id="share-dropdown-agentchat"
                     className={cn(
-                      'flex items-center border-stroke-card border  justify-center bg-background-main hover:bg-hover-main px-3 py-[7px] shadow-sm font-medium text-text-main text-xs duration-300 rounded-md',
+                      'flex items-center border-stroke-card border justify-center bg-background-main hover:bg-hover-main px-3 py-[7px] shadow-sm font-medium text-text-main text-xs duration-300 rounded-md',
                       !agents[0].share_id && 'hidden',
                     )}
                   >
@@ -381,7 +392,6 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       'p-1 text-gray-700',
                       theme !== 'light' && 'text-text-paragraph',
                     )}
-                    // className="p-1 text-gray-700 "
                   >
                     {agents[0].is_public === true && agents[0].share_id && (
                       <>
@@ -447,10 +457,10 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+
                 {user?._id === (agents.length > 0 ? agents[0].user_id : '') && (
                   <Button
                     id="embed-agent-button-chat"
-                    // disabled={agents[0].agent_type === 'instruct_bot'}
                     size="sm"
                     onClick={() => {
                       if (agents[0].agent_type === 'chat_bot') {
@@ -465,10 +475,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                         `${MAIN_ROUTES.AGENTS.EMBED_INSTRUCT_BOT_CUSTOMIZE}?agentId=${agents[0]._id}`,
                       );
                     }}
-                    className={cn(
-                      'duration-300 bg-secondary-500 hover:bg-secondary-400',
-                      theme !== 'light' && 'hover:bg-hover-main',
-                    )}
+                    className="duration-300 bg-button-new-chat hover:bg-button-new-chat/80"
                   >
                     <p className="flex items-center gap-2">
                       <FaCode size={15} />
@@ -483,21 +490,22 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                 userId={agents.length > 0 ? agents[0].user_id : ''}
               />
             </Flex>
+
             {agents.length > 0 ? (
               agents[0].agent_type === 'chat_bot' || hide === 'chat_bot' ? (
                 <Tabs defaultValue="links" className="w-full rounded-md">
-                  <TabsList className="p-1 mb-4 text-sm font-semibold bg-gray-500 rounded-md w-fit">
+                  <TabsList className="p-1 mb-4 text-sm font-medium bg-single-folder rounded-md w-fit">
                     <TabsTrigger
                       id="links-tab-agentchat"
                       value="links"
-                      className="data-[state=active]:bg-home-card rounded-md py-1 px-3 data-[state=inactive]:text-placeholder-main"
+                      className="data-[state=active]:bg-input-field rounded-md py-1 px-3 data-[state=inactive]:text-placeholder-main"
                     >
                       Links
                     </TabsTrigger>
                     <TabsTrigger
                       id="files-tab-agentchat"
                       value="files"
-                      className="data-[state=active]:bg-home-card rounded-md py-1 px-3 data-[state=inactive]:text-placeholder-main"
+                      className="data-[state=active]:bg-input-field rounded-md py-1 px-3 data-[state=inactive]:text-placeholder-main"
                     >
                       Files
                     </TabsTrigger>
@@ -507,7 +515,6 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       <div className="space-y-3">
                         {agents[0].is_public === true && agents[0].share_id && (
                           <div className="space-y-1">
-                            <p className="text-xs font-semibold">Share link</p>
                             <Flex className="items-center h-full space-x-2">
                               <p className="w-auto p-2 text-xs truncate bg-background-main border rounded-md border-stroke-card">
                                 {`${window.location.origin}/my-agents/shared?agents=${agents[0].agent_type}&agentId=${agents[0]._id}`}
@@ -516,7 +523,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                                 id="copy-link-button-chat"
                                 variant="outline"
                                 size="sm"
-                                className="bg-background-main hover:bg-hover-main hover:text-text-paragraph"
+                                className="bg-accent-main hover:bg-accent-main/80 text-white hover:text-white"
                                 disabled={isShareLoading}
                                 onClick={() => {
                                   handleShareButtonClick({
@@ -532,8 +539,9 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                           </div>
                         )}
                       </div>
-                      <div className="w-full pt-3 space-y-2">
-                        <p className="text-sm font-semibold">Overview</p>
+
+                      <div className="w-full pt-4 space-y-2">
+                        <p className="text-base font-semibold">Overview</p>
                         <div className="grid gap-3 xl:grid-cols-2">
                           <AgentModuleCard
                             title="Missions"
@@ -564,7 +572,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                           />
                           <AgentModuleCard
                             title="Likes"
-                            icon={AiOutlineLike}
+                            icon={<Like className="text-base w-6 h-6" />}
                             count={
                               abbreviateNumber(
                                 agents[0].agent_total_likes,

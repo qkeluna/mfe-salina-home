@@ -117,6 +117,9 @@ export interface MainStoreState {
 
   isReferenceClicked: boolean;
   setIsReferenceClicked: (value: boolean) => void;
+
+  isSidebarOpen: boolean;
+  setIsSidebarOpen: (value: boolean) => void;
 }
 
 const middleWare: StateCreator<MainStoreState> = (set) => ({
@@ -223,6 +226,9 @@ const middleWare: StateCreator<MainStoreState> = (set) => ({
   selectedModelObject: undefined,
   setSelectedModelObject: (value: ChatRoomModelSchemaType | undefined) =>
     set({ selectedModelObject: value }),
+
+  isSidebarOpen: false,
+  setIsSidebarOpen: (value: boolean) => set({ isSidebarOpen: value }),
 });
 
 export const mainStore = create<MainStoreState>()(

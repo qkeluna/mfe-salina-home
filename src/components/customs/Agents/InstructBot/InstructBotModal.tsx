@@ -23,9 +23,9 @@ import useInstructBotFileStore from '@/zustand/stores/instructBotFileStore';
 import useInstructBotStore from '@/zustand/stores/instructBotStore';
 import { useEffect, useMemo, useRef } from 'react';
 import { useMutation } from 'react-query';
-import AgentModule from '../AgentModule';
 import Heading from '../../Typography/Heading';
 import { Flex } from '../../Wrappers';
+import AgentModule from '../AgentModule';
 import InstructBotObjectives from './InstructBotObjectives';
 import InstructOutput from './InstructOutput';
 
@@ -170,156 +170,11 @@ const InstructBotModal = ({ agent }: Props) => {
               <Heading className="font-semibold break-all truncate" level={4}>
                 {agent?.agent_name}
               </Heading>
-              {/* <p className="text-xs break-words line-clamp-3">
-                {agent?.agent_description || ''}
-              </p> */}
             </div>
             <div className="h-fit max-h-[calc(100vh-375px)] py-3 overflow-auto scrollbar ">
               <div className="pl-4 pr-2 ">
                 <InstructBotObjectives objectiveInput={inputs || []} />
               </div>
-              {/* <Flex className="relative flex-col gap-5 px-4 pb-6 mt-4">
-                {prompts?.map((input: any, index) => {
-                  return (
-                    <div
-                      key={input.key}
-                      className="flex flex-col gap-2 max-h-[200px] w-full"
-                    >
-                      <div className="flex justify-between w-full gap-1">
-                        <Label
-                          htmlFor="prompt"
-                          className="flex items-center w-full pb-1"
-                        >
-                          {input.key}
-                        </Label>
-                        <div className="flex items-end justify-end w-fit">
-                          <Select
-                            onValueChange={(value) => {
-                              const newSelectedTools = [...selectedTools];
-                              newSelectedTools[index] = value;
-                              setSelectedTools(newSelectedTools);
-
-                              const updatedSelectedTools = newSelectedTools.map(
-                                (tool, i) => (i === index ? tool : null),
-                              );
-                              setSelectedTools(updatedSelectedTools);
-                            }}
-                          >
-                            <SelectTrigger className="w-auto min-w-[120px] border-none p-0 h-5 shadow-none focus:ring-transparent">
-                              <Wrench2 className="w-4 h-4 mr-1" />
-                              <SelectValue
-                                placeholder={selectedTools[index] || 'Tools'}
-                              >
-                                {selectedTools[index]
-                                  ? selectedTools[index] === 'any'
-                                    ? 'Web Search'
-                                    : (selectedTools[index]
-                                        ?.charAt(0)
-                                        ?.toUpperCase() ?? '') +
-                                      (selectedTools[index]?.slice(1) ?? '')
-                                  : 'Tools'}
-                              </SelectValue>
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="arxiv">Arxiv</SelectItem>
-                              <SelectItem value="reddit">Reddit</SelectItem>
-                              <SelectItem value="tiktok">Tiktok</SelectItem>
-                              <SelectItem value="youtube">Youtube</SelectItem>
-                              <SelectItem value="any">Web Search</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-                      {input.mode === 'shortAnswer' && (
-                        <Input
-                          id={`instruct-bot-prompts-${index}`}
-                          onChange={(e) => {
-                            const { value } = e.target;
-                            setPrompts((prev) => {
-                              const modifiedPrompts = prev?.map((obj, idx) => {
-                                if (idx === index) {
-                                  return { ...obj, value: e.target.value };
-                                }
-                                return obj;
-                              });
-                              return modifiedPrompts;
-                            });
-                            setInputValues((prevValues) => {
-                              const updatedValues = [...prevValues];
-                              updatedValues[index] = value;
-                              return updatedValues;
-                            });
-                          }}
-                          placeholder="Enter response"
-                          className="truncate"
-                          maxLength={90}
-                          isAgent
-                          inputs={inputValues[index]?.length || 0}
-                        />
-                      )}
-                      {input.mode === 'longAnswer' && (
-                        <Textarea
-                          id={`instruct-bot-prompts-${index}`}
-                          onChange={(e) => {
-                            const { value } = e.target;
-                            setPrompts((prev) => {
-                              const modifiedPrompts = prev?.map((obj, idx) => {
-                                if (idx === index) {
-                                  return { ...obj, value: e.target.value };
-                                }
-                                return obj;
-                              });
-                              return modifiedPrompts;
-                            });
-                            setInputValues((prevValues) => {
-                              const updatedValues = [...prevValues];
-                              updatedValues[index] = value;
-                              return updatedValues;
-                            });
-                          }}
-                          className="h-[150px] scrollbar resize-none"
-                          placeholder="Enter Response"
-                        />
-                      )}
-                      {input.mode === 'multipleChoice' && (
-                        <RadioGroup
-                          onValueChange={(e) => {
-                            setSelectOpt(e);
-                            setInputValues((prevValues) => {
-                              const updatedValues = [...prevValues];
-                              updatedValues[index] = e;
-                              return updatedValues;
-                            });
-                          }}
-                        >
-                          {input.value.map(
-                            (option: any, optionIndex: number) => (
-                              <div
-                                key={optionIndex}
-                                className="flex items-center w-full"
-                              >
-                                <RadioGroupItem value={option.value_name} />
-                                <div className="w-full mr-2">
-                                  <Input
-                                    id={`input-${index}`}
-                                    className="w-full px-2 py-2 text-sm border-none rounded-md shadow-none pointer-events-none focus-visible:ring-transparent focus-visible:placeholder:text-secondary-500 focus-visible:placeholder:font-semibold placeholder:text-gray-600 "
-                                    value={option.value_name as string}
-                                    // onChange={(event) =>
-                                    //   handleInputChange(event, option.id)
-                                    // }
-                                    contentEditable={false}
-                                    maxLength={90}
-                                  />
-                                </div>
-                              </div>
-                            ),
-                          )}
-                        </RadioGroup>
-                      )}
-                    </div>
-                  );
-                })}
-              </Flex> */}
             </div>
 
             <div className="fixed items-center justify-between w-full pt-3 pl-4 bottom-14">

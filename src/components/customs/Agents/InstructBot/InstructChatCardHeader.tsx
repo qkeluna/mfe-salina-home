@@ -20,12 +20,12 @@ import {
   IMessageDeletePayload,
   IMessages,
 } from '@/lib/typings/IAgentChatThread';
-import { getDateDistanceV1 } from '@/lib/utils';
+import { formatTimeAgoCompact } from '@/lib/utils';
 import useInstructBotStore from '@/zustand/stores/instructBotStore';
 import { useState } from 'react';
 import { FaCheck } from 'react-icons/fa6';
 import { useMutation, useQueryClient } from 'react-query';
-import { Flex } from '../../Wrappers';
+import { Flex, TooltipWrapper } from '../../Wrappers';
 import PasteToChatModal from './PasteToChatModal';
 
 interface Props {
@@ -94,54 +94,45 @@ const InstructChatCardHeader = ({
             className="flex px-2 py-1 w-fit lg:hidden"
             align="center"
           >
-            <p>{getDateDistanceV1(chat.date_created, { h: 8 })}</p>
+            <p>{formatTimeAgoCompact(chat.date_created)}</p>
           </HoverCardContent>
         </HoverCard>
 
         <p className="hidden text-sm lg:flex">
-          {getDateDistanceV1(chat.date_created, { h: 8 })}
+          {formatTimeAgoCompact(chat.date_created)}
         </p>
       </Flex>
       <Flex variant="endCentered">
         <PasteToChatModal content={chat.content!} />
-        <HoverCard openDelay={0}>
-          <HoverCardTrigger asChild>
-            <Button
-              id="edit-button-instruct"
-              onClick={onClickEdit}
-              variant="ghost"
-              className="rounded-full py-0 px-2.5 hover:bg-hover-main"
-              disabled={
-                (cardContent === '' && isEditClicked) ||
-                cardContent.trim() === ''
-              }
-              icon={
-                isEditClicked ? (
-                  <FaCheck className="w-4 h-4" />
-                ) : (
-                  <PencilOutlined className="w-4 h-4 text-text-paragraph" />
-                )
-              }
-            />
-          </HoverCardTrigger>
-          <HoverCardContent className="px-2 py-1 w-fit" align="center">
-            <p>{isEditClicked ? 'Save' : 'Edit'}</p>
-          </HoverCardContent>
-        </HoverCard>
-        <HoverCard openDelay={0}>
-          <HoverCardTrigger asChild>
-            <Button
-              id="copy-button-instruct"
-              onClick={() => copyText(chat.content!)}
-              variant="ghost"
-              className="rounded-full py-0 px-2.5 hover:bg-hover-main"
-              icon={<CopyWithAi className="w-4 h-4 text-text-paragraph" />}
-            />
-          </HoverCardTrigger>
-          <HoverCardContent className="px-2 py-1 w-fit" align="center">
-            Copy
-          </HoverCardContent>
-        </HoverCard>
+        <TooltipWrapper content={isEditClicked ? 'Save' : 'Edit'} side="bottom">
+          <Button
+            id="edit-button-instruct"
+            onClick={onClickEdit}
+            variant="ghost"
+            className="rounded-full py-0 px-2.5 hover:bg-hover-main"
+            disabled={
+              (cardContent === '' && isEditClicked) || cardContent.trim() === ''
+            }
+            icon={
+              isEditClicked ? (
+                <FaCheck className="w-4 h-4" />
+              ) : (
+                <PencilOutlined className="w-4 h-4 text-text-paragraph" />
+              )
+            }
+          />
+        </TooltipWrapper>
+
+        <TooltipWrapper content="Copy" side="bottom">
+          <Button
+            id="copy-button-instruct"
+            onClick={() => copyText(chat.content!)}
+            variant="ghost"
+            className="rounded-full py-0 px-2.5 hover:bg-hover-main"
+            icon={<CopyWithAi className="w-4 h-4 text-text-paragraph" />}
+          />
+        </TooltipWrapper>
+
         <span
           className="cursor-pointer w-[27px] flex justify-center"
           onClick={pinChatOnClick}
@@ -152,23 +143,19 @@ const InstructChatCardHeader = ({
             }`}
           />
         </span>
-        <HoverCard openDelay={0}>
-          <HoverCardTrigger asChild>
-            <Button
-              id="delete-button-instruct"
-              onClick={() => {
-                handleBuboyDeleteChat({ _id: chat._id });
-              }}
-              disabled={isDeleteLoading}
-              variant="ghost"
-              className="rounded-full py-0 px-2.5 hover:bg-hover-main"
-              icon={<DeleteOutlined className="w-4 h-4 text-text-paragraph" />}
-            />
-          </HoverCardTrigger>
-          <HoverCardContent className="px-2 py-1 w-fit" align="center">
-            Delete
-          </HoverCardContent>
-        </HoverCard>
+
+        <TooltipWrapper content="Delete" side="bottom">
+          <Button
+            id="delete-button-instruct"
+            onClick={() => {
+              handleBuboyDeleteChat({ _id: chat.id || chat._id });
+            }}
+            disabled={isDeleteLoading}
+            variant="ghost"
+            className="rounded-full py-0 px-2.5 hover:bg-hover-main"
+            icon={<DeleteOutlined className="w-4 h-4 text-text-paragraph" />}
+          />
+        </TooltipWrapper>
       </Flex>
     </Flex>
   );

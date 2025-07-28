@@ -351,7 +351,7 @@ const ChatBar = ({
           disabled={
             chat.botIsTyping || message.trim() === '' || progressLoading
           }
-          className="w-10 h-10 rounded-full bg-icon-main"
+          className="w-10 h-10 rounded-full bg-icon-main hover:bg-icon-main/80"
         >
           {chat.botIsTyping ? (
             <div className="-ml-1.5">
@@ -363,7 +363,7 @@ const ChatBar = ({
             </div>
           ) : (
             <div className="-ml-2">
-              <Navigation className="text-card-main" />
+              <Navigation className="size-6 text-card-main" />
             </div>
           )}
         </Button>

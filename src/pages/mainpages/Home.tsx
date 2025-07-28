@@ -106,7 +106,7 @@ const Home = () => {
   }, [userDetailsResponse]);
 
   return (
-    <div className="flex flex-col items-center bg-background-main rounded-lg">
+    <div className="flex flex-col items-center bg-background-main rounded-lg scrollbar">
       <div className="w-full px-4 md:px-0 md:w-[706px] h-full md:h-[719px]">
         <div className="text-left mt-12">
           <Heading className="font-semibold !leading-[1.2] text-3xl md:text-4xl lg:text-[40px] text">

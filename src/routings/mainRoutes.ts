@@ -62,4 +62,7 @@ export const MAIN_ROUTES = {
   ABSTRACT_AND_CONCLUSION: 'abstract-and-conclusions',
 
   // end of learn outlet
+
+  PRIVACY_POLICY: '/home/privacy-policy',
+  TERMS_OF_SERVICE: '/home/terms-of-service',
 };
