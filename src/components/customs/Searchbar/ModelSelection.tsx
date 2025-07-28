@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-use-before-define */
+/* eslint-disable no-underscore-dangle */
 import {
   Select,
   SelectContent,
@@ -8,7 +10,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
-import { getNewImageUrl } from '@/lib/utils';
+import { cn, getNewImageUrl } from '@/lib/utils';
 import { ChatRoomModelSchemaType } from '@/schema/bebot';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
@@ -83,16 +85,24 @@ export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
       value={item.model}
       key={item.model}
     >
-      <div className="flex items-center gap-2 text-xs leading-[1.6]">
-        <span className="rounded-full bg-single-folder group-hover:bg-hover-card-main flex items-center justify-center">
+      <div className="flex items-center gap-2 text-xs">
+        <p
+          className={cn(
+            'rounded-full flex-shrink-0 bg-single-folder group-hover:bg-hover-card-main flex items-center justify-center p-0 ',
+          )}
+        >
           {modelIcon ? (
-            <img src={modelIcon} alt={item.name} className="size-5" />
+            <img
+              src={modelIcon}
+              alt={item.name}
+              className="size-[1.4rem] flex-shrink-0 object-cover"
+            />
           ) : (
             <AiFillThunderbolt className="text-primary-500 size-full" />
           )}
-        </span>
+        </p>
 
-        <span className="mr-1">{item.name}</span>
+        <p className="mr-1">{item.name}</p>
       </div>
     </SelectItem>
   );
