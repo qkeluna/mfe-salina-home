@@ -58,6 +58,7 @@
     --color-dark-gray: 113 113 122;
     --color-dark-gray-dark: 181 181 190;
     --color-neutral-tooltip: 250 249 246;
+    --color-neutral-cream: 250 250 250;
 
     /* Accent Colors */
     --color-purple-light: 241 230 252;
@@ -74,6 +75,7 @@
     --color-background-translated: 251 250 248;
     --color-button-new-chat: var(--color-button-secondary);
     --color-message-bar-files: var(--color-lighter-gray);
+    --color-message-bar-main: var(--color-neutral-cream);
     --color-accent-main: var(--color-brand-primary);
     --color-user-chat: 228 228 231;
     --color-card-main: var(--color-neutral-card);
@@ -134,6 +136,7 @@
     --color-background-translated: 57 57 55;
     --color-button-new-chat: var(--color-brand-primary);
     --color-message-bar-files: 57 57 55;
+    --color-message-bar-main: 57 57 55;
     --color-accent-main: var(--color-brand-primary);
     --color-user-chat: 57 57 55;
     --color-card-main: 32 32 32; /* 57 57 55 */

@@ -326,7 +326,7 @@ const MessageBar = () => {
         ease: [0.4, 0, 0.2, 1],
       }}
       className={cn(
-        'relative flex flex-col items-start w-full max-w-[706px] min-h-[110px] p-4 rounded-lg border border-stroke-main bg-input-and-foreground-main shadow-messageBar transition-all duration-300 ease-in-out',
+        'relative flex flex-col items-start w-full max-w-[706px] min-h-[110px] p-4 rounded-2xl border border-stroke-main bg-message-bar-main shadow-messageBar transition-all duration-300 ease-in-out',
         isFocused && 'shadow-messageBarFocused',
       )}
     >
@@ -344,7 +344,7 @@ const MessageBar = () => {
           placeholder={homeLang.placeholders.searchBar}
           rows={1}
           className={cn(
-            'w-full min-h-[38px] resize-none rounded-md border-0 bg-transparent text-sm text-text-paragraph placeholder-placeholder-main focus:outline-none focus:ring-0 scrollbar overflow-x-hidden',
+            'w-full min-h-[38px] resize-none rounded-md border-0 bg-transparent text-sm text-text-paragraph placeholder-placeholder-dark focus:outline-none focus:ring-0 scrollbar overflow-x-hidden',
           )}
           style={{
             fontFamily: 'Inter, sans-serif',
