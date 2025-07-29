@@ -161,7 +161,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
                       <SalinaLogoWIthName className="h-[1.5rem] flex-shrink-0 " />
                     </a>
                     <p className="text-text-paragraph text-xxs opacity-50">
-                      {CONFIG.APP_VERSION}
+                      {CONFIG.APP_VERSION.replace('-alpha', '')}
                     </p>
                   </div>
                 )}
