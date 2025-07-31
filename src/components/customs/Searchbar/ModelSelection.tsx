@@ -1,3 +1,5 @@
+/* eslint-disable react/jsx-no-useless-fragment */
+/* eslint-disable react/no-unstable-nested-components */
 /* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable no-underscore-dangle */
 import {
@@ -10,10 +12,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
-import { cn, getNewImageUrl } from '@/lib/utils';
+import { cn } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
 import { ChatRoomModelSchemaType } from '@/schema/bebot';
-import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
+import DOMPurify from 'dompurify';
+import parse, { domToReact } from 'html-react-parser';
 import { AiFillThunderbolt } from 'react-icons/ai';
 import { TooltipWrapper } from '../Wrappers';
 
@@ -54,7 +58,7 @@ const ModelSelection = () => {
         </SelectTrigger>
       </TooltipWrapper>
 
-      <SelectContent className="">
+      <SelectContent className="max-h-[250px]">
         <SelectGroup className="group">
           <SelectLabel>Select Model</SelectLabel>
           {chatModels?.map((item) => {
@@ -69,14 +73,11 @@ const ModelSelection = () => {
 export default ModelSelection;
 
 export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
-  const { salinaToken } = useAuthStore();
+  const { theme } = useTheme();
 
-  const modelIcon = item.provider_image_url
-    ? getNewImageUrl({
-        imageUrl: item.provider_image_url,
-        token: salinaToken.access_token || '',
-      })
-    : null;
+  const isSvgString = (url: string) => {
+    return /<svg/.test(url);
+  };
 
   return (
     <SelectItem
@@ -91,14 +92,21 @@ export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
             'rounded-full flex-shrink-0 bg-single-folder group-hover:bg-hover-card-main flex items-center justify-center p-0 ',
           )}
         >
-          {modelIcon ? (
-            <img
-              src={modelIcon}
-              alt={item.name}
-              className="size-[1.4rem] flex-shrink-0 object-cover"
+          {item.svg_text && isSvgString(item.svg_text) ? (
+            <SvgFromDatabase
+              svgString={item.svg_text}
+              className={cn(
+                'text-text-paragraph flex-shrink-0 size-[1.4rem] bg-single-folder rounded-full p-1',
+                theme === 'light' && 'bg-[#F7F7F7]',
+              )}
             />
           ) : (
-            <AiFillThunderbolt className="text-primary-500 size-full" />
+            <AiFillThunderbolt
+              className={cn(
+                'text-primary-500 flex-shrink-0 size-[1.4rem] bg-single-folder rounded-full p-1',
+                theme === 'light' && 'bg-[#F7F7F7]',
+              )}
+            />
           )}
         </p>
 
@@ -106,4 +114,32 @@ export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
       </div>
     </SelectItem>
   );
+};
+
+type Props = {
+  svgString: string;
+  className?: string;
+};
+
+export const SvgFromDatabase = ({ svgString, className }: Props) => {
+  const clean = DOMPurify.sanitize(svgString, { USE_PROFILES: { svg: true } });
+
+  const parsed = parse(clean, {
+    replace: (domNode: any) => {
+      // Only modify the <svg> tag to inject className and fix style
+      if (domNode.name === 'svg') {
+        const props = {
+          ...domNode.attribs,
+          // className: [domNode.attribs?.class || '', className].join(' ').trim(),
+          className: cn(domNode.attribs?.class, className),
+          style: {},
+        };
+        return <svg {...props}>{domToReact(domNode.children)}</svg>;
+      }
+
+      return null;
+    },
+  });
+
+  return <>{parsed}</>;
 };
