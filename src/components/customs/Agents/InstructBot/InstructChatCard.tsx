@@ -67,7 +67,7 @@ const InstructChatCard = ({ chat, refetch }: Props) => {
             <Textarea
               placeholder="Type anything..."
               id={`edit-instruct-chat-${chat._id}`}
-              className="scrollbar bg-white w-full focus-visible:ring-transparent  h-56 resize-none"
+              className="scrollbar bg-input-field w-full focus-visible:ring-transparent  h-56 resize-none"
               defaultValue={cardContent}
               onChange={(e) => setCardContent(e.target.value)}
               onKeyDown={(e: any) => {

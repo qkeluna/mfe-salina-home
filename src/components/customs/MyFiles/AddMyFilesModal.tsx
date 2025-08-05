@@ -219,9 +219,9 @@ const AddMyFilesModal = ({ refetch, isInAgents }: Props) => {
             <div className="flex items-center gap-3">
               <Button
                 variant="ghost"
-                icon={<Back className="w-4 h-4" />} // <ArrowDownHalfTriangle className="w-[1.3rem] rotate-90" />
+                icon={<Back className="w-4 h-4 text-text-paragraph" />}
                 id="my-files-modal-back-button"
-                className=""
+                className="hover:bg-hover-card text-text-paragraph"
                 size="sm"
                 onClick={() => {
                   setSearchParams(
@@ -233,7 +233,7 @@ const AddMyFilesModal = ({ refetch, isInAgents }: Props) => {
                   );
                 }}
               />
-              <p className="truncate max-w-[20rem] text-lg font-semibold cursor-default bg-red-500/0 ">
+              <p className="truncate max-w-[20rem] text-lg font-semibold cursor-default bg-red-500/0 text-text-paragraph">
                 {folder.folderName}
               </p>
             </div>

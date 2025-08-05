@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Skeleton } from '@/components/ui/skeleton';
+import { SkeletonComponent } from '@/components/ui/skeleton';
 import { toast } from '@/components/ui/use-toast';
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { markDownElements } from '@/hooks/useMarkDown';
@@ -139,14 +139,13 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
             onClick={() => {
               handleCreateChatroom();
             }}
-            className="mx-2 text-xs font-medium bg-gray-200 rounded-md cursor-pointer text-secondary-500"
+            className="mx-2 text-xs font-medium bg-nav-main hover:bg-hover-main rounded-md cursor-pointer text-text-paragraph"
           >
-            {' '}
             <Plus color="black" className="w-4 h-4 mr-2" /> New Chat
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator className="bg-gray-500" />
-        <div className="pt-3 max-h-[260px] min-h-fit scrollbar rounded-md focus:bg-transparent px-2 space-y-3 flex flex-col ">
+        <div className="pt-3 max-h-[260px] scrollbar rounded-md focus:bg-transparent px-2 space-y-3 flex flex-col">
           {chatRoomMemo?.length === 0 && (
             <p className="pb-2 text-xs text-center text-textPrimary-400">
               Nothing to see here.
@@ -154,7 +153,7 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
           )}
           {chatRoomMemo?.map((item) => (
             <div
-              className="w-full hover:bg-gray-200 duration-300 rounded-md cursor-pointer px-2 py-0.5"
+              className="w-full hover:bg-hover-main duration-300 rounded-md cursor-pointer px-2 py-0.5"
               key={`room-${item._id}`}
               onClick={() => {
                 handleAddToChatroom(item._id);
@@ -178,8 +177,8 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
             </div>
           ))}
           {hasNextPage && (
-            <div ref={bottomRef} className="h-10 pb-2">
-              <Skeleton className="w-full h-8" key="skeleton" />
+            <div ref={bottomRef} className="h-10 pb-2 w-full">
+              <SkeletonComponent width="100%" height={32} />
             </div>
           )}
         </div>

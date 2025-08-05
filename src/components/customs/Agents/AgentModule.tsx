@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Skeleton } from '@/components/ui/skeleton';
+import { SkeletonComponent } from '@/components/ui/skeleton';
 import { Tabs } from '@/components/ui/tabs';
 import { toast } from '@/components/ui/use-toast';
 import { agentServices } from '@/dataServices/buboy/agentServices';
@@ -215,7 +215,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
   return (
     <div
       className={cn(
-        'grid grid-cols-1 bg-input-and-foreground-main text-text-paragraph flex-shrink-0 h-[calc(100vh-3.7rem)]',
+        'grid grid-cols-1 bg-background-main text-text-paragraph flex-shrink-0 h-[calc(100vh-3.7rem)]',
         !isModal && agents.length > 0
           ? agents[0].agent_type === 'chat_bot'
             ? 'h-full w-[400px] rounded-md'
@@ -223,7 +223,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
           : '',
         isModal && agents.length > 0
           ? agents[0].agent_type === 'chat_bot'
-            ? 'h-[calc(100vh-163px)] bg-background-main rounded-none'
+            ? 'h-[calc(100vh-163px)] rounded-none'
             : 'h-[calc(100vh-200px)] rounded-none'
           : '',
         isModal &&
@@ -586,8 +586,8 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   <TabsContent value="files">
                     <div className="w-full">
                       {isLoadingFiles && !isFetchingNextPageFiles ? (
-                        <div>
-                          <Skeleton className="w-full h-14" />
+                        <div className="w-full">
+                          <SkeletonComponent height={56} width="100%" />
                         </div>
                       ) : filesDataMemo?.length > 0 ? (
                         <>
@@ -624,9 +624,9 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                         </div>
                       )}
                       {hasNextPageFiles && (
-                        <div ref={bottomRef} className="mt-4">
+                        <div ref={bottomRef} className="mt-4 w-full">
                           {isFetchingNextPageFiles && (
-                            <Skeleton className="w-full h-14" />
+                            <SkeletonComponent height={56} width="100%" />
                           )}
                         </div>
                       )}

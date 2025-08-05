@@ -8,7 +8,7 @@ import { useChatStore } from '@/zustand/stores/chatStore';
 import { useEffect, useMemo, useRef, useState } from 'react';
 // import { useAuthStore } from '@/zustand/stores/authStore';
 import { Checkbox } from '@/components/ui';
-import { Skeleton } from '@/components/ui/skeleton';
+import { SkeletonComponent } from '@/components/ui/skeleton';
 import { toast } from '@/components/ui/use-toast';
 import { uploadProgressService } from '@/dataServices/bebot/uploadProgress';
 import { chatThreadService } from '@/dataServices/buboy/chatThread';
@@ -515,8 +515,7 @@ const ChatBotModal = ({ agent }: Props) => {
               <Flex className="overflow-hidden h-full gap-2 flex-col w-full ml-2 mr-0.5">
                 {isScrollUpFetch ? (
                   <div className="w-full text-center h-[4rem]" ref={topRef}>
-                    {/* <Spin /> */}
-                    <Skeleton className="w-full h-3" />
+                    <SkeletonComponent height={24} width="100%" />
                   </div>
                 ) : null}
 

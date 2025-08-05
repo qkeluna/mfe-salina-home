@@ -158,7 +158,6 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
                 className={cn(
                   'flex items-center gap-2 cursor-pointer p-[.1rem]',
                   item.disabled && 'pointer-events-none opacity-50',
-                  // pathname.includes(item?.route as string || '') && 'bg-hover-icon',
                   index === getIndexFromEnd(sidebarItems, 3) && 'mt-auto',
                   isSidebarOpen && 'hover:bg-hover-icon rounded-md',
                 )}
@@ -217,10 +216,6 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
             className={`text-xxs text-center text-icon-main/40 m-0 ${
               isSidebarOpen ? 'mt-0 text-left' : ''
             }`}
-            // className={cn(
-            //   'text-xxs text-center text-black/40 m-0 mt-4',
-            //   isSidebarOpen && 'mt-2',
-            // )}
           >
             {CONFIG.APP_VERSION}
           </span>
@@ -241,7 +236,7 @@ const CustomDropDown = ({
 }) => {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className=" w-full">
+      <DropdownMenuTrigger className="w-full focus-visible:outline-none focus-visible:ring-0">
         {dropdownTrigger}
       </DropdownMenuTrigger>
       <DropdownMenuContent>{dropdownContent}</DropdownMenuContent>

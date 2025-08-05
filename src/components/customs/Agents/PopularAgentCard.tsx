@@ -2,13 +2,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-import { Button } from '@/components/ui';
-import { abbreviateNumber } from '@/lib/helpers/numberFormat';
-import { IAgent } from '@/lib/typings/IAgentHomepage';
-import { MinusCircledIcon, PlusCircledIcon } from '@radix-ui/react-icons';
-import { Rocket, ThumbsUp } from 'lucide-react';
-// import { useState } from 'react';
 import defaultAvatar from '@/assets/defaultAvatar.png';
+import { Button } from '@/components/ui';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   HoverCard,
@@ -19,16 +14,20 @@ import { toast } from '@/components/ui/use-toast';
 import { agentServices } from '@/dataServices/buboy/agentServices';
 import useChatHooks from '@/hooks/useChatHooks';
 import { ellipseText } from '@/lib/helpers/ellipseText';
+import { abbreviateNumber } from '@/lib/helpers/numberFormat';
+import { IAgent } from '@/lib/typings/IAgentHomepage';
 import { IAddAgentRequestPayload } from '@/lib/typings/IAgentShare';
+import { cn } from '@/lib/utils';
+import { useAgentListStore } from '@/zustand/stores/agentStore';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { Icon } from '@iconify/react';
+import { MinusCircledIcon, PlusCircledIcon } from '@radix-ui/react-icons';
+import { Rocket, ThumbsUp } from 'lucide-react';
 import { useState } from 'react';
 import { LuUser2 } from 'react-icons/lu';
 import { useMutation } from 'react-query';
-// import resourcesAPIProxyService from '@/dataServices/salina/resourcesAPIProxy';
-import { useAgentListStore } from '@/zustand/stores/agentStore';
 import Heading from '../Typography/Heading';
 import SubHeading from '../Typography/SubHeading';
 import { Flex, TooltipWrapper } from '../Wrappers';
@@ -50,9 +49,6 @@ interface Props {
 }
 
 const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
-  // const [isAgentClicked, setIsAgentClicked] = useState(false);
-  // const [, setIsAgentClicked] = useState(false);
-  // const queryClient = useQueryClient();
   const { user } = useAuthStore();
   const { salinaToken } = useAuthStore.getState();
   const { setModalConfig } = useMainStore(['setModalConfig']);
@@ -67,21 +63,6 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
 
   const [isCheckingList, setIsCheckingList] = useState(false);
   const [inMyAgents, setInMyAgents] = useState<boolean | undefined>(undefined);
-  // const [avatarImg, setavatarImg] = useState<any>(null);
-
-  // const getAvatar = async (avatar: string) => {
-  //   const newAvatar = await resourcesAPIProxyService(
-  //     encodeURIComponent(avatar),
-  //   );
-
-  //   setavatarImg(newAvatar);
-  // };
-
-  // useEffect(() => {
-  //   if (items.avatar) {
-  //     getAvatar(items.avatar);
-  //   }
-  // }, [items.avatar]);
 
   const { mutateAsync: addAgentMutation } = useMutation(addAgent);
 
@@ -138,24 +119,20 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
 
       setBuboyResponse('');
       setChat({ ...chat, instruchPanelActive: 'result' });
-      // <Modal
-      //   open
-      //   className="w-fit overflow h-fit"
-      //   onClose={() => setOpenModal(false)}
-      //   children={<BotModal />}
-      // />;
     }
-    // setIsAgentClicked(true);
     handleClickView(items._id);
   };
 
   return (
     <div
-      className={`w-auto ${className} flex flex-col shadow-none hover:shadow-lg duration-500 bg-card-main hover:bg-card-main rounded-md p-4 gap-4 cursor-pointer`}
+      className={cn(
+        'w-auto flex flex-col shadow-none hover:shadow-lg duration-500 bg-card-main hover:bg-card-main rounded-md p-4 gap-4 cursor-pointer',
+        className,
+      )}
       key={items.title.toLowerCase()}
     >
       <Flex variant="betweenCentered">
-        <div className="">
+        <div>
           <Avatar className="h-10 w-10 ">
             <span className="inner-shadow-avatar">
               <AvatarImage
@@ -180,9 +157,10 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
             id="remove-agent-button-popular"
             variant="ghost"
             size="icon"
-            className={`flex items-center justify-center rounded-full duration-500 hover:bg-gray-400 bg-gray-200 ${
-              user._id === items.user_id && 'hidden'
-            }`}
+            className={cn(
+              'flex items-center justify-center rounded-full duration-500 hover:bg-gray-400 bg-gray-200',
+              user?._id === items.user_id && 'hidden',
+            )}
             onClick={() =>
               handleAddAgentToList({
                 agent_id: [items._id],
@@ -198,10 +176,11 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
             id="add-agent-button-popular"
             variant="ghost"
             size="icon"
-            className={`flex items-center justify-center rounded-full duration-500 hover:bg-gray-400 ${
-              (user._id === items.user_id && 'hidden') ||
-              (items.shared_with?.includes(user._id) && 'hidden')
-            }`}
+            className={cn(
+              'flex items-center justify-center rounded-full duration-500 hover:bg-hover-icon',
+              user._id === items.user_id && 'hidden',
+              items.shared_with?.includes(user._id) && 'hidden',
+            )}
             onClick={() =>
               handleAddAgentToList({
                 agent_id: [items._id],
@@ -211,7 +190,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
             disabled={isCheckingList}
           >
             <TooltipWrapper side="bottom" content="Add to list">
-              <PlusCircledIcon className="w-[24px]  h-[24px] text-text-paragraph" />
+              <PlusCircledIcon className="w-[24px] h-[24px] text-text-paragraph" />
             </TooltipWrapper>
           </Button>
         )}
@@ -225,11 +204,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
             {items.title}
           </p>
         </Heading>
-        <SubHeading
-          // title={items.description}
-          className="font-normal line-clamp-2 break-words text-xs bg-red-500/0 w-full h-full pb-1"
-        >
-          {/* {ellipseText(items.description, 100)} */}
+        <SubHeading className="font-normal line-clamp-2 break-words text-xs bg-red-500/0 w-full h-full pb-1">
           <HoverCard>
             <HoverCardTrigger>
               <p className="">{items.description}</p>

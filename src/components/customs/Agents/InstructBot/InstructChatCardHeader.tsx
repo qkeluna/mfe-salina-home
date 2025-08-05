@@ -115,7 +115,7 @@ const InstructChatCardHeader = ({
             }
             icon={
               isEditClicked ? (
-                <FaCheck className="w-4 h-4" />
+                <FaCheck className="w-4 h-4 text-text-paragraph" />
               ) : (
                 <PencilOutlined className="w-4 h-4 text-text-paragraph" />
               )

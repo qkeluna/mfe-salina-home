@@ -1,6 +1,6 @@
 /* eslint-disable consistent-return */
 /* eslint-disable no-underscore-dangle */
-import { Skeleton } from '@/components/ui/skeleton';
+import { SkeletonComponent } from '@/components/ui/skeleton';
 import { useFolderService } from '@/dataServices/bebot/folder';
 import { useFileServices } from '@/dataServices/bebot/getFiles';
 import { GetFilesPayload } from '@/lib/typings/IFile';
@@ -13,8 +13,8 @@ import { useEffect, useMemo } from 'react';
 import { useInView } from 'react-intersection-observer';
 import Masonry, { ResponsiveMasonry } from 'react-responsive-masonry';
 import { useParams, useSearchParams } from 'react-router-dom';
-import SingleFile from './SingleFile';
 import FilesLoader from '../AnimatedLoader/FilesLoader';
+import SingleFile from './SingleFile';
 
 const FolderView = () => {
   const { modalConfig } = useMainStore(['modalConfig']);
@@ -137,9 +137,13 @@ const FolderView = () => {
 
     if (addMyFilesModalOpen) {
       return (
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-4 gap-4 w-full">
           {Array.from({ length: 4 }, (_, index) => (
-            <Skeleton key={`skeleton-${index}`} className="w-full h-[15rem]" />
+            <SkeletonComponent
+              key={`skeleton-${index}`}
+              height={240}
+              width="100%"
+            />
           ))}
         </div>
       );
@@ -154,7 +158,7 @@ const FolderView = () => {
 
   if (!getFilesData?.length && !isFolderDataLoading) {
     return (
-      <div className="bg-red-600/0 flex justify-center items-center h-[10rem] text-[1.1rem] ltter">
+      <div className="bg-red-600/0 flex justify-center items-center h-[10rem] text-[1.1rem] text-text-paragraph">
         Empty Folder
       </div>
     );
@@ -174,7 +178,6 @@ const FolderView = () => {
             }}
           >
             <Masonry gutter="1rem" className="">
-              {/* <div className="w-[100%] inline-block"></div> */}
               {getFilesData?.map((file, index) => {
                 return (
                   <div
@@ -212,12 +215,7 @@ const FolderView = () => {
                 <div
                   ref={index === getFilesData.length - 1 ? bottomRef : null}
                   key={file._id}
-                  className={cn(
-                    'w-[100%]',
-                    // flex-[1_1_auto] max-w-[20rem]
-                    isListLayout && 'w-full',
-                  )}
-                  // className="w-full"
+                  className={cn('w-[100%]', isListLayout && 'w-full')}
                 >
                   <SingleFile refetch={isRefecthingFiles} {...file} />
                 </div>
@@ -225,10 +223,7 @@ const FolderView = () => {
             })}
 
             {isFetchingNextPage && (
-              <div
-                // ref={bottomRef}
-                className={cn('visible w-full')} // isRefecthingFiles && 'visible'
-              >
+              <div className="visible w-full">
                 <div className="space-y-2">
                   <FilesLoader isListLayout dataLength={getNextFiles} />
                 </div>

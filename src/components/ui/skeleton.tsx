@@ -1,20 +1,23 @@
 import { cn } from '@/lib/utils';
+import Skeleton from 'react-loading-skeleton';
+import SkeletonThemeProvider from '../customs/Skeletons/SkeletonThemeProvider';
 
 type Props = {
-  progressAnimate?: boolean;
+  height?: number | string;
+  width?: number | string;
 } & React.HTMLAttributes<HTMLDivElement>;
 
-const Skeleton = ({ className, progressAnimate, ...props }: Props) => {
+const SkeletonComponent = ({ className, height, width, ...props }: Props) => {
   return (
-    <div
-      className={cn(
-        'rounded-sm bg-[#E8E8E8] dark:bg-slate-50/10',
-        progressAnimate ? 'progress-animation' : 'animate-pulse',
-        className,
-      )}
-      {...props}
-    />
+    <SkeletonThemeProvider>
+      <Skeleton
+        className={cn('', className)}
+        height={height}
+        width={width}
+        {...props}
+      />
+    </SkeletonThemeProvider>
   );
 };
 
-export { Skeleton };
+export { SkeletonComponent };

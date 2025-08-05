@@ -162,8 +162,8 @@ const ChatCard = ({
           )}
         >
           {message === '' && !isUser && (
-            <div className="w-[30vw]">
-              <LazyLoader />
+            <div className="w-full max-w-[480px] md:min-w-[480px] min-w-[200px]">
+              <LazyLoader parentClassName="p-0" />
             </div>
           )}
           {(message || chat?.image_url || file) && (

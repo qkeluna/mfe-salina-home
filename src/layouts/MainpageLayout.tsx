@@ -8,7 +8,6 @@
 import SalinaLogoWIthName from '@/assets/icons/SalinaLogoWithName';
 import SidebarToggle from '@/assets/icons/SidebarToggle';
 import NotificationBanner from '@/components/customs/Banner/NotificationBanner';
-import PictureInPicture from '@/components/customs/PIP/PictureInPicture';
 import Sidebar from '@/components/customs/Sidebar/Sidebar';
 import Timer from '@/components/customs/Timer/Timer';
 import { Button } from '@/components/ui';
@@ -31,7 +30,6 @@ import { AUTH_ROUTES } from '@/routings/publicRoutes';
 import '@/styles/scrollbar.css';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
-import { videoPlayerStore } from '@/zustand/stores/videoPlayerStore';
 import { useRef } from 'react';
 import { AiFillInfoCircle } from 'react-icons/ai';
 import { useLocation } from 'react-router-dom';
@@ -51,7 +49,6 @@ const MainpageLayout = ({ className, children }: ILayout) => {
   const isInConnectRoute = pathname === MAIN_ROUTES.CONNECT;
   const isInChatPage = pathname === '/chat';
   const isLearn = pathname.includes('/learn');
-  const isInVideoChat = pathname.includes('/video/chat');
   const isInVideoShare = pathname === '/video/shared';
 
   const { removeUser, removeSalinaToken } = useAuthStore();
@@ -66,10 +63,9 @@ const MainpageLayout = ({ className, children }: ILayout) => {
     'isSidebarOpen',
     'setIsSidebarOpen',
   ]);
-  const { showPip } = videoPlayerStore(['showPip']);
   const { theme } = useTheme();
 
-  const minutes = 30;
+  const minutes = 5; // TODO: change to 30 minutes after testing
   const milliseconds = minutes * 60 * 1000;
 
   const chat = 'bg-nav-main w-full overflow-y-auto rounded-lg p-1';
@@ -119,10 +115,6 @@ const MainpageLayout = ({ className, children }: ILayout) => {
             className,
           )}
         >
-          {/* Navigation section */}
-          {(isLearn || isInVideoChat || isInChatPage || isTranscription) &&
-            showPip && <PictureInPicture parentRef={parentRef} />}
-
           <div>
             <NotificationBanner />
           </div>

@@ -215,47 +215,6 @@ const FromComputer = ({
       window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.data.files[0].file_id}&rid=${roomId}`;
       closeModal();
       setVideoLink('');
-
-      // commented because response already returns a chat room id that will be used for our redirect
-
-      // const payload = {
-      //   file_id: response.data.files[0].file_id,
-      // };
-
-      // try {
-      //   const chatroomResponse = await createChatroomMutation({
-      //     ...payload,
-      //     platform: 'unified',
-      //   });
-
-      //   const roomId = chatroomResponse.data;
-
-      //   setCurrentRoomId(roomId);
-      //   setIsUploadingFile(true);
-      //   setUploadToApp({
-      //     UploadedFiles: files,
-      //   });
-      //   // navigate(
-      //   //   `${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.files[0].file_id}&rid=${roomId}`,
-      //   //   {
-      //   //     replace: true,
-      //   //     // state: { prevPath: pathname, prevPathName: pathname },
-      //   //   },
-      //   // );
-      //   window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.data.files[0].file_id}&rid=${roomId}`;
-      //   closeModal();
-      //   setVideoLink('');
-      // } catch (err) {
-      //   const errorMessage = extractServerErrorMessage(err);
-      //   setFileUploadError(
-      //     errorMessage.message || 'Failed to upload file. Please try again.',
-      //   );
-      //   setIsUploadingFile(false);
-      //   setLoading(false);
-      //   setFiles([]);
-
-      //   console.error(err);
-      // }
     } catch (err) {
       const errorMessage = extractServerErrorMessage(err);
       setFileUploadError(
@@ -265,51 +224,13 @@ const FromComputer = ({
       setLoading(false);
       setFiles([]);
 
+      // Clear error message after upload failure
+      setTimeout(() => {
+        setFileUploadError('');
+      }, 1500);
       console.error(err);
     }
   };
-
-  // const handleCreateChatroom = () => {
-  //   createChatroomMutation(
-  //     { is_ai_search: true },
-  //     {
-  //       onSuccess: (response: ICreateChatRoomResponsePayload) => {
-  //         setSelectedPlatform('salina');
-  //         setCurrentRoomId(response.data);
-  //         if (files[0].type === 'video') {
-  //           closeModal();
-  //           navigate(`/chat?rid=${response.data}`, {
-  //             state: { file: files[0].file, type: 'video' },
-  //             replace: true,
-  //           });
-  //           setUploadToApp({
-  //             UploadedFiles: files,
-  //             currentChatRoomId: response.data,
-  //           });
-  //         }
-  //         if (files[0].type === 'file') {
-  //           if (isInHome && canUploadDocuments) {
-  //             handleUpload([files[0].file]);
-  //           }
-  //         }
-  //         // navigate(
-  //         //   `${MAIN_ROUTES.CHAT}?query=${query}&search=true&rid=${response.chat_room_id}`,
-  //         // );
-  //         // setSearchParams({
-  //         //   query: query || '',
-  //         //   search: 'true',
-  //         //   rid: response.chat_room_id,
-  //         // });
-  //         // setIsSuggestReply(false);
-  //         // setCurrentRoomId(response.chat_room_id);
-  //         // queryClient.invalidateQueries(['chatrooms']);
-  //       },
-  //       onError: (err: any) => {
-  //         console.error(err);
-  //       },
-  //     },
-  //   );
-  // };
 
   const uploadChecker = (file: any) => {
     // * when mutiple uploads just return immediately to dont accept new files when reached the limit
@@ -330,12 +251,6 @@ const FromComputer = ({
 
     if (isAlreadyUploaded)
       return setError(modalLang.uploadVideo.err.upload.exist);
-
-    // if (videoFileTypeChecker(file.name) && canUploadVideos) {
-    //   handleVideoFileUpload(file);
-    //   setError('');
-    //   return;
-    // }
 
     if (fileTypeChecker(file.name) && canUploadDocuments) {
       handleFileUpload(file);
@@ -363,91 +278,6 @@ const FromComputer = ({
     // * make multiple upload.
     setFiles((prev) => [...prev, newFile]);
   };
-
-  // const handleVideoFileUpload = (file: any) => {
-  //   // if (!videoFileTypeChecker(file.name)) {
-  //   //   setError(modalLang.uploadVideo.err.upload.fileType);
-  //   //   return;
-  //   // }
-
-  //   // const isAlreadyUploaded = files.filter(
-  //   //   (uploaded: IVid) => uploaded.title === file.name,
-  //   // ).length;
-
-  //   // if (isAlreadyUploaded)
-  //   //   return setError(modalLang.uploadVideo.err.upload.exist);
-
-  //   if (
-  //     file.name.includes('.flv') ||
-  //     file.name.includes('.avi') ||
-  //     file.name.includes('.wmv')
-  //   ) {
-  //     const newVid: UploadedFileProps = {
-  //       title: file.name,
-  //       id: Math.random() * 999,
-  //       blobLink: '',
-  //       duration: '',
-  //       type: 'video',
-  //       file,
-  //     };
-
-  //     if (isInMyFiles || isInHomeCard) {
-  //       newVid.to_be_summarized = true;
-  //     }
-
-  //     // setFiles([newVid]);
-  //     // * uncomment the bottom line and comment the top line if you want to
-  //     // * make multiple upload.
-  //     setFiles((prev) => [...prev, newVid]);
-  //     return;
-  //   }
-
-  //   const videoUrl = URL.createObjectURL(file);
-
-  //   const video = document.createElement('video');
-  //   video.src = videoUrl;
-
-  //   video.onloadedmetadata = () => {
-  //     const duration = video.duration;
-
-  //     if (video.duration < MINIMUM_DURATION) {
-  //       return setError(modalLang.uploadVideo.err.upload.duration);
-  //     }
-
-  //     const newVid: UploadedFileProps = {
-  //       title: file.name,
-  //       id: Math.random() * 999,
-  //       blobLink: videoUrl,
-  //       duration: secondsToDuration(duration),
-  //       file,
-  //       type: 'video',
-  //     };
-
-  //     if (isInMyFiles || isInHomeCard) {
-  //       newVid.to_be_summarized = true;
-  //     }
-
-  //     // setFiles([newVid]);
-  //     // * uncomment the bottom line and comment the top line if you want to
-  //     // * make multiple upload.
-  //     setFiles((prev) => [...prev, newVid]);
-  //   };
-  // };
-
-  // const dropHandler = (e: any) => {
-  //   e.preventDefault();
-  //   const filesFromDrop = Array.from(e.dataTransfer.files);
-  //   // filesFromDrop.map((file: any) => handleVideoFileUpload(file));
-
-  //   filesFromDrop
-  //     .slice(0, multipleFiles ? MAXIMUM_UPLOADS : 1)
-  //     .map((file: any) => uploadChecker(file));
-  // };
-
-  // const dragOver = (e: DragEvent<HTMLDivElement>, isOver: boolean) => {
-  //   e.preventDefault();
-  //   setDragging(isOver);
-  // };
 
   const changeEvent = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
@@ -634,19 +464,10 @@ const FromComputer = ({
           <input
             type="file"
             name="file"
-            // {...(canUploadVideos &&
-            //   canUploadDocuments && {
-            //     accept:
-            //       'video/aac, video/avi, video/flac, video/flv, audio/x-m4a, video/m4v, video/mov, audio/mp3, video/mp4, video/ogg, video/ogv, video/wav, video/webm, video/wmv application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/plain',
-            //   })}
             {...(canUploadDocuments && {
               accept:
                 'application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/plain',
             })}
-            // {...(canUploadVideos && {
-            //   accept:
-            //     'video/aac, video/avi, video/flac, video/flv, audio/x-m4a, video/m4v, video/mov, audio/mp3, video/mp4, video/ogg, video/ogv, video/wav, video/webm, video/wmv',
-            // })}
             accept={acceptedInputFiles()}
             multiple={multipleFiles}
             onChange={changeEvent}

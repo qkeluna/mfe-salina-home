@@ -6,10 +6,8 @@ import { homePageService } from '@/dataServices/buboy/homepage';
 import { agentsData as reconstructData } from '@/lib/helpers/reconstructObject';
 import { IAgent } from '@/lib/typings/IAgentHomepage';
 import { useEffect, useMemo, useRef, useState } from 'react';
-// import useChatHooks from '@/hooks/useChatHooks';
 import { useAgentListStore } from '@/zustand/stores/agentStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
-// import HorizontalScrollContainer from '../HorizontalScroll/HorizontalScrollContainer';
 import PopularAgentCardSkeleton from '../Skeletons/PopularAgentCardSkeleton';
 import PopularAgentCard from './PopularAgentCard';
 
@@ -96,7 +94,6 @@ const PopularAgents = ({ sort }: Props) => {
             key={item.key}
             items={item}
             onClick={() => {
-              // handleSelectAgent();
               setAgentDetails(item);
               setSelectedAgent(item);
             }}

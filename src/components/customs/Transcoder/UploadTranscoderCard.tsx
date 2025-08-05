@@ -233,7 +233,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           });
 
           setTimeout(() => {
-            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}&projectId=${currentProjectId || ''}`;
+            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
           }, 500);
         });
       });

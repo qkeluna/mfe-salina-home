@@ -18,6 +18,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
+import { CONFIG } from '@/config/config';
 import { ellipseText } from '@/lib/helpers/ellipseText';
 import { getUserAvatar } from '@/lib/helpers/getUserAvatar';
 import { mainLang } from '@/lib/lang/mainLang';
@@ -34,10 +35,8 @@ import { useMainStore } from '@/zustand/stores/mainStore';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { PlusIcon } from 'lucide-react';
 import { useMemo } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import ChatIconSection from './ChatIconSection';
+import { useNavigate } from 'react-router-dom';
 import ListItem from './ListItem';
-import { CONFIG } from '@/config/config';
 
 type Props = {
   setSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -45,7 +44,6 @@ type Props = {
 };
 
 const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
-  const { pathname } = useLocation();
   const navigate = useNavigate();
   const {
     // setIsInactiveModalOpen,
@@ -69,11 +67,6 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
   const imageUrl = useMemo(() => {
     return getUserAvatar(user.profile_image, salinaToken.access_token);
   }, [user.profile_image, salinaToken.access_token]);
-
-  const isInChat =
-    pathname.includes('/chat') &&
-    !pathname.includes('/chats') &&
-    !pathname.includes('/agents');
 
   const items = [
     {
@@ -243,12 +236,6 @@ const NavigationBar = ({ isSidebarOpen, setSidebarOpen }: Props) => {
       </div>
       {/* </Link> */}
       <div className="flex items-center justify-end">
-        {isInChat && (
-          <div className="mr-8">
-            <ChatIconSection />
-          </div>
-        )}
-
         <div className="flex items-center gap-2">
           <Button
             id="new-chat-button-navbar"
