@@ -96,6 +96,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
   useIdleTimeout(milliseconds, () => {
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     setIsInactiveModalOpen(true);
+    window.postMessage({ event: 'logout', reason: 'idle_timeout' }, '*'); // trigger extension logout
   });
 
   return (

@@ -7,11 +7,17 @@ const useIdleTimeout = (
   const idleTimer = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    const handleTimeout = () => {
+      // Send logout message before executing the timeout callback
+      window.postMessage({ event: 'logout', reason: 'idle_timeout' }, '*');
+      onTimeout();
+    };
+
     const resetIdleTimer = (): void => {
       if (idleTimer.current) {
         clearTimeout(idleTimer.current);
       }
-      idleTimer.current = setTimeout(onTimeout, idleTimeoutDuration);
+      idleTimer.current = setTimeout(handleTimeout, idleTimeoutDuration);
     };
 
     const clearIdleTimer = (): void => {
