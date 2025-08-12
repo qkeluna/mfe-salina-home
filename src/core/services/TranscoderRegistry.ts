@@ -1,13 +1,13 @@
 // TranscoderRegistry.ts
-import TranscoderVModel from './Transcoder';
+import { Transcoder } from '../viewmodel/Transcoder';
 
-const transcoderInstances = new Set<TranscoderVModel>();
+const transcoderInstances = new Set<Transcoder>();
 
-export const registerTranscoder = (instance: TranscoderVModel) => {
+export const registerTranscoder = (instance: Transcoder) => {
   transcoderInstances.add(instance);
 };
 
-export const unregisterTranscoder = (instance: TranscoderVModel) => {
+export const unregisterTranscoder = (instance: Transcoder) => {
   transcoderInstances.delete(instance);
 };
 

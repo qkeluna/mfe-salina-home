@@ -8,7 +8,7 @@ type Props = {
 
 const Timer = ({ onSubmit }: Props) => {
   const time = new Date();
-  time.setSeconds(time.getSeconds() + 300); // TODO: change to 1800 after testing
+  time.setSeconds(time.getSeconds() + 1800);
   const { minutes, seconds } = useTimer({
     expiryTimestamp: time,
     onExpire: () => onSubmit(),

@@ -43,6 +43,7 @@ import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { videoPlayerStore } from '@/zustand/stores/videoPlayerStore';
 import { CaretRightIcon } from '@radix-ui/react-icons';
 import sign from 'jwt-encode';
+import { AlertTriangle } from 'lucide-react';
 import { ChangeEvent, useEffect, useState } from 'react';
 import { FiX } from 'react-icons/fi';
 import { useMutation } from 'react-query';
@@ -125,8 +126,13 @@ const FromComputer = ({
   ]);
   const { selectedAgent } = useAgentListStore(['selectedAgent']);
   const { resetChatWithVideo } = useChatWithVideo();
-  const { resetState, setUploadToApp, isVerifyingLink, setFileUploadError } =
-    useUploadStore();
+  const {
+    resetState,
+    setUploadToApp,
+    isVerifyingLink,
+    setFileUploadError,
+    fileUploadError,
+  } = useUploadStore();
   const { setVideoLink } = transcribeStore(['setVideoLink']);
   const { user } = useAuthStore();
   const { logsParameter: geoInfo } = useLogStore();
@@ -218,7 +224,9 @@ const FromComputer = ({
     } catch (err) {
       const errorMessage = extractServerErrorMessage(err);
       setFileUploadError(
-        errorMessage.message || 'Failed to upload file. Please try again.',
+        errorMessage.message ||
+          errorMessage.serverResponse ||
+          'Failed to upload file. Please try again.',
       );
       setIsUploadingFile(false);
       setLoading(false);
@@ -490,6 +498,19 @@ const FromComputer = ({
         <BodyText level={5} className="my-2 font-bold text-red-500">
           {error}
         </BodyText>
+      )}
+
+      {fileUploadError && (
+        <div className="mt-4 mb-6 p-4 bg-[#F9DCDA] border border-[#DD2026] rounded-lg">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="h-4 w-4 text-[#DD2026] mt-0.5 flex-shrink-0" />
+            <div className="flex-1 min-w-0">
+              <p className="text-sm text-[#DD2026] font-medium mb-1">
+                {fileUploadError}
+              </p>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Use a Project */}

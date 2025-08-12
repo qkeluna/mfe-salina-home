@@ -7,6 +7,7 @@ import ProjectLibrary from '@/assets/icons/ProjectLibrary';
 import UploadFileCard from '@/assets/icons/UploadFileCard';
 import { Button } from '@/components/ui';
 import { toast } from '@/components/ui/use-toast';
+import { CONFIG } from '@/config/config';
 import TranscoderVModel from '@/core/services/Transcoder';
 import { Transcoder } from '@/core/viewmodel/ResumableUpload';
 import { useProjectService } from '@/dataServices/bebot/project';
@@ -20,7 +21,10 @@ import {
   uploadFileTypeChecker,
   videoFileTypeChecker,
 } from '@/lib/helpers/stringHelpers';
+import { errorLang } from '@/lib/lang/errorLang';
 import { modalLang } from '@/lib/lang/modalLang';
+import { toastLang } from '@/lib/lang/toastLang';
+import { transcoderLang } from '@/lib/lang/transcoderLang';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
@@ -33,7 +37,7 @@ import {
   PopoverTrigger,
 } from '@radix-ui/react-popover';
 import { motion } from 'framer-motion';
-import { ClockIcon } from 'lucide-react';
+import { AlertTriangle, ClockIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FiX } from 'react-icons/fi';
 import { LuLoader2 } from 'react-icons/lu';
@@ -72,20 +76,22 @@ interface ICurrentError {
   currentProcess: string;
 }
 
+// Error state management
+interface ITranscoderError {
+  type: 'load' | 'transcode' | 'ffmpeg' | 'general' | 'noAudio';
+  message: string;
+  retryCount?: number;
+  timestamp: Date;
+}
+
 const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { theme } = useTheme();
   const { hash } = useLocation();
 
   const { closeModal } = useMainStore(['closeModal']);
-  const {
-    selectedProject: storeSelectedProject,
-    // projectsData: storeProjectsData,
-    // fetchNextPage: storeFetchNextPage,
-    // hasNextPage: storeHasNextPage,
-    // isFetchingNextPage: storeIsFetchingNextPage,
-    setProjectsData,
-  } = useProjectStore();
+  const { selectedProject: storeSelectedProject, setProjectsData } =
+    useProjectStore();
 
   const { useGetInfiniteProjects } = useProjectService();
   const {
@@ -121,21 +127,6 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
   // const [ffmpegStatus, setFfmpegStatus] = useState<TranscoderStatus>('');
 
-  const ResumableUpload: Transcoder = useMemo(
-    () =>
-      new TranscoderVModel({
-        onError: () => {
-          closeModal();
-          toast({
-            title: 'Error',
-            description: 'Failed to load ffmpeg, please try again.',
-            variant: 'destructive',
-          });
-        },
-      }),
-    [],
-  );
-
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoURL, setVideoURL] = useState('');
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
@@ -160,6 +151,10 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
   const [isDragging, setDragging] = useState(false);
 
+  // Enhanced error state
+  const [transcoderError, setTranscoderError] =
+    useState<ITranscoderError | null>(null);
+
   const setStatusFn = ({
     success,
     message,
@@ -177,6 +172,32 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     pause(); // Optional, but makes intention clear
     reset(undefined, false); // Reset and make sure it doesn't auto-start
   };
+
+  const ResumableUpload: Transcoder = useMemo(
+    () =>
+      new TranscoderVModel({
+        onError: () => {
+          setTranscoderError({
+            type: 'load',
+            message:
+              'Failed to load FFmpeg. Please check your connection and try again.',
+            timestamp: new Date(),
+          });
+          setStatusFn({
+            success: false,
+            message: 'Failed to create process id',
+          });
+          closeModal();
+          toast({
+            title: 'Error',
+            description: 'Failed to load ffmpeg, please try again.',
+            variant: 'destructive',
+            duration: 3000,
+          });
+        },
+      }),
+    [],
+  );
 
   const uploadMp3Process_Resumable = async (params: {
     process_id: string;
@@ -237,8 +258,13 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           }, 500);
         });
       });
-    } catch (err) {
-      console.log(err);
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: toastLang.error,
+        description: err.response?.data.message || errorLang.tryAgain,
+        duration: 3000,
+      });
     }
   };
 
@@ -247,111 +273,181 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     abortBooleanRef.current = true;
   };
 
+  // Enhanced error handling in loadFfmpeg
   const loadFfmpeg = async () => {
-    // retryCount = 0
-    // const MAX_RETRIES = 3;
+    let isTranscodingStarted = false;
 
     ResumableUpload.checkLogs(
       (progress: number) => {
-        if (progress === 100) {
-          setIsTranscoding(false);
+        // Only start tracking progress after actual transcoding
+        if (progress > 0.01) {
+          isTranscodingStarted = true;
         }
 
-        if (progress <= 1) {
-          seTtranscodingProgress(Math.ceil(Math.abs(progress) * 100));
+        // Only update progress if in the transcoding phase
+        if (isTranscodingStarted && progress <= 1) {
+          if (progress === 1) {
+            setIsTranscoding(false);
+            setTranscoderError(null);
+            seTtranscodingProgress(100);
+          } else {
+            seTtranscodingProgress(Math.ceil(progress * 100));
+          }
         }
       },
       (text) => {
-        console.log(text);
+        if (CONFIG.isDevelopment) {
+          console.log('FFmpeg log:', text);
+        }
+
+        // Look for transcoding start indicators
+        if (text.includes('Stream mapping:') || text.includes('Output #0')) {
+          isTranscodingStarted = true;
+        }
       },
       (error_message) => {
-        //   setisProcessStarted(false);
+        setTranscoderError({
+          type: 'ffmpeg',
+          message: error_message,
+          timestamp: new Date(),
+        });
         setcurrentError({
           timesRetried: 3,
           currentProcess: error_message,
+        });
+        setStatusFn({
+          success: false,
+          message: 'Failed to upload audio',
         });
       },
     );
 
     ResumableUpload.onStatusChange((status) => {
-      // setFfmpegStatus(status);
       if (status === 'loaded') {
         setIsFfmpedLoaded(ResumableUpload.isLoaded);
+        // Clear load errors when successfully loaded
+        if (transcoderError?.type === 'load') {
+          setTranscoderError(null);
+        }
       } else if (status === 'terminated') {
+        setTranscoderError({
+          type: 'general',
+          message: 'Transcoder was terminated unexpectedly',
+          timestamp: new Date(),
+        });
         abortApiCall();
         setIsFfmpedLoaded(false);
       }
     });
-
-    // // setLoaded(true);
-    // const intervalLoadChecker = setInterval(() => {
-    //   if (ResumableUpload.isLoaded) {
-    //     clearInterval(intervalLoadChecker);
-    //   }
-    // }, 1000);
   };
 
+  // Enhanced transcoding with better error handling
   const handleTranscoding = async ({ processId }: { processId: string }) => {
-    setStatusFn({
-      success: true,
-      message: 'Transcoding',
-    });
-
-    const fileType = files[0].type;
-
-    if (fileType === 'video') {
-      const uploadFileType = uploadFileTypeChecker(files[0].title);
-
-      if (uploadFileType === 'audio' && hash !== '#audio') {
-        const uploadFile = files[0].file;
-
-        if (!uploadFile) return;
-
-        const Uint8ArrayFile = await uploadFile.arrayBuffer();
-
-        const uint8Array = new Uint8Array(Uint8ArrayFile);
-
-        const audioBlob = new Blob([uint8Array], {
-          type: 'audio/mp3',
-        });
-
-        persistAudioBase64IDB(processId!, audioBlob);
-        uploadMp3Process_Resumable({
-          process_id: processId,
-          audioBlob,
-          // decodedToken: user.token,
-          fileName: files[0].title || '',
-        });
-        seTtranscodingProgress(100);
-        return;
-      }
-
-      setIsTranscoding(true);
-
-      const data = await ResumableUpload.processMedia(files[0].file!);
-
-      const audioBlob = new Blob([data], { type: 'audio/mp3' }); // or 'audio/mp3', etc.
-
-      const audioFile = new File(
-        [audioBlob],
-        files[0].file?.name || 'transcoded-audio.webm',
-        {
-          type: 'audio/mp3',
-        },
-      );
-
-      uploadMp3Process_Resumable({
-        process_id: processId,
-        audioBlob,
-        // decodedToken: user.token,
-        fileName: files[0].title || '',
+    try {
+      setStatusFn({
+        success: true,
+        message: 'Transcoding',
       });
 
-      const newAudioBlob = new Blob([audioFile], { type: 'audio/webm' });
-      const newVideoBlob = new Blob([files[0].file!], { type: 'video/webm' });
+      // Clear any previous transcoding errors
+      if (transcoderError?.type === 'transcode') {
+        setTranscoderError(null);
+      }
 
-      persistVideoBase64IDB(processId!, newVideoBlob);
-      persistAudioBase64IDB(processId!, newAudioBlob);
+      const fileType = files[0].type;
+
+      if (fileType === 'video') {
+        const uploadFileType = uploadFileTypeChecker(files[0].title);
+
+        if (uploadFileType === 'audio' && hash !== '#audio') {
+          const uploadFile = files[0].file;
+
+          if (!uploadFile) return;
+
+          const Uint8ArrayFile = await uploadFile.arrayBuffer();
+
+          const uint8Array = new Uint8Array(Uint8ArrayFile);
+
+          const audioBlob = new Blob([uint8Array], {
+            type: 'audio/mp3',
+          });
+
+          persistAudioBase64IDB(processId!, audioBlob);
+          uploadMp3Process_Resumable({
+            process_id: processId,
+            audioBlob,
+            // decodedToken: user.token,
+            fileName: files[0].title || '',
+          });
+          seTtranscodingProgress(100);
+          return;
+        }
+
+        setIsTranscoding(true);
+
+        try {
+          const data = await ResumableUpload.processMedia(files[0].file!);
+
+          const audioBlob = new Blob([data], { type: 'audio/mp3' }); // or 'audio/mp3', etc.
+
+          const audioFile = new File(
+            [audioBlob],
+            files[0].file?.name || 'transcoded-audio.webm',
+            {
+              type: 'audio/mp3',
+            },
+          );
+
+          uploadMp3Process_Resumable({
+            process_id: processId,
+            audioBlob,
+            // decodedToken: user.token,
+            fileName: files[0].title || '',
+          });
+
+          const newAudioBlob = new Blob([audioFile], { type: 'audio/webm' });
+          const newVideoBlob = new Blob([files[0].file!], {
+            type: 'video/webm',
+          });
+
+          persistVideoBase64IDB(processId!, newVideoBlob);
+          persistAudioBase64IDB(processId!, newAudioBlob);
+        } catch (transcodingError) {
+          const errorMessage =
+            transcodingError instanceof Error
+              ? transcodingError.message
+              : 'Unknown error';
+
+          const errorType: ITranscoderError['type'] = 'transcode';
+          let displayMessage = transcoderLang.errors.transcode;
+
+          // Check for specific no-audio error
+          if (
+            errorMessage.includes('no audio track') ||
+            errorMessage.includes('audio for transcription')
+          ) {
+            displayMessage = transcoderLang.errors.noAudio;
+          }
+
+          setTranscoderError({
+            type: errorType,
+            message: displayMessage,
+            timestamp: new Date(),
+          });
+
+          setStatusFn({
+            success: false,
+            message: 'Failed to upload audio',
+          });
+          setIsTranscoding(false);
+          throw transcodingError;
+        }
+      }
+    } catch (error) {
+      setStatusFn({
+        success: false,
+        message: 'Failed to upload audio',
+      });
     }
   };
 
@@ -382,7 +478,6 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         });
 
         const { process_id } = response;
-        // setCurrentProcessId(process_id);
         handleTranscoding({ processId: process_id });
       } catch (err) {
         pause();
@@ -390,9 +485,6 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           success: false,
           message: 'Failed to create process id',
         });
-        // setisProcessIdtriggered(false);
-        // setprocessLabelTrigger('Initializing process', true);
-        // console.log(err);
       }
     }
   };
@@ -551,6 +643,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     const filtered = files.filter((file: IVid) => file.id !== id);
     setFiles(filtered);
     setError('');
+    setTranscoderError(null);
 
     seTtranscodingProgress(0);
     setIsTranscoding(false);
@@ -744,8 +837,8 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           />
         ))}
 
-        {currentStatus.message && (
-          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark">
+        {currentStatus.message && !transcoderError && (
+          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark items-center">
             <p className="flex items-center gap-1 h-[1.2rem]">
               <ClockIcon className="w-4 h-4" />
               <span>
@@ -766,7 +859,35 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           </div>
         )}
 
-        {!!error.length && (
+        {/* Error Display */}
+        {transcoderError && files.length > 0 && (
+          <div className="mt-4 mb-6 p-4 bg-[#F9DCDA] border border-[#DD2026] rounded-lg">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="h-4 w-4 text-[#DD2026] mt-0.5 flex-shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm text-[#DD2026] font-medium mb-1">
+                  {transcoderError.type === 'load' && 'Loading Error'}
+                  {transcoderError.type === 'transcode' && 'Processing Error'}
+                  {transcoderError.type === 'ffmpeg' && 'Engine Error'}
+                  {transcoderError.type === 'general' && 'Upload Error'}
+                  {transcoderError.type === 'noAudio' && 'No Audio Error'}
+                </p>
+                <p className="text-sm text-[#DD2026]">
+                  {transcoderLang.errors[transcoderError.type]}
+                </p>
+                {transcoderError.retryCount &&
+                  transcoderError.retryCount > 0 && (
+                    <p className="text-xs text-[#DD2026] mt-1">
+                      Retry attempt: {transcoderError.retryCount}
+                    </p>
+                  )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Existing error display for backward compatibility */}
+        {!!error.length && !transcoderError && (
           <BodyText level={5} className="!text-red-500 my-2 font-bold">
             {error}
           </BodyText>

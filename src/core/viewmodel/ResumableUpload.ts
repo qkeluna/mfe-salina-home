@@ -1,4 +1,4 @@
-import { TranscoderStatus } from "../services/Transcoder";
+import { TranscoderStatus } from './Transcoder';
 
 export interface Transcoder {
   isLoaded: boolean;
