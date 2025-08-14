@@ -107,7 +107,7 @@ const CreateProjectModal = ({
               placeholder="Name of your project"
               value={projectName}
               onChange={handleNameChange}
-              className="bg-input-and-foreground-main focus:border-[#EBEAE9] focus-visible:ring-0 focus-visible:border-2"
+              className="bg-input-and-foreground-main text-text-paragraph focus:border-[#EBEAE9] focus-visible:ring-0 focus-visible:border-2"
               aria-required="true"
               aria-invalid={!!errorMessage}
               aria-describedby={errorMessage ? 'project-error' : undefined}
@@ -128,7 +128,7 @@ const CreateProjectModal = ({
               placeholder="Describe your project, goals, subject, etc..."
               value={projectDescription}
               onChange={handleDescriptionChange}
-              className="min-h-[100px] bg-input-and-foreground-main focus:border-[#EBEAE9] focus-visible:ring-0 focus-visible:border-2 resize-none"
+              className="min-h-[100px] bg-input-and-foreground-main text-text-paragraph focus:border-[#EBEAE9] focus-visible:ring-0 focus-visible:border-2 resize-none"
               aria-labelledby="project-description-label"
             />
           </div>

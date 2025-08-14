@@ -115,9 +115,6 @@ const ProjectContent = ({
         {/* Intersection observer target */}
         {hasNextPage && !isLoading && <div ref={loadMoreRef} className="h-4" />}
 
-        {/* Divider */}
-        <div className="h-[1px] bg-stroke-main" />
-
         {/* Start new project button - always visible */}
         <button
           type="button"
