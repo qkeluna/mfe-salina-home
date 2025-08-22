@@ -83,7 +83,7 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
         sessionStorage.setItem('query', queryToStore);
       }
 
-      window.location.href = `${MAIN_ROUTES.CHAT}?rid=${chatroomId}`;
+      window.location.href = `${MAIN_ROUTES.CHAT}?search=true&rid=${chatroomId}`;
     } catch (error) {
       const { message } = extractServerErrorMessage(error);
       toast({
