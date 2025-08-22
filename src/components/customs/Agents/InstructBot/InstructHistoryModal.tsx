@@ -95,7 +95,7 @@ const InstructHistoryModal = () => {
         getChatHistoryData.map((chat) => {
           return (
             <InstructChatCard
-              key={chat._id}
+              key={chat.id || chat._id}
               chat={chat}
               refetch={getChatHistoryRefetch}
             />

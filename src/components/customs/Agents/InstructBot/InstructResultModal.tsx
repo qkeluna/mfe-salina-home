@@ -9,11 +9,6 @@
 import ClockIcon from '@/assets/icons/ClockIcon';
 import CopyWithAi from '@/assets/icons/CopyWithAi';
 import { Button } from '@/components/ui';
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from '@/components/ui/hover-card';
 import { markDownElements } from '@/hooks/useMarkDown';
 import { useScrollToBottom } from '@/hooks/useScrollToBottom';
 import { copyText } from '@/lib/helpers/copyText';
@@ -24,7 +19,7 @@ import remarkGfm from 'remark-gfm';
 import LazyLoader from '../../AnimatedLoader/LazyLoader';
 import Heading from '../../Typography/Heading';
 import SubHeading from '../../Typography/SubHeading';
-import { Flex } from '../../Wrappers';
+import { Flex, TooltipWrapper } from '../../Wrappers';
 import PasteToChatModal from './PasteToChatModal';
 
 const InstructResultModal = () => {
@@ -54,20 +49,7 @@ const InstructResultModal = () => {
             <div className="rounded-md border border-stroke-card px-4 py-2 flex flex-col gap-2 w-full">
               <Flex variant="betweenCentered">
                 <Flex variant="startCentered" className="h-full gap-2">
-                  <HoverCard openDelay={300}>
-                    <HoverCardTrigger asChild className="items-center">
-                      <span className="cursor-pointer">
-                        <ClockIcon className="w-4 text-icon-main" />
-                      </span>
-                    </HoverCardTrigger>
-                    <HoverCardContent
-                      className="flex px-2 py-1 w-fit lg:hidden"
-                      align="center"
-                    >
-                      Just now
-                    </HoverCardContent>
-                  </HoverCard>
-
+                  <ClockIcon className="w-4 text-icon-main" />
                   <p className="hidden text-sm lg:flex">Just now</p>
                 </Flex>
                 <Flex variant="endCentered">
@@ -75,24 +57,16 @@ const InstructResultModal = () => {
                     content={buboyResponse}
                     disabled={chat.buboyBotIsTyping}
                   />
-                  <HoverCard openDelay={0}>
-                    <HoverCardTrigger asChild>
-                      <Button
-                        id="copy-button-instruct"
-                        onClick={() => copyText(buboyResponse)}
-                        variant="ghost"
-                        className="rounded-full py-0 px-2.5"
-                        icon={<CopyWithAi className="w-4 h-4" />}
-                        disabled={chat.buboyBotIsTyping}
-                      />
-                    </HoverCardTrigger>
-                    <HoverCardContent
-                      className="px-2 py-1 w-fit"
-                      align="center"
-                    >
-                      Copy
-                    </HoverCardContent>
-                  </HoverCard>
+                  <TooltipWrapper content="Copy" side="bottom">
+                    <Button
+                      id="copy-button-instruct"
+                      onClick={() => copyText(buboyResponse)}
+                      variant="ghost"
+                      className="rounded-full py-0 px-2.5 hover:bg-hover-main hover:text-text-paragraph"
+                      icon={<CopyWithAi className="w-4 h-4" />}
+                      disabled={chat.buboyBotIsTyping}
+                    />
+                  </TooltipWrapper>
                 </Flex>
               </Flex>
               <div className="text-sm break-words truncate w-full">

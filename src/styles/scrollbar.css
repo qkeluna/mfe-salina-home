@@ -1,11 +1,16 @@
 .scrollbar {
   overflow-y: auto;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: stable both-edges; 
 }
 
 .scrollbar-hide::-webkit-scrollbar {
   width: 0px;
   height: 0px;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
 }
 
 /* Set the width and height of the scrollbar */
@@ -16,7 +21,7 @@
 }
 
 .scrollbar:hover::-webkit-scrollbar-track {
-  background-color: rgba(241, 241, 241, 0.5);
+  background-color: var(--scrollbar-bg-color);
   scrollbar-width: auto;
   width: 6px;
   height: 6px;
@@ -30,7 +35,7 @@
 }
 
 .scrollbar:hover::-webkit-scrollbar-thumb {
-  background-color: #e4e4e7;
+  background-color: var(--scrollbar-color);
   border-radius: 8px;
   cursor: auto;
 }

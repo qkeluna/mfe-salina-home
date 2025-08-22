@@ -126,6 +126,10 @@
     /* shadow */
     --color-shadow-main: 0 0 0;
     --radius: 0.5rem;
+
+    /* scrollbar */
+    --scrollbar-color: rgba(228, 228, 231, 1);
+    --scrollbar-bg-color: rgba(241, 241, 241, 0.5);
   }
 
   /* Dark Mode Colors */
@@ -185,6 +189,10 @@
 
     /* shadow */
     --color-shadow-main: 0 0 0;
+
+    /* scrollbar */
+    --scrollbar-color: rgba(121, 121, 123, 1);
+    --scrollbar-bg-color: rgba(43, 42, 39, 1);
   }
 }
 

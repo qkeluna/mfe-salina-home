@@ -25,7 +25,7 @@ const InstructChatCard = ({ chat, refetch }: Props) => {
 
   const handleUpdateContent = () => {
     const payload = {
-      _id: chat._id,
+      _id: chat.id || chat._id,
       feedback: chat.feedback,
       is_pinned: !chat.is_pinned,
       content: cardContent,
@@ -66,7 +66,7 @@ const InstructChatCard = ({ chat, refetch }: Props) => {
           <div>
             <Textarea
               placeholder="Type anything..."
-              id={`edit-instruct-chat-${chat._id}`}
+              id={`edit-instruct-chat-${chat.id || chat._id}`}
               className="scrollbar bg-input-field w-full focus-visible:ring-transparent  h-56 resize-none"
               defaultValue={cardContent}
               onChange={(e) => setCardContent(e.target.value)}

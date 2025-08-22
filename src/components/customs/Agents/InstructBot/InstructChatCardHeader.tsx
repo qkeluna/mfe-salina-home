@@ -20,7 +20,7 @@ import {
   IMessageDeletePayload,
   IMessages,
 } from '@/lib/typings/IAgentChatThread';
-import { formatTimeAgoCompact } from '@/lib/utils';
+import { cn, formatTimeAgoCompact } from '@/lib/utils';
 import useInstructBotStore from '@/zustand/stores/instructBotStore';
 import { useState } from 'react';
 import { FaCheck } from 'react-icons/fa6';
@@ -66,7 +66,7 @@ const InstructChatCardHeader = ({
 
   const pinChatOnClick = () => {
     const payload = {
-      _id: chat._id,
+      _id: chat.id || chat._id,
       feedback: chat.feedback,
       is_pinned: !chat.is_pinned,
     };
@@ -133,16 +133,19 @@ const InstructChatCardHeader = ({
           />
         </TooltipWrapper>
 
-        <span
-          className="cursor-pointer w-[27px] flex justify-center"
-          onClick={pinChatOnClick}
-        >
-          <StarFilledIcon
-            className={`w-[25px] ${
-              chat.is_pinned ? 'fill-[#F0AD00]' : 'fill-gray-400'
-            }`}
-          />
-        </span>
+        <TooltipWrapper content="Pin" side="bottom">
+          <span
+            className="cursor-pointer w-[27px] flex justify-center"
+            onClick={pinChatOnClick}
+          >
+            <StarFilledIcon
+              className={cn(
+                'w-[25px] fill-gray-400',
+                chat.is_pinned && 'fill-[#F0AD00]',
+              )}
+            />
+          </span>
+        </TooltipWrapper>
 
         <TooltipWrapper content="Delete" side="bottom">
           <Button

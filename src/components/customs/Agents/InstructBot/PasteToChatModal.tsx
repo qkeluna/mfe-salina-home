@@ -77,6 +77,12 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
   const handleAddToChatroom = (chatroomId: string) => {
     try {
       setAgentQuery({ query: content, aiSearch: true });
+
+      if (content?.trim()) {
+        const queryToStore = content.trim();
+        sessionStorage.setItem('query', queryToStore);
+      }
+
       window.location.href = `${MAIN_ROUTES.CHAT}?rid=${chatroomId}`;
     } catch (error) {
       const { message } = extractServerErrorMessage(error);

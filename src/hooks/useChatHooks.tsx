@@ -395,6 +395,7 @@ const useChatHooks = () => {
   ) => {
     try {
       const response = await mutateUpdateBuboyChat(payload);
+      queryClient.invalidateQueries(['message_thread']);
 
       if (chat.refetchBuboy) chat.refetchBuboy();
       if (onSuccess) onSuccess(response);

@@ -1,5 +1,4 @@
 import { useAxios } from '@/hooks/useAxios';
-import { transformPayload } from '@/lib/transformPayload';
 import {
   IMessageDeletePayload,
   IMessageRequestPayload,
@@ -9,7 +8,7 @@ import {
 import { BUBOY } from '@/shared/endpoints/endpoints';
 import { useInfiniteQuery } from 'react-query';
 
-const { GET, POST, DELETE } = useAxios();
+const { GET, PUT, DELETE } = useAxios();
 export const messageThreadService = () => {
   const getMessageDao = async (payload?: IMessageRequestPayload) => {
     // const transformedPayload =
@@ -53,13 +52,9 @@ export const messageThreadService = () => {
   };
 
   const updateMessage = async (payload: IMessageUpdatePayload) => {
-    const transformedPayload = transformPayload<IMessageUpdatePayload>(payload);
-
-    const response = await POST({
+    const response = await PUT({
       url: BUBOY.AGENTS.MESSAGE.UPDATE,
-      params: {
-        token: transformedPayload,
-      },
+      params: payload,
     });
     return response.data;
   };
