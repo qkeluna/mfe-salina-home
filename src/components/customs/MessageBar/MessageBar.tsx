@@ -1,7 +1,7 @@
 import { File, Navigation, Playlist, Plus, SalinaBot } from '@/assets/icons';
 import FolderLibrary from '@/assets/icons/FolderLibrary';
-import { Input } from '@/components/ui';
 import Button from '@/components/ui/button';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,7 +19,6 @@ import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry
 import { bebotChatroomService } from '@/dataServices/bebot/chatroom';
 import { useProjectService } from '@/dataServices/bebot/project';
 import { bebotUploadService } from '@/dataServices/bebot/upload';
-import useUpload from '@/hooks/useUpload';
 import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 import { errorLang } from '@/lib/lang/errorLang';
 import { homeLang } from '@/lib/lang/homeLang';
@@ -43,6 +42,7 @@ import SearchContent from '../Searchbar/SearchContent';
 import UploadFileCards from '../Searchbar/UploadFileCards';
 import ResumableUploadCardModal from '../Transcoder/ResumableUploadCardModal';
 import UploadTranscoderCard from '../Transcoder/UploadTranscoderCard';
+import UploadVideo from '../UploadVideo/UploadVideo';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
 
 // interface Project {
@@ -74,6 +74,7 @@ const MessageBar = () => {
     title: string;
   } | null>(null);
   const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+  const [uploadFileModalOpen, setUploadFileModalOpen] = useState(false);
 
   // Project data fetching
   const { useGetInfiniteProjects } = useProjectService();
@@ -118,7 +119,6 @@ const MessageBar = () => {
   // Hooks
 
   const { hash } = useLocation();
-  const { handleSelectFile } = useUpload();
 
   // Services and Mutations
   const { createChatRoom } = bebotChatroomService();
@@ -270,6 +270,7 @@ const MessageBar = () => {
 
   // File attachment button handlers
   const handleFileAttachment = () => {
+    setUploadFileModalOpen(true);
     if (hiddenFileInput && hiddenFileInput.current) {
       hiddenFileInput.current.click();
     }
@@ -548,15 +549,14 @@ const MessageBar = () => {
       ) : null}
 
       {/* File input for opening the file picker */}
-      <Input
-        id="file-input-home"
-        type="file"
-        multiple={false}
-        onChange={(e) => handleSelectFile(e, MAXIMUM_FILES_UPLOADS)}
-        ref={hiddenFileInput}
-        className="hidden"
-        accept="application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/plain"
-      />
+      <Dialog
+        open={uploadFileModalOpen}
+        onOpenChange={(open) => setUploadFileModalOpen(open)}
+      >
+        <DialogContent className="p-2 border-stroke-card text-text-paragraph w-full max-w-[570px] focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-transparent focus-visible:border-none">
+          <UploadVideo canUploadDocuments uploadFrom="/home" />
+        </DialogContent>
+      </Dialog>
     </motion.div>
   );
 };

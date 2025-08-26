@@ -14,6 +14,7 @@ interface Props {
   canUploadDocuments?: boolean;
   canUploadVideos?: boolean;
   multipleFiles?: boolean;
+  uploadFrom?: '/chat' | '/home';
 }
 
 const UploadVideo = ({
@@ -21,6 +22,7 @@ const UploadVideo = ({
   canUploadDocuments,
   multipleFiles,
   canUploadVideos,
+  uploadFrom,
 }: Props) => {
   const { resetState: resetUploadStore, setFileUploadError } = useUploadStore();
   const [activeMode, setActiveMode] = useState<'none' | 'upload' | 'link'>(
@@ -83,6 +85,7 @@ const UploadVideo = ({
           setActiveMode={setActiveMode}
           isInHomeCard={isInHomeCard}
           multipleFiles={multipleFiles}
+          uploadFrom={uploadFrom}
         />
       )}
 

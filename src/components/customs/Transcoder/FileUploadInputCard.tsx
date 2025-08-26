@@ -1,4 +1,6 @@
 import UploadFileCard from '@/assets/icons/UploadFileCard';
+import useUpload from '@/hooks/useUpload';
+import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
 
@@ -11,6 +13,7 @@ interface FileUploadInputCardProps {
   type: 'document' | 'media';
   isFfmpegLoaded?: boolean;
   multipleFiles?: boolean;
+  uploadFrom?: '/chat' | '/home';
 }
 
 const FileUploadInputCard = ({
@@ -22,8 +25,10 @@ const FileUploadInputCard = ({
   type,
   isFfmpegLoaded,
   multipleFiles,
+  uploadFrom,
 }: FileUploadInputCardProps) => {
   const { theme } = useTheme();
+  const { handleSelectFile } = useUpload();
 
   return (
     <div
@@ -81,7 +86,11 @@ const FileUploadInputCard = ({
             : 'application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/plain'
         }
         multiple={multipleFiles || false}
-        onChange={changeEvent}
+        onChange={
+          uploadFrom === '/home'
+            ? (e) => handleSelectFile(e, MAXIMUM_FILES_UPLOADS)
+            : changeEvent
+        }
         hidden
         value=""
       />

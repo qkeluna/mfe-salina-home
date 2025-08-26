@@ -60,7 +60,7 @@ interface Props {
   canUploadDocuments?: boolean;
   canUploadVideos?: boolean;
   multipleFiles?: boolean;
-  uploadFrom?: '/chat';
+  uploadFrom?: '/chat' | '/home';
 }
 
 interface Project {
@@ -418,6 +418,7 @@ const FromComputer = ({
             dragOver={() => {}}
             dropHandler={() => {}}
             type="document"
+            uploadFrom={uploadFrom}
           />
         ) : (
           <div
