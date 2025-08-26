@@ -30,9 +30,6 @@ const UploadFile = () => {
           canUploadDocuments
           setActiveMode={setActiveMode}
           uploadFrom="/chat"
-          // isInHomeCard={isInHomeCard}
-          // setMessages={setMessages}
-          // multipleFiles={multipleFiles}
         />
       )}
     </div>

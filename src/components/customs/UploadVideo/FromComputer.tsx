@@ -48,6 +48,7 @@ import { ChangeEvent, useEffect, useState } from 'react';
 import { FiX } from 'react-icons/fi';
 import { useMutation } from 'react-query';
 import { useLocation } from 'react-router-dom';
+import FileUploadInputCard from '../Transcoder/FileUploadInputCard';
 import BodyText from '../Typography/BodyText';
 import Flex from '../Wrappers/Flex';
 import SelectedVideo from './SelectedVideo';
@@ -67,15 +68,6 @@ interface Project {
   name: string;
 }
 
-// interface ProjectContentData {
-//   pages: Array<{
-//     success: boolean;
-//     server_response: string;
-//     message?: string;
-//     data?: Project[];
-//   }>;
-// }
-
 const FromComputer = ({
   setActiveMode,
   isInHomeCard,
@@ -84,8 +76,6 @@ const FromComputer = ({
   multipleFiles,
   uploadFrom,
 }: Props) => {
-  // const queryClient = useQueryClient();
-  // const scrollRef = useRef<HTMLDivElement>(null);
   const {
     closeModal,
     setSelectedPlatform,
@@ -419,70 +409,79 @@ const FromComputer = ({
   return (
     <form onSubmit={submitHandler}>
       <label className={cn('', isVerifyingLink && 'pointer-events-none')}>
-        <div
-          id="from-computer-div"
-          className={cn(
-            'w-full mb-2 cursor-pointer rounded-lg border p-4 transition-colors hover:border-primary-500 border-stroke-card group',
-            dragging && 'border-primary-500',
-            uploadFrom === '/chat' && 'p-1',
-          )}
-          onClick={() => {
-            if (canUploadDocuments) {
-              return;
-            }
-
-            const signedToken = sign(
-              { access_token: user.token },
-              CONFIG.ACCESS_SECRET,
-            );
-
-            if (CONFIG.SALINA_TRANSCODER_URL) {
-              window.location.href = `${
-                CONFIG.SALINA_TRANSCODER_URL
-              }?token=${signedToken}${
-                pathname === '/chat' ? `&from=chat&rid=${currentRoomId}` : ''
-              }`;
-            }
-          }}
-        >
-          <Flex variant="startCentered" className="w-full gap-2">
-            <Upload
-              className={cn(
-                'w-[5rem] [&>path]:fill-icon-main',
-                uploadFrom === '/chat' && '[&>path]:fill-primary-500',
-              )} // [&>path]:fill-primary-500
-            />
-            <div>
-              <p className="text-sm font-semibold text-text-paragraph">
-                {uploadFrom === '/chat'
-                  ? 'Supported Files'
-                  : 'From your local device'}
-              </p>
-              <p className="text-xs uppercase text-placeholder-dark">
-                {canUploadVideos && modalLang.uploadVideo.validVids}
-                {canUploadDocuments && modalLang.uploadFiles.validFiles}
-              </p>
-            </div>
-            <CaretRightIcon
-              className="ml-auto text-text-paragraph"
-              width={30}
-              height={30}
-            />
-          </Flex>
-          <input
-            type="file"
-            name="file"
-            {...(canUploadDocuments && {
-              accept:
-                'application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/plain',
-            })}
-            accept={acceptedInputFiles()}
-            multiple={multipleFiles}
-            onChange={changeEvent}
-            hidden
-            value=""
+        {canUploadDocuments && files.length === 0 ? (
+          <FileUploadInputCard
+            isDragging={dragging}
+            isFfmpegLoaded={false}
+            disabled={false}
+            changeEvent={changeEvent}
+            dragOver={() => {}}
+            dropHandler={() => {}}
+            type="document"
           />
-        </div>
+        ) : (
+          <div
+            id="from-computer-div"
+            className={cn(
+              'w-full mb-2 cursor-pointer rounded-lg border p-4 transition-colors hover:border-primary-500 border-stroke-card group',
+              dragging && 'border-primary-500',
+              uploadFrom === '/chat' && 'p-1',
+              canUploadDocuments && files.length > 0 && 'hidden',
+            )}
+            onClick={() => {
+              if (canUploadDocuments) {
+                return;
+              }
+
+              const signedToken = sign(
+                { access_token: user.token },
+                CONFIG.ACCESS_SECRET,
+              );
+
+              if (CONFIG.SALINA_TRANSCODER_URL) {
+                window.location.href = `${
+                  CONFIG.SALINA_TRANSCODER_URL
+                }?token=${signedToken}${
+                  pathname === '/chat' ? `&from=chat&rid=${currentRoomId}` : ''
+                }`;
+              }
+            }}
+          >
+            <Flex variant="startCentered" className="w-full gap-2">
+              <Upload
+                className={cn(
+                  'w-[5rem] [&>path]:fill-icon-main',
+                  uploadFrom === '/chat' && '[&>path]:fill-primary-500',
+                )} // [&>path]:fill-primary-500
+              />
+              <div>
+                <p className="text-sm font-semibold text-text-paragraph">
+                  {uploadFrom === '/chat'
+                    ? 'Supported Files'
+                    : 'From your local device'}
+                </p>
+                <p className="text-xs uppercase text-placeholder-dark">
+                  {canUploadVideos && modalLang.uploadVideo.validVids}
+                  {canUploadDocuments && modalLang.uploadFiles.validFiles}
+                </p>
+              </div>
+              <CaretRightIcon
+                className="ml-auto text-text-paragraph"
+                width={30}
+                height={30}
+              />
+            </Flex>
+            <input
+              type="file"
+              name="file"
+              accept={acceptedInputFiles()}
+              multiple={multipleFiles}
+              onChange={changeEvent}
+              hidden
+              value=""
+            />
+          </div>
+        )}
       </label>
 
       {files?.map((file: IVid, ind) => (

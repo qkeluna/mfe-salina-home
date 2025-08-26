@@ -4,7 +4,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import ProjectLibrary from '@/assets/icons/ProjectLibrary';
-import UploadFileCard from '@/assets/icons/UploadFileCard';
 import { Button } from '@/components/ui';
 import { toast } from '@/components/ui/use-toast';
 import { CONFIG } from '@/config/config';
@@ -28,7 +27,6 @@ import { transcoderLang } from '@/lib/lang/transcoderLang';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
-import { useTheme } from '@/providers/ThemeProvider';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useProjectStore } from '@/zustand/stores/projectStore';
 import {
@@ -48,6 +46,7 @@ import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
 import { TooltipWrapper } from '../Wrappers';
+import FileUploadInputCard from './FileUploadInputCard';
 
 // Define component props
 
@@ -86,7 +85,6 @@ interface ITranscoderError {
 
 const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
-  const { theme } = useTheme();
   const { hash } = useLocation();
 
   const { closeModal } = useMainStore(['closeModal']);
@@ -713,13 +711,6 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           {modalLang.uploadFiles.heading}
         </Heading>
 
-        {/* <SubHeading
-          level={5}
-          className="text-center mb-2 text-[#697586] font-medium"
-        >
-          {modalLang.uploadVideo.subHeading}
-        </SubHeading> */}
-        {/* <br /> */}
         <div className="flex flex-col items-center justify-center">
           <p className="text-xs text-placeholder-dark font-normal">
             {modalLang.uploadVideo.subSubHeading1}
@@ -736,70 +727,15 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         {files.length === 0 && (
           <label>
             {isFfmpedLoaded ? (
-              <div
-                id="transcoder-input-file-upload"
-                className={cn(
-                  'flex flex-col items-center justify-center gap-4 w-full mb-2 cursor-pointer rounded-lg border border-dashed p-10 transition-colors hover:border-primary-500 border-gray-500 group duration-200 hover:bg-home-card',
-                  isDragging && 'border-primary-500 bg-home-card',
-                  !isFfmpedLoaded && 'opacity-[0.5] pointer-events-none',
-                  disabled && 'opacity-50 pointer-events-none',
-                )}
-                style={
-                  {
-                    '--transision-value': '200',
-                    '--hover-translate-x': '1.8rem',
-                    '--hover-translate-y': '0.5rem',
-                  } as React.CSSProperties
-                }
-                onDragOver={(e) => dragOver(e, true)}
-                onDragLeave={(e) => dragOver(e, false)}
-                onDrop={dropHandler}
-              >
-                {/* <UploadCircle
-                  className={cn(
-                    'text-[#141B34]',
-                    theme !== 'light' && 'text-icon-main',
-                  )}
-                /> */}
-
-                <UploadFileCard
-                  isDraggingFile={isDragging}
-                  cardBackgroundColor={
-                    theme === 'light' ? '#FFFFFF' : '#2B2A27'
-                  }
-                  cardBorderColor={theme === 'light' ? '#EDEDED' : '#6C6A60'}
-                  iconColor={theme === 'light' ? '#333333' : '#FAFAFA'}
-                />
-
-                <div className="flex flex-col items-center justify-center gap-1">
-                  <p className="text-base font-medium leading-[1.8]">
-                    Upload file
-                  </p>
-                  <p className="text-sm leading-[1.8]">
-                    Click to browse or or drag and drop files here
-                  </p>
-                  <p
-                    className={cn(
-                      '!text-xxs uppercase text-[#697586CC] break-words text-center mt-1',
-                      theme !== 'light' && 'text-placeholder-main',
-                    )}
-                  >
-                    AAC, AVI, FLAC, FLV, M4A, M4V, MOV, MP3, MP4, OGG, OGV, WAV,
-                    WEBM, WMV
-                  </p>
-                </div>
-
-                <input
-                  disabled={!isFfmpedLoaded || disabled}
-                  type="file"
-                  name="file"
-                  accept="audio/aac, .aac, .avi, .ogg, video/x-flv, video/quicktime, video/mp4, audio/mpeg, audio/mp3, audio/wav, audio/webm, audio/ogg, video/webm, video/ogg"
-                  multiple={false}
-                  onChange={changeEvent}
-                  hidden
-                  value=""
-                />
-              </div>
+              <FileUploadInputCard
+                isDragging={isDragging}
+                isFfmpegLoaded={isFfmpedLoaded}
+                disabled={disabled}
+                changeEvent={changeEvent}
+                dragOver={dragOver}
+                dropHandler={dropHandler}
+                type="media"
+              />
             ) : (
               <div className="w-full flex items-center justify-center h-[190px]">
                 {isFfmpedLoaded ? (
@@ -962,62 +898,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
             </Button>
           </div>
         )}
-
-        {/* {!!files.length && errorOccured && (
-          <Button
-            autoFocus
-            id="video-upload-btn-video-file"
-            disabled={!errorOccured}
-            className="w-full mt-2"
-            onClick={() => {
-              if (currentError.timesRetried >= 3) {
-                reset();
-                pause();
-                files?.map((item: IVid) => {
-                  removeFile(item.id);
-
-                  return true;
-                });
-              } else {
-                retryProcess();
-              }
-            }}
-            // loading={loading}
-          >
-            {currentError.timesRetried >= 3 ? 'Reupload' : 'Retry'}
-          </Button>
-        )} */}
-        {/* {!!files.length && (
-          <span className="mb-2 text-xxs flex items-center gap-1 my-2 text-text-paragraph">
-            {seconds > 0 && (
-              <>
-                <ClockIcon /> {minutes.toString().padStart(2, '0')}:
-                {seconds.toString().padStart(2, '0')}
-                <span>
-                  {' '}
-                  - {errorOccured && 'Error: '}
-                  {processLabel}
-                </span>
-              </>
-            )}
-          </span>
-        )} */}
       </form>
-      {/* {activeMode === 'none' && (
-            <Flex variant="centered" className="gap-4 my-8">
-              <div className="border-t flex-1 border-[#CBD5E1]" />
-              <BodyText level={4}>OR</BodyText>
-              <div className="border-t flex-1 border-[#CBD5E1]" />
-            </Flex>
-          )} */}
-      {/* INSERT YT LINK */}
-      {/* {activeMode !== 'upload' && (
-            <FromLink
-              setActiveMode={setActiveMode}
-              isInHomeCard={isInHomeCard}
-              multipleFiles={multipleFiles}
-            />
-          )} */}
     </div>
   );
 };

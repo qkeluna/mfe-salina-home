@@ -303,15 +303,6 @@ const MessageBar = () => {
   };
   // End of file attachment button handlers
 
-  // Sets the transcription from the microphone to the query
-  // useEffect(() => {
-  //   if (transcription) {
-  //     console.log('transcription', transcription);
-  //     setQuery((prevQuery) => `${prevQuery} ${transcription}`);
-  //     setTranscription('');
-  //   }
-  // }, [transcription]);
-
   // Auto-resize textarea on query change
   useEffect(() => {
     autoResizeTextarea();

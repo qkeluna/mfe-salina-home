@@ -61,11 +61,17 @@ const UploadVideo = ({
         )}
 
         {canUploadDocuments && (
-          <div className="mt-4 mb-6">
-            <p className="text-xs text-placeholder-dark font-normal !m-0">
-              {modalLang.uploadFiles.subHeading}
-            </p>
-          </div>
+          <>
+            <div className="flex flex-col items-center justify-center">
+              <p className="text-xs text-placeholder-dark font-normal">
+                {modalLang.uploadVideo.subSubHeading1}
+              </p>
+              <p className="text-xs text-placeholder-dark font-normal">
+                {modalLang.uploadVideo.subSubHeading2}
+              </p>
+            </div>
+            <br />
+          </>
         )}
       </div>
 
@@ -76,7 +82,6 @@ const UploadVideo = ({
           canUploadVideos={canUploadVideos}
           setActiveMode={setActiveMode}
           isInHomeCard={isInHomeCard}
-          // setMessages={setMessages}
           multipleFiles={multipleFiles}
         />
       )}
