@@ -698,7 +698,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           src={videoURL}
           height={0}
           width={0}
-          className="opacity-0"
+          className="opacity-0 sr-only"
           title={files[0]?.title || 'input.mp4'}
         />
       )}
