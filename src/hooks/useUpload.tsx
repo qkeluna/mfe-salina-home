@@ -10,92 +10,26 @@ import useInstructBotStore from '@/zustand/stores/instructBotStore';
 import { ChangeEvent } from 'react';
 
 const useUpload = () => {
-  // const navigate = useNavigate();
-
-  // const { toast } = useToast();
-  const { setFileList, fileList } = useFileStore();
+  const {
+    setFileList,
+    fileList,
+    setUploadFileOpenInMessageBar,
+    uploadFileOpenInMessageBar,
+  } = useFileStore();
   const { setFileErrorMessage } = useInstructBotFileStore();
   const { onInputValueChange } = useInstructBotStore();
 
-  // const { setCurrentRoomId } = useChatroomStore();
-  // const { upload } = bebotUploadService();
-  // const { mutateAsync: uploadMutation, error } = useMutation(upload);
-
-  // const { logsParameter: geoInfo } = useLogStore();
-  // const handleUpload = async (file: File[]) => {
-  //   try {
-  //     const response = await uploadMutation({
-  //       file_upload: file,
-  //       platform: 'unified',
-  //       logs_parameter: geoInfo
-  //         ? {
-  //             ip: geoInfo.ip,
-  //             city: geoInfo.city,
-  //             region: geoInfo.region,
-  //             country: geoInfo.country,
-  //             country_name: geoInfo.country_name,
-  //             country_code: geoInfo.country_code,
-  //             country_code_iso3: geoInfo.country_code_iso3,
-  //             latitude: geoInfo.latitude,
-  //             longitude: geoInfo.longitude,
-  //           }
-  //         : undefined,
-  //     });
-
-  //     if (response.files.length > 1) {
-  //       const fileIds = response.files.map((f) => f.file_id);
-  //       const fileIdsString = `[${fileIds.join(', ')}]`;
-  //       setMultipleFileId(fileIdsString);
-  //     }
-  //     setCurrentFileId(response.files[0].file_id);
-  //     setCurrentRoomId(response.chat_room_id);
-  //     setSelectedPlatform('bebot');
-
-  //     navigate(
-  //       `${MAIN_ROUTES.CHAT}?file=${encodeURIComponent(
-  //         response.files[0].file_name,
-  //       )}`,
-  //     );
-  //   } catch {
-  //     const {errorMessage} = extractServerErrorMessage(error);
-  //     toast({
-  //       variant: 'destructive',
-  //       title: toastLang.error,
-  //       description:
-  //         errorMessage || ((error as any).response?.data.message as string),
-  //     });
-  //   }
-  // };
   const handleSelectFile = (e: any, filesLength: number) => {
-    // if (e.target.files.length > filesLength) {
-    //   const targetArray = Object.values(e.target.files);
-    //   const slicedArray = targetArray.slice(0, filesLength);
-    //   setFileList([...slicedArray] as File[]);
-    // } else {
-    //   const files = Object.values(e.target.files);
-    //   // const isAlreadyUploaded = files.filter(file => file_id)
-    //   const updatedFileList = [
-    //     ...fileList,
-    //     ...files.filter((file: any) => {
-    //       return !fileList.some((existingFile) => {
-    //         return existingFile.name === file.name;
-    //       });
-    //     }),
-    //   ].slice(0, filesLength) as File[];
-    //   setFileList(updatedFileList);
-
-    //   // console.log(updatedFileList);
-
-    //   // if (isInHomeCard) {
-    //   //   handleUpload(updatedFileList);
-    //   // }
-    // }
-
     const files = Object.values(e.target.files);
 
     if (filesLength === 1) {
       const updatedFileList = [...files] as File[];
       setFileList(updatedFileList);
+
+      if (uploadFileOpenInMessageBar) {
+        setUploadFileOpenInMessageBar(false);
+      }
+
       return;
     }
 

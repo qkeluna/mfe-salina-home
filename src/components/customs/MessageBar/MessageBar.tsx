@@ -59,7 +59,12 @@ const MessageBar = () => {
       'setModalConfig',
       'selectedModelObject',
     ]);
-  const { fileList, setFileList } = useFileStore();
+  const {
+    fileList,
+    setFileList,
+    setUploadFileOpenInMessageBar,
+    uploadFileOpenInMessageBar,
+  } = useFileStore();
   const { reset } = useAppEvents(['reset']);
   const { logsParameter: geoInfo } = useLogStore();
 
@@ -74,7 +79,6 @@ const MessageBar = () => {
     title: string;
   } | null>(null);
   const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
-  const [uploadFileModalOpen, setUploadFileModalOpen] = useState(false);
 
   // Project data fetching
   const { useGetInfiniteProjects } = useProjectService();
@@ -270,10 +274,11 @@ const MessageBar = () => {
 
   // File attachment button handlers
   const handleFileAttachment = () => {
-    setUploadFileModalOpen(true);
-    if (hiddenFileInput && hiddenFileInput.current) {
-      hiddenFileInput.current.click();
-    }
+    setUploadFileOpenInMessageBar(true);
+
+    // if (hiddenFileInput && hiddenFileInput.current) {
+    //   hiddenFileInput.current.click();
+    // }
   };
 
   // Removes a file from the file list
@@ -550,8 +555,8 @@ const MessageBar = () => {
 
       {/* File input for opening the file picker */}
       <Dialog
-        open={uploadFileModalOpen}
-        onOpenChange={(open) => setUploadFileModalOpen(open)}
+        open={uploadFileOpenInMessageBar}
+        onOpenChange={(open) => setUploadFileOpenInMessageBar(open)}
       >
         <DialogContent className="p-2 border-stroke-card text-text-paragraph w-full max-w-[570px] focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-transparent focus-visible:border-none">
           <UploadVideo canUploadDocuments uploadFrom="/home" />

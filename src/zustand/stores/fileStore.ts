@@ -21,6 +21,9 @@ export interface StoreState {
   setFileList: (value: File[]) => void;
   currentFileId?: string;
   setCurrentFileId: (value?: string) => void;
+  uploadFileOpenInMessageBar: boolean;
+  setUploadFileOpenInMessageBar: (value: boolean) => void;
+
   fileIdError: string;
   setFileIdError: (value: string) => void;
   multipleFiles: [];
@@ -72,6 +75,11 @@ export const useFileStore = create<StoreState>()((set) => {
       set({ currentFileId: value });
       sessionStorage.setItem('currentFileId', value || '');
     },
+
+    uploadFileOpenInMessageBar: false,
+    setUploadFileOpenInMessageBar: (value: boolean) =>
+      set({ uploadFileOpenInMessageBar: value }),
+
     fileIdError: '',
     setFileIdError: (value: string) => set({ fileIdError: value }),
     multipleFiles: [],
