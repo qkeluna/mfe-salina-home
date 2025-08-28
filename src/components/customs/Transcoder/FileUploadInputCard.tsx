@@ -62,7 +62,7 @@ const FileUploadInputCard = ({
       <div className="flex flex-col items-center justify-center gap-1">
         <p className="text-base font-medium leading-[1.8]">Upload file</p>
         <p className="text-sm leading-[1.8]">
-          Click to browse or or drag and drop files here
+          Click to browse or drag and drop files here
         </p>
         <p
           className={cn(
