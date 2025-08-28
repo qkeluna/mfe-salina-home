@@ -20,3 +20,5 @@ export type IUseQueryOptions<T> = Omit<
   | 'context'
   | 'behavior'
 >;
+
+export type SyncingStatus = 'synced' | 'pending' | 'failed' | '';

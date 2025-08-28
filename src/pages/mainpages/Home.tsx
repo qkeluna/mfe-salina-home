@@ -28,7 +28,6 @@ import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { useEffect, useRef } from 'react';
-// import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
 import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
 import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';

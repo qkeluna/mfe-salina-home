@@ -197,3 +197,82 @@ export type IPushAudioToSieve = {
   diarized: boolean;
   file_id: string;
 };
+
+export type IPushToVAD = {
+  process_id: string;
+  url: string;
+  is_multilingual: boolean;
+};
+
+export type IVADDetails = {
+  job_details: {
+    process_id: string;
+    url: string;
+    is_multilingual: boolean;
+    environment: string;
+  };
+  queue_info: {
+    redis_key: string;
+    position_in_queue: number;
+    queue_length_before: number;
+    queue_length_after: number;
+  };
+  status: 'queued';
+};
+
+export type IPushToVADResponse = {
+  success: boolean;
+  server_response: string;
+  message: string;
+  data: IVADDetails;
+};
+
+export type IVADProgressData = {
+  process_id: string;
+  stage: string;
+  progress_percentage: number;
+  message: string;
+  timestamp: number;
+  elapsed_time: number;
+};
+
+export type IVADProgressResponse = {
+  success: boolean;
+  server_response: string;
+  message: string;
+  data: IVADProgressData;
+};
+
+export type IMergedMappings = {
+  confidence: number;
+  language_confidence: number;
+  language_code: string;
+  start: number;
+  end: number;
+};
+
+export type IVADAnalysisData = {
+  language_stats: {
+    major_language_percentage: number;
+    language_breakdown: {
+      counts: {
+        [key: string]: number;
+      };
+      durations: {
+        [key: string]: number;
+      };
+      percentages: {
+        [key: string]: number;
+      };
+    };
+  };
+  language_code: string;
+  merged_mappings: IMergedMappings[];
+};
+
+export type IVADAnalysisResponse = {
+  success: boolean;
+  server_response: string;
+  message: string;
+  data: IVADAnalysisData;
+};

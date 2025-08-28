@@ -3,8 +3,6 @@ import {
   ITranscribeSchema,
   ITranscriptTimestamps,
 } from '@/lib/typings/ISalina';
-// import { create } from 'zustand';
-
 import { SetState, create } from 'zustand';
 import { createStoreWithSelectors } from './createStoreWithSelectors';
 import { IWordSegments } from './videoStore';
@@ -21,7 +19,6 @@ export type SegmentWordProps = {
 
 export type TranscriptItem = {
   segment_idx: number;
-  // segments: SegmentWordProps[];
   timestamp_cpl: number;
   timestamp_cpm: number;
   timestamp_cps: number;
@@ -112,6 +109,9 @@ interface TranscribeState {
   setActiveNoteId: (value: string) => void;
   editInfo: EditInfo;
   setEditInfo: (value: EditInfo) => void;
+
+  openLanguageConfigurationModal: boolean;
+  setOpenLanguageConfigurationModal: (value: boolean) => void;
 }
 
 const zustandTranscribeStore = (set: SetState<TranscribeState>) => ({
@@ -131,19 +131,6 @@ const zustandTranscribeStore = (set: SetState<TranscribeState>) => ({
   setChunkedCloseCaptionDetails: (
     chunkedCloseCaptionDetails: ITranscriptTimestamps[],
   ) => set({ chunkedCloseCaptionDetails }),
-
-  // insertItem: (
-  //   indexBefore: ITranscriptTimestamps,
-  //   newItem: ITranscriptTimestamps,
-  // ) =>
-  //   set((state) => {
-  //     const newItems = [...(state.closeCaptionDetails || [])];
-  //     const position = indexBefore.segment_idx
-  //       ? indexBefore.segment_idx + 1
-  //       : 0; // Calculate the position after the element at indexBefore
-  //     newItems.splice(position, 0, newItem); // Insert the new item at the calculated position
-  //     return { items: newItems };
-  //   }),
 
   setTranscriptDetails: (value: any) => set({ transcriptDetails: value }),
   setVideoDetails: (value?: ITranscribeSchema) => set({ videoDetails: value }),
@@ -204,6 +191,10 @@ const zustandTranscribeStore = (set: SetState<TranscribeState>) => ({
     cpl: 0,
   },
   setEditInfo: (value: EditInfo) => set({ editInfo: value }),
+
+  openLanguageConfigurationModal: false,
+  setOpenLanguageConfigurationModal: (value: boolean) =>
+    set({ openLanguageConfigurationModal: value }),
 });
 
 export const usetranscribeStore = create<TranscribeState | any>()(

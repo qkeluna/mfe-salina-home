@@ -302,6 +302,10 @@ export const SALINA = {
         UPDATE: `${CONFIG.API_URL}/sync/translation`,
       },
     },
+
+    GET: {
+      VIDEO_DETAILS: `${CONFIG.SALINA_API_URL_V1}/transcribe/`,
+    },
   },
 
   SUMMARY: {
@@ -347,6 +351,12 @@ export const SALINA = {
     PUSH: `${CONFIG.SALINA_API_URL_V1}/transcribe/sieve/job/push`,
     GENERATE_SUMMARY: `${CONFIG.BEBOT_LLM_API_URL}/utils/summarization`,
     SYNC_TRANSCRIPTION: `${CONFIG.API_URL}/sync/transcript`,
+  },
+
+  VAD: {
+    PUSH: `${CONFIG.API_URL}/salina_v2/vad/push-job/new`,
+    PROGRESS: `${CONFIG.API_URL}/salina_v2/transcriptions/vad-progress`,
+    ANALYSIS: `${CONFIG.API_URL}/salina_v2/transcriptions/vad-analysis`,
   },
 };
 
