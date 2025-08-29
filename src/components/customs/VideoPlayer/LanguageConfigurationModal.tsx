@@ -1,3 +1,4 @@
+/* eslint-disable consistent-return */
 /* eslint-disable no-underscore-dangle */
 /* eslint-disable react/no-array-index-key */
 import { Button } from '@/components/ui';
@@ -9,7 +10,7 @@ import { toastLang } from '@/lib/lang/toastLang';
 import { vadLang } from '@/lib/lang/vadLang';
 import { cn } from '@/lib/utils';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation } from 'react-query';
 import VideoUploadPlayer from './VideoUploadPlayer';
 
@@ -32,19 +33,21 @@ const LanguageConfigurationModal = ({
     useMutation(pushToVAD);
 
   const [isMultilingual, setIsMultilingual] = useState(false);
-  const [isDonePushToVAD, setIsDonePushToVAD] = useState(false);
   const [isLoadingVADProgress, setIsLoadingVADProgress] = useState(false);
   const [vadProgress, setVadProgress] = useState(0);
-  const [vadRetryCount, setVadRetryCount] = useState(0);
+  const [maxRetriesReached, setMaxRetriesReached] = useState(false);
 
-  const {
-    data: vadProgressData,
-    isError: isErrorVADProgress,
-    error: vadProgressError,
-  } = getVADProgress({
-    process_id,
-    refetch: isDonePushToVAD && vadRetryCount < 5,
-  });
+  const [queryEnabled, setQueryEnabled] = useState(false);
+  const errorCountRef = useRef(0);
+  const lastErrorTimestampRef = useRef(0);
+
+  const { data: vadProgressData, isError: isErrorVADProgress } = getVADProgress(
+    {
+      process_id,
+      refetch: queryEnabled,
+      retry: false,
+    },
+  );
 
   const handlePushToVAD = async () => {
     if (!videoDetails?.file_url?.converted) {
@@ -58,6 +61,12 @@ const LanguageConfigurationModal = ({
     }
 
     try {
+      // Reset ALL state when starting new process
+      setMaxRetriesReached(false);
+      errorCountRef.current = 0;
+      lastErrorTimestampRef.current = 0;
+      setQueryEnabled(false); // Disable first
+
       const response = await pushToVADMutation({
         process_id,
         url: videoDetails?.file_url?.converted,
@@ -65,9 +74,8 @@ const LanguageConfigurationModal = ({
       });
 
       if (response.success) {
-        setIsDonePushToVAD(true);
         setIsLoadingVADProgress(true);
-        setVadRetryCount(0);
+        setQueryEnabled(true);
       }
     } catch (error: any) {
       toast({
@@ -77,49 +85,70 @@ const LanguageConfigurationModal = ({
         duration: 3000,
       });
 
-      setIsDonePushToVAD(false);
+      setIsLoadingVADProgress(false);
+      setQueryEnabled(false);
     }
   };
 
+  // Handle successful progress updates
   useEffect(() => {
     if (vadProgressData?.data?.progress_percentage === 100) {
-      setIsDonePushToVAD(false);
       setIsLoadingVADProgress(false);
-      setVadRetryCount(0);
+      setMaxRetriesReached(false);
+      setQueryEnabled(false);
+      errorCountRef.current = 0;
 
       window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
-    } else {
-      const newProgress = vadProgressData?.data?.progress_percentage || 0;
-
+    } else if (vadProgressData?.data?.progress_percentage) {
+      const newProgress = vadProgressData.data.progress_percentage;
       if (newProgress > vadProgress && newProgress <= 100) {
         setVadProgress(Number(newProgress.toFixed(0)));
-        setVadRetryCount(0);
+        errorCountRef.current = 0;
+        lastErrorTimestampRef.current = 0;
       }
     }
-  }, [vadProgressData, vadProgress]);
+  }, [
+    vadProgressData,
+    vadProgress,
+    process_id,
+    fileType,
+    fileSize,
+    currentProjectId,
+  ]);
 
-  // Handle retry count increment when there's an error
+  // Handle error counting and retry logic with timestamp-based deduplication
   useEffect(() => {
-    if (isErrorVADProgress && isDonePushToVAD && vadRetryCount < 5) {
-      setVadRetryCount((prev) => prev + 1);
-    }
-  }, [isErrorVADProgress, isDonePushToVAD, vadRetryCount]);
+    if (isErrorVADProgress && queryEnabled && !maxRetriesReached) {
+      const currentTimestamp = Date.now();
 
-  // Handle retry limit reached
+      if (currentTimestamp - lastErrorTimestampRef.current > 2000) {
+        lastErrorTimestampRef.current = currentTimestamp;
+        errorCountRef.current += 1;
+
+        if (errorCountRef.current >= 5) {
+          setQueryEnabled(false);
+          setMaxRetriesReached(true);
+          setIsLoadingVADProgress(false);
+
+          toast({
+            variant: 'destructive',
+            title: toastLang.error,
+            description:
+              'Failed to get VAD progress after 5 attempts. Please try again.',
+            duration: 5000,
+          });
+        }
+      }
+    }
+  }, [isErrorVADProgress, queryEnabled, maxRetriesReached]);
+
+  // Reset error state when query becomes successful
   useEffect(() => {
-    if (vadRetryCount >= 5 && isDonePushToVAD) {
-      setIsDonePushToVAD(false);
-      setIsLoadingVADProgress(false);
-
-      toast({
-        variant: 'destructive',
-        title: toastLang.error,
-        description:
-          'Failed to get VAD progress after 5 attempts. Please try again.',
-        duration: 5000,
-      });
+    if (!isErrorVADProgress && vadProgressData && queryEnabled) {
+      errorCountRef.current = 0;
+      lastErrorTimestampRef.current = 0;
     }
-  }, [vadRetryCount, isDonePushToVAD]);
+  }, [isErrorVADProgress, vadProgressData, queryEnabled]);
 
   return (
     <div className="p-6 flex flex-col items-center justify-center gap-6 text-text-paragraph">
@@ -160,12 +189,9 @@ const LanguageConfigurationModal = ({
         </p>
       </div>
 
-      {(isErrorVADProgress || vadProgressError || vadRetryCount >= 5) && (
-        <p className="text-sm text-accent-main">
-          {vadRetryCount >= 5
-            ? 'Failed to get VAD progress. Please try again.'
-            : vadProgressError?.response?.data?.data?.message ||
-              errorLang.tryAgain}
+      {maxRetriesReached && (
+        <p className="text-xs text-accent-main">
+          Failed to get VAD progress after 5 attempts. Please try again.
         </p>
       )}
 
@@ -173,17 +199,15 @@ const LanguageConfigurationModal = ({
         className="w-full capitalize disabled:opacity-85"
         variant="default"
         disabled={
-          (isErrorVADProgress && vadRetryCount >= 5) ||
-          !!vadProgressError ||
-          isLoadingPushToVAD ||
-          isLoadingVADProgress
+          isLoadingPushToVAD || (isLoadingVADProgress && !maxRetriesReached)
         }
         onClick={() => {
           handlePushToVAD();
         }}
-        loading={isLoadingVADProgress && vadProgress < 100}
+        loading={isLoadingVADProgress && !maxRetriesReached}
       >
         {isLoadingVADProgress &&
+        !maxRetriesReached &&
         vadProgress < 100 &&
         vadProgressData?.data?.message
           ? `${vadProgress}% - ${vadProgressData?.data?.message}...`

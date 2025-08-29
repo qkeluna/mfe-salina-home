@@ -120,8 +120,8 @@ const VideoUploadPlayer = memo(({ isPip = false }: Props) => {
       {isAudioFile && (
         <AudioVisualizer
           className={cn(
-            'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[70%]',
-            isPip && '-translate-y-1/2',
+            'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+            isPip && 'hidden',
           )}
         />
       )}
