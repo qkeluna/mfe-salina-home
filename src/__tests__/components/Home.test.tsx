@@ -155,14 +155,15 @@ describe('Home Page', () => {
     expect(searchBar).toBeInTheDocument();
   });
 
-  it('renders popular agents sections', () => {
-    renderComponent();
+  // TODO: Add test for popular agents sections once the agents are added back to the home page
+  // it('renders popular agents sections', () => {
+  //   renderComponent();
 
-    // Check for agent components
-    expect(
-      screen.getByTestId('popular-agents-top_all_time'),
-    ).toBeInTheDocument();
-    expect(screen.getByTestId('popular-agents-rising')).toBeInTheDocument();
-    expect(screen.getByTestId('popular-agents-hot_agents')).toBeInTheDocument();
-  });
+  //   // Check for agent components
+  //   expect(
+  //     screen.getByTestId('popular-agents-top_all_time'),
+  //   ).toBeInTheDocument();
+  //   expect(screen.getByTestId('popular-agents-rising')).toBeInTheDocument();
+  //   expect(screen.getByTestId('popular-agents-hot_agents')).toBeInTheDocument();
+  // });
 });
