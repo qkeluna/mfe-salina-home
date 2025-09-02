@@ -9,6 +9,8 @@ export const FILES_LIMIT = 12; // * limit for infinite files rendering (every pa
 export const MINIMUM_DURATION = 30;
 export const YT_VIDEO_DETAILS_API = 'https://www.youtube.com/oembed?url=';
 export const TIMESTAMP_FORMTAT_REGEX = /^\d{2}:\d{2}:\d{2}\.\d{3}$/;
+export const SALINA_EXTENSION_ID = 'ndamencnanohnajgpddhcejnglhnkgkm';
+export const CHROME_WEBSTORE_URL = `https://chrome.google.com/webstore/detail/${SALINA_EXTENSION_ID}`;
 
 // export const URL_REGEX =
 //   /^(?:(?:(?:https?:)?\/\/)?(?:www|m)\.)?(?:(?:youtube\.com|youtu.be)|)(?:\/(?:[\w\-]+\?v=|embed\/|v\/)?)([\w\-]+)(\S+)?|(?:https?:\/\/)?(?:www\.)?soundcloud\.com\/([a-zA-Z0-9-_]+)\/?(?:\/sets\/([a-zA-Z0-9-_]+))?|(?:https?:\/\/)?(?:www\.)?mixcloud\.com\/((?!live)[a-zA-Z0-9-_]+)\/([a-zA-Z0-9-_]+)\/?|(https?:\/\/)?(www\.)?(music\.)?youtube\.com\/(watch\?v=|playlist\?list=)([a-zA-Z0-9_-]+)(\S+)?$/;

@@ -59,20 +59,22 @@ const HomeCard = ({ img, text, action, id }: Props) => {
       />
       <div
         className={cn(
-          'p-4 pt-0 flex flex-col h-full w-full items-end gap-0',
-          isMobileView && 'pt-4 gap-2',
+          'p-4 pt-0 flex flex-col justify-between h-full w-full min-h-[88px]',
+          isMobileView && 'pt-4',
         )}
       >
         <span className="text-xs md:text-sm leading-[1.8] font-normal text-left text-text-paragraph">
           {text}
         </span>
-        <Button
-          id={`next-button-homecard-${id}`}
-          variant="ghost"
-          className="rounded-full h-6 w-6 p-0 flex items-center justify-center bg-white hover:bg-white/80"
-        >
-          <CaretRightIcon height={15} width={15} />
-        </Button>
+        <div className="flex justify-end w-full">
+          <Button
+            id={`next-button-homecard-${id}`}
+            variant="ghost"
+            className="rounded-full h-6 w-6 p-0 flex items-center justify-center bg-white hover:bg-white/80"
+          >
+            <CaretRightIcon height={15} width={15} />
+          </Button>
+        </div>
       </div>
     </motion.div>
   );

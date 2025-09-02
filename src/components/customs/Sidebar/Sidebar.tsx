@@ -14,7 +14,8 @@ import { cn } from '@/lib/utils';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { useAuthStore } from '@/zustand/stores/authStore';
 
-import { Astronaut, ChatBubbleIcon, Feedback, File } from '@/assets/icons';
+// import { Astronaut, ChatBubbleIcon, Feedback, File } from '@/assets/icons';
+import { ChatBubbleIcon, Feedback, File } from '@/assets/icons';
 import FolderLibrary from '@/assets/icons/FolderLibrary';
 import PlusWithCircle from '@/assets/icons/PlusWithCirle';
 import { useTheme } from '@/providers/ThemeProvider';
@@ -77,15 +78,16 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
       disabled: false,
       route: MAIN_ROUTES.PROJECTS.DASHBOARD,
     },
-    {
-      key: 'agents',
-      label: 'Agents',
-      onClick: () => {
-        window.location.href = `${window.location.origin}/my-agents`;
-      },
-      icon: <Astronaut className="text-icon-main" />,
-      route: MAIN_ROUTES.AGENTS,
-    },
+    // TEMPORARILY COMMENTED - Agents sidebar item
+    // {
+    //   key: 'agents',
+    //   label: 'Agents',
+    //   onClick: () => {
+    //     window.location.href = `${window.location.origin}/my-agents`;
+    //   },
+    //   icon: <Astronaut className="text-icon-main" />,
+    //   route: MAIN_ROUTES.AGENTS,
+    // },
     {
       key: 'notes',
       label: 'Notes',
