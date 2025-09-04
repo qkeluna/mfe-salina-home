@@ -6,19 +6,19 @@ import SampleCard3 from '@/assets/agents.webp';
 import SampleCard2 from '@/assets/document.webp';
 import { Close } from '@/assets/icons';
 import SampleCard1 from '@/assets/transcribe.webp';
-import PopularAgents from '@/components/customs/Agents/PopularAgents';
+// import PopularAgents from '@/components/customs/Agents/PopularAgents';
 import HomeCard from '@/components/customs/Home/HomeCard';
 import MessageBar from '@/components/customs/MessageBar/MessageBar';
 import UploadCard from '@/components/customs/MyFiles/UploadCard';
 import Onboarding from '@/components/customs/Onboarding/Onboarding';
 import Heading from '@/components/customs/Typography/Heading';
-import SubHeading from '@/components/customs/Typography/SubHeading';
+// import SubHeading from '@/components/customs/Typography/SubHeading';
 import { Button, Input } from '@/components/ui';
 import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog';
 import getUserDetails from '@/dataServices/salina/getUserDetails';
 import useUpload from '@/hooks/useUpload';
 import { ellipseText } from '@/lib/helpers/ellipseText';
-import { MAIN_ROUTES } from '@/routings/mainRoutes';
+// import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import '@/styles/scrollbar.css';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
@@ -28,15 +28,14 @@ import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { useEffect, useRef } from 'react';
-// import HomeSearchBar from '@/components/customs/Searchbar/HomeSearchbar';
 import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
 import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
 import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
 import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
+import { CHROME_WEBSTORE_URL, MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 
 const Home = () => {
   // Ref for hidden file input
@@ -106,7 +105,7 @@ const Home = () => {
   }, [userDetailsResponse]);
 
   return (
-    <div className="flex flex-col items-center bg-background-main rounded-lg scrollbar">
+    <div className="flex flex-col h-full items-center bg-background-main rounded-lg scrollbar">
       <div className="w-full px-4 md:px-0 md:w-[706px] h-full md:h-[719px]">
         <div className="text-left mt-12">
           <Heading className="font-semibold !leading-[1.2] text-3xl md:text-4xl lg:text-[40px] text">
@@ -153,12 +152,22 @@ const Home = () => {
               });
             }}
           />
-          <HomeCard
+          {/* TEMPORARILY COMMENTED - Agent HomeCard */}
+          {/* <HomeCard
             id="third-block"
             img={SampleCard3}
             text="Explore and chat with our agents"
             action={() => {
               window.location.href = `${window.location.origin}/my-agents/agents?sort=top_all_time`;
+            }}
+          /> */}
+
+          <HomeCard
+            id="third-block"
+            img={SampleCard3}
+            text="Add Salina to your browser"
+            action={() => {
+              window.open(CHROME_WEBSTORE_URL, '_blank')?.focus();
             }}
           />
         </div>
@@ -170,8 +179,8 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Popular Agents */}
-      <div className="bg-background-main w-full py-6 px-4 md:px-24">
+      {/* TEMPORARILY COMMENTED - All Agent Sections */}
+      {/* <div className="bg-background-main w-full py-6 px-4 md:px-24">
         <div className="flex items-center justify-between w-full my-8 ">
           <Heading className="font-semibold" level={3}>
             Popular Agents
@@ -191,7 +200,6 @@ const Home = () => {
           <PopularAgents sort="top_all_time" />
         </div>
 
-        {/* New Agents */}
         <div className="flex items-center justify-between w-full my-8">
           <Heading className="font-semibold" level={3}>
             New Agents
@@ -211,7 +219,6 @@ const Home = () => {
           <PopularAgents sort="rising" />
         </div>
 
-        {/* Hot Agents */}
         <div className="flex items-center justify-between w-full my-8">
           <Heading className="font-semibold" level={3}>
             Hot Agents
@@ -230,7 +237,7 @@ const Home = () => {
         <div className="md:max-w-[calc(100vw-11vw)] relative">
           <PopularAgents sort="hot_agents" />
         </div>
-      </div>
+      </div> */}
 
       {/* Video Transcription Modal */}
       <Dialog open={openUploadVideoModal}>

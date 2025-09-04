@@ -17,6 +17,7 @@ import {
 import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
 // import { useProjectService } from '@/dataServices/bebot/project';
 import useUpload from '@/hooks/useUpload';
+import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 import { homeLang } from '@/lib/lang/homeLang';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useFileStore } from '@/zustand/stores/fileStore';
@@ -33,7 +34,6 @@ import CustomTextArea from './CustomTextarea';
 import ModelSelection from './ModelSelection';
 import SearchContent from './SearchContent';
 import UploadFileCards from './UploadFileCards';
-import { MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
 
 const HomeSearchBar = () => {
   const { hash } = useLocation();

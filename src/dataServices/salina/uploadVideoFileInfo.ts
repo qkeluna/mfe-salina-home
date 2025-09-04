@@ -5,10 +5,25 @@ import {
   IGetLinks,
   IGetLinksResponse,
   IPushAudioToSieve,
+  IPushToVAD,
+  IPushToVADResponse,
+  IVADAnalysisResponse,
+  IVADProgressResponse,
 } from '@/lib/typings/ISalina';
 import { SALINA } from '@/shared/endpoints/endpoints';
+import { useQuery } from 'react-query';
 
 const { GET, POST, DELETE } = useAxios();
+
+interface ApiErrorResponse {
+  response?: {
+    data: {
+      data: {
+        message: string;
+      };
+    };
+  };
+}
 
 const useUploadVideoFileService = () => {
   const useUploadVideoFile = async (payload: any) => {
@@ -83,11 +98,62 @@ const useUploadVideoFileService = () => {
     return response.data;
   };
 
+  const pushToVAD = async (payload: IPushToVAD) => {
+    const response = await POST<IPushToVADResponse>({
+      url: SALINA.VAD.PUSH,
+      data: payload,
+    });
+    return response.data;
+  };
+
+  const getVADProgressDao = async ({ process_id }: { process_id: string }) => {
+    const response = await GET<IVADProgressResponse>({
+      url: SALINA.VAD.PROGRESS,
+      params: {
+        process_id,
+      },
+    });
+    return response.data;
+  };
+
+  const getVADProgress = ({
+    process_id,
+    refetch,
+    retry = false,
+  }: {
+    process_id: string;
+    refetch?: boolean;
+    retry?: boolean;
+  }) => {
+    return useQuery<IVADProgressResponse, ApiErrorResponse>(
+      ['vad_progress', process_id],
+      () => getVADProgressDao({ process_id }),
+      {
+        refetchInterval: 900,
+        enabled: refetch && !!process_id,
+        retry,
+      },
+    );
+  };
+
+  const getVADAnalysis = async ({ process_id }: { process_id: string }) => {
+    const response = await GET<IVADAnalysisResponse>({
+      url: SALINA.VAD.ANALYSIS,
+      params: {
+        process_id,
+      },
+    });
+    return response.data;
+  };
+
   return {
     useUploadVideoFile,
     getVideoLinks,
     pushAudioToSieve,
     abortUpload,
+    pushToVAD,
+    getVADProgress,
+    getVADAnalysis,
   };
 };
 

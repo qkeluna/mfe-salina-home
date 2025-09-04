@@ -824,3 +824,37 @@ export const getActiveWordSegment = ({
   // If there are no future segments, return an empty string
   return null;
 };
+
+export interface Timestamp {
+  timestamp_start: string;
+  timestamp_end: string;
+}
+
+export const removeDuplicateObjectBaseOnTimestamp = <T extends Timestamp>(
+  objectArray: T[],
+): T[] => {
+  const seenStarts = new Set<string>();
+  const seenEnds = new Set<string>();
+
+  return objectArray.filter((obj) => {
+    const hasDuplicateStart = seenStarts.has(obj.timestamp_start);
+    const hasDuplicateEnd = seenEnds.has(obj.timestamp_end);
+
+    seenStarts.add(obj.timestamp_start);
+    seenEnds.add(obj.timestamp_end);
+
+    return !(hasDuplicateStart || hasDuplicateEnd);
+  });
+};
+
+export function sortByTimestampStart<
+  T extends {
+    timestamp_start: string;
+  },
+>(array: T[]): T[] {
+  return [...array].sort(
+    (a, b) =>
+      timestampToSeconds(a.timestamp_start) -
+      timestampToSeconds(b.timestamp_start),
+  );
+}

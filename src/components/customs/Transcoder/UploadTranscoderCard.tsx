@@ -10,6 +10,7 @@ import { CONFIG } from '@/config/config';
 import TranscoderVModel from '@/core/services/Transcoder';
 import { Transcoder } from '@/core/viewmodel/ResumableUpload';
 import { useProjectService } from '@/dataServices/bebot/project';
+import { userVideoInfoService } from '@/dataServices/salina';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
 import {
   persistAudioBase64IDB,
@@ -27,8 +28,11 @@ import { transcoderLang } from '@/lib/lang/transcoderLang';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
+import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useProjectStore } from '@/zustand/stores/projectStore';
+import { transcribeStore } from '@/zustand/stores/transcribeStore';
+import { videoPlayerStore } from '@/zustand/stores/videoPlayerStore';
 import {
   Popover,
   PopoverContent,
@@ -45,6 +49,7 @@ import ProjectContent from '../Searchbar/ProjectContent';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
+import LanguageConfigurationModal from '../VideoPlayer/LanguageConfigurationModal';
 import { TooltipWrapper } from '../Wrappers';
 import FileUploadInputCard from './FileUploadInputCard';
 
@@ -85,11 +90,25 @@ interface ITranscoderError {
 
 const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
+  const { reset: resetAppEvents } = useAppEvents(['reset']);
   const { hash } = useLocation();
 
-  const { closeModal } = useMainStore(['closeModal']);
+  const { closeModal, setModalConfig } = useMainStore([
+    'closeModal',
+    'setModalConfig',
+  ]);
   const { selectedProject: storeSelectedProject, setProjectsData } =
     useProjectStore();
+  const { setVideoLink, setVideoDetails, setOpenLanguageConfigurationModal } =
+    transcribeStore([
+      'setVideoLink',
+      'setVideoDetails',
+      'setOpenLanguageConfigurationModal',
+    ]);
+  const { setVideoJSPlayerRef, setVideoCurrentTime } = videoPlayerStore([
+    'setVideoJSPlayerRef',
+    'setVideoCurrentTime',
+  ]);
 
   const { useGetInfiniteProjects } = useProjectService();
   const {
@@ -98,6 +117,8 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     hasNextPage,
     isFetchingNextPage,
   } = useGetInfiniteProjects(10);
+
+  const { getUserVideoInfo } = userVideoInfoService();
 
   // Store projects data in zustand when it changes
   useEffect(() => {
@@ -135,8 +156,6 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     success: true,
     message: '',
   });
-
-  // const [currentProcessId, setCurrentProcessId] = useState<string | null>(null);
 
   const [isTranscoding, setIsTranscoding] = useState(false);
 
@@ -204,9 +223,9 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     fileName: string;
   }) => {
     try {
-      // if (abortBooleanRef.current) {
-      //   return;
-      // }
+      if (abortBooleanRef.current) {
+        return;
+      }
       setStatusFn({
         success: true,
         message: 'Uploading',
@@ -245,15 +264,36 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           params.audioBlob,
           null,
           abortControllerRef.current?.signal,
-        ).then(() => {
+        ).then(async () => {
           setStatusFn({
             success: true,
             message: 'Done',
           });
 
-          setTimeout(() => {
-            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
-          }, 500);
+          await getUserVideoInfo({ _id: params.process_id });
+
+          setOpenLanguageConfigurationModal(true);
+
+          setModalConfig({
+            modalChildren: (
+              <LanguageConfigurationModal
+                process_id={params.process_id}
+                fileType={fileType}
+                fileSize={fileSize}
+                currentProjectId={currentProjectId}
+              />
+            ),
+            modalOpen: true,
+            onClose: () => {
+              setVideoLink('');
+              setVideoDetails(undefined);
+              setVideoJSPlayerRef(null);
+              setVideoCurrentTime(0);
+              resetAppEvents();
+              setOpenLanguageConfigurationModal(false);
+            },
+            modalClass: 'w-full max-w-[570px]',
+          });
         });
       });
     } catch (err: any) {
@@ -774,7 +814,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         ))}
 
         {currentStatus.message && !transcoderError && (
-          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark items-center">
+          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark items-center items-center">
             <p className="flex items-center gap-1 h-[1.2rem]">
               <ClockIcon className="w-4 h-4" />
               <span>

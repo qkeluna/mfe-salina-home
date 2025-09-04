@@ -2,8 +2,8 @@ import { shareInitialValues } from '@/lib/static/defaultValues';
 // import { AiFillAlipaySquare } from 'react-icons/ai';
 import { ChatRoomModelSchemaType } from '@/schema/bebot';
 import { create, StateCreator } from 'zustand';
-import { createStoreWithSelectors } from './createStoreWithSelectors';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { createStoreWithSelectors } from './createStoreWithSelectors';
 
 interface ContentItem {
   key: string;

@@ -9,6 +9,7 @@ import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useFolderStore } from '@/zustand/stores/folderStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
+import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { useEffect } from 'react';
 import { useMutation } from 'react-query';
 
@@ -37,6 +38,9 @@ const Modal = ({
   const { mutateAsync: userDetailsMutation } = useMutation(updateUserDetails);
   const { user: userDetails, setUser: setUserDetails } = useAuthStore();
   const { modalConfig } = useMainStore(['modalConfig']);
+  const { openLanguageConfigurationModal } = transcribeStore([
+    'openLanguageConfigurationModal',
+  ]);
 
   const { isUploadingFile, isVideoAttaching } = useChatStore([
     'isUploadingFile',
@@ -72,7 +76,8 @@ const Modal = ({
       onClick={(e: any) => {
         if (
           e?.target?.classList.contains('parent') &&
-          !!user.salina_walkthrough
+          !!user.salina_walkthrough &&
+          !openLanguageConfigurationModal // if language configuration modal is open, don't close the modal by clicking outside
         ) {
           closeModal();
         }
