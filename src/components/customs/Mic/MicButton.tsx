@@ -4,6 +4,7 @@
 import { Button } from '@/components/ui';
 import { useAudioRecorder } from '@/hooks/useAudioRecorder';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
 import { Icon } from '@iconify/react';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
 import BlinkingMic from './BlinkingMic';
@@ -37,6 +38,8 @@ const MicButton = ({
         }
       },
     });
+
+  const { theme } = useTheme();
 
   if (isSTTLoading) {
     return (
@@ -73,7 +76,7 @@ const MicButton = ({
         <Button
           id={id}
           className={cn(
-            'px-2 opacity-20 hover:opacity-100 hover:bg-single-folder transition duration-200',
+            'px-2 hover:bg-hover-button-chat transition duration-200',
             playClassName,
           )}
           variant="ghost"
@@ -82,7 +85,10 @@ const MicButton = ({
         >
           <Icon
             icon="material-symbols:mic"
-            className="text-placeholder-dark"
+            className={cn(
+              'text-placeholder-dark',
+              theme !== 'light' && 'text-[#FFFFFF]',
+            )}
             height={height}
             width={width}
           />
