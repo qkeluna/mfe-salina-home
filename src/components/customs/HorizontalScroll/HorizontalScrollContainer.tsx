@@ -46,7 +46,7 @@ const HorizontalScrollContainer: React.FC<HorizontalScrollContainerProps> = ({
           scrollContainerRef.current.style.cursor = 'grab';
         }
       },
-      { once: true }
+      { once: true },
     );
   };
 

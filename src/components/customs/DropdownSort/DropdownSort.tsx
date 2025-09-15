@@ -51,7 +51,7 @@ const DropdownSort = ({
               <SortIcon
                 className={cn(
                   'w-[16px] h-[16px] flex-shrink-0 text-inherit',
-                  iconClassName
+                  iconClassName,
                 )}
               />
             )

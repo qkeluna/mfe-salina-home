@@ -170,7 +170,7 @@ const UploadCardModal = ({
     const ffmpeg = ffmpegRef.current;
 
     ffmpeg.on('log', ({ message }) => {
-      console.log(message);
+      console.warn(message);
     });
 
     ffmpeg.on('progress', ({ progress }) => {
@@ -193,7 +193,7 @@ const UploadCardModal = ({
 
       setLoaded(true);
     } catch (error) {
-      console.log('FFmpeg load error:', error);
+      console.warn('FFmpeg load error:', error);
 
       if (retryCount < MAX_RETRIES) {
         load(retryCount + 1);
@@ -359,7 +359,7 @@ const UploadCardModal = ({
     handleChunkVideo(params.file, response.presigned_url, setchunckParts)
       .then((value) => {
         setprocessLabelTrigger('Transcoding and uploading video', false);
-        console.log('Chunking upload response', value);
+        console.warn('Chunking upload response', value);
         settotalChunkSize(value);
         setfileuploadstatus((prev) => ({
           ...prev,
@@ -387,7 +387,7 @@ const UploadCardModal = ({
         Math.max(minChunkSize, Math.ceil(params.videoBlob.size / divisor)),
       ); // was fixed to 10MB (10 * 1024 * 1024) chunks
 
-      // console.log('Request', CHUNK_SIZE);
+      // console.warn('Request', CHUNK_SIZE);
       await getUploadLinks({
         process_id: params.process_id,
         chunk_size: CHUNK_SIZE,
@@ -415,7 +415,7 @@ const UploadCardModal = ({
         });
     } catch (errors) {
       setprocessLabelTrigger('Verifying uploads', true);
-      console.log(errors);
+      console.warn(errors);
     }
   };
 
@@ -453,7 +453,7 @@ const UploadCardModal = ({
         .then((response) => {
           promisedUploadRequest(response.presigned_url[0], params.audioBlob)
             .then((res) => {
-              console.log(res);
+              console.warn(res);
               setfileuploadstatus((prev) => ({
                 ...prev,
                 audio: true,
@@ -467,7 +467,7 @@ const UploadCardModal = ({
           setprocessLabelTrigger('Uploading audio', true);
         });
     } catch (err) {
-      console.log(err);
+      console.warn(err);
     }
   };
 
@@ -498,7 +498,7 @@ const UploadCardModal = ({
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         blobToBase64(audioBlob).then((value: any) => {
-          console.log(value);
+          console.warn(value);
         });
 
         // audio file reader instance
@@ -540,7 +540,7 @@ const UploadCardModal = ({
         'output.mp3',
       ]);
       const fileData = await ffmpeg.readFile('output.mp3');
-      console.log('fileData', fileData);
+      console.warn('fileData', fileData);
       const data = new Uint8Array(fileData as ArrayBuffer);
       const audioBlob = new Blob([data.buffer], { type: 'audio/mp3' });
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
@@ -567,7 +567,7 @@ const UploadCardModal = ({
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         blobToBase64(audioBlob).then((value: any) => {
-          console.log(value);
+          console.warn(value);
         });
 
         // audio file reader instance
@@ -618,7 +618,7 @@ const UploadCardModal = ({
           });
       } catch (err) {
         setprocessLabelTrigger('Initializing process', true);
-        console.log(err);
+        console.warn(err);
       }
     }
   };
@@ -626,7 +626,7 @@ const UploadCardModal = ({
   // Function to handle form submission
   const submitHandler = (e: any) => {
     e.preventDefault();
-    console.log(e);
+    console.warn(e);
     // transcode video
 
     setLoading(true);
@@ -645,7 +645,7 @@ const UploadCardModal = ({
 
         // deleteFileAttachment(index);
       } catch (err) {
-        console.log(err);
+        console.warn(err);
       }
     }
   };
@@ -708,7 +708,7 @@ const UploadCardModal = ({
         },
         onError: async (err: any) => {
           setprocessLabelTrigger('Preparing your transcript', true);
-          console.log(err);
+          console.warn(err);
         },
       },
     );
@@ -717,7 +717,7 @@ const UploadCardModal = ({
   // Function to complete upload process
   const CompleteUploadProcess = async () => {
     setprocessLabelTrigger('Completing upload', false);
-    console.log('CHUNK PARTS: ', chunckParts);
+    console.warn('CHUNK PARTS: ', chunckParts);
     completeUploadRequest({
       upload_id: uploadId!,
       process_id: processId!,
@@ -756,14 +756,14 @@ const UploadCardModal = ({
       })
       .catch(async (err) => {
         setprocessLabelTrigger('Creating file', true);
-        console.log(err);
+        console.warn(err);
       });
   };
 
   // useEffect to load FFmpeg and handle termination
   useEffect(() => {
     if (!loaded) {
-      console.log('Loading ffmpeg');
+      console.warn('Loading ffmpeg');
       load(); // load ffmpeg
     }
 
@@ -776,7 +776,7 @@ const UploadCardModal = ({
   // useEffect to check cross-origin isolation
   useEffect(() => {
     crossOriginIsolationCheckerWorker.onmessage = (event) => {
-      console.log({ crossOriginIsolated: event.data });
+      console.warn({ crossOriginIsolated: event.data });
     };
   }, []);
 

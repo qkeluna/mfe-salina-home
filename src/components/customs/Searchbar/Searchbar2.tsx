@@ -23,7 +23,7 @@ const SearchBar2 = ({ className }: SearchbarProps) => {
           prevParams.set('ai-query', value);
           return prevParams;
         },
-        { replace: true }
+        { replace: true },
       );
 
       return;
@@ -34,7 +34,7 @@ const SearchBar2 = ({ className }: SearchbarProps) => {
         prevParams.delete('ai-query');
         return prevParams;
       },
-      { replace: true }
+      { replace: true },
     );
   };
 

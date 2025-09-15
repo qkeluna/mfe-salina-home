@@ -39,7 +39,7 @@ const FilesDashboard = ({ isModal }: FilesDashboardProps) => {
             <p
               className={cn(
                 'font-medium text-xl mb-3 text-text-paragraph',
-                isModal && 'text-base'
+                isModal && 'text-base',
               )}
             >
               Files

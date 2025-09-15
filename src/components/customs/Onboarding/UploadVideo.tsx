@@ -256,6 +256,7 @@ const UploadVideo = () => {
   );
 
   function blobToBase64(blob: any) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     return new Promise((resolve, _) => {
       const reader = new FileReader();
       reader.onloadend = () => resolve(reader.result);
@@ -383,6 +384,7 @@ const UploadVideo = () => {
         decodedToken,
       });
 
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       blobToBase64(audioBlob).then((_: any) => {
         // if (window.opener) {
         //   window.opener.postMessage(JSON.stringify({ audio: value }), "*");
@@ -488,7 +490,7 @@ const UploadVideo = () => {
 
   useEffect(() => {
     crossOriginIsolationCheckerWorker.onmessage = (event) => {
-      console.log({ crossOriginIsolated: event.data });
+      console.warn({ crossOriginIsolated: event.data });
     };
   }, []);
 

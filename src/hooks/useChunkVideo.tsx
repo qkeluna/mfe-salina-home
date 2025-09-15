@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 /* eslint-disable no-plusplus */
 /* eslint-disable @typescript-eslint/no-loop-func */
-import { Dispatch, SetStateAction } from 'react';
-import { IPart } from '@/lib/typings/ISalina';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
+import { IPart } from '@/lib/typings/ISalina';
 import { IFileUploadManifest } from '@/zustand/stores/videoStore';
+import { Dispatch, SetStateAction } from 'react';
 
 /**
  * Custom hook for handling video chunking and upload operations
@@ -69,7 +69,7 @@ export const useVideoChunk = () => {
     isCanceled?: boolean,
     setisCanceled?: Dispatch<SetStateAction<boolean>>,
   ) => {
-    console.log(isCanceled);
+    console.warn(isCanceled);
     const parts: IPart[] = [];
     // Configure chunk size based on file size and network conditions
     const maxChunkSize = 10 * 1024 * 1024; // 10MB
@@ -82,6 +82,7 @@ export const useVideoChunk = () => {
     );
 
     const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     let currentChunk = 0;
 
     try {
@@ -92,7 +93,7 @@ export const useVideoChunk = () => {
 
       const chunkUploadPromises = [];
 
-      console.log(
+      console.warn(
         'Connection: ',
         window.navigator.connection?.effectiveType as any,
       );
@@ -190,7 +191,7 @@ export const useVideoChunk = () => {
                 if (err.message.includes('canceled') && setisCanceled) {
                   setisCanceled(true);
                 }
-              })
+              }),
           );
         }
       } else {
@@ -216,7 +217,6 @@ export const useVideoChunk = () => {
         }
         uploadOneByOne(0);
       }
-
     } catch (ex: any) {
       throw new Error(ex);
     }

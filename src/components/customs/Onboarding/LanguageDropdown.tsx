@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 import { CheckCircle } from '@/assets/icons';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { allLanguage } from '@/lib/static/languages';
@@ -26,6 +27,7 @@ const LanguageDropdown = () => {
   const groupedByFirstLetter = sortedLanguages.reduce(
     (result, language) => {
       const firstLetter = language.label.charAt(0).toUpperCase();
+      // eslint-disable-next-line no-param-reassign
       result[firstLetter] = [...(result[firstLetter] || []), language];
       return result;
     },
@@ -42,7 +44,6 @@ const LanguageDropdown = () => {
     { length: calculateColumns() },
     () => [],
   );
-  
 
   let columnIndex = 0;
   let languagesAdded = 0;
@@ -56,15 +57,16 @@ const LanguageDropdown = () => {
       } as RenderLanguageProps & { firstLetter: string; index: number };
 
       columnsArray[columnIndex].push(languageWithIndex);
-      languagesAdded++;
+      languagesAdded += 1;
 
       if (languagesAdded === 15) {
         languagesAdded = 0;
-        columnIndex++;
+        columnIndex += 1;
       }
     });
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-shadow
   return columnsArray.map((column, columnIndex) => (
     <div key={columnIndex} className="flex px-1">
       <div className="flex flex-col">
@@ -75,7 +77,8 @@ const LanguageDropdown = () => {
               key={language.value}
               className={cn(
                 'px-2 py-1 rounded-lg flex flex-row cursor-pointer text-sm w-[120px] focus:bg-hover-main',
-                selectedLanguage === language.label && 'bg-[#E8F3FF] text-black focus:text-black',
+                selectedLanguage === language.label &&
+                  'bg-[#E8F3FF] text-black focus:text-black',
               )}
               onClick={() => {
                 setSearchParams(

@@ -35,7 +35,7 @@ const FilesSortComponent = ({ refetchFiles }: FilesSortComponentPrps) => {
                   prevParams.set('sort', item.value);
                   return prevParams;
                 },
-                { replace: true }
+                { replace: true },
               );
             }}
           >

@@ -181,7 +181,7 @@ export const useOnboardingStore = create<OnboardingStoreProps>()(
         work: initialWorkValues,
         platforms: initialPlatformsValue,
       }),
-  })
+  }),
   // {
   //   name: 'salina_onboarding',
   // },

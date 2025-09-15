@@ -161,7 +161,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
   const [error, setError] = useState('');
 
-  const [_, setcurrentError] = useState<ICurrentError>({
+  const [, setcurrentError] = useState<ICurrentError>({
     timesRetried: 0,
     currentProcess: '',
   });
@@ -335,7 +335,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
       },
       (text) => {
         if (CONFIG.isDevelopment) {
-          console.log('FFmpeg log:', text);
+          console.warn('FFmpeg log:', text);
         }
 
         // Look for transcoding start indicators

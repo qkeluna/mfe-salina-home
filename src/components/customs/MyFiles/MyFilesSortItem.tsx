@@ -30,7 +30,7 @@ const MyFilesSortItem = () => {
                 prevParams.set('type', item.value);
                 return prevParams;
               },
-              { replace: true }
+              { replace: true },
             );
           }}
         >

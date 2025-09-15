@@ -105,8 +105,6 @@ const MoveToFolderModal = ({
     return [];
   }, [getAllFolders]);
 
-  console.log(getFolderData);
-
   const handleMoveToFolder = async () => {
     let payload: IUpdateFolderRequestPayload | null = null;
 

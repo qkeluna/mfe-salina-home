@@ -56,7 +56,7 @@ const FolderMenus = ({
                 navigate(
                   `${
                     pathname.split('/').length > 2 ? '/notes' : pathname
-                  }/folders/${folderId}`
+                  }/folders/${folderId}`,
                 );
                 return;
               }

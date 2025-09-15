@@ -19,6 +19,7 @@ const ThumbnailGenerator: React.FC<ThumbnailGeneratorProps> = ({
   useEffect(() => {
     const getYouTubeVideoId = (url: string): string | null => {
       const regExp =
+        // eslint-disable-next-line no-useless-escape
         /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
       const match = url.match(regExp);
       return match && match[2].length === 11 ? match[2] : null;

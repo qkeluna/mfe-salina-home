@@ -214,10 +214,10 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         }
       },
       (text) => {
-        console.log(text);
+        console.warn(text);
       },
       (error_message) => {
-        console.log(error_message);
+        console.warn(error_message);
         setisProcessStarted(false);
         setcurrentError({
           timesRetried: 3,
@@ -390,7 +390,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     )
       .then((value) => {
         setprocessLabelTrigger('Transcoding and uploading video', false);
-        console.log('Chunking upload response', value);
+        console.warn('Chunking upload response', value);
         settotalChunkSize(value);
         setfileuploadstatus((prev) => ({
           ...prev,
@@ -478,7 +478,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       } catch (err) {
         setisProcessIdtriggered(false);
         setprocessLabelTrigger('Initializing process', true);
-        console.log(err);
+        console.warn(err);
       }
     }
   };
@@ -514,7 +514,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       ); // was fixed to 10MB (10 * 1024 * 1024) chunks
       setuploadIDListenerTriggered(true);
 
-      // console.log('Request', CHUNK_SIZE);
+      // console.warn('Request', CHUNK_SIZE);
       await getUploadLinks({
         process_id: params.process_id,
         chunk_size: CHUNK_SIZE,
@@ -545,7 +545,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     } catch (errors) {
       setuploadIDListenerTriggered(false);
       setprocessLabelTrigger('Verifying uploads', true);
-      console.log(errors);
+      console.warn(errors);
     }
   };
 
@@ -666,7 +666,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                   isUploaded: true,
                 },
               }));
-              console.log(res);
+              console.warn(res);
               setfileuploadstatus((prev) => ({
                 ...prev,
                 audio: true,
@@ -687,7 +687,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         });
     } catch (err) {
       setuploadMp3ListenerTriggered(false);
-      console.log(err);
+      console.warn(err);
     }
   };
 
@@ -729,7 +729,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                       isUploaded: true,
                     },
                   }));
-                  console.log(res);
+                  console.warn(res);
                   setfileuploadstatus((prev) => ({
                     ...prev,
                     audio: true,
@@ -790,7 +790,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         blobToBase64(audioBlob).then((value: any) => {
-          console.log(value);
+          console.warn(value);
         });
 
         // audio file reader instance
@@ -836,7 +836,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         blobToBase64(audioBlob).then((value: any) => {
-          console.log(value);
+          console.warn(value);
         });
 
         // audio file reader instance
@@ -889,7 +889,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     handleChunkVideo(params.file, presigned_url, setchunckParts)
       .then((value) => {
         setprocessLabelTrigger('Transcoding and uploading video', false);
-        console.log('Chunking upload response', value);
+        console.warn('Chunking upload response', value);
         settotalChunkSize(value);
         setfileuploadstatus((prev) => ({
           ...prev,
@@ -1004,7 +1004,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         onError: async (err: any) => {
           setuploadCompletionListenerTriggered(false);
           setprocessLabelTrigger('Preparing your transcript', true);
-          console.log(err);
+          console.warn(err);
         },
       },
     );
@@ -1038,7 +1038,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
     useState<boolean>(false);
   const CompleteUploadProcess_Resumable = async () => {
     setprocessLabelTrigger('Completing upload', false);
-    console.log('CHUNK PARTS: ', chunckParts);
+    console.warn('CHUNK PARTS: ', chunckParts);
     setfileIdListenerTriggered(true);
 
     const validatedEtagsList = uploadManifest.chunks.map(
@@ -1053,7 +1053,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       (flt: IPart) => flt.ETag === null,
     );
 
-    console.log(nullChecker);
+    console.warn(nullChecker);
 
     if (nullChecker.length === 0) {
       completeUploadRequest({
@@ -1085,7 +1085,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               //   },
               //   {
               //     onSuccess: (videoResponse) => {
-              //       console.log('videoResponse', videoResponse.data.file_id);
+              //       console.warn('videoResponse', videoResponse.data.file_id);
               //       // setfileIdState(videoResponse.data.file_id);
               //       // setroomIdState(videoResponse.data.chat_room_id);
               //       setuploadManifest((prev) => ({
@@ -1108,7 +1108,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         .catch(async (err) => {
           setfileIdListenerTriggered(false);
           setprocessLabelTrigger('Creating file', true);
-          console.log(err);
+          console.warn(err);
         });
     } else {
       setfileIdListenerTriggered(false);
@@ -1125,7 +1125,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
         // deleteFileAttachment(index);
       } catch (err) {
-        console.log(err);
+        console.warn(err);
       }
     }
   };
@@ -1235,7 +1235,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // Function to handle form submission
   const submitHandler = (e: any) => {
     e.preventDefault();
-    console.log(e);
+    console.warn(e);
     // transcode video
 
     setLoading(true);
@@ -1246,7 +1246,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   // useEffect to load FFmpeg and handle termination
   useEffect(() => {
     if (!loaded) {
-      console.log('Loading ffmpeg');
+      console.warn('Loading ffmpeg');
       load(); // load ffmpeg
     }
 

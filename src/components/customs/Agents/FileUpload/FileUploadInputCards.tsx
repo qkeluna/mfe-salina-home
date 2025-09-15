@@ -67,7 +67,7 @@ const FileUploadInputCards = ({ item, index }: Props) => {
         response,
         setProgressBar,
         setAbortFile,
-        setVideoStatusMessage
+        setVideoStatusMessage,
       );
     } catch (error) {
       console.error(error);
@@ -182,7 +182,7 @@ const FileUploadInputCards = ({ item, index }: Props) => {
               <div
                 className={cn(
                   'text-xs cursor-pointer text-red-500 underline',
-                  isFileDeleting && 'pointer-events-none opacity-50'
+                  isFileDeleting && 'pointer-events-none opacity-50',
                 )}
                 onClick={() => {
                   if (videoFileTypeChecker(item?.name)) {
@@ -208,7 +208,7 @@ const FileUploadInputCards = ({ item, index }: Props) => {
                     'bg-red-500',
                     progressBar < 50 && 'bg-[#FBCC42]',
                     progressBar >= 50 && 'bg-[#3090FB]',
-                    progressBar === 100 && 'bg-[#32D291]'
+                    progressBar === 100 && 'bg-[#32D291]',
                   )}
                   progress={`${progressBar || 0}`}
                   hasStatus
@@ -249,7 +249,7 @@ const FileUploadInputCards = ({ item, index }: Props) => {
               className={cn(
                 'cursor-pointer ',
                 isFileDeleting && 'pointer-events-none opacity-50',
-                handleHover && 'bg-gray-200 duration-300 rounded-full'
+                handleHover && 'bg-gray-200 duration-300 rounded-full',
               )}
               onClick={() => {
                 if (videoFileTypeChecker(item?.name)) {

@@ -28,8 +28,8 @@ const SingleFolderForModal = ({
             {myNotes
               ? notes?.length
               : myAgents
-              ? agents?.length
-              : files?.length}
+                ? agents?.length
+                : files?.length}
           </span>
           {myAgents && (agents?.length > 1 ? 'Agents' : 'Agent')}
           {!myAgents && !myNotes && (files?.length > 1 ? 'Files' : 'File')}

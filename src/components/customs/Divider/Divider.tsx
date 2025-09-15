@@ -15,13 +15,13 @@ export const Divider = ({ label, children }: Props) => {
       <div
         className={cn(
           'grow shrink basis-0 h-[0px] border border-slate-300',
-          theme !== 'light' && 'border-stroke-card'
+          theme !== 'light' && 'border-stroke-card',
         )}
       />
       <div
         className={cn(
           'text-slate-400 text-xs font-normal leading-tight',
-          theme !== 'light' && 'text-text-paragraph'
+          theme !== 'light' && 'text-text-paragraph',
         )}
       >
         {label || children}
@@ -29,7 +29,7 @@ export const Divider = ({ label, children }: Props) => {
       <div
         className={cn(
           'grow shrink basis-0 h-[0px] border border-slate-300',
-          theme !== 'light' && 'border-stroke-card'
+          theme !== 'light' && 'border-stroke-card',
         )}
       />
     </div>
