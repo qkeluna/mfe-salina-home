@@ -93,11 +93,6 @@ const LanguageConfigurationModal = ({
   // Handle successful progress updates
   useEffect(() => {
     if (vadProgressData?.data?.progress_percentage === 100) {
-      setIsLoadingVADProgress(false);
-      setMaxRetriesReached(false);
-      setQueryEnabled(false);
-      errorCountRef.current = 0;
-
       window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
     } else if (vadProgressData?.data?.progress_percentage) {
       const newProgress = vadProgressData.data.progress_percentage;

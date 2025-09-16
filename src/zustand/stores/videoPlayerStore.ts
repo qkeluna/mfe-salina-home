@@ -185,6 +185,12 @@ export interface VideoPlayerState {
   setVideoJSPlayerRef: (playerRef: any) => void;
 
   setResetPlayerState: () => void;
+
+  isInPiP: boolean;
+  setIsInPiP: (value: boolean) => void;
+
+  resetAudioContext: boolean;
+  setResetAudioContext: (value: boolean) => void;
 }
 
 const zustandVideoPlayerStore = (set: SetState<VideoPlayerState>) => ({
@@ -234,6 +240,12 @@ const zustandVideoPlayerStore = (set: SetState<VideoPlayerState>) => ({
 
   videoJSPlayerRef: null,
   setVideoJSPlayerRef: (videoJSPlayerRef: any) => set({ videoJSPlayerRef }),
+
+  isInPiP: false,
+  setIsInPiP: (value: boolean) => set({ isInPiP: value }),
+
+  resetAudioContext: false,
+  setResetAudioContext: (value: boolean) => set({ resetAudioContext: value }),
 
   setResetPlayerState: () => set({ videoPlayer: videoPlayerDefault }),
 });

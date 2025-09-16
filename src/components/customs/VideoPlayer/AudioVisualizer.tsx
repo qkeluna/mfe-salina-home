@@ -7,10 +7,22 @@ interface AudioVisualizerProps {
   className?: string;
 }
 
+// Global audio context and source to prevent recreation issues
+let globalAudioContext: AudioContext | null = null;
+let globalAudioSource: MediaElementAudioSourceNode | null = null;
+let globalMediaElement: HTMLMediaElement | null = null;
+
 const AudioVisualizer = ({ className }: AudioVisualizerProps) => {
-  const { videoJSPlayerRef, isVideoPlaying } = videoPlayerStore([
+  const {
+    videoJSPlayerRef,
+    isVideoPlaying,
+    resetAudioContext,
+    setResetAudioContext,
+  } = videoPlayerStore([
     'videoJSPlayerRef',
     'isVideoPlaying',
+    'resetAudioContext',
+    'setResetAudioContext',
   ]);
 
   const [audioLevels, setAudioLevels] = useState<number[]>([0, 0, 0, 0]);
@@ -63,27 +75,44 @@ const AudioVisualizer = ({ className }: AudioVisualizerProps) => {
       return;
 
     try {
-      // Create audio context
-      audioContextRef.current = new (window.AudioContext ||
-        (window as any).webkitAudioContext)();
-
-      // Create analyser node
-      analyserRef.current = audioContextRef.current.createAnalyser();
-      analyserRef.current.fftSize = 256;
-      analyserRef.current.smoothingTimeConstant = 0.8;
-
-      // Get audio/video element
       const mediaElement = videoJSPlayerRef
         .el()
         .querySelector('audio, video') as HTMLMediaElement;
 
-      // Create source from media element (can only be done once!)
-      sourceRef.current =
-        audioContextRef.current.createMediaElementSource(mediaElement);
+      // Check if we need to create a new global context or reuse existing one
+      if (
+        !globalAudioContext ||
+        globalAudioContext.state === 'closed' ||
+        globalMediaElement !== mediaElement
+      ) {
+        // Create new audio context
+        globalAudioContext = new (window.AudioContext ||
+          (window as any).webkitAudioContext)();
 
-      // Connect nodes
-      sourceRef.current.connect(analyserRef.current);
-      analyserRef.current.connect(audioContextRef.current.destination);
+        // Create new source only if media element changed
+        if (globalMediaElement !== mediaElement) {
+          globalAudioSource =
+            globalAudioContext.createMediaElementSource(mediaElement);
+          globalMediaElement = mediaElement;
+
+          // Connect source directly to destination to ensure audio playback
+          globalAudioSource.connect(globalAudioContext.destination);
+        }
+      }
+
+      // Use the global context and source
+      audioContextRef.current = globalAudioContext;
+      sourceRef.current = globalAudioSource;
+
+      // Create a new analyser for this instance
+      analyserRef.current = audioContextRef.current.createAnalyser();
+      analyserRef.current.fftSize = 256;
+      analyserRef.current.smoothingTimeConstant = 0.8;
+
+      // Connect source to analyser (but keep the direct connection to destination)
+      if (sourceRef.current && analyserRef.current) {
+        sourceRef.current.connect(analyserRef.current);
+      }
 
       // Initialize data array
       const bufferLength = analyserRef.current.frequencyBinCount;
@@ -96,7 +125,7 @@ const AudioVisualizer = ({ className }: AudioVisualizerProps) => {
         analyzeAudio();
       }
     } catch (error) {
-      console.warn('Audio analysis initialization failed:', error);
+      // Audio analysis initialization failed - silently continue
     }
   };
 
@@ -104,9 +133,17 @@ const AudioVisualizer = ({ className }: AudioVisualizerProps) => {
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
     }
-    if (audioContextRef.current && audioContextRef.current.state !== 'closed') {
-      audioContextRef.current.close();
+
+    // Only disconnect our analyser, not the global source
+    if (analyserRef.current) {
+      try {
+        analyserRef.current.disconnect();
+      } catch (error) {
+        // Error disconnecting analyser - continue cleanup
+      }
     }
+
+    // Reset only our local references, keep global ones intact
     audioContextRef.current = null;
     analyserRef.current = null;
     sourceRef.current = null;
@@ -146,6 +183,32 @@ const AudioVisualizer = ({ className }: AudioVisualizerProps) => {
     }
   }, [isVideoPlaying, isInitialized]);
 
+  // Handle audio context reset when entering/exiting PiP
+  useEffect(() => {
+    if (resetAudioContext) {
+      // Only cleanup our local analyser, not the global audio context
+      if (analyserRef.current) {
+        try {
+          analyserRef.current.disconnect();
+        } catch (error) {
+          // Continue cleanup
+        }
+      }
+
+      // Reset local state
+      analyserRef.current = null;
+      setIsInitialized(false);
+      setResetAudioContext(false);
+      // Reinitialize after a short delay
+      const timer = setTimeout(() => {
+        if (videoJSPlayerRef) {
+          initializeAudioAnalysis();
+        }
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [resetAudioContext]);
+
   // Cleanup on unmount
   useEffect(() => {
     return cleanup;
@@ -154,7 +217,7 @@ const AudioVisualizer = ({ className }: AudioVisualizerProps) => {
   return (
     <div
       className={cn(
-        'relative flex items-center justify-center pointer-events-none',
+        'pointer-events-none relative flex items-center justify-center',
         className,
       )}
     >
@@ -189,7 +252,7 @@ const AudioVisualizer = ({ className }: AudioVisualizerProps) => {
       })}
 
       {/* Center audio icon */}
-      <div className="relative z-10 flex items-center justify-center size-8 p-1 rounded-full bg-[#D9D9D9]/59 drop-shadow-[0_0_4px_rgba(0,0,0,0.25)]">
+      <div className="bg-[#D9D9D9]/59 relative z-10 flex size-8 items-center justify-center rounded-full p-1 drop-shadow-[0_0_4px_rgba(0,0,0,0.25)]">
         <svg
           width="49"
           height="33"
