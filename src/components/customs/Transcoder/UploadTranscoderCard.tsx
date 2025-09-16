@@ -10,6 +10,7 @@ import { CONFIG } from '@/config/config';
 import TranscoderVModel from '@/core/services/Transcoder';
 import { Transcoder } from '@/core/viewmodel/ResumableUpload';
 import { useProjectService } from '@/dataServices/bebot/project';
+import { userVideoInfoService } from '@/dataServices/salina';
 import { useUploadVideo } from '@/dataServices/salina/new-workflow/uploadVideo';
 import {
   persistAudioBase64IDB,
@@ -27,8 +28,11 @@ import { transcoderLang } from '@/lib/lang/transcoderLang';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
+import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useProjectStore } from '@/zustand/stores/projectStore';
+import { transcribeStore } from '@/zustand/stores/transcribeStore';
+import { videoPlayerStore } from '@/zustand/stores/videoPlayerStore';
 import {
   Popover,
   PopoverContent,
@@ -45,6 +49,7 @@ import ProjectContent from '../Searchbar/ProjectContent';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
 import SelectedVideo from '../UploadVideo/SelectedVideo';
+import LanguageConfigurationModal from '../VideoPlayer/LanguageConfigurationModal';
 import { TooltipWrapper } from '../Wrappers';
 import FileUploadInputCard from './FileUploadInputCard';
 
@@ -85,26 +90,25 @@ interface ITranscoderError {
 
 const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
-  // TODO: Uncomment this when VAD is enabled
-  // const { reset: resetAppEvents } = useAppEvents(['reset']);
+  const { reset: resetAppEvents } = useAppEvents(['reset']);
   const { hash } = useLocation();
 
-  // TODO: Add setModalConfig when VAD is enabled
-  const { closeModal } = useMainStore(['closeModal', 'setModalConfig']);
+  const { closeModal, setModalConfig } = useMainStore([
+    'closeModal',
+    'setModalConfig',
+  ]);
   const { selectedProject: storeSelectedProject, setProjectsData } =
     useProjectStore();
-
-  // TODO: Uncomment this when VAD is enabled
-  // const { setVideoLink, setVideoDetails, setOpenLanguageConfigurationModal } =
-  //   transcribeStore([
-  //     'setVideoLink',
-  //     'setVideoDetails',
-  //     'setOpenLanguageConfigurationModal',
-  //   ]);
-  // const { setVideoJSPlayerRef, setVideoCurrentTime } = videoPlayerStore([
-  //   'setVideoJSPlayerRef',
-  //   'setVideoCurrentTime',
-  // ]);
+  const { setVideoLink, setVideoDetails, setOpenLanguageConfigurationModal } =
+    transcribeStore([
+      'setVideoLink',
+      'setVideoDetails',
+      'setOpenLanguageConfigurationModal',
+    ]);
+  const { setVideoJSPlayerRef, setVideoCurrentTime } = videoPlayerStore([
+    'setVideoJSPlayerRef',
+    'setVideoCurrentTime',
+  ]);
 
   const { useGetInfiniteProjects } = useProjectService();
   const {
@@ -114,8 +118,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
     isFetchingNextPage,
   } = useGetInfiniteProjects(10);
 
-  // TODO: Uncomment this when VAD is enabled
-  // const { getUserVideoInfo } = userVideoInfoService();
+  const { getUserVideoInfo } = userVideoInfoService();
 
   // Store projects data in zustand when it changes
   useEffect(() => {
@@ -256,61 +259,42 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         //     isUploaded: false,
         //   },
         // }));
-
-        // TODO: Comment/Remove this when VAD is enabled
         promisedUploadRequest(
           response.presigned_url[0],
           params.audioBlob,
           null,
           abortControllerRef.current?.signal,
-        ).then(() => {
+        ).then(async () => {
           setStatusFn({
             success: true,
             message: 'Done',
           });
 
-          setTimeout(() => {
-            window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${params.process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
-          }, 500);
+          await getUserVideoInfo({ _id: params.process_id });
+
+          setOpenLanguageConfigurationModal(true);
+
+          setModalConfig({
+            modalChildren: (
+              <LanguageConfigurationModal
+                process_id={params.process_id}
+                fileType={fileType}
+                fileSize={fileSize}
+                currentProjectId={currentProjectId}
+              />
+            ),
+            modalOpen: true,
+            onClose: () => {
+              setVideoLink('');
+              setVideoDetails(undefined);
+              setVideoJSPlayerRef(null);
+              setVideoCurrentTime(0);
+              resetAppEvents();
+              setOpenLanguageConfigurationModal(false);
+            },
+            modalClass: 'w-full max-w-[570px]',
+          });
         });
-
-        // TODO: Uncomment this when VAD is enabled
-        // promisedUploadRequest(
-        //   response.presigned_url[0],
-        //   params.audioBlob,
-        //   null,
-        //   abortControllerRef.current?.signal,
-        // ).then(async () => {
-        //   setStatusFn({
-        //     success: true,
-        //     message: 'Done',
-        //   });
-
-        //   await getUserVideoInfo({ _id: params.process_id });
-
-        //   setOpenLanguageConfigurationModal(true);
-
-        //   setModalConfig({
-        //     modalChildren: (
-        //       <LanguageConfigurationModal
-        //         process_id={params.process_id}
-        //         fileType={fileType}
-        //         fileSize={fileSize}
-        //         currentProjectId={currentProjectId}
-        //       />
-        //     ),
-        //     modalOpen: true,
-        //     onClose: () => {
-        //       setVideoLink('');
-        //       setVideoDetails(undefined);
-        //       setVideoJSPlayerRef(null);
-        //       setVideoCurrentTime(0);
-        //       resetAppEvents();
-        //       setOpenLanguageConfigurationModal(false);
-        //     },
-        //     modalClass: 'w-full max-w-[570px]',
-        //   });
-        // });
       });
     } catch (err: any) {
       toast({
@@ -830,7 +814,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         ))}
 
         {currentStatus.message && !transcoderError && (
-          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark items-center">
+          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark items-center items-center">
             <p className="flex items-center gap-1 h-[1.2rem]">
               <ClockIcon className="w-4 h-4" />
               <span>
