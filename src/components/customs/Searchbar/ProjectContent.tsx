@@ -97,7 +97,7 @@ const ProjectContent = ({
             type="button"
             onClick={option.onClick}
             className={cn(
-              'w-full px-3 py-2 text-left text-sm hover:bg-hover-main rounded-md',
+              'w-full px-3 py-2 text-left text-sm hover:bg-hover-home-dropdown rounded-md',
               selectedProject === option.id && 'bg-hover-main',
             )}
           >
@@ -114,13 +114,13 @@ const ProjectContent = ({
 
         {/* Intersection observer target */}
         {hasNextPage && !isLoading && <div ref={loadMoreRef} className="h-4" />}
-
+        <div className="border-t border-stroke-main my-0.5" />
         {/* Start new project button - always visible */}
         <button
           type="button"
           className={cn(
             'w-full text-left px-3 py-2 text-sm rounded-md',
-            'hover:bg-hover-main transition-colors duration-200',
+            'hover:bg-hover-button-chat transition-colors duration-200',
           )}
           onClick={() => setIsCreateModalOpen(true)}
         >

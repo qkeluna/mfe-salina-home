@@ -1,4 +1,11 @@
-import { File, Navigation, Playlist, Plus, SalinaBot } from '@/assets/icons';
+import {
+  File,
+  Navigation,
+  Playlist,
+  Plus,
+  SalinaBot,
+  ThreeHorizontalDots,
+} from '@/assets/icons';
 import FolderLibrary from '@/assets/icons/FolderLibrary';
 import Button from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -323,8 +330,9 @@ const MessageBar = () => {
         ease: [0.4, 0, 0.2, 1],
       }}
       className={cn(
-        'relative flex flex-col items-start w-full max-w-[706px] min-h-[110px] p-4 rounded-2xl border border-stroke-main bg-message-bar-main shadow-messageBar transition-all duration-300 ease-in-out',
+        'relative flex flex-col items-start w-full max-w-[706px] min-h-[110px] p-4 rounded-2xl bg-home-field shadow-messageBar transition-all duration-300 ease-in-out',
         isFocused && 'shadow-messageBarFocused',
+        'hover:shadow-messageBarFocused',
       )}
     >
       {/* Input Area */}
@@ -367,7 +375,11 @@ const MessageBar = () => {
         <div className="flex items-center flex-shrink-0">
           {/* Search Source Button */}
           <Popover>
-            <TooltipWrapper side="bottom" content="Sources">
+            <TooltipWrapper
+              side="bottom"
+              content="Sources"
+              tooltipContentProps={{ align: 'start' }}
+            >
               <PopoverTrigger asChild>
                 <Button
                   id="source-button-home"
@@ -394,7 +406,11 @@ const MessageBar = () => {
             open={isProjectPopoverOpen}
             onOpenChange={setIsProjectPopoverOpen}
           >
-            <TooltipWrapper side="bottom" content="Use a project">
+            <TooltipWrapper
+              side="bottom"
+              content="Projects"
+              tooltipContentProps={{ align: 'start' }}
+            >
               <PopoverTrigger asChild>
                 <Button
                   variant="ghost"
@@ -407,8 +423,9 @@ const MessageBar = () => {
               </PopoverTrigger>
             </TooltipWrapper>
             <PopoverContent
-              className="p-2 w-[240px] border border-stroke-main rounded-lg"
-              side="top"
+              className="p-2 w-[240px] rounded-lg"
+              side="bottom"
+              align="start"
             >
               <ProjectContent
                 selectedProject={localSelectedProject}
@@ -433,7 +450,11 @@ const MessageBar = () => {
                 MAXIMUM_FILES_UPLOADS > 1
               }
             >
-              <TooltipWrapper side="bottom" content="Select attachment">
+              <TooltipWrapper
+                side="bottom"
+                content="Select attachment"
+                tooltipContentProps={{ align: 'start' }}
+              >
                 <Button
                   id="attachments-button-home"
                   variant="ghost"
@@ -447,7 +468,10 @@ const MessageBar = () => {
                 />
               </TooltipWrapper>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            <DropdownMenuContent
+              align="start"
+              className="bg-home-field border-none"
+            >
               <DropdownMenuGroup>
                 <DropdownMenuItem
                   id="add-file-button-home"
@@ -456,7 +480,7 @@ const MessageBar = () => {
                     fileList.length > MAXIMUM_FILES_UPLOADS &&
                     MAXIMUM_FILES_UPLOADS > 1
                   }
-                  className="gap-2 cursor-pointer hover:bg-hover-button-chat"
+                  className="gap-2 cursor-pointer"
                 >
                   <File width={20} height={20} color="#050505" />
                   {homeLang.searchBar.fileLabel}
@@ -464,7 +488,7 @@ const MessageBar = () => {
                 <DropdownMenuItem
                   id="upload-video-button-home"
                   onClick={handleUploadVideo}
-                  className="gap-2 cursor-pointer hover:bg-hover-button-chat"
+                  className="gap-2 cursor-pointer"
                 >
                   <Playlist width={20} height={20} color="#050505" />
                   {homeLang.searchBar.videoLabel}
@@ -472,6 +496,26 @@ const MessageBar = () => {
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
+
+          <Popover>
+            <TooltipWrapper
+              side="bottom"
+              content="More Options"
+              tooltipContentProps={{ align: 'start' }}
+            >
+              <PopoverTrigger asChild>
+                <Button
+                  id="source-button-home"
+                  icon={
+                    <ThreeHorizontalDots className="text-text-paragraph rounded-lg cursor-pointer size-4" />
+                  }
+                  size="sm"
+                  variant="ghost"
+                  className="text-text-paragraph rounded-lg px-2 hover:bg-hover-button-chat"
+                />
+              </PopoverTrigger>
+            </TooltipWrapper>
+          </Popover>
         </div>
 
         {/* Model Selection, Mic, and Send Button */}

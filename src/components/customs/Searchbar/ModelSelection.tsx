@@ -7,7 +7,7 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
+  // SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
@@ -48,19 +48,23 @@ const ModelSelection = () => {
         );
       }}
     >
-      <TooltipWrapper side="bottom" content="Select Model">
+      <TooltipWrapper
+        side="bottom"
+        content="Select Model"
+        tooltipContentProps={{ align: 'start' }}
+      >
         <SelectTrigger
           id="select-model-home"
-          className="w-fit h-8 px-1 bg-message-bar-main border-none focus:ring-0 shadow-none text-xs leading-[1.6] text-text-paragraph hover:bg-hover-button-chat"
+          className="w-fit h-8 px-1 bg-home-field border-none focus:ring-0 shadow-none text-xs leading-[1.6] text-text-paragraph hover:bg-hover-button-chat"
           disabled={!!generateImage}
         >
           <SelectValue />
         </SelectTrigger>
       </TooltipWrapper>
 
-      <SelectContent className="max-h-[250px]">
+      <SelectContent className="max-h-[250px] shadow-messageBarDefault">
         <SelectGroup className="group">
-          <SelectLabel>Select Model</SelectLabel>
+          {/* <SelectLabel>Select Model</SelectLabel> */}
           {chatModels?.map((item) => {
             return <ModelItem key={item._id} item={item} />;
           })}
