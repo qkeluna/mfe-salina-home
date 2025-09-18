@@ -96,7 +96,7 @@ const SearchContent = () => {
         <PopoverClose asChild>
           <div
             className={cn(
-              'flex flex-col items-start justify-start gap-2 max-w-[145px] px-4 py-2 rounded-md cursor-pointer hover:bg-hover-source-option',
+              'flex flex-col items-start justify-start gap-2 max-w-[145px] px-4 py-2 rounded-md cursor-pointer hover:bg-hover-home-dropdown',
               item.disabled && 'cursor-not-allowed bg-home-card/40',
               selectedSearchSource &&
                 selectedSearchSource.key === item.key &&

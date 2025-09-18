@@ -62,7 +62,7 @@ const ModelSelection = () => {
         </SelectTrigger>
       </TooltipWrapper>
 
-      <SelectContent className="max-h-[250px] shadow-messageBarDefault">
+      <SelectContent className="max-h-[250px] shadow-popUpDefault">
         <SelectGroup className="group">
           {/* <SelectLabel>Select Model</SelectLabel> */}
           {chatModels?.map((item) => {

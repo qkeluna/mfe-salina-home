@@ -1,11 +1,4 @@
-import {
-  File,
-  Navigation,
-  Playlist,
-  Plus,
-  SalinaBot,
-  ThreeHorizontalDots,
-} from '@/assets/icons';
+import { File, Navigation, Playlist, Plus, SalinaBot } from '@/assets/icons';
 import FolderLibrary from '@/assets/icons/FolderLibrary';
 import Button from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -330,8 +323,8 @@ const MessageBar = () => {
         ease: [0.4, 0, 0.2, 1],
       }}
       className={cn(
-        'relative flex flex-col items-start w-full max-w-[706px] min-h-[110px] p-4 rounded-2xl bg-home-field shadow-messageBar transition-all duration-300 ease-in-out',
-        isFocused && 'shadow-messageBarFocused',
+        'relative flex flex-col items-start w-full max-w-[706px] min-h-[110px] p-4 rounded-2xl bg-home-field transition-all duration-300 ease-in-out',
+        isFocused ? 'shadow-messageBarFocused' : 'shadow-sm',
         'hover:shadow-messageBarFocused',
       )}
     >
@@ -470,7 +463,7 @@ const MessageBar = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              className="bg-home-field border-none"
+              className="bg-home-field border-none shadow-popUpDefault"
             >
               <DropdownMenuGroup>
                 <DropdownMenuItem
@@ -496,26 +489,6 @@ const MessageBar = () => {
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-
-          <Popover>
-            <TooltipWrapper
-              side="bottom"
-              content="More Options"
-              tooltipContentProps={{ align: 'start' }}
-            >
-              <PopoverTrigger asChild>
-                <Button
-                  id="source-button-home"
-                  icon={
-                    <ThreeHorizontalDots className="text-text-paragraph rounded-lg cursor-pointer size-4" />
-                  }
-                  size="sm"
-                  variant="ghost"
-                  className="text-text-paragraph rounded-lg px-2 hover:bg-hover-button-chat"
-                />
-              </PopoverTrigger>
-            </TooltipWrapper>
-          </Popover>
         </div>
 
         {/* Model Selection, Mic, and Send Button */}
@@ -558,7 +531,7 @@ const MessageBar = () => {
             id="send-button-home"
             type="button"
             className={cn(
-              'w-8 h-8 rounded-full transition-all duration-300 bg-accent-main hover:bg-accent-main/80 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed flex items-center justify-center ml-1',
+              'w-8 h-8 rounded-full transition-all duration-300 bg-accent-main hover:bg-accent-main/80 disabled:bg-disabled-main disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed flex items-center justify-center ml-1',
             )}
             onClick={handleSend}
             disabled={

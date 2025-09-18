@@ -122,6 +122,8 @@ module.exports = {
         'skeleton-main': 'rgb(var(--color-skeleton-main) / <alpha-value>)',
         'note-card': 'rgb(var(--color-note-card) / <alpha-value>)',
         'tooltip-main': 'rgb(var(--color-tooltip-main) / <alpha-value>)',
+        'disabled-main':
+          'rgb(var(--color-disabled-main) / var(--opacity-disabled-main))',
 
         // button
         'button-tertiary-hover':
@@ -191,13 +193,13 @@ module.exports = {
         messageBar: `0px 7px 16px 0px rgb(var(--color-shadow-main) / 0.02),
         0px 30px 30px 0px rgb(var(--color-shadow-main) / 0.02),
         0px 67px 40px 0px rgb(var(--color-shadow-main) / 0.01)`,
-        messageBarFocused: `0px 7px 16px 0px rgb(var(--color-shadow-main) / 0.04),
-        0px 30px 30px 0px rgb(var(--color-shadow-main) / 0.04),
-        0px 67px 40px 0px rgb(var(--color-shadow-main) / 0.02)`,
         messageBarDefault: `0px 0px 15px 0px rgb(var(--color-shadow-main) / 0.15)`,
         inputFocused: `0px 12px 24px 0px rgb(var(--color-shadow-main) / 0.02),
         0px 0px 6px 0px rgb(var(--color-shadow-main) / 0.04),
         0px 2px 4px 0px rgb(var(--color-shadow-main) / 0.06)`,
+        messageBarHovered: `var(--shadow-message-bar-hovered)`,
+        messageBarFocused: `var(--shadow-message-bar-focused)`,
+        popUpDefault: `var(--shadow-pop-up-default)`,
       },
 
       screens: {
