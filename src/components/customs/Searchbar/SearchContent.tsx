@@ -38,45 +38,45 @@ const SearchContent = () => {
       key: 'salina',
       icon: <SalinaBot className="size-4" />,
       title: 'Salina Assistant',
-      description: 'General-purpose assistant bot',
+      description: 'AI assistant for everyday tasks',
     },
     {
       key: 'any',
       icon: <Icon icon="noto:globe-showing-americas" className="h-4 w-4" />,
       title: 'Web Search',
-      description: `Uncover the web's secrets`,
+      description: `Search the internet for answers`,
     },
     {
       key: 'academic',
       icon: (
-        <div className="h-[15px] w-[30px] rounded-full flex items-center justify-center">
+        <div className="flex h-[15px] w-[30px] items-center justify-center rounded-full">
           <Arxiv />
         </div>
       ),
       title: 'Arxiv',
-      description: 'Dive into the future of research',
+      description: 'Find academic papers and research',
     },
     {
       key: 'reddit',
       icon: <RedditNew />,
       title: 'Reddit',
-      description: `Explore the internet's heartbeat`,
+      description: `Browse discussions and communities`,
     },
     {
       key: 'youtube',
       icon: <YoutubeNew />,
       title: 'Youtube',
-      description: 'Embark on a visual journey',
+      description: 'Search for videos and content',
     },
     {
       key: 'wikipedia',
       icon: (
-        <div className="h-4 w-4 rounded-full  flex items-center justify-center">
+        <div className="flex h-4 w-4 items-center justify-center rounded-full">
           <WikipediaLogo className="size-full" />
         </div>
       ),
       title: 'Wikipedia',
-      description: 'Unleash the power of brevity',
+      description: 'Look up facts and encyclopedic information',
     },
     // {
     //   key: 'tiktok',
@@ -91,12 +91,12 @@ const SearchContent = () => {
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+    <div className="grid gap-2 md:grid-cols-3">
       {contentItems.map((item) => (
-        <PopoverClose asChild>
+        <PopoverClose asChild id={`${item.key}-search-content`}>
           <div
             className={cn(
-              'flex flex-col items-start justify-start gap-2 max-w-[145px] px-4 py-2 rounded-md cursor-pointer hover:bg-hover-home-dropdown',
+              'flex max-w-[150px] cursor-pointer flex-col items-start justify-start gap-1 rounded-md px-4 py-2 hover:bg-hover-source-option',
               item.disabled && 'cursor-not-allowed bg-home-card/40',
               selectedSearchSource &&
                 selectedSearchSource.key === item.key &&
@@ -126,11 +126,14 @@ const SearchContent = () => {
               }
             }}
           >
-            {item.icon}
-            <SubHeading level={5} className="font-semibold">
-              {item.title}
-            </SubHeading>
-            <SubHeading level={6} className="text-placeholder-dark font-normal">
+            <div className="mb-2 flex flex-col gap-2">
+              {item.icon}
+              <SubHeading level={5} className="font-semibold">
+                {item.title}
+              </SubHeading>
+            </div>
+
+            <SubHeading level={6} className="font-normal text-placeholder-dark">
               {item.description}
             </SubHeading>
           </div>
