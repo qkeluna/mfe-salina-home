@@ -353,7 +353,7 @@ const MessageBar = () => {
         {/* Gradient for the textarea to blur last line of text when overflowing */}
         {isOverflowing && !isTyping && (
           <div
-            className="absolute bottom-0 left-0 right-0 h-8 pointer-events-none"
+            className="absolute bottom-0 left-0 right-0 h-8 pointer-events-none hidden"
             style={{
               background:
                 'linear-gradient(to bottom, transparent 0%, rgb(var(--color-input-and-foreground-main) / 0.8) 70%, rgb(var(--color-input-and-foreground-main)) 100%)',

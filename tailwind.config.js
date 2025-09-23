@@ -171,6 +171,7 @@ module.exports = {
           'rgb(var(--color-hover-button-chat) / <alpha-value>)',
         'hover-home-dropdown':
           'rgb(var(--color-hover-home-dropdown) / <alpha-value>)',
+        'hover-tooltip': 'rgb(var(--color-hover-tooltip) / <alpha-value>)',
 
         // shadow
         'shadow-main': 'rgb(var(--color-shadow-main) / <alpha-value>)',
