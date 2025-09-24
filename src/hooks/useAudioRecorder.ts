@@ -5,10 +5,10 @@
 /* eslint-disable import/extensions */
 /* eslint-disable prefer-template */
 /* eslint-disable no-else-return */
-import { useState } from 'react';
-import axios from 'axios';
-import { CONFIG } from '@/config/config';
 import { toast } from '@/components/ui/use-toast';
+import { CONFIG } from '@/config/config';
+import axios from 'axios';
+import { useRef, useState } from 'react';
 
 // API Configuration
 const baseUrl = 'https://api.assemblyai.com/v2';
@@ -31,8 +31,8 @@ export const useAudioRecorder = ({
   );
   const [isAudioRecording, setIsAudioRecording] = useState(false);
   const [transcription, setTranscription] = useState('');
-
   const [isSTTLoading, setIsSTTLoading] = useState(false);
+  const isCancelledRef = useRef(false);
 
   /**
    * Handles the transcription process with AssemblyAI
@@ -80,8 +80,11 @@ export const useAudioRecorder = ({
    */
   const handleRecord = async () => {
     setTranscription('');
+    isCancelledRef.current = false;
+
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
       const recorder = new MediaRecorder(stream);
       let audioChunks: BlobPart[] = [];
 
@@ -104,7 +107,15 @@ export const useAudioRecorder = ({
         // downloadLink.click();
         // document.body.removeChild(downloadLink);
 
-        await handleTranscription(audioBlob);
+        // Stop all tracks in the stream to release microphone
+        stream.getTracks().forEach((track) => track.stop());
+
+        // Only process transcription if not cancelled
+        if (!isCancelledRef.current) {
+          await handleTranscription(audioBlob);
+        } else {
+          setIsSTTLoading(false);
+        }
 
         audioChunks = []; // Reset for next recording
       });
@@ -126,9 +137,19 @@ export const useAudioRecorder = ({
   // Stops audio recording
   const handleStopRecord = () => {
     if (isAudioRecording && mediaRecorder) {
+      isCancelledRef.current = false;
       mediaRecorder.stop();
       setIsAudioRecording(false);
       setIsSTTLoading(true);
+    }
+  };
+
+  // Cancels recording process
+  const handleCancelRecord = () => {
+    if (mediaRecorder) {
+      isCancelledRef.current = true;
+      mediaRecorder.stop();
+      setIsAudioRecording(false);
     }
   };
 
@@ -136,8 +157,10 @@ export const useAudioRecorder = ({
     isAudioRecording,
     isSTTLoading,
     transcription,
+    mediaRecorder,
     handleRecord,
     handleStopRecord,
+    handleCancelRecord,
     setTranscription,
   };
 };

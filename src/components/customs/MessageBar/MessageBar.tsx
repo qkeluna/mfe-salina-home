@@ -35,6 +35,7 @@ import { FiX } from 'react-icons/fi';
 import { useMutation } from 'react-query';
 import { useLocation } from 'react-router-dom';
 import { AnimatedLoader } from '../AnimatedLoader/AnimatedLoader';
+import AudioWaveform from '../AudioWaveform/AudioWaveform';
 import MicButton from '../Mic/MicButton';
 import ModelSelection from '../Searchbar/ModelSelection';
 import ProjectContent from '../Searchbar/ProjectContent';
@@ -79,6 +80,10 @@ const MessageBar = () => {
     title: string;
   } | null>(null);
   const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+  const [isMicActive, setIsMicActive] = useState(false);
+  const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(
+    null,
+  );
 
   // Project data fetching
   const { useGetInfiniteProjects } = useProjectService();
@@ -89,13 +94,6 @@ const MessageBar = () => {
     isFetchingNextPage,
   } = useGetInfiniteProjects(10);
   const { setProjectsData } = useProjectStore();
-
-  // Store projects data in zustand when it changes
-  useEffect(() => {
-    if (projectsData) {
-      setProjectsData(projectsData);
-    }
-  }, [projectsData, setProjectsData]);
 
   // Project handlers
   const handleProjectSelect = (projectId: string) => {
@@ -314,6 +312,13 @@ const MessageBar = () => {
     autoResizeTextarea();
   }, [query]);
 
+  // Store projects data in zustand when it changes
+  useEffect(() => {
+    if (projectsData) {
+      setProjectsData(projectsData);
+    }
+  }, [projectsData, setProjectsData]);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -326,6 +331,7 @@ const MessageBar = () => {
         'relative flex flex-col items-start w-full max-w-[706px] min-h-[110px] p-4 rounded-2xl bg-home-field transition-all duration-300 ease-in-out',
         isFocused ? 'shadow-messageBarFocused' : 'shadow-sm',
         'hover:shadow-messageBarFocused',
+        isMicActive && 'shadow-messageBarFocused',
       )}
     >
       {/* Input Area */}
@@ -341,12 +347,10 @@ const MessageBar = () => {
           onBlur={handleBlur}
           placeholder={homeLang.placeholders.searchBar}
           rows={1}
-          className={cn(
-            'w-full min-h-[38px] resize-none rounded-md border-0 bg-transparent text-sm text-text-paragraph placeholder-placeholder-dark focus:outline-none focus:ring-0 scrollbar overflow-x-hidden',
-          )}
+          className="w-full min-h-[38px] resize-none rounded-md border-0 bg-transparent text-sm text-text-paragraph placeholder-placeholder-dark focus:outline-none focus:ring-0 scrollbar overflow-x-hidden leading-[1.5] transition-opacity duration-300 ease-in-out"
           style={{
-            fontFamily: 'Inter, sans-serif',
-            lineHeight: '1.5',
+            opacity: isMicActive ? 0.5 : 1,
+            pointerEvents: isMicActive ? 'none' : 'auto',
           }}
         />
 
@@ -365,7 +369,20 @@ const MessageBar = () => {
       {/* Action Buttons */}
       <div className="flex justify-between items-center gap-1 flex-shrink-0 w-full">
         {/* Search Source, Projects, and File Attachment */}
-        <div className="flex items-center flex-shrink-0">
+        <motion.div
+          className="flex items-center flex-shrink-0"
+          animate={{
+            opacity: isMicActive ? 0.6 : 1,
+            scale: isMicActive ? 0.95 : 1,
+          }}
+          transition={{
+            duration: 0.25,
+            ease: [0.4, 0, 0.2, 1],
+          }}
+          style={{
+            pointerEvents: isMicActive ? 'none' : 'auto',
+          }}
+        >
           {/* Search Source Button */}
           <Popover>
             <TooltipWrapper
@@ -489,67 +506,157 @@ const MessageBar = () => {
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
+        </motion.div>
 
         {/* Model Selection, Mic, and Send Button */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 relative">
           {/* selected project */}
-          {selectedProject && (
-            <div className="flex items-center gap-2 px-3 py-1 bg-icon-project border-2 border-icon-library rounded-lg">
-              <FolderLibrary className="size-4 text-icon-library" />
-              <span className="text-sm text-icon-library">
-                {selectedProject.title}
-              </span>
-              <button
-                type="button"
-                aria-label="Remove selected project"
-                onClick={handleRemoveProject}
-                className="text-icon-library hover:text-icon-library/80"
+          <AnimatePresence mode="wait">
+            {selectedProject && !isMicActive && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, x: 10 }}
+                animate={{ opacity: 1, scale: 1, x: 0 }}
+                exit={{ opacity: 0, scale: 0.95, x: 10 }}
+                transition={{
+                  duration: 0.2,
+                  ease: [0.4, 0, 0.2, 1],
+                }}
+                className="flex items-center gap-2 px-3 py-1 bg-icon-project border-2 border-icon-library rounded-lg"
               >
-                <FiX size={14} />
-              </button>
-            </div>
-          )}
+                <FolderLibrary className="size-4 text-icon-library" />
+                <span className="text-sm text-icon-library">
+                  {selectedProject.title}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Remove selected project"
+                  onClick={handleRemoveProject}
+                  className="text-icon-library hover:text-icon-library/80 transition-colors duration-150"
+                >
+                  <FiX size={14} />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Chat Model Selection */}
-          <ModelSelection />
+          <AnimatePresence mode="wait">
+            {!isMicActive && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{
+                  duration: 0.25,
+                  ease: [0.4, 0, 0.2, 1],
+                  delay: isMicActive ? 0 : 0.05,
+                }}
+              >
+                <ModelSelection />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Audio Waveform Visualization */}
+          <AnimatePresence mode="wait">
+            {isMicActive && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, width: 0 }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                  width: 'auto',
+                }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.9,
+                  width: 0,
+                }}
+                transition={{
+                  duration: 0.3,
+                  ease: [0.4, 0, 0.2, 1],
+                  width: { duration: 0.25 },
+                }}
+                className="flex justify-center overflow-hidden"
+              >
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.1, duration: 0.2 }}
+                >
+                  <AudioWaveform
+                    mediaRecorder={mediaRecorder}
+                    isRecording={isMicActive}
+                    className="flex-1 max-w-md px-1"
+                    width={200}
+                    height={36}
+                    barWidth={2}
+                    gap={2}
+                    barColor="#32D291"
+                  />
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Voice Input Button */}
-          <MicButton
-            id="mic-button-home"
-            height={18}
-            width={18}
-            isDisabled={isFileUploading || isCreatingChatroom}
-            voiceTextResponse={(text) => {
-              if (text) {
-                setQuery((prevQuery) => `${prevQuery} ${text}`);
-              }
-            }}
-          />
+          <div className="flex-shrink-0 flex items-center justify-center">
+            <MicButton
+              id="mic-button-home"
+              height={18}
+              width={18}
+              isDisabled={isFileUploading || isCreatingChatroom}
+              voiceTextResponse={(text) => {
+                if (text) {
+                  setQuery((prevQuery) =>
+                    prevQuery ? `${prevQuery} ${text}` : text,
+                  );
+                }
+              }}
+              setIsMicActive={setIsMicActive}
+              onMediaRecorderChange={setMediaRecorder}
+            />
+          </div>
 
           {/* Send Button */}
-          <button
-            id="send-button-home"
-            type="button"
-            className={cn(
-              'w-8 h-8 rounded-full transition-all duration-300 bg-accent-main hover:bg-accent-main/80 disabled:bg-disabled-main disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed flex items-center justify-center ml-1',
-            )}
-            onClick={handleSend}
-            disabled={
-              (query.trim() === '' && fileList.length === 0) ||
-              fileList.length > 3
-            }
-          >
-            {isCreatingChatroom || isFileUploading ? (
-              <AnimatedLoader
-                className="max-md:h-[24px] max-md:w-[24px] text-white"
-                width="16"
-                height="16"
-              />
-            ) : (
-              <Navigation className="text-white size-4" />
-            )}
-            <p className="sr-only text-xxs">Send</p>
-          </button>
+          <AnimatePresence mode="wait">
+            <motion.div
+              animate={{
+                opacity: isMicActive ? 0.6 : 1,
+                scale: isMicActive ? 0.95 : 1,
+              }}
+              transition={{
+                duration: 0.25,
+                ease: [0.4, 0, 0.2, 1],
+              }}
+              style={{
+                pointerEvents: isMicActive ? 'none' : 'auto',
+              }}
+              className="flex-shrink-0 flex items-center justify-center"
+            >
+              <button
+                id="send-button-home"
+                type="button"
+                className="w-8 h-8 rounded-full transition-all duration-300 bg-accent-main hover:bg-accent-main/80 disabled:bg-disabled-main disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed flex items-center justify-center ml-1"
+                onClick={handleSend}
+                disabled={
+                  (query.trim() === '' && fileList.length === 0) ||
+                  fileList.length > 3
+                }
+              >
+                {isCreatingChatroom || isFileUploading ? (
+                  <AnimatedLoader
+                    className="max-md:h-[24px] max-md:w-[24px] text-white"
+                    width="16"
+                    height="16"
+                  />
+                ) : (
+                  <Navigation className="text-white size-4" />
+                )}
+                <p className="sr-only text-xxs">Send</p>
+              </button>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
