@@ -65,7 +65,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
   ]);
   const { theme } = useTheme();
 
-  const minutes = 5; // TODO: change to 30 minutes after testing
+  const minutes = 30;
   const milliseconds = minutes * 60 * 1000;
 
   const chat = 'bg-nav-main w-full overflow-y-auto rounded-lg p-1';
