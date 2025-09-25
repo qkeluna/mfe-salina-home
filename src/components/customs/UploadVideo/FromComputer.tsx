@@ -530,6 +530,7 @@ const FromComputer = ({
                     }
                     size="sm"
                     variant="outline"
+                    disabled={loading}
                     className="bg-input-and-foreground-main h-9 border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
                   />
                 </PopoverTrigger>
@@ -577,7 +578,7 @@ const FromComputer = ({
             type="submit"
             loading={loading}
           >
-            {modalLang.uploadVideo.btn}
+            {loading ? 'Please wait...' : modalLang.uploadVideo.btn}
           </Button>
         </div>
       )}
