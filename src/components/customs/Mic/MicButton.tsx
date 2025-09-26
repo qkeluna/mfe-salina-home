@@ -62,13 +62,22 @@ const MicButton = ({
   }, [mediaRecorder, onMediaRecorderChange]);
 
   useEffect(() => {
-    window.addEventListener('keydown', (e) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         handleCancelRecord();
         setIsMicActive?.(false);
+      } else if (e.key === 'm' || e.key === 'M') {
+        handleRecord();
+        setIsMicActive?.(true);
       }
-    });
-  }, []);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [handleCancelRecord, setIsMicActive]);
 
   if (isSTTLoading) {
     return (
