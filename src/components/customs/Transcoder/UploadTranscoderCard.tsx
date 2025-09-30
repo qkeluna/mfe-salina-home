@@ -281,6 +281,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                 fileType={fileType}
                 fileSize={fileSize}
                 currentProjectId={currentProjectId}
+                file={files[0].type === 'video' ? files[0] : undefined}
               />
             ),
             modalOpen: true,
@@ -814,7 +815,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         ))}
 
         {currentStatus.message && !transcoderError && (
-          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark items-center items-center">
+          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark items-center">
             <p className="flex items-center gap-1 h-[1.2rem]">
               <ClockIcon className="w-4 h-4" />
               <span>
