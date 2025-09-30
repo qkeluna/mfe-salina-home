@@ -445,7 +445,7 @@ const MessageBar = () => {
             >
               <TooltipWrapper
                 side="bottom"
-                content="Select attachment"
+                content="Select Attachment"
                 tooltipContentProps={{ align: 'start' }}
               >
                 <Button
@@ -463,7 +463,7 @@ const MessageBar = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              className="bg-home-field border-none shadow-popUpDefault"
+              className="bg-home-field border-none p-2 shadow-popUpDefault"
             >
               <DropdownMenuGroup>
                 <DropdownMenuItem

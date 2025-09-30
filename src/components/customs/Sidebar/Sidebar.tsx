@@ -241,7 +241,7 @@ const CustomDropDown = ({
       <DropdownMenuTrigger className="w-full focus-visible:outline-none focus-visible:ring-0">
         {dropdownTrigger}
       </DropdownMenuTrigger>
-      <DropdownMenuContent>{dropdownContent}</DropdownMenuContent>
+      <DropdownMenuContent align="start">{dropdownContent}</DropdownMenuContent>
     </DropdownMenu>
   );
 };
