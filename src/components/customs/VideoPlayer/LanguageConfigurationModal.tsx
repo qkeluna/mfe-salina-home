@@ -175,8 +175,8 @@ const LanguageConfigurationModal = ({
   }, [isErrorVADProgress, vadProgressData, queryEnabled]);
 
   return (
-    <div className="p-6 flex flex-col items-center justify-center gap-6 text-text-paragraph">
-      <h2 className="font-semibold text-2xl">Language Configuration</h2>
+    <div className="flex flex-col items-center justify-center gap-6 p-6 text-text-paragraph">
+      <h2 className="text-2xl font-semibold">Language Configuration</h2>
 
       <div className="h-[282px] w-full">
         <VideoUploadPlayer key={videoDetails?._id} />
@@ -184,14 +184,14 @@ const LanguageConfigurationModal = ({
 
       {/* Language Dropdown */}
       <div className="flex w-full flex-col justify-start gap-3 text-placeholder-dark">
-        <div className="flex w-full justify-between items-start">
-          <h3 className="font-semibold text-lg">
+        <div className="flex w-full items-start justify-between">
+          <h3 className="text-lg font-semibold">
             {isMultilingual ? vadLang.multi.title : vadLang.single.title}
           </h3>
 
           <Switch
             className={cn(
-              'mt-1 w-11 h-[22px] data-[state=unchecked]:bg-[#333333] p-[3px]',
+              'mt-1 h-[22px] w-11 p-[3px] data-[state=unchecked]:bg-[#333333]',
               isMultilingual && 'data-[state=checked]:bg-accent-main',
             )}
             disabled={isLoadingPushToVAD || isLoadingVADProgress}

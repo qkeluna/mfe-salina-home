@@ -6,7 +6,7 @@ export const emptyDashboardLang = {
   Page: {
     Chats: {
       icon: (
-        <ChatBubbleIcon className="size-6 text-[#050505] stroke-[#050505]" />
+        <ChatBubbleIcon className="size-6 stroke-[#050505] text-[#050505]" />
       ),
       heading: 'No chats created',
       label: 'You don’t have any chats yet, start a',

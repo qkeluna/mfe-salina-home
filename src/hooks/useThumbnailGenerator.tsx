@@ -39,7 +39,7 @@ const ThumbnailGenerator: React.FC<ThumbnailGeneratorProps> = ({
     <div>
       {thumbnail ? (
         <img
-          className="rounded-tl-lg rounded-bl-lg w-28"
+          className="w-28 rounded-bl-lg rounded-tl-lg"
           src={thumbnail}
           alt="Video Thumbnail"
         />

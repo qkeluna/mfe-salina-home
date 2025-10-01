@@ -137,7 +137,7 @@ const FolderView = () => {
 
     if (addMyFilesModalOpen) {
       return (
-        <div className="grid grid-cols-4 gap-4 w-full">
+        <div className="grid w-full grid-cols-4 gap-4">
           {Array.from({ length: 4 }, (_, index) => (
             <SkeletonComponent
               key={`skeleton-${index}`}
@@ -158,7 +158,7 @@ const FolderView = () => {
 
   if (!getFilesData?.length && !isFolderDataLoading) {
     return (
-      <div className="bg-red-600/0 flex justify-center items-center h-[10rem] text-[1.1rem] text-text-paragraph">
+      <div className="flex h-[10rem] items-center justify-center bg-red-600/0 text-[1.1rem] text-text-paragraph">
         Empty Folder
       </div>
     );

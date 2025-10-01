@@ -111,18 +111,18 @@ const ChatCard = ({
       key={`chat-${chat?._id}`}
       className={`${
         isUser
-          ? 'items-end self-end max-w-[500px]'
-          : 'items-start self-start max-w-[600px] mt-8'
-      } flex w-fit  flex-col max-md:max-w-[300px]`}
+          ? 'max-w-[500px] items-end self-end'
+          : 'mt-8 max-w-[600px] items-start self-start'
+      } flex w-fit flex-col max-md:max-w-[300px]`}
     >
       <div
         className={`${
-          isUser ? ' justify-end' : ' justify-start'
+          isUser ? 'justify-end' : 'justify-start'
         } flex items-center gap-2 p-2`}
         title="test"
       >
         {!isUser && (
-          <Avatar className="w-8 h-8">
+          <Avatar className="h-8 w-8">
             <span className="inner-shadow-avatar">
               <AvatarImage
                 src={
@@ -132,16 +132,16 @@ const ChatCard = ({
                 }
               />
             </span>
-            <AvatarFallback className="flex items-center justify-center w-full bg-white border border-black/30">
+            <AvatarFallback className="flex w-full items-center justify-center border border-black/30 bg-white">
               <Icon icon="svg-spinners:3-dots-fade" />
             </AvatarFallback>
           </Avatar>
         )}
-        <div className="text-text-paragraph text-sm font-medium max-w-[300px] truncate">
+        <div className="max-w-[300px] truncate text-sm font-medium text-text-paragraph">
           {cardName}
         </div>
         {isUser && (
-          <Avatar className="!border-0 w-10 h-10">
+          <Avatar className="h-10 w-10 !border-0">
             <AvatarImage src={imageUrl} alt="user" />
             <AvatarFallback>
               <ProfileAvatar className="w-8" />
@@ -149,27 +149,27 @@ const ChatCard = ({
           </Avatar>
         )}
       </div>
-      <div className="flex items-center w-full gap-2">
+      <div className="flex w-full items-center gap-2">
         <div
           className={cn(
             'flex w-full max-w-[560px] flex-col gap-4 rounded-md p-2',
             isUser
               ? file
-                ? 'items-end self-end bg-transparent ml-10'
-                : 'items-end self-end bg-nav-main ml-10'
-              : 'items-start self-start mr-10',
+                ? 'ml-10 items-end self-end bg-transparent'
+                : 'ml-10 items-end self-end bg-nav-main'
+              : 'mr-10 items-start self-start',
             isUser && !file && theme === 'light' && 'bg-user-chat',
           )}
         >
           {message === '' && !isUser && (
-            <div className="w-full max-w-[480px] md:min-w-[480px] min-w-[200px]">
+            <div className="w-full min-w-[200px] max-w-[480px] md:min-w-[480px]">
               <LazyLoader parentClassName="p-0" />
             </div>
           )}
           {(message || chat?.image_url || file) && (
             <div
               ref={currentRef}
-              className="w-full break-words truncate whitespace-normal"
+              className="w-full truncate whitespace-normal break-words"
             >
               <ReactMarkdown
                 children={displayFootNote({
@@ -184,24 +184,24 @@ const ChatCard = ({
               />
               {chat?.image_url ? (
                 <>
-                  <div className="relative cursor-pointer group w-fit">
+                  <div className="group relative w-fit cursor-pointer">
                     <Img
                       src={chat?.image_url as string}
                       decode={false}
                       loader={
-                        <div className="h-[300px] w-[300px] flex items-center justify-center border border-solid border-gray-500" />
+                        <div className="flex h-[300px] w-[300px] items-center justify-center border border-solid border-gray-500" />
                       }
                       unloader={<img src="error.jpg" alt="Error" />}
                       height={300}
                       width={300}
                       className="mb-4 group-hover:brightness-75"
                     />
-                    <div className="h-[300px] w-[300px] flex items-center justify-center absolute top-0 gap-2 opacity-0 group-hover:opacity-100">
+                    <div className="absolute top-0 flex h-[300px] w-[300px] items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
                       <EyeIcon className="text-xs text-white" />
                       <span className="text-xs text-white">Preview</span>
                     </div>
                   </div>
-                  <div className="flex gap-2 mb-4">
+                  <div className="mb-4 flex gap-2">
                     <Button
                       id="download-button-chatcard"
                       variant="outline"
@@ -228,7 +228,7 @@ const ChatCard = ({
           )}
         </div>
       </div>
-      <span className="text-right text-xxs opacity-40 text-text-paragraph px-1 mt-1">
+      <span className="mt-1 px-1 text-right text-xxs text-text-paragraph opacity-40">
         {duration > 7
           ? DateTime.fromFormat(chat?.date_created || '', 'yyyy-MM-dd HH:mm:ss')
               .plus({ hour: 8 })

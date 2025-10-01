@@ -56,10 +56,10 @@ const PublicLayout = ({ className, children }: ILayout) => {
 
           {/* Navigation section */}
           {!isOAuth && (
-            <nav className="h-14 px-8 flex items-center justify-between border-0 border-b border-solid border-stroke-public-nav bg-background-main">
+            <nav className="flex h-14 items-center justify-between border-0 border-b border-solid border-stroke-public-nav bg-background-main px-8">
               <Link
                 to={AUTH_ROUTES.LOGIN}
-                className="flex justify-center items-center "
+                className="flex items-center justify-center"
               >
                 {/* <img src={Logo} alt="unified-salina-logo" className="w-36" /> */}
                 <SalinaLogoUnified width="144" className="text-text-main" />
@@ -81,7 +81,7 @@ const PublicLayout = ({ className, children }: ILayout) => {
                   <div className="flex items-center justify-end gap-2">
                     <span
                       className={cn(
-                        'text-sm font-medium text-text-paragraph hidden sm:block',
+                        'hidden text-sm font-medium text-text-paragraph sm:block',
                         theme === 'light' && 'text-[#0F172A]',
                       )}
                     >
@@ -107,7 +107,7 @@ const PublicLayout = ({ className, children }: ILayout) => {
           {/* Contents */}
           <div
             className={cn(
-              'bg-input-custom-textarea w-full h-[calc(100vh-56px)] overflow-hidden flex items-center justify-center',
+              'flex h-[calc(100vh-56px)] w-full items-center justify-center overflow-hidden bg-input-custom-textarea',
               handleClassName(),
             )}
           >

@@ -90,14 +90,14 @@ const ProjectContent = ({
   return (
     <div className="flex flex-col gap-2">
       {/* Project List */}
-      <div className="max-h-[200px] overflow-y-auto custom-scrollbar">
+      <div className="custom-scrollbar max-h-[200px] overflow-y-auto">
         {projectOptions.map((option) => (
           <button
             key={option.id}
             type="button"
             onClick={option.onClick}
             className={cn(
-              'w-full px-3 py-2 text-left text-sm hover:bg-hover-home-dropdown rounded-md',
+              'w-full rounded-md px-3 py-2 text-left text-sm hover:bg-hover-home-dropdown',
               selectedProject === option.id && 'bg-hover-main',
             )}
           >
@@ -114,13 +114,13 @@ const ProjectContent = ({
 
         {/* Intersection observer target */}
         {hasNextPage && !isLoading && <div ref={loadMoreRef} className="h-4" />}
-        <div className="border-t border-stroke-main my-0.5" />
+        <div className="my-0.5 border-t border-stroke-main" />
         {/* Start new project button - always visible */}
         <button
           type="button"
           className={cn(
-            'w-full text-left px-3 py-2 text-sm rounded-md',
-            'hover:bg-hover-button-chat transition-colors duration-200',
+            'w-full rounded-md px-3 py-2 text-left text-sm',
+            'transition-colors duration-200 hover:bg-hover-button-chat',
           )}
           onClick={() => setIsCreateModalOpen(true)}
         >

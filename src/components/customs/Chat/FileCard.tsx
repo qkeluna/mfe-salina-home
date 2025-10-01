@@ -33,7 +33,7 @@ Props) => {
   // const { fileList } = useFileStore();
 
   return (
-    <div className="flex flex-col w-full px-4 py-2 my-2 border border-solid rounded-md bg-background-main border-stroke-main">
+    <div className="my-2 flex w-full flex-col rounded-md border border-solid border-stroke-main bg-background-main px-4 py-2">
       <div className="flex items-center justify-start">
         <div
           className={cn('w-[2.5rem]', file.file_type === 'audio' && 'w-[2rem]')}
@@ -43,7 +43,7 @@ Props) => {
           )}
         </div>
         {/* <File width={40} height={40} color="#3090FB" /> */}
-        <div className="flex flex-col items-start justify-start ml-2 text-xs text-text-paragraph">
+        <div className="ml-2 flex flex-col items-start justify-start text-xs text-text-paragraph">
           <span className="w-full font-bold">
             {ellipseText(file.file_name || file.title || '', 40)}
           </span>
@@ -74,19 +74,19 @@ Props) => {
       </div>
       <div
         className={cn(
-          'flex items-center justify-between text-xs mt-2',
+          'mt-2 flex items-center justify-between text-xs',
           (!refetch || fileProgressMessage !== '') && 'hidden',
         )}
       >
         {file && fileProgress !== 100 && (
-          <div className="flex items-end w-full gap-4">
-            <div className="flex flex-col w-full gap-1">
-              <span className="w-full font-bold break-words">{fileStatus}</span>
+          <div className="flex w-full items-end gap-4">
+            <div className="flex w-full flex-col gap-1">
+              <span className="w-full break-words font-bold">{fileStatus}</span>
 
               <div className="flex items-center gap-2">
                 <Progress
                   value={fileProgress}
-                  className="relative w-full h-2"
+                  className="relative h-2 w-full"
                   indicatorColor={
                     fileProgress === 100
                       ? 'bg-[#32D291]'

@@ -128,15 +128,15 @@ const HomeSearchBar = () => {
   };
 
   return (
-    <div className="w-full bg-card-main rounded-lg my-10 p-4">
+    <div className="my-10 w-full rounded-lg bg-card-main p-4">
       <CustomTextArea />
 
-      <div className="flex flex-col relative">
+      <div className="relative flex flex-col">
         <HorizontalScrollContainer>
           <div ref={leftRef} />
 
           {fileList.length ? (
-            <div className="flex items-center gap-2 mb-2 ">
+            <div className="mb-2 flex items-center gap-2">
               {fileList?.map((item: any) => {
                 return (
                   <UploadFileCards
@@ -150,7 +150,7 @@ const HomeSearchBar = () => {
 
           <div ref={rightRef} />
         </HorizontalScrollContainer>
-        <div className="flex items-center justify-start gap-2 mt-2 bg-red-500/0 h-[2rem]">
+        <div className="mt-2 flex h-[2rem] items-center justify-start gap-2 bg-red-500/0">
           <ModelSelection />
 
           <Popover>
@@ -167,7 +167,7 @@ const HomeSearchBar = () => {
                   }
                   size="sm"
                   variant="outline"
-                  className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
+                  className="focus:stroke-main rounded-md border-stroke-main bg-input-and-foreground-main text-text-paragraph hover:bg-hover-main"
                   disabled={!!generateImage || fileList.length >= 3}
                 >
                   {/* {selectedSearchSource
@@ -176,7 +176,7 @@ const HomeSearchBar = () => {
                 </Button>
               </PopoverTrigger>
             </TooltipWrapper>
-            <PopoverContent className="p-4 w-auto" align="start">
+            <PopoverContent className="w-auto p-4" align="start">
               <SearchContent />
             </PopoverContent>
           </Popover>
@@ -242,7 +242,7 @@ const HomeSearchBar = () => {
                   variant="outline"
                   icon={<FiX className="rotate-45" size={16} />}
                   size="sm"
-                  className="bg-input-and-foreground-main border-stroke-main focus:stroke-main text-text-paragraph hover:bg-hover-main hover:text-text-paragraph"
+                  className="focus:stroke-main border-stroke-main bg-input-and-foreground-main text-text-paragraph hover:bg-hover-main hover:text-text-paragraph"
                   disabled={fileList.length >= 3 || !!generateImage}
                 >
                   {/* Media */}

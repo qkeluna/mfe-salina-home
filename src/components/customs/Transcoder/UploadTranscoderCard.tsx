@@ -730,7 +730,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   }, []);
 
   return (
-    <div className="w-full py-4 px-4 pb-6 sm:px-6 xs:px-10 min-w-0">
+    <div className="xs:px-10 w-full min-w-0 px-4 py-4 pb-6 sm:px-6">
       {videoURL !== '' && (
         // eslint-disable-next-line jsx-a11y/media-has-caption
         <video
@@ -739,7 +739,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
           src={videoURL}
           height={0}
           width={0}
-          className="opacity-0 sr-only"
+          className="sr-only opacity-0"
           title={files[0]?.title || 'input.mp4'}
         />
       )}
@@ -747,16 +747,16 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
       <div className="text-center">
         <Heading
           level={2}
-          className="text-center !text-2xl !lg:text-2xl leading-[1.4] font-semibold mb-2 sm:pt-12 md:pt-12 lg:pt-0 pt-0"
+          className="!lg:text-2xl mb-2 pt-0 text-center !text-2xl font-semibold leading-[1.4] sm:pt-12 md:pt-12 lg:pt-0"
         >
           {modalLang.uploadFiles.heading}
         </Heading>
 
         <div className="flex flex-col items-center justify-center">
-          <p className="text-xs text-placeholder-dark font-normal">
+          <p className="text-xs font-normal text-placeholder-dark">
             {modalLang.uploadVideo.subSubHeading1}
           </p>
-          <p className="text-xs text-placeholder-dark font-normal">
+          <p className="text-xs font-normal text-placeholder-dark">
             {modalLang.uploadVideo.subSubHeading2}
           </p>
         </div>
@@ -778,9 +778,9 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                 type="media"
               />
             ) : (
-              <div className="w-full flex items-center justify-center h-[190px]">
+              <div className="flex h-[190px] w-full items-center justify-center">
                 {isFfmpedLoaded ? (
-                  <p className="font-bold text-red-500 text-xs">
+                  <p className="text-xs font-bold text-red-500">
                     Failed to load ffmpeg. Please try again.
                   </p>
                 ) : (
@@ -815,9 +815,9 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         ))}
 
         {currentStatus.message && !transcoderError && (
-          <div className="mb-2 text-xs flex gap-1 my-2 text-placeholder-dark items-center">
-            <p className="flex items-center gap-1 h-[1.2rem]">
-              <ClockIcon className="w-4 h-4" />
+          <div className="my-2 mb-2 flex items-center gap-1 text-xs text-placeholder-dark">
+            <p className="flex h-[1.2rem] items-center gap-1">
+              <ClockIcon className="h-4 w-4" />
               <span>
                 {minutes.toString().padStart(2, '0')}:
                 {seconds.toString().padStart(2, '0')}
@@ -838,11 +838,11 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
         {/* Error Display */}
         {transcoderError && files.length > 0 && (
-          <div className="mt-4 mb-6 p-4 bg-[#F9DCDA] border border-[#DD2026] rounded-lg">
+          <div className="mb-6 mt-4 rounded-lg border border-[#DD2026] bg-[#F9DCDA] p-4">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="h-4 w-4 text-[#DD2026] mt-0.5 flex-shrink-0" />
-              <div className="flex-1 min-w-0">
-                <p className="text-sm text-[#DD2026] font-medium mb-1">
+              <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#DD2026]" />
+              <div className="min-w-0 flex-1">
+                <p className="mb-1 text-sm font-medium text-[#DD2026]">
                   {transcoderError.type === 'load' && 'Loading Error'}
                   {transcoderError.type === 'transcode' && 'Processing Error'}
                   {transcoderError.type === 'ffmpeg' && 'Engine Error'}
@@ -854,7 +854,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                 </p>
                 {transcoderError.retryCount &&
                   transcoderError.retryCount > 0 && (
-                    <p className="text-xs text-[#DD2026] mt-1">
+                    <p className="mt-1 text-xs text-[#DD2026]">
                       Retry attempt: {transcoderError.retryCount}
                     </p>
                   )}
@@ -865,13 +865,13 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
 
         {/* Existing error display for backward compatibility */}
         {!!error.length && !transcoderError && (
-          <BodyText level={5} className="!text-red-500 my-2 font-bold">
+          <BodyText level={5} className="my-2 font-bold !text-red-500">
             {error}
           </BodyText>
         )}
 
         {!!files.length && (
-          <div className="flex gap-2 mt-6">
+          <div className="mt-6 flex gap-2">
             <div className="flex items-center gap-2">
               <Popover
                 open={isProjectPopoverOpen}
@@ -886,12 +886,12 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                       }
                       size="sm"
                       variant="outline"
-                      className="bg-input-and-foreground-main h-9 border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
+                      className="focus:stroke-main h-9 rounded-md border-stroke-main bg-input-and-foreground-main text-text-paragraph hover:bg-hover-main"
                     />
                   </PopoverTrigger>
                 </TooltipWrapper>
                 <PopoverContent
-                  className="p-2 w-[240px] border mt-2 border-stroke-main rounded-lg bg-background-main"
+                  className="mt-2 w-[240px] rounded-lg border border-stroke-main bg-background-main p-2"
                   side="bottom"
                 >
                   <ProjectContent
@@ -908,7 +908,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
               </Popover>
 
               {selectedProject && (
-                <div className="flex items-center gap-1 px-1 h-9 bg-icon-project border-2 border-icon-library rounded-lg">
+                <div className="flex h-9 items-center gap-1 rounded-lg border-2 border-icon-library bg-icon-project px-1">
                   <ProjectLibrary className="h-4 w-4 text-icon-library" />
                   <span className="text-sm text-icon-library">
                     {selectedProject.title}

@@ -162,22 +162,22 @@ const InstructBotModal = ({ agent }: Props) => {
   }, [inputs]);
 
   return (
-    <Flex className="w-full h-[calc(100vh-190px)]">
-      <Flex className="justify-start w-full h-full p-1 bg-background-main rounded-lg">
-        <Flex className="w-full h-full border rounded-md border-stroke-card">
-          <div className="w-[400px] h-full">
-            <div className="flex-1 h-auto p-4 border-b border-stroke-card">
-              <Heading className="font-semibold break-all truncate" level={4}>
+    <Flex className="h-[calc(100vh-190px)] w-full">
+      <Flex className="h-full w-full justify-start rounded-lg bg-background-main p-1">
+        <Flex className="h-full w-full rounded-md border border-stroke-card">
+          <div className="h-full w-[400px]">
+            <div className="h-auto flex-1 border-b border-stroke-card p-4">
+              <Heading className="truncate break-all font-semibold" level={4}>
                 {agent?.agent_name}
               </Heading>
             </div>
-            <div className="h-fit max-h-[calc(100vh-375px)] py-3 overflow-auto scrollbar ">
-              <div className="pl-4 pr-2 ">
+            <div className="scrollbar h-fit max-h-[calc(100vh-375px)] overflow-auto py-3">
+              <div className="pl-4 pr-2">
                 <InstructBotObjectives objectiveInput={inputs || []} />
               </div>
             </div>
 
-            <div className="fixed items-center justify-between w-full pt-3 pl-4 bottom-14">
+            <div className="fixed bottom-14 w-full items-center justify-between pl-4 pt-3">
               <Button
                 size="sm"
                 id="instruct-bot-generate"

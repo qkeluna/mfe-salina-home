@@ -74,7 +74,7 @@ const CreateProjectModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="border-stroke-card w-[60rem] p-6 max-w-[35rem]">
+      <DialogContent className="w-[60rem] max-w-[35rem] border-stroke-card p-6">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold text-text-paragraph">
             Create a project
@@ -91,7 +91,7 @@ const CreateProjectModal = ({
         >
           {errorMessage && (
             <div
-              className="mb-4 p-3 text-sm text-red-500 bg-red-50 rounded-md"
+              className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-500"
               role="alert"
             >
               {errorMessage}
@@ -100,7 +100,7 @@ const CreateProjectModal = ({
           <div className="space-y-1">
             <label
               htmlFor="project-name"
-              className="text-xs text-text-paragraph block font-medium"
+              className="block text-xs font-medium text-text-paragraph"
               id="project-name-label"
             >
               What are you working on?
@@ -114,7 +114,7 @@ const CreateProjectModal = ({
               onFocus={() => setIsInputFocused(true)}
               onBlur={() => setIsInputFocused(false)}
               className={cn(
-                'border-none bg-home-field text-text-paragraph text-sm focus-visible:ring-0',
+                'border-none bg-home-field text-sm text-text-paragraph focus-visible:ring-0',
                 isInputFocused && 'shadow-inputFocused',
                 'hover:shadow-inputFocused',
               )}
@@ -127,7 +127,7 @@ const CreateProjectModal = ({
           <div className="mt-4 space-y-2">
             <label
               htmlFor="project-description"
-              className="text-xs text-text-paragraph block font-medium"
+              className="block text-xs font-medium text-text-paragraph"
               id="project-description-label"
             >
               What are you trying to achieve?
@@ -141,7 +141,7 @@ const CreateProjectModal = ({
               onFocus={() => setIsTextareaFocused(true)}
               onBlur={() => setIsTextareaFocused(false)}
               className={cn(
-                'border-none min-h-[100px] bg-home-field text-text-paragraph text-sm focus-visible:ring-0 resize-none',
+                'min-h-[100px] resize-none border-none bg-home-field text-sm text-text-paragraph focus-visible:ring-0',
                 isTextareaFocused && 'shadow-inputFocused',
                 'hover:shadow-inputFocused',
               )}
@@ -149,7 +149,7 @@ const CreateProjectModal = ({
             />
           </div>
 
-          <div className="flex justify-end gap-2 mt-4">
+          <div className="mt-4 flex justify-end gap-2">
             <Button
               type="button"
               variant="outline"

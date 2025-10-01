@@ -162,7 +162,7 @@ const AllFolders = ({ folderType, isModal }: AllFoldersType) => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: isShowless ? 20 : -20 }}
                     transition={{ duration: 0.5 }}
-                    className={cn('w-full inline-block')}
+                    className={cn('inline-block w-full')}
                   >
                     <SingleFolder {...folderItem} />
                   </motion.div>
@@ -198,7 +198,7 @@ const AllFolders = ({ folderType, isModal }: AllFoldersType) => {
               setIsShowless(!isShowless);
             }}
             variant="ghost"
-            className="px-1.5 duration-500 transition-all mt-4 hover:bg-hover-main"
+            className="mt-4 px-1.5 transition-all duration-500 hover:bg-hover-main"
           >
             <span className="flex items-center gap-1 text-text-paragraph">
               {isShowless ? 'Show less' : 'Show more'}

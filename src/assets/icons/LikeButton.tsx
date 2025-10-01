@@ -91,7 +91,7 @@ const LikeButton = ({ agentId, userId }: Props) => {
       <Like
         isLiked={isLiked ?? false}
         className={cn(
-          'text-icon-main text-base w-[25px] h-[25px]',
+          'h-[25px] w-[25px] text-base text-icon-main',
           isLiked && 'text-primary-500',
         )}
       />

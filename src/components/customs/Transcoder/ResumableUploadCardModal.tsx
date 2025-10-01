@@ -1283,7 +1283,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
   };
 
   return (
-    <div className="w-full py-4 px-4 pb-6 sm:px-6 xs:px-10 min-w-0">
+    <div className="xs:px-10 w-full min-w-0 px-4 py-4 pb-6 sm:px-6">
       {videoURL !== '' && (
         // eslint-disable-next-line jsx-a11y/media-has-caption
         <video
@@ -1298,19 +1298,19 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
       )}
       {/* HEADINGS */}
       <div className="text-center">
-        <Heading level={3} className="text-center font-bold mb-2 text-[#000]">
+        <Heading level={3} className="mb-2 text-center font-bold text-[#000]">
           {modalLang.uploadFiles.heading}
         </Heading>
 
         <SubHeading
           level={3}
-          className="text-center mb-2 text-[#697586] font-medium"
+          className="mb-2 text-center font-medium text-[#697586]"
         >
           {modalLang.uploadVideo.subHeading}
         </SubHeading>
         <br />
         <div className="mt-3 space-y-[.1rem]">
-          <p className="text-[.77rem] text-[#697586CC] font-normal">
+          <p className="text-[.77rem] font-normal text-[#697586CC]">
             Please note that you can only upload 1 video at this time.
           </p>
         </div>
@@ -1324,9 +1324,9 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               <div
                 id="transcoder-input-file-upload"
                 className={cn(
-                  'flex flex-col items-center justify-center gap-3 w-full mb-2 cursor-pointer rounded-lg border border-dashed px-4 py-6 transition-colors hover:border-primary-500 border-gray-500 group',
+                  'group mb-2 flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-gray-500 px-4 py-6 transition-colors hover:border-primary-500',
                   dragging && 'border-primary-500',
-                  !loaded && 'opacity-[0.5] pointer-events-none',
+                  !loaded && 'pointer-events-none opacity-[0.5]',
                 )}
                 onDragOver={(e) => dragOver(e, true)}
                 onDragLeave={(e) => dragOver(e, false)}
@@ -1339,7 +1339,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                   )}
                 />
 
-                <div className=" flex flex-col min-[365px]:flex-row items-center gap-1 font-medium text-text-paragraph text-base">
+                <div className="flex flex-col items-center gap-1 text-base font-medium text-text-paragraph min-[365px]:flex-row">
                   <span className="underline underline-offset-4">
                     Click to upload
                   </span>
@@ -1348,7 +1348,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
 
                 <p
                   className={cn(
-                    'text-sm uppercase text-[#697586CC] w-[80%] break-words text-center',
+                    'w-[80%] break-words text-center text-sm uppercase text-[#697586CC]',
                     theme !== 'light' && 'text-placeholder-main',
                   )}
                 >
@@ -1368,9 +1368,9 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
                 />
               </div>
             ) : (
-              <div className="w-full flex items-center justify-center h-[190px]">
+              <div className="flex h-[190px] w-full items-center justify-center">
                 {ffmpegError ? (
-                  <p className="font-bold text-red-500 text-xs">
+                  <p className="text-xs font-bold text-red-500">
                     Failed to load ffmpeg. Please try again.
                   </p>
                 ) : (
@@ -1406,7 +1406,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
         ))}
 
         {!!error.length && (
-          <BodyText level={5} className="!text-red-500 my-2 font-bold">
+          <BodyText level={5} className="my-2 font-bold !text-red-500">
             {error}
           </BodyText>
         )}
@@ -1420,7 +1420,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
               //   error === modalLang.uploadVideo.err.upload.exist) ||
               loading || uploadProgress > 0
             }
-            className="w-full mt-2 text-sm"
+            className="mt-2 w-full text-sm"
             type="submit"
             // loading={loading}
           >
@@ -1432,7 +1432,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             autoFocus
             id="video-upload-btn-video-file"
             // disabled={}
-            className="w-full mt-2 text-sm"
+            className="mt-2 w-full text-sm"
             type="button"
             onClick={() => {
               if (isProcessStarted) {
@@ -1455,7 +1455,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
             autoFocus
             id="video-upload-btn-video-file"
             disabled={!errorOccured}
-            className="w-full mt-2 text-sm"
+            className="mt-2 w-full text-sm"
             onClick={() => {
               if (currentError.timesRetried >= 3) {
                 reset();
@@ -1490,7 +1490,7 @@ const ResumableUploadCardModal = ({ fromChat, callBackFunc }: Props) => {
           </Button>
         )}
         {!!files.length && (
-          <span className="mb-2 text-xxs flex items-center gap-1 my-2 text-text-paragraph">
+          <span className="my-2 mb-2 flex items-center gap-1 text-xxs text-text-paragraph">
             {seconds > 0 && (
               <>
                 <ClockIcon /> {minutes.toString().padStart(2, '0')}:

@@ -15,7 +15,7 @@ const VolumeHigh = ({
     <>
       {volumePercentage !== 0 && (
         <svg
-          className={cn('w-[1rem] aspect-square text-black', className)}
+          className={cn('aspect-square w-[1rem] text-black', className)}
           viewBox="0 0 20 20"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -51,7 +51,7 @@ const VolumeHigh = ({
 
       {volumePercentage === 0 && (
         <svg
-          className={cn('w-[1rem] aspect-square', muteClassName)}
+          className={cn('aspect-square w-[1rem]', muteClassName)}
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

@@ -112,7 +112,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
         <div
           ref={parentRef}
           className={cn(
-            'w-full bg-background-home !overflow-hidden flex flex-col',
+            'bg-background-home flex w-full flex-col !overflow-hidden',
             className,
           )}
         >
@@ -122,40 +122,40 @@ const MainpageLayout = ({ className, children }: ILayout) => {
 
           <div
             className={cn(
-              'flex items-start justify-start h-screen', // has banner h-[calc(100svh-1rem)]
+              'flex h-screen items-start justify-start', // has banner h-[calc(100svh-1rem)]
             )}
           >
             <div
               className={cn(
-                'hidden cursor-pointer bg-nav-main h-full pb-6 min-[850px]:flex flex-col items-center select-none',
+                'hidden h-full cursor-pointer select-none flex-col items-center bg-nav-main pb-6 min-[850px]:flex',
                 theme !== 'light' && 'border-stroke-card/50',
               )}
             >
               <div
                 className={cn(
-                  'flex items-center gap-3 mt-3 mb-1',
+                  'mb-1 mt-3 flex items-center gap-3',
                   isSidebarOpen && 'w-[200px] pl-[.9rem]',
                 )}
               >
                 <Button
                   variant="ghost"
-                  className="hover:bg-transparent p-0 w-fit"
+                  className="w-fit p-0 hover:bg-transparent"
                   onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                   icon={
-                    <SidebarToggle className="text-text-paragraph size-[1.2rem]" />
+                    <SidebarToggle className="size-[1.2rem] text-text-paragraph" />
                   }
                 />
 
                 {isSidebarOpen && (
-                  <div className="flex-shrink-0 flex items-center gap-2">
+                  <div className="flex flex-shrink-0 items-center gap-2">
                     <a
                       href={MAIN_ROUTES.HOME}
                       className="flex-shrink-0"
                       aria-label="Salina Logo"
                     >
-                      <SalinaLogoWIthName className="h-[1.5rem] flex-shrink-0 " />
+                      <SalinaLogoWIthName className="h-[1.5rem] flex-shrink-0" />
                     </a>
-                    <p className="text-text-paragraph text-xxs opacity-50">
+                    <p className="text-xxs text-text-paragraph opacity-50">
                       {CONFIG.APP_VERSION.replace('-alpha', '')}
                     </p>
                   </div>
@@ -165,23 +165,23 @@ const MainpageLayout = ({ className, children }: ILayout) => {
               <Sidebar isSidebarOpen={isSidebarOpen} />
             </div>
 
-            <div className="flex flex-col w-full rounded-lg">
+            <div className="flex w-full flex-col rounded-lg">
               {/* Contents */}
               <div
                 className={cn(
                   `${handleClassName()}`,
                   isTranscription &&
-                    'bg-transparent rounded-none overflow-hidden h-[calc(100svh)]',
-                  isLearn && 'bg-red-500/0 rounded-none h-[calc(100vh-78px)]',
-                  isFilesRoute && 'rounded-none h-[calc(100vh)] m-0 w-full',
-                  isInEmbedChatRoute && 'bg-transparent rounded-none',
-                  isNotes && ' rounded-none h-[calc(100vh - 100px)] m-0 w-full',
+                    'h-[calc(100svh)] overflow-hidden rounded-none bg-transparent',
+                  isLearn && 'h-[calc(100vh-78px)] rounded-none bg-red-500/0',
+                  isFilesRoute && 'm-0 h-[calc(100vh)] w-full rounded-none',
+                  isInEmbedChatRoute && 'rounded-none bg-transparent',
+                  isNotes && 'h-[calc(100vh - 100px)] m-0 w-full rounded-none',
                   isInVideoShare &&
-                    'bg-input-and-foreground-main mx-0 mt-0 w-[100%] h-[calc(100svh-3rem)]',
+                    'mx-0 mt-0 h-[calc(100svh-3rem)] w-[100%] bg-input-and-foreground-main',
                   isInEmbedAgentCustomizePage &&
-                    'bg-background-100 mx-0 mt-0 w-[100%] h-[calc(100svh-3.5rem)]',
+                    'mx-0 mt-0 h-[calc(100svh-3.5rem)] w-[100%] bg-background-100',
                   isDocumentChatView &&
-                    'h-[calc(100svh)] overflow-hidden w-full',
+                    'h-[calc(100svh)] w-full overflow-hidden',
                 )}
               >
                 {children}
@@ -199,7 +199,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
                     theme !== 'light' && 'text-text-paragraph',
                   )}
                 >
-                  <AiFillInfoCircle className=" text-[#faad14]" />
+                  <AiFillInfoCircle className="text-[#faad14]" />
                   {mainLang.idleMessage}
                 </AlertDialogDescription>
               </AlertDialogHeader>

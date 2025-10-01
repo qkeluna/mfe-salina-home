@@ -51,18 +51,18 @@ const ProgressBar = ({
   }, [progressBar, progress]);
 
   return (
-    <div className="flex items-center w-full gap-2">
+    <div className="flex w-full items-center gap-2">
       <div
         data-progress={progressDivNumber}
         className={cn(
-          `flex-auto w-full h-2 border border-[#32D291] rounded-lg bg-gray-500`,
+          `h-2 w-full flex-auto rounded-lg border border-[#32D291] bg-gray-500`,
           className,
         )}
       >
         <div
           ref={bar}
           className={cn(
-            `bg-[#32D291] duration-1000 transition-all ease-out h-full w-0 rounded-full`,
+            `h-full w-0 rounded-full bg-[#32D291] transition-all duration-1000 ease-out`,
             innerClassName,
           )}
           style={{ width: `${progressDivNumber}%` }}
@@ -71,7 +71,7 @@ const ProgressBar = ({
       {hasStatus && (
         <p
           className={cn(
-            'flex items-center justify-end bg-red-500/0 transition-all duration-1000 ease-in tabular-nums text-xs', // w-[2.5rem]
+            'flex items-center justify-end bg-red-500/0 text-xs tabular-nums transition-all duration-1000 ease-in', // w-[2.5rem]
             statusClassname,
           )}
         >

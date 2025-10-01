@@ -24,7 +24,7 @@ const Avatar = ({ isFor }: Props) => {
   return (
     <Flex
       variant="centered"
-      className={`gap-2 my-3 w-fit ${isUser ? '' : 'flex-row-reverse'}`}
+      className={`my-3 w-fit gap-2 ${isUser ? '' : 'flex-row-reverse'}`}
     >
       <BodyText
         level={3}
@@ -38,7 +38,7 @@ const Avatar = ({ isFor }: Props) => {
             <AvatarImage asChild src={SalinaLogo}>
               <SalinaBot className="h-4 w-4" />
             </AvatarImage>
-            <AvatarFallback className="flex items-center justify-center bg-white w-full border">
+            <AvatarFallback className="flex w-full items-center justify-center border bg-white">
               {getInitials('Salina')}
             </AvatarFallback>
           </ImageAvatar>

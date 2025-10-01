@@ -34,12 +34,12 @@ const FileUploadInputCard = ({
     <div
       id={`${type}-upload-card`}
       className={cn(
-        'flex flex-col items-center justify-center gap-4 w-full mb-2 cursor-pointer rounded-lg border border-dashed p-10 transition-colors hover:border-primary-500 border-gray-500 group duration-200 hover:bg-home-card',
+        'group mb-2 flex w-full cursor-pointer flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-gray-500 p-10 transition-colors duration-200 hover:border-primary-500 hover:bg-home-card',
         isDragging && 'border-primary-500 bg-home-card',
-        disabled && 'opacity-50 pointer-events-none',
+        disabled && 'pointer-events-none opacity-50',
         type === 'media' &&
           !isFfmpegLoaded &&
-          'opacity-[0.5] pointer-events-none',
+          'pointer-events-none opacity-[0.5]',
       )}
       style={
         {
@@ -66,7 +66,7 @@ const FileUploadInputCard = ({
         </p>
         <p
           className={cn(
-            '!text-xxs uppercase text-[#697586CC] break-words text-center mt-1',
+            'mt-1 break-words text-center !text-xxs uppercase text-[#697586CC]',
             theme !== 'light' && 'text-placeholder-main',
           )}
         >

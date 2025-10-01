@@ -105,10 +105,10 @@ const Home = () => {
   }, [userDetailsResponse]);
 
   return (
-    <div className="flex flex-col h-full items-center bg-background-main rounded-lg scrollbar">
-      <div className="w-full px-4 md:px-0 md:w-[706px] h-full md:h-[719px]">
-        <div className="text-left mt-12">
-          <Heading className="font-semibold !leading-[1.2] text-3xl md:text-4xl lg:text-[40px] text">
+    <div className="scrollbar flex h-full flex-col items-center rounded-lg bg-background-main">
+      <div className="h-full w-full px-4 md:h-[719px] md:w-[706px] md:px-0">
+        <div className="mt-12 text-left">
+          <Heading className="text text-3xl font-semibold !leading-[1.2] md:text-4xl lg:text-[40px]">
             Hello {ellipseText(user?.username, 20)}
             {user?.username?.length < 20 && ','}
             <br />
@@ -116,7 +116,7 @@ const Home = () => {
           </Heading>
         </div>
 
-        <div className="my-10 flex flex-col min-[540px]:flex-row items-center justify-center gap-4">
+        <div className="my-10 flex flex-col items-center justify-center gap-4 min-[540px]:flex-row">
           <HomeCard
             id="first-block"
             img={SampleCard1}
@@ -255,7 +255,7 @@ const Home = () => {
         >
           <DialogHeader>
             <DialogTitle>
-              <span className="font-bold text-2xl">Upload Video</span>
+              <span className="text-2xl font-bold">Upload Video</span>
             </DialogTitle>
           </DialogHeader>
 

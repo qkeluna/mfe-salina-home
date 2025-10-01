@@ -756,11 +756,11 @@ const FromLink = ({
         {/* INSERT YT LINK */}
         {/* CHANGE 1 INTO MAXIMUM_UPLOADS VARTABLE FROM CONSTANT FILE IF YOU WANT TO CHANGE TO MULTIPLE UPLOADS */}
         {video.validLinks.length !== (multipleFiles ? MAXIMUM_UPLOADS : 1) && (
-          <div className="w-full relative mb-2">
+          <div className="relative mb-2 w-full">
             <Link
               width={14}
               height={14}
-              className="absolute stroke-[#697586] top-1/2 left-3 -translate-y-1/2"
+              className="absolute left-3 top-1/2 -translate-y-1/2 stroke-[#697586]"
             />
             <Input
               disabled={isLoadingLinkMetaData}
@@ -768,14 +768,14 @@ const FromLink = ({
               name="uploadLink"
               type="text"
               className={cn(
-                'w-full pl-10 pr-6 py-5',
+                'w-full py-5 pl-10 pr-6',
                 isLoadingLinkMetaData && 'pointer-events-none',
               )}
               placeholder={modalLang.uploadVideo.placeholder}
             />
             {isLoadingLinkMetaData && (
               <AnimatedLoader
-                className="!me-0 absolute top-1/2 right-2 -translate-y-1/2"
+                className="absolute right-2 top-1/2 !me-0 -translate-y-1/2"
                 color="black"
               />
             )}
@@ -783,7 +783,7 @@ const FromLink = ({
             {!isLoadingLinkMetaData && (
               <CircledClose
                 onClick={resetHandler}
-                className={`w-4 fill-[#697586] absolute top-1/2 right-2 -translate-y-1/2 ${
+                className={`absolute right-2 top-1/2 w-4 -translate-y-1/2 fill-[#697586] ${
                   !formRef.current?.uploadLink?.value?.length && 'invisible'
                 }`}
               />
@@ -792,25 +792,25 @@ const FromLink = ({
         )}
 
         {!!video.error.length && (
-          <BodyText level={5} className="text-red-500 my-2 font-bold">
+          <BodyText level={5} className="my-2 font-bold text-red-500">
             {video.error}
           </BodyText>
         )}
 
         {!!video.isOnLimit.length && (
-          <BodyText level={5} className="text-red-500 my-2 font-bold">
+          <BodyText level={5} className="my-2 font-bold text-red-500">
             {video.isOnLimit}
           </BodyText>
         )}
 
         {video.exist && (
-          <BodyText level={5} className="text-red-500 my-2 font-bold">
+          <BodyText level={5} className="my-2 font-bold text-red-500">
             {modalLang.uploadVideo.err.link.exist}
           </BodyText>
         )}
 
         {isLoadingLinkMetaData && (
-          <BodyText level={5} className="text-slate-400 my-2 font-bold">
+          <BodyText level={5} className="my-2 font-bold text-slate-400">
             Verifying Link
           </BodyText>
         )}

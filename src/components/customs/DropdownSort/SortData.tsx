@@ -56,10 +56,10 @@ Props) => {
     >
       <SelectTrigger
         id="sort-dropdown-component"
-        icon={<SortIcon className="h-4 w-4 mr-1" />}
+        icon={<SortIcon className="mr-1 h-4 w-4" />}
         className={cn(
           // w-[min(90px,100%)]
-          'w-min m-0 gap-1 py-2 px-3 text-sm justify-start focus:ring-0 focus:outline-0 hover:bg-hover-main duration-300 font-normal',
+          'm-0 w-min justify-start gap-1 px-3 py-2 text-sm font-normal duration-300 hover:bg-hover-main focus:outline-0 focus:ring-0',
           selectTriggerClassName,
         )}
         hasChevron={false}

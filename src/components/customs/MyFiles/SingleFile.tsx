@@ -299,8 +299,8 @@ const SingleFile = (props: Props) => {
   return (
     <>
       {isListLayout && (
-        <div className="border-t border-b border-stroke-card px-4 gap-2 py-2 flex flex-wrap items-center min-[850px]:flex-nowrap">
-          <div className="flex gap-4 items-center w-full min-[850px]:w-[65%] bg-red-500/0">
+        <div className="flex flex-wrap items-center gap-2 border-b border-t border-stroke-card px-4 py-2 min-[850px]:flex-nowrap">
+          <div className="flex w-full items-center gap-4 bg-red-500/0 min-[850px]:w-[65%]">
             <div
               className={cn(
                 'w-[1.5rem] flex-shrink-0',
@@ -312,7 +312,7 @@ const SingleFile = (props: Props) => {
             </div>
             <div className="overflow-hidden bg-red-500/0">
               <p
-                className={cn('bg-red-500/0 truncate cursor-pointer')}
+                className={cn('cursor-pointer truncate bg-red-500/0')}
                 title={file_name}
                 onClick={clickFile}
               >
@@ -321,7 +321,7 @@ const SingleFile = (props: Props) => {
             </div>
           </div>
 
-          <div className="flex items-center w-full ml-0 min-[850px]:ml-auto justify-between min-[850px]:justify-end gap-4">
+          <div className="ml-0 flex w-full items-center justify-between gap-4 min-[850px]:ml-auto min-[850px]:justify-end">
             <p className="flex-shrink-0 text-xs text-black/90">
               Last opened {getDateDistanceV1(date_updated!, { h: 8 }, true)}
             </p>
@@ -340,11 +340,11 @@ const SingleFile = (props: Props) => {
       {!isListLayout && (
         <motion.div
           className={cn(
-            'stom-shadow bg-card-main border hover:shadow-xl cursor-pointer border-stroke-card shadow-sm rounded-md isolate overflow-hidden duration-500 transition ',
+            'stom-shadow isolate cursor-pointer overflow-hidden rounded-md border border-stroke-card bg-card-main shadow-sm transition duration-500 hover:shadow-xl',
             isSelectedToAddFiles && addMyFilesModalOpen && 'border-primary-500',
             addMyFilesModalOpen &&
               isFileInChatroom &&
-              'cursor-not-allowed opacity-30  hover:shadow-none',
+              'cursor-not-allowed opacity-30 hover:shadow-none',
           )}
           onClick={() => {
             if (!isSelectedToAddFiles && addMyFilesModalOpen) {
@@ -370,12 +370,12 @@ const SingleFile = (props: Props) => {
               height: { delay: 0, duration: 0.4 },
             }}
             className={cn(
-              'bg-slate-900/10 dark:bg-slate-50/10 w-full h-full',
+              'h-full w-full bg-slate-900/10 dark:bg-slate-50/10',
               !thumbnail && !extractThumbnail() && '-mt-4',
             )}
           >
             {file_type === 'audio' ? (
-              <div className="bg-background-main h-[10rem] flex justify-center items-center">
+              <div className="flex h-[10rem] items-center justify-center bg-background-main">
                 <Audio2 className="w-[10rem]" />
               </div>
             ) : (
@@ -408,23 +408,23 @@ const SingleFile = (props: Props) => {
                 }}
                 loading="lazy"
                 unloader={<SkeletonComponent height={160} width="100%" />}
-                className="w-full max-h-[20rem] h-auto object-cover"
+                className="h-auto max-h-[20rem] w-full object-cover"
               />
             )}
           </motion.div>
 
           <div
             className={cn(
-              'relative z-10 p-3 pt-1 bg-background-main hover:bg-hover-card border-t-2 border-stroke-card text-text-paragraph',
+              'relative z-10 border-t-2 border-stroke-card bg-background-main p-3 pt-1 text-text-paragraph hover:bg-hover-card',
               isSelectedToAddFiles &&
                 addMyFilesModalOpen &&
                 `${theme === 'light' ? 'bg-[#FFF6F5]' : 'bg-hover-main'}`,
             )}
           >
-            <div className="flex gap-[.5rem] bg-red-500/0 w-full items-center my-1">
+            <div className="my-1 flex w-full items-center gap-[.5rem] bg-red-500/0">
               <div
                 className={cn(
-                  'w-[1.5rem] flex-shrink-0 aspect-square bg-red-500/0 ',
+                  'aspect-square w-[1.5rem] flex-shrink-0 bg-red-500/0',
                   file_type === 'audio' && 'w-[1.5rem]',
                   file_type === 'facebook' && 'w-[2rem]',
                   file_type === 'mixcloud' && 'w-[2.5rem]',
@@ -439,7 +439,7 @@ const SingleFile = (props: Props) => {
               <div className="w-[80%] bg-red-500/0">
                 <p
                   className={cn(
-                    'truncate bg-red-500/0 flex-1 font-medium capitalize text-[.9rem]',
+                    'flex-1 truncate bg-red-500/0 text-[.9rem] font-medium capitalize',
                   )}
                 >
                   {!videoFiles.includes(file_type!) ? 'PDF' : file_type}
@@ -448,16 +448,16 @@ const SingleFile = (props: Props) => {
 
               <p
                 className={cn(
-                  'font-medium text-[#606060] text-[.7rem] text-nowrap ',
+                  'text-nowrap text-[.7rem] font-medium text-[#606060]',
                   addMyFilesModalOpen && 'hidden',
                 )}
               >
                 Last Opened {getDateDistanceV1(date_updated!, { h: 8 }, true)}
               </p>
             </div>
-            <div className="bg-blue-500/0 w-[100%] mx-auto">
+            <div className="mx-auto w-[100%] bg-blue-500/0">
               <div className="">
-                <p title={file_name} className="font-semibold truncate">
+                <p title={file_name} className="truncate font-semibold">
                   {file_name}
                 </p>
                 {description?.length !== 0 && (
@@ -477,7 +477,7 @@ const SingleFile = (props: Props) => {
                     title={extractDescription()}
                   >
                     <ReactMarkdown
-                      className="text-[.7rem] mt-1"
+                      className="mt-1 text-[.7rem]"
                       children={extractDescription()}
                       remarkPlugins={[remarkGfm]}
                       components={markDownElements({
@@ -498,13 +498,13 @@ const SingleFile = (props: Props) => {
                   </div>
                 )}
               </div>
-              <div className="text-placeholder-main text-[.7rem] flex items-center justify-between gap-2 bg-red-500/0 mt-1">
+              <div className="mt-1 flex items-center justify-between gap-2 bg-red-500/0 text-[.7rem] text-placeholder-main">
                 <p className="flex items-center gap-1 bg-red-500/0">
                   <Clock className="aspect-square w-[.7rem] translate-y-[.05rem]" />
                   {getDateDistanceV1(date_created!, { h: 8 }, true, true)}
                 </p>
                 {addMyFilesModalOpen ? (
-                  <p className="font-medium text-[#606060] text-[.7rem] text-nowrap ">
+                  <p className="text-nowrap text-[.7rem] font-medium text-[#606060]">
                     Last Opened{' '}
                     {getDateDistanceV1(date_updated!, { h: 8 }, true)}
                   </p>
@@ -513,7 +513,7 @@ const SingleFile = (props: Props) => {
                     <Button
                       id="view-chats-button-single-file"
                       variant="ghost"
-                      className="h-fit w-fit p-1 rounded-full hover:bg-hover-main hover:text-text-paragraph"
+                      className="h-fit w-fit rounded-full p-1 hover:bg-hover-main hover:text-text-paragraph"
                       icon={
                         <ChatBubbleIcon className="size-4 stroke-icon-main" />
                       }
@@ -537,8 +537,8 @@ const SingleFile = (props: Props) => {
                     <Button
                       id="move-button-single-file"
                       variant="ghost"
-                      className="p-1 rounded-full h-fit w-fit hover:bg-hover-main hover:text-text-paragraph"
-                      icon={<Move className="w-4 h-4 text-icon-main" />}
+                      className="h-fit w-fit rounded-full p-1 hover:bg-hover-main hover:text-text-paragraph"
+                      icon={<Move className="h-4 w-4 text-icon-main" />}
                       onClick={(e) => {
                         e.stopPropagation();
                         setVideoLink('');
@@ -562,7 +562,7 @@ const SingleFile = (props: Props) => {
                         icon={
                           <ThreeVerticalDots
                             className={cn(
-                              'w-[1rem] rotate-90 text-inherit text-icon-main',
+                              'w-[1rem] rotate-90 text-icon-main text-inherit',
                             )}
                           />
                         }

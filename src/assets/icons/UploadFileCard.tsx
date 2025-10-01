@@ -33,9 +33,9 @@ const LeftCard = ({
     <svg
       xmlns="http://www.w3.org/2000/svg"
       className={cn(
-        'translate-x-[2.8rem] group-hover:translate-x-[var(--hover-translate-x)] group-hover:-translate-y-[var(--hover-translate-y)] duration-200',
+        'translate-x-[2.8rem] duration-200 group-hover:-translate-y-[var(--hover-translate-y)] group-hover:translate-x-[var(--hover-translate-x)]',
         isDraggingFile &&
-          'translate-x-[var(--hover-translate-x)] -translate-y-[var(--hover-translate-y)]',
+          '-translate-y-[var(--hover-translate-y)] translate-x-[var(--hover-translate-x)]',
       )}
       width="65"
       height="70"
