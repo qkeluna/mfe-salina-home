@@ -85,10 +85,10 @@ const InstructHistoryModal = () => {
   return (
     <Flex
       ref={containerRef}
-      className="flex-col h-[calc(100vh-273px)] break-words whitespace-pre-line w-full overflow-auto gap-4  scrollbar"
+      className="scrollbar h-[calc(100vh-273px)] w-full flex-col gap-4 overflow-auto whitespace-pre-line break-words"
     >
       {getChatHistoryDataLoading || getChatHistoryDataRefetching ? (
-        <div className="h-[10rem] bg-red-500/0 w-full">
+        <div className="h-[10rem] w-full bg-red-500/0">
           <LazyLoader />
         </div>
       ) : (

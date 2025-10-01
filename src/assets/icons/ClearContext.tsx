@@ -5,7 +5,7 @@ interface Props {
 const ClearContext = ({ className }: Props) => {
   return (
     <svg
-      className={`${className} w-[24px] h-[24px]`}
+      className={`${className} h-[24px] w-[24px]`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >

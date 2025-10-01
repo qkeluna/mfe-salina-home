@@ -10,13 +10,13 @@ const LazyLoader = ({ parentClassName, loaderDivClassName }: Props) => {
   return (
     <div
       className={cn(
-        'w-full bg-transparent rounded-[7px] flex flex-col',
+        'flex w-full flex-col rounded-[7px] bg-transparent',
         parentClassName,
       )}
     >
       <div
         className={cn(
-          'w-full flex flex-row p-[10px] gap-[0px]',
+          'flex w-full flex-row gap-[0px] p-[10px]',
           loaderDivClassName,
         )}
       >
@@ -28,7 +28,7 @@ const LazyLoader = ({ parentClassName, loaderDivClassName }: Props) => {
             transition={{
               delay: 2,
             }}
-            className="text-[12px] text-left font-inter overflow-y-hidden break-all hyphens-auto w-full flex flex-col gap-[10px]"
+            className="font-inter flex w-full flex-col gap-[10px] overflow-y-hidden hyphens-auto break-all text-left text-[12px]"
           >
             <motion.div
               initial={{ width: '40%' }}

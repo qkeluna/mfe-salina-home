@@ -10,12 +10,12 @@ interface IFileCardProps {
 
 const FileCard = ({ file }: IFileCardProps) => {
   return (
-    <div className="flex items-center w-full gap-2 p-2 bg-input-and-foreground-main border rounded-md border-stroke-card">
+    <div className="flex w-full items-center gap-2 rounded-md border border-stroke-card bg-input-and-foreground-main p-2">
       <div className="size-6">
         {getFileTypeIconForAttachment(file.file_type)}
       </div>
       <div className="w-full">
-        <p className="text-sm font-semibold line-clamp-1 break-all">
+        <p className="line-clamp-1 break-all text-sm font-semibold">
           {file.file_name}
         </p>
         <p className="flex items-center text-xs lowercase">

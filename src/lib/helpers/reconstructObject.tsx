@@ -11,7 +11,7 @@ export const agentsData = (data: IAgent[]) => {
       icon: (
         <Avatar>
           <AvatarImage src={agent.avatar as string} height={36} width={36} />
-          <AvatarFallback className="flex items-center justify-center bg-white w-full">
+          <AvatarFallback className="flex w-full items-center justify-center bg-white">
             {getInitials(agent.agent_name)}
           </AvatarFallback>
         </Avatar>

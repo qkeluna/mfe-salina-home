@@ -115,12 +115,12 @@ const VideoUploadPlayer = memo(({ isPip = false }: Props) => {
   return (
     <div
       ref={videoContainerRef}
-      className="relative isolate h-full w-full bg-nav-main rounded-lg"
+      className="relative isolate h-full w-full rounded-lg bg-nav-main"
     >
       {isAudioFile && (
         <AudioVisualizer
           className={cn(
-            'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+            'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2',
             isPip && 'hidden',
           )}
         />

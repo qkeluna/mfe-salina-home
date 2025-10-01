@@ -69,15 +69,12 @@ const SampleVideoUploadCard = ({
 
   return (
     <div
-      className={`w-full space-y-6 ${isDisabled ? 'opacity-50 pointer-events-none' : ''}`}
+      className={`w-full space-y-6 ${isDisabled ? 'pointer-events-none opacity-50' : ''}`}
     >
-      <p className="text-xl md:text-2xl font-semibold text-text-paragraph">
+      <p className="text-xl font-semibold text-text-paragraph md:text-2xl">
         Try a sample video
       </p>
-      <div
-        className="flex flex-col sm:flex-row items-center w-full gap-4 border border-stroke-card border-solid rounded-lg bg-background-main min-[1000
-      px]:flex-wrap flex-nowrap"
-      >
+      <div className="min-[1000 px]:flex-wrap flex w-full flex-col flex-nowrap items-center gap-4 rounded-lg border border-solid border-stroke-card bg-background-main sm:flex-row">
         {/* {onboardingVideoLoading || imageError ? (
           <ThumbnailGenerator
             videoUrl="https://www.youtube.com/embed/cS5hCD-CddY"
@@ -88,8 +85,7 @@ const SampleVideoUploadCard = ({
           src={PodcastThumbnail}
           alt="thumbnail"
           onError={() => setImageError(true)}
-          className="w-full sm:w-28 min-[1000px]:w-28 
-           rounded-t-lg sm:rounded-tr-none sm:rounded-l-lg object-cover"
+          className="w-full rounded-t-lg object-cover sm:w-28 sm:rounded-l-lg sm:rounded-tr-none min-[1000px]:w-28"
         />
         {/* )} */}
 
@@ -98,7 +94,7 @@ const SampleVideoUploadCard = ({
             <Skeleton className="w-full h-16" />
           ) : ( */}
           <p className="font-semibold text-text-paragraph">Podcast Show.mp4</p>
-          <div className="flex items-center text-xs text-text-paragraph w-full">
+          <div className="flex w-full items-center text-xs text-text-paragraph">
             {/* <p>{onboardingVideoDetails?.file_size} MB</p> */}
             <p className="w-fit">93.3 MB</p>
             <Dot className="size-8" />
@@ -122,10 +118,10 @@ const SampleVideoUploadCard = ({
                 buttonVariants({
                   variant: 'outline',
                   className:
-                    'w-full text-text-paragraph bg-background-main hover:bg-hover-card border-stroke-card hover:text-text-paragraph',
+                    'w-full border-stroke-card bg-background-main text-text-paragraph hover:bg-hover-card hover:text-text-paragraph',
                 }),
                 'flex items-center justify-between gap-2',
-                isDisabled && 'opacity-50 pointer-events-none',
+                isDisabled && 'pointer-events-none opacity-50',
               )}
             >
               <span>{selectedLanguage || 'Select Language'}</span>
@@ -133,7 +129,7 @@ const SampleVideoUploadCard = ({
             </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="flex w-full translate-x-4 language-dropdown bg-background-main"
+            className="language-dropdown flex w-full translate-x-4 bg-background-main"
             align="end"
             side="bottom"
           >

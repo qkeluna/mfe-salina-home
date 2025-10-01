@@ -38,7 +38,7 @@ export const getFileTypeIcon = (file: File) => {
   if (fileName.endsWith('.pdf'))
     return <File color="#3090FB" width={40} height={40} />;
   if (fileName.endsWith('.mp3') || fileName.endsWith('.wav'))
-    return <Audio3 className="w-10 h-10 text-orange-500" />;
+    return <Audio3 className="h-10 w-10 text-orange-500" />;
   if (fileName.match(/\.(mp4|mov)$/))
     return <Playlist width={40} height={38} color="#E05044" />;
   if (fileName.match(/\.(doc|docx|txt)$/))
@@ -59,7 +59,7 @@ export const getFileTypeIcons = (fileName: string) => {
   if (extension === 'pdf')
     return <File color="#3090FB" width={40} height={40} />;
   if (extension === 'mp3' || extension === 'wav')
-    return <Audio3 className="w-10 h-10 text-orange-500" />;
+    return <Audio3 className="h-10 w-10 text-orange-500" />;
   if (supportedFormats.includes(extension))
     return <Playlist width={40} height={40} color="#E05044" />;
   if (['doc', 'docx', 'txt'].includes(extension))
@@ -79,7 +79,7 @@ export const getFileTypeIconForAttachment = (type: string) => {
   if (audioFile.includes(type)) return <Audio3 className="w-full" />;
 
   if (videoFile.includes(type))
-    return <Video className="aspect-square w-full text-[#5000FF] " />;
+    return <Video className="aspect-square w-full text-[#5000FF]" />;
 
-  return <Unknown className="w-full aspect-auto fill-slate-900" />;
+  return <Unknown className="aspect-auto w-full fill-slate-900" />;
 };

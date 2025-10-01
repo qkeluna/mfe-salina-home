@@ -67,8 +67,17 @@ const MicButton = ({
         handleCancelRecord();
         setIsMicActive?.(false);
       } else if (e.key === 'm' || e.key === 'M') {
-        handleRecord();
-        setIsMicActive?.(true);
+        const textareaElement = document.getElementById(
+          'query-bar-textarea-home',
+        ) as HTMLTextAreaElement;
+        const isTextareaFocused =
+          textareaElement && document.activeElement === textareaElement;
+
+        // activate mic if textarea is not focused
+        if (!isTextareaFocused) {
+          handleRecord();
+          setIsMicActive?.(true);
+        }
       }
     };
 
@@ -77,14 +86,14 @@ const MicButton = ({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [handleCancelRecord, setIsMicActive]);
+  }, [handleCancelRecord, handleRecord, setIsMicActive]);
 
   if (isSTTLoading) {
     return (
       <div
         id={id}
         className={cn(
-          'pointer-events-none border-0 p-1 md:p-2 rounded-full transition duration-200',
+          'pointer-events-none rounded-full border-0 p-1 transition duration-200 md:p-2',
           loaderClassName,
         )}
       >
@@ -104,9 +113,9 @@ const MicButton = ({
               id="cancel-record"
               variant="ghost"
               size="sm"
-              className="rounded-lg px-[6px] hover:bg-hover-button-chat focus-visible:ring-0 focus-visible:ring-transparent focus-visible:outline-none focus:ring-0 focus:outline-none"
+              className="rounded-lg px-[6px] hover:bg-hover-button-chat focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-transparent"
               icon={
-                <Plus className="text-text-paragraph size-[18px] rotate-45" />
+                <Plus className="size-[18px] rotate-45 text-text-paragraph" />
               }
               onClick={() => {
                 handleCancelRecord();
@@ -120,7 +129,7 @@ const MicButton = ({
               <BlinkingMic
                 id={id}
                 className={cn(
-                  'bg-accent-main hover:bg-accent-main/80 border-0 p-1 md:p-2 rounded-full transition duration-200',
+                  'rounded-full border-0 bg-accent-main p-1 transition duration-200 hover:bg-accent-main/80 md:p-2',
                   stopClassName,
                 )}
                 height={height}
@@ -139,7 +148,7 @@ const MicButton = ({
         <Button
           id={id}
           className={cn(
-            'px-2 hover:bg-hover-button-chat transition duration-200',
+            'px-2 transition duration-200 hover:bg-hover-button-chat',
             playClassName,
           )}
           variant="ghost"

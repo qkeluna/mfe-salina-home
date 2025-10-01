@@ -328,14 +328,14 @@ const MessageBar = () => {
         ease: [0.4, 0, 0.2, 1],
       }}
       className={cn(
-        'relative flex flex-col items-start w-full max-w-[706px] min-h-[110px] p-4 rounded-2xl bg-home-field transition-all duration-300 ease-in-out',
+        'relative flex min-h-[110px] w-full max-w-[706px] flex-col items-start rounded-2xl bg-home-field p-4 transition-all duration-300 ease-in-out',
         isFocused ? 'shadow-messageBarFocused' : 'shadow-sm',
         'hover:shadow-messageBarFocused',
         isMicActive && 'shadow-messageBarFocused',
       )}
     >
       {/* Input Area */}
-      <div className="flex-1 relative w-full">
+      <div className="relative w-full flex-1">
         <textarea
           id="query-bar-textarea-home"
           ref={textareaRef}
@@ -347,17 +347,16 @@ const MessageBar = () => {
           onBlur={handleBlur}
           placeholder={homeLang.placeholders.searchBar}
           rows={1}
-          className="w-full min-h-[38px] resize-none rounded-md border-0 bg-transparent text-sm text-text-paragraph placeholder-placeholder-dark focus:outline-none focus:ring-0 scrollbar overflow-x-hidden leading-[1.5] transition-opacity duration-300 ease-in-out"
-          style={{
-            opacity: isMicActive ? 0.5 : 1,
-            pointerEvents: isMicActive ? 'none' : 'auto',
-          }}
+          className={cn(
+            'scrollbar min-h-[38px] w-full resize-none overflow-x-hidden rounded-md border-0 bg-transparent text-sm leading-[1.5] text-text-paragraph placeholder-placeholder-dark transition-opacity duration-300 ease-in-out focus:outline-none focus:ring-0',
+            isMicActive && 'pointer-events-none opacity-50',
+          )}
         />
 
         {/* Gradient for the textarea to blur last line of text when overflowing */}
         {isOverflowing && !isTyping && (
           <div
-            className="absolute bottom-0 left-0 right-0 h-8 pointer-events-none hidden"
+            className="pointer-events-none absolute bottom-0 left-0 right-0 hidden h-8"
             style={{
               background:
                 'linear-gradient(to bottom, transparent 0%, rgb(var(--color-input-and-foreground-main) / 0.8) 70%, rgb(var(--color-input-and-foreground-main)) 100%)',
@@ -367,10 +366,13 @@ const MessageBar = () => {
       </div>
 
       {/* Action Buttons */}
-      <div className="flex justify-between items-center gap-1 flex-shrink-0 w-full">
+      <div className="flex w-full flex-shrink-0 items-center justify-between gap-1">
         {/* Search Source, Projects, and File Attachment */}
         <motion.div
-          className="flex items-center flex-shrink-0"
+          className={cn(
+            'flex flex-shrink-0 items-center',
+            isMicActive && 'pointer-events-none',
+          )}
           animate={{
             opacity: isMicActive ? 0.6 : 1,
             scale: isMicActive ? 0.95 : 1,
@@ -378,9 +380,6 @@ const MessageBar = () => {
           transition={{
             duration: 0.25,
             ease: [0.4, 0, 0.2, 1],
-          }}
-          style={{
-            pointerEvents: isMicActive ? 'none' : 'auto',
           }}
         >
           {/* Search Source Button */}
@@ -402,11 +401,11 @@ const MessageBar = () => {
                   }
                   size="sm"
                   variant="ghost"
-                  className="text-text-paragraph rounded-lg px-2 hover:bg-hover-button-chat"
+                  className="rounded-lg px-2 text-text-paragraph hover:bg-hover-button-chat"
                 />
               </PopoverTrigger>
             </TooltipWrapper>
-            <PopoverContent className="p-4 w-auto" align="start">
+            <PopoverContent className="w-auto p-4" align="start">
               <SearchContent />
             </PopoverContent>
           </Popover>
@@ -426,14 +425,14 @@ const MessageBar = () => {
                   variant="ghost"
                   size="sm"
                   icon={
-                    <FolderLibrary className="text-text-paragraph rounded-lg cursor-pointer size-4" />
+                    <FolderLibrary className="size-4 cursor-pointer rounded-lg text-text-paragraph" />
                   }
-                  className="text-text-paragraph rounded-lg px-2 hover:bg-hover-button-chat"
+                  className="rounded-lg px-2 text-text-paragraph hover:bg-hover-button-chat"
                 />
               </PopoverTrigger>
             </TooltipWrapper>
             <PopoverContent
-              className="p-2 w-[240px] rounded-lg"
+              className="w-[240px] rounded-lg p-2"
               side="bottom"
               align="start"
             >
@@ -468,9 +467,9 @@ const MessageBar = () => {
                 <Button
                   id="attachments-button-home"
                   variant="ghost"
-                  icon={<Plus className="text-text-paragraph size-[18px]" />}
+                  icon={<Plus className="size-[18px] text-text-paragraph" />}
                   size="sm"
-                  className="text-text-paragraph rounded-lg px-[6px] hover:bg-hover-button-chat focus-visible:ring-0 focus-visible:ring-transparent focus-visible:outline-none focus:ring-0 focus:outline-none"
+                  className="rounded-lg px-[6px] text-text-paragraph hover:bg-hover-button-chat focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-transparent"
                   disabled={
                     fileList.length >= MAXIMUM_FILES_UPLOADS &&
                     MAXIMUM_FILES_UPLOADS > 1
@@ -480,7 +479,7 @@ const MessageBar = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              className="bg-home-field border-none shadow-popUpDefault"
+              className="border-none bg-home-field shadow-popUpDefault"
             >
               <DropdownMenuGroup>
                 <DropdownMenuItem
@@ -490,7 +489,7 @@ const MessageBar = () => {
                     fileList.length > MAXIMUM_FILES_UPLOADS &&
                     MAXIMUM_FILES_UPLOADS > 1
                   }
-                  className="gap-2 cursor-pointer"
+                  className="cursor-pointer gap-2"
                 >
                   <File width={20} height={20} color="#050505" />
                   {homeLang.searchBar.fileLabel}
@@ -498,7 +497,7 @@ const MessageBar = () => {
                 <DropdownMenuItem
                   id="upload-video-button-home"
                   onClick={handleUploadVideo}
-                  className="gap-2 cursor-pointer"
+                  className="cursor-pointer gap-2"
                 >
                   <Playlist width={20} height={20} color="#050505" />
                   {homeLang.searchBar.videoLabel}
@@ -509,7 +508,7 @@ const MessageBar = () => {
         </motion.div>
 
         {/* Model Selection, Mic, and Send Button */}
-        <div className="flex items-center gap-1 relative">
+        <div className="relative flex items-center gap-1">
           {/* selected project */}
           <AnimatePresence mode="wait">
             {selectedProject && !isMicActive && (
@@ -521,7 +520,7 @@ const MessageBar = () => {
                   duration: 0.2,
                   ease: [0.4, 0, 0.2, 1],
                 }}
-                className="flex items-center gap-2 px-3 py-1 bg-icon-project border-2 border-icon-library rounded-lg"
+                className="flex items-center gap-2 rounded-lg border-2 border-icon-library bg-icon-project px-3 py-1"
               >
                 <FolderLibrary className="size-4 text-icon-library" />
                 <span className="text-sm text-icon-library">
@@ -531,7 +530,7 @@ const MessageBar = () => {
                   type="button"
                   aria-label="Remove selected project"
                   onClick={handleRemoveProject}
-                  className="text-icon-library hover:text-icon-library/80 transition-colors duration-150"
+                  className="text-icon-library transition-colors duration-150 hover:text-icon-library/80"
                 >
                   <FiX size={14} />
                 </button>
@@ -587,7 +586,7 @@ const MessageBar = () => {
                   <AudioWaveform
                     mediaRecorder={mediaRecorder}
                     isRecording={isMicActive}
-                    className="flex-1 max-w-md px-1"
+                    className="max-w-md flex-1 px-1"
                     width={200}
                     height={36}
                     barWidth={2}
@@ -600,7 +599,7 @@ const MessageBar = () => {
           </AnimatePresence>
 
           {/* Voice Input Button */}
-          <div className="flex-shrink-0 flex items-center justify-center">
+          <div className="flex flex-shrink-0 items-center justify-center">
             <MicButton
               id="mic-button-home"
               height={18}
@@ -629,15 +628,15 @@ const MessageBar = () => {
                 duration: 0.25,
                 ease: [0.4, 0, 0.2, 1],
               }}
-              style={{
-                pointerEvents: isMicActive ? 'none' : 'auto',
-              }}
-              className="flex-shrink-0 flex items-center justify-center"
+              className={cn(
+                'flex flex-shrink-0 items-center justify-center',
+                isMicActive && 'pointer-events-none',
+              )}
             >
               <button
                 id="send-button-home"
                 type="button"
-                className="w-8 h-8 rounded-full transition-all duration-300 bg-accent-main hover:bg-accent-main/80 disabled:bg-disabled-main disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed flex items-center justify-center ml-1"
+                className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-accent-main transition-all duration-300 hover:bg-accent-main/80 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-disabled-main disabled:opacity-50"
                 onClick={handleSend}
                 disabled={
                   (query.trim() === '' && fileList.length === 0) ||
@@ -646,12 +645,12 @@ const MessageBar = () => {
               >
                 {isCreatingChatroom || isFileUploading ? (
                   <AnimatedLoader
-                    className="max-md:h-[24px] max-md:w-[24px] text-white"
+                    className="text-white max-md:h-[24px] max-md:w-[24px]"
                     width="16"
                     height="16"
                   />
                 ) : (
-                  <Navigation className="text-white size-4" />
+                  <Navigation className="size-4 text-white" />
                 )}
                 <p className="sr-only text-xxs">Send</p>
               </button>
@@ -663,7 +662,7 @@ const MessageBar = () => {
       {/* Selected file cards from the file picker */}
       {fileList.length > 0 ? (
         <AnimatePresence mode="popLayout">
-          <motion.div layout className="flex items-center gap-2 mb-2">
+          <motion.div layout className="mb-2 flex items-center gap-2">
             {fileList?.map((item: any) => {
               return (
                 <UploadFileCards
@@ -682,7 +681,7 @@ const MessageBar = () => {
         open={uploadFileOpenInMessageBar}
         onOpenChange={(open) => setUploadFileOpenInMessageBar(open)}
       >
-        <DialogContent className="p-2 border-stroke-card text-text-paragraph w-full max-w-[570px] focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-transparent focus-visible:border-none">
+        <DialogContent className="w-full max-w-[570px] border-stroke-card p-2 text-text-paragraph focus-visible:border-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-transparent">
           <UploadVideo canUploadDocuments uploadFrom="/home" />
         </DialogContent>
       </Dialog>

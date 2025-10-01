@@ -81,7 +81,7 @@ const TermsOfService = () => {
                 {item.subItems && (
                   <List
                     type={item.listType || '1'}
-                    className="font-semibold ml-5"
+                    className="ml-5 font-semibold"
                   >
                     {item.subItems.map((subItem, subIndex) => (
                       <ListElement key={subIndex} title={subItem.title}>
@@ -89,7 +89,7 @@ const TermsOfService = () => {
                         {subItem.subItems && (
                           <List
                             type={subItem.listType || '1'}
-                            className="font-semibold ml-5"
+                            className="ml-5 font-semibold"
                           >
                             {subItem.subItems.map((subSubItem, subSubIndex) => (
                               <ListElement
@@ -115,9 +115,9 @@ const TermsOfService = () => {
   };
 
   return (
-    <div className="bg-input-and-foreground-main rounded-lg w-full h-full overflow-y-auto scrollbar px-10 py-10 min-[850px]:py-20 flex justify-center">
-      <div className="w-full max-w-none min-[850px]:max-w-[50%] text-text-paragraph">
-        <Heading className="font-bold mb-8" level={2}>
+    <div className="scrollbar flex h-full w-full justify-center overflow-y-auto rounded-lg bg-input-and-foreground-main px-10 py-10 min-[850px]:py-20">
+      <div className="w-full max-w-none text-text-paragraph min-[850px]:max-w-[50%]">
+        <Heading className="mb-8 font-bold" level={2}>
           {termsOfServiceLang.title}
         </Heading>
 
@@ -126,12 +126,12 @@ const TermsOfService = () => {
           <span className="font-bold">{termsOfServiceLang.lastUpdated}</span>
         </p>
 
-        <ol className="text-2xl custom-roman-list">
+        <ol className="custom-roman-list text-2xl">
           {termsOfServiceLang.sections.map((section) => (
             <li
               key={section.id}
               id={section.id}
-              className="font-semibold custom-li"
+              className="custom-li font-semibold"
             >
               <div className="py-2">
                 <span className="text-2xl font-semibold">{section.title}</span>

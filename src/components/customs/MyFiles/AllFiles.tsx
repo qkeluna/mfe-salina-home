@@ -144,7 +144,7 @@ const AllFiles = () => {
   return (
     <div className="">
       {!getFilesData?.length && !getFilesLoading && !isRefecthingFiles && (
-        <div className="bg-red-500/0 w-full h-[5rem] flex justify-center items-center">
+        <div className="flex h-[5rem] w-full items-center justify-center bg-red-500/0">
           <p>No Available Files</p>
         </div>
       )}
@@ -166,7 +166,7 @@ const AllFiles = () => {
                   ref={index === getFilesData.length - 5 ? bottomRef : null}
                   key={file._id}
                   className={cn(
-                    'w-[100%] inline-block ',
+                    'inline-block w-[100%]',
                     isListLayout && 'w-full',
                   )}
                 >
@@ -218,7 +218,7 @@ const AllFiles = () => {
         </>
       )}
       {addMyFilesModalOpen && (
-        <div className="flex gap-4 mt-4 w-full">
+        <div className="mt-4 flex w-full gap-4">
           {Array.from({ length: 4 }, (_, index) => (
             <SkeletonComponent
               key={`skeleton-${index}`}
@@ -230,7 +230,7 @@ const AllFiles = () => {
       )}
 
       {!isFilehasNextPage && getFilesData.length !== 0 && (
-        <p className="text-center text-[.9rem] mt-4">{`You’ve reached the end. `}</p>
+        <p className="mt-4 text-center text-[.9rem]">{`You’ve reached the end. `}</p>
       )}
 
       {!isFetchingNextPage && (

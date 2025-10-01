@@ -19,10 +19,10 @@ const ChatScrapedLinks = ({ scrapedLinks }: Props) => {
   const { chat, setChat } = useChatStore(['chat', 'setChat']);
   return (
     <div className="my-4">
-      <Heading className="font-semibold mb-4" level={6}>
+      <Heading className="mb-4 font-semibold" level={6}>
         Sources
       </Heading>
-      <div className="w-full grid grid-cols-3 gap-2">
+      <div className="grid w-full grid-cols-3 gap-2">
         <Link
           to={scrapedLinks[0]?.links}
           target="_blank"
@@ -43,7 +43,7 @@ const ChatScrapedLinks = ({ scrapedLinks }: Props) => {
                     alt=""
                   />
                 </AvatarImage>
-                <AvatarFallback className="flex items-center justify-center bg-white w-full border">
+                <AvatarFallback className="flex w-full items-center justify-center border bg-white">
                   {getInitials(scrapedLinks[0]?.source || '')}
                 </AvatarFallback>
               </Avatar>
@@ -73,7 +73,7 @@ const ChatScrapedLinks = ({ scrapedLinks }: Props) => {
                     alt=""
                   />
                 </AvatarImage>
-                <AvatarFallback className="flex items-center justify-center bg-white w-full border">
+                <AvatarFallback className="flex w-full items-center justify-center border bg-white">
                   {getInitials(scrapedLinks[1]?.source)}
                 </AvatarFallback>
               </Avatar>
@@ -105,7 +105,7 @@ const ChatScrapedLinks = ({ scrapedLinks }: Props) => {
                     alt=""
                   />
                 </AvatarImage>
-                <AvatarFallback className="flex items-center justify-center bg-white w-full border">
+                <AvatarFallback className="flex w-full items-center justify-center border bg-white">
                   {getInitials(item?.source)}
                 </AvatarFallback>
               </Avatar>

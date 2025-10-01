@@ -41,7 +41,7 @@ export const assistantMarkdown = {
   ),
   a: ({ children, ...props }: TagProps) => (
     <a
-      className="text-primary-500 underline text-xs cursor-pointer bg-[#e8f1ff] px-[2px]"
+      className="cursor-pointer bg-[#e8f1ff] px-[2px] text-xs text-primary-500 underline"
       target="_blank"
       {...props}
     >
@@ -50,7 +50,7 @@ export const assistantMarkdown = {
   ),
   sub: ({ children, ...props }: TagProps) => (
     <sub
-      className="text-primary-500 underline text-xxs cursor-pointer bg-[#e8f1ff] px-[2px]"
+      className="cursor-pointer bg-[#e8f1ff] px-[2px] text-xxs text-primary-500 underline"
       {...props}
     >
       {children}
@@ -58,7 +58,7 @@ export const assistantMarkdown = {
   ),
   sup: ({ children, ...props }: TagProps) => (
     <sub
-      className="text-primary-500 underline text-xxs cursor-pointer bg-[#e8f1ff] px-[2px]"
+      className="cursor-pointer bg-[#e8f1ff] px-[2px] text-xxs text-primary-500 underline"
       {...props}
     >
       {children}
@@ -68,7 +68,7 @@ export const assistantMarkdown = {
     <table className="custom-table overflow-auto" {...props} />
   ),
   th: ({ ...props }) => (
-    <th className="custom-table min-w-[100px] th" {...props} />
+    <th className="custom-table th min-w-[100px]" {...props} />
   ),
   td: ({ ...props }) => (
     <td className="custom-table td min-w-[100px]" {...props} />

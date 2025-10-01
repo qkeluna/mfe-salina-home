@@ -43,7 +43,7 @@ const ListElement = ({
   };
 
   return (
-    <li className={title ? className : 'font-normal pl-1 min-[450px]:pl-5'}>
+    <li className={title ? className : 'pl-1 font-normal min-[450px]:pl-5'}>
       {title ? (
         <>
           <span className="font-semibold">{title}</span>

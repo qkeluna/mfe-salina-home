@@ -492,29 +492,29 @@ const ChatBotModal = ({ agent }: Props) => {
   return (
     <Flex
       variant="centeredStart"
-      className="w-full h-[calc(100vh-160px)] border border-stroke-card rounded-md"
+      className="h-[calc(100vh-160px)] w-full rounded-md border border-stroke-card"
     >
-      <div className="bg-input-and-foreground-main w-[600px] h-full  rounded-bl-md rounded-tl-md ">
+      <div className="h-full w-[600px] rounded-bl-md rounded-tl-md bg-input-and-foreground-main">
         <div
           ref={chatRef}
           onScroll={handleScroll}
           className={cn(
-            'w-full h-full flex flex-col-reverse items-center justify-start relative overflow-y-auto scrollbar pt-4',
+            'scrollbar relative flex h-full w-full flex-col-reverse items-center justify-start overflow-y-auto pt-4',
             isPortrait && 'flex-col justify-end overflow-hidden',
           )}
           style={{ paddingBottom: `${isPortrait ? 0 : clientHeight + 140}px` }}
         >
           <div
             className={cn(
-              'w-full pl-3 pr-5 relative',
+              'relative w-full pl-3 pr-5',
               !messageThreadMemo.length && 'h-full',
               isPortrait && 'pl-0 pr-0',
             )}
           >
             <Flex variant="centered" className="relative h-full">
-              <Flex className="overflow-hidden h-full gap-2 flex-col w-full ml-2 mr-0.5">
+              <Flex className="ml-2 mr-0.5 h-full w-full flex-col gap-2 overflow-hidden">
                 {isScrollUpFetch ? (
-                  <div className="w-full text-center h-[4rem]" ref={topRef}>
+                  <div className="h-[4rem] w-full text-center" ref={topRef}>
                     <SkeletonComponent height={24} width="100%" />
                   </div>
                 ) : null}
@@ -541,7 +541,7 @@ const ChatBotModal = ({ agent }: Props) => {
                         <Flex
                           key={`${chatData.id}-${index}`}
                           variant="centered"
-                          className="flex-col w-full gap-2 my-2"
+                          className="my-2 w-full flex-col gap-2"
                         >
                           {chatData.role === 'assistant' && (
                             <ChatCard
@@ -584,11 +584,11 @@ const ChatBotModal = ({ agent }: Props) => {
                   })
                 ) : payloads.message.length ||
                   chat.chatJoinedTextResponse.length ? null : (
-                  <div className="flex items-center justify-center w-full h-full text-gray-400">
+                  <div className="flex h-full w-full items-center justify-center text-gray-400">
                     No messages, start chatting
                   </div>
                 )}
-                <Flex variant="centered" className="flex-col w-full gap-2">
+                <Flex variant="centered" className="w-full flex-col gap-2">
                   {showUserChatInitial ? (
                     <ChatCard
                       message={payloads.message}
@@ -619,7 +619,7 @@ const ChatBotModal = ({ agent }: Props) => {
 
                 {uploadToApp.UploadedFiles &&
                   uploadToApp.UploadedFiles.length !== 0 && (
-                    <div className="items-end self-end w-[380px] pb-6">
+                    <div className="w-[380px] items-end self-end pb-6">
                       {uploadToApp.UploadedFiles.map((item) => {
                         return (
                           <UploadCard
@@ -651,7 +651,7 @@ const ChatBotModal = ({ agent }: Props) => {
 
           <div
             className={cn(
-              'lg:fixed sticky bottom-14 mx-5 max-w-[560px] justify-center w-full',
+              'sticky bottom-14 mx-5 w-full max-w-[560px] justify-center lg:fixed',
               share.isShareMode && 'ml-5',
               isPortrait && 'bottom-2 ml-6',
             )}

@@ -27,7 +27,7 @@ const HomeCard = ({ img, text, action, id }: Props) => {
     <motion.div
       whileHover={{ scale: 1.08 }}
       className={cn(
-        'rounded-[10px] w-[220px] h-full flex flex-col gap-4 bg-home-card cursor-pointer',
+        'flex h-full w-[220px] cursor-pointer flex-col gap-4 rounded-[10px] bg-home-card',
         isMobileView && 'w-full flex-row gap-2',
       )}
       onClick={action}
@@ -59,18 +59,18 @@ const HomeCard = ({ img, text, action, id }: Props) => {
       />
       <div
         className={cn(
-          'p-4 pt-0 flex flex-col justify-between h-full w-full min-h-[88px]',
+          'flex h-full min-h-[88px] w-full flex-col justify-between p-4 pt-0',
           isMobileView && 'pt-4',
         )}
       >
-        <span className="text-xs md:text-sm leading-[1.8] font-normal text-left text-text-paragraph">
+        <span className="text-left text-xs font-normal leading-[1.8] text-text-paragraph md:text-sm">
           {text}
         </span>
-        <div className="flex justify-end w-full">
+        <div className="flex w-full justify-end">
           <Button
             id={`next-button-homecard-${id}`}
             variant="ghost"
-            className="rounded-full h-6 w-6 p-0 flex items-center justify-center bg-white hover:bg-white/80"
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-white p-0 hover:bg-white/80"
           >
             <CaretRightIcon height={15} width={15} />
           </Button>

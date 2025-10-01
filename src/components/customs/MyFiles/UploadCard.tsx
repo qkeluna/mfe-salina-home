@@ -857,7 +857,7 @@ const UploadCard = ({
     uploadFrom === 'chatAgent'
   ) {
     return (
-      <Flex variant="centeredEnd" className={cn('w-full flex-col  mb-4')}>
+      <Flex variant="centeredEnd" className={cn('mb-4 w-full flex-col')}>
         {(uploadFrom === 'chat' || uploadFrom === 'chatAgent') && (
           <Avatar isFor="user" />
         )}
@@ -871,7 +871,7 @@ const UploadCard = ({
         >
           <div
             className={cn(
-              'bg-transparent px-2 py-2 rounded-md border border-solid border-stroke-card text-text-paragraph',
+              'rounded-md border border-solid border-stroke-card bg-transparent px-2 py-2 text-text-paragraph',
               theme !== 'light' && 'bg-user-chat',
             )}
           >
@@ -879,7 +879,7 @@ const UploadCard = ({
               <div
                 className={cn(
                   'w-[2.5rem]',
-                  uploadedInfo?.upload_file_type === 'audio' && 'w-[2rem] mr-2',
+                  uploadedInfo?.upload_file_type === 'audio' && 'mr-2 w-[2rem]',
                 )}
               >
                 {videoType[
@@ -887,10 +887,10 @@ const UploadCard = ({
                     (upload.type === 'file' && 'file') ||
                     'video'
                 ] || (
-                  <Unknown className="w-full -mt-2 aspect-square fill-icon-main" />
+                  <Unknown className="-mt-2 aspect-square w-full fill-icon-main" />
                 )}
               </div>
-              <div className="w-9/12 mb-1">
+              <div className="mb-1 w-9/12">
                 <a
                   href={uploadedInfo?.video_source}
                   target="_blank"
@@ -901,7 +901,7 @@ const UploadCard = ({
                   )}
                 >
                   <BodyText
-                    className="w-full font-semibold truncate hover:underline"
+                    className="w-full truncate font-semibold hover:underline"
                     level={4}
                   >
                     {uploadedInfo?.transcription_name || upload.title}
@@ -910,7 +910,7 @@ const UploadCard = ({
                 <Flex variant="startCentered" className="gap-1">
                   <BodyText
                     level={5}
-                    className="font-medium !text-[.65rem] uppercase"
+                    className="!text-[.65rem] font-medium uppercase"
                   >
                     {getFileTypeForTranscript({
                       transcriptInfo: uploadedInfo!,
@@ -920,7 +920,7 @@ const UploadCard = ({
                       chatWithVideo.fileType.unknown}
                   </BodyText>
 
-                  <div className="w-1 h-1 rounded-full bg-icon-main" />
+                  <div className="h-1 w-1 rounded-full bg-icon-main" />
 
                   <BodyText level={5}>
                     {!uploadedInfo?.file_size_in_bytes
@@ -933,10 +933,10 @@ const UploadCard = ({
 
             {!isHistory && (
               <div className="space-y-[.1rem]">
-                <div className="flex items-center justify-between w-full">
+                <div className="flex w-full items-center justify-between">
                   <div className="w-full truncate">
                     <BodyText
-                      className="w-full mt-1 ml-1 font-semibold truncate"
+                      className="ml-1 mt-1 w-full truncate font-semibold"
                       level={5}
                     >
                       {displayCurrentStatus}
@@ -944,7 +944,7 @@ const UploadCard = ({
                   </div>
                 </div>
                 {displayCurrentStatus !== 'locked' && (
-                  <div className="flex items-center justify-center w-full gap-4 mx-auto bg-red-500/0">
+                  <div className="mx-auto flex w-full items-center justify-center gap-4 bg-red-500/0">
                     <ProgressBar
                       className="border-none"
                       innerClassName={cn(
@@ -970,14 +970,14 @@ const UploadCard = ({
   return (
     <div
       className={cn(
-        'bg-stroke-card w-[31rem] rounded-md p-3 h-[13rem] mb-5', //
+        'mb-5 h-[13rem] w-[31rem] rounded-md bg-stroke-card p-3', //
         // className,
       )}
     >
-      <div className="bg-background-main h-full rounded-md text-center flex flex-col px-3 justify-center items-center text-[14px]">
+      <div className="flex h-full flex-col items-center justify-center rounded-md bg-background-main px-3 text-center text-[14px]">
         <p>{displayCurrentStatus}</p>
 
-        <div className="flex items-center justify-center w-full gap-4 mx-auto bg-red-500/0">
+        <div className="mx-auto flex w-full items-center justify-center gap-4 bg-red-500/0">
           <ProgressBar
             className="border-none"
             innerClassName={cn(

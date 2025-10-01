@@ -88,13 +88,13 @@ const ChangePassword = () => {
   }, [parsedToken]);
 
   return (
-    <div className="rounded-md bg-background-main shadow-md w-[25rem] h-auto p-[1.563rem] select-none">
+    <div className="h-auto w-[25rem] select-none rounded-md bg-background-main p-[1.563rem] shadow-md">
       <div className="flex flex-col items-center justify-center gap-2">
         <Heading className="font-bold text-text-main" level={4}>
           {authLang.changePass.heading}
         </Heading>
       </div>
-      <div className="w-full my-3">
+      <div className="my-3 w-full">
         <form
           ref={formRef}
           onChange={debounceHandler}
@@ -123,7 +123,7 @@ const ChangePassword = () => {
           <Button
             id="change-pass-button"
             disabled={!validate}
-            className="bg-primary-500 w-full px-4 py-1 my-3 h-8"
+            className="my-3 h-8 w-full bg-primary-500 px-4 py-1"
           >
             <div className={isLoading ? '' : 'hidden'}>
               <AnimatedLoader className="text-white" />
