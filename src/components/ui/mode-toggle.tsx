@@ -21,7 +21,7 @@ export const ModeToggle = ({ disableClick }: { disableClick?: boolean }) => {
             variant="ghost"
             size="icon"
             className={cn(
-              'relative border-none hover:bg-hover-icon focus-visible:outline-none focus-visible:ring-0',
+              'relative border-none hover:bg-hover-home-dropdown focus-visible:outline-none focus-visible:ring-0',
               disableClick && 'pointer-events-none',
             )}
           >
@@ -58,8 +58,8 @@ export const ModeToggleItems = () => {
     <>
       <DropdownMenuItem
         className={cn(
-          'cursor-pointer hover:bg-hover-card',
-          currentTheme === 'light' && 'bg-home-card',
+          'cursor-pointer hover:bg-hover-home-dropdown',
+          currentTheme === 'light' && 'bg-hover-home-dropdown',
         )}
         onClick={() => setTheme('light')}
       >
@@ -67,8 +67,8 @@ export const ModeToggleItems = () => {
       </DropdownMenuItem>
       <DropdownMenuItem
         className={cn(
-          'cursor-pointer hover:bg-hover-card',
-          currentTheme === 'dark' && 'bg-home-card',
+          'cursor-pointer hover:bg-hover-home-dropdown',
+          currentTheme === 'dark' && 'bg-hover-home-dropdown',
         )}
         onClick={() => setTheme('dark')}
       >
@@ -76,8 +76,8 @@ export const ModeToggleItems = () => {
       </DropdownMenuItem>
       <DropdownMenuItem
         className={cn(
-          'cursor-pointer hover:bg-hover-card',
-          currentTheme === 'system' && 'bg-home-card',
+          'cursor-pointer hover:bg-hover-home-dropdown',
+          currentTheme === 'system' && 'bg-hover-home-dropdown',
         )}
         onClick={() => setTheme('system')}
       >

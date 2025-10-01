@@ -93,6 +93,7 @@
     --color-tooltip-main: var(--color-neutral-tooltip);
     --color-disabled-main: 224 80 68;
     --opacity-disabled-main: 0.25;
+    --color-card-button: var(--color-background-neutral);
 
     /* icon */
     --color-icon-main: 1 1 11;
@@ -128,6 +129,7 @@
     --color-hover-button-chat: var(--color-neutral-white);
     --color-hover-home-dropdown: 235 234 233;
     --color-hover-tooltip: var(--color-background-neutral);
+    --color-hover-collection-card: 235 234 233;
 
     /* shadow */
     --color-shadow-main: 0 0 0;
@@ -172,6 +174,7 @@
     --color-tooltip-main: 43 42 39;
     --color-disabled-main: 90 92 96;
     --opacity-disabled-main: 1;
+    --color-card-button: 58 58 58;
 
     /* icon */
     --color-icon-main: var(--color-neutral-white);
@@ -206,6 +209,7 @@
     --color-hover-button-chat: 38 40 44;
     --color-hover-home-dropdown: 38 40 44;
     --color-hover-tooltip: 38 40 44;
+    --color-hover-collection-card: 53 53 53;
 
     /* shadow */
     --color-shadow-main: 0 0 0;

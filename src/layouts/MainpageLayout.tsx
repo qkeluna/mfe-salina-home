@@ -191,7 +191,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
           </div>
 
           <AlertDialog open={isInactiveModalOpen}>
-            <AlertDialogContent>
+            <AlertDialogContent className="border-none shadow-inputFocused">
               <AlertDialogHeader>
                 <AlertDialogDescription
                   className={cn(
@@ -206,7 +206,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
               <AlertDialogFooter>
                 <Button
                   id="logout-button-main"
-                  className="text-text-paragraph"
+                  className="border-none bg-card-button text-text-paragraph hover:bg-hover-collection-card hover:text-text-paragraph"
                   variant="outline"
                   onClick={handleOnLogout}
                 >

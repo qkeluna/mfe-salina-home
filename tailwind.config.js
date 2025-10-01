@@ -124,6 +124,7 @@ module.exports = {
         'tooltip-main': 'rgb(var(--color-tooltip-main) / <alpha-value>)',
         'disabled-main':
           'rgb(var(--color-disabled-main) / var(--opacity-disabled-main))',
+        'card-button': 'rgb(var(--color-card-button) / <alpha-value>)',
 
         // button
         'button-tertiary-hover':
@@ -172,6 +173,8 @@ module.exports = {
         'hover-home-dropdown':
           'rgb(var(--color-hover-home-dropdown) / <alpha-value>)',
         'hover-tooltip': 'rgb(var(--color-hover-tooltip) / <alpha-value>)',
+        'hover-collection-card':
+          'rgb(var(--color-hover-collection-card) / <alpha-value>)',
 
         // shadow
         'shadow-main': 'rgb(var(--color-shadow-main) / <alpha-value>)',
