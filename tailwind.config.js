@@ -126,6 +126,7 @@ module.exports = {
           'rgb(var(--color-disabled-main) / var(--opacity-disabled-main))',
         'card-button': 'rgb(var(--color-card-button) / <alpha-value>)',
         'popup-menu': 'rgb(var(--color-popup-menu) / <alpha-value>)',
+        'card-hover': 'rgb(var(--color-card-hover) / <alpha-value>)',
 
         // button
         'button-tertiary-hover':
@@ -202,6 +203,7 @@ module.exports = {
         inputFocused: `0px 12px 24px 0px rgb(var(--color-shadow-main) / 0.02),
         0px 0px 6px 0px rgb(var(--color-shadow-main) / 0.04),
         0px 2px 4px 0px rgb(var(--color-shadow-main) / 0.06)`,
+        inputFieldFocused: `var(--shadow-inputfield-focused)`,
         messageBarHovered: `var(--shadow-message-bar-hovered)`,
         messageBarFocused: `var(--shadow-message-bar-focused)`,
         popUpDefault: `var(--shadow-pop-up-default)`,

@@ -90,15 +90,15 @@ const ProjectContent = ({
   return (
     <div className="flex flex-col gap-2">
       {/* Project List */}
-      <div className="custom-scrollbar max-h-[200px] overflow-y-auto">
+      <div className="scrollbar -mx-1 max-h-[200px] overflow-y-auto">
         {projectOptions.map((option) => (
           <button
             key={option.id}
             type="button"
             onClick={option.onClick}
             className={cn(
-              'w-full rounded-md px-3 py-2 text-left text-sm hover:bg-hover-home-dropdown',
-              selectedProject === option.id && 'bg-hover-main',
+              'w-full rounded-md px-3 py-2 text-left text-sm hover:bg-card-hover',
+              selectedProject === option.id && 'bg-card-hover',
             )}
           >
             {option.title}
@@ -119,8 +119,7 @@ const ProjectContent = ({
         <button
           type="button"
           className={cn(
-            'w-full rounded-md px-3 py-2 text-left text-sm',
-            'transition-colors duration-200 hover:bg-hover-button-chat',
+            'w-full rounded-md px-3 py-2 text-left text-sm transition-colors duration-200 hover:bg-card-hover',
           )}
           onClick={() => setIsCreateModalOpen(true)}
         >

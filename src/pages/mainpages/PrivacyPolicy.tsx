@@ -81,7 +81,7 @@ const PrivacyPolicy = () => {
   };
 
   return (
-    <div className="scrollbar flex h-full w-full justify-center overflow-y-auto rounded-lg bg-input-and-foreground-main px-10 py-10 min-[850px]:py-20">
+    <div className="scrollbar flex h-full w-full justify-center overflow-y-auto rounded-lg bg-background-main px-10 py-10 min-[850px]:py-20">
       <div className="w-full max-w-none text-text-paragraph min-[850px]:max-w-[50%]">
         <Heading className="mb-8 font-bold" level={2}>
           {privacyPolicyLang.title}

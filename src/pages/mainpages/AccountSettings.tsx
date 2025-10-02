@@ -261,7 +261,7 @@ const AccountSettings = () => {
   };
   // console.log(user);
   return (
-    <div className="w-full rounded-lg bg-input-and-foreground-main p-4 sm:p-12 md:p-16 lg:p-20">
+    <div className="scrollbar w-full overflow-y-auto rounded-lg bg-background-main p-4 sm:p-12 md:p-16 lg:p-20">
       <div>
         <Heading level={3} className="mb-8 font-semibold">
           {ACCOUNT_SETTINGS.heading}
@@ -289,7 +289,7 @@ const AccountSettings = () => {
               alt="user profile picture"
             />
             <AvatarFallback>
-              <ProfileAvatar className="w-full" />
+              <ProfileAvatar className="h-full w-full" />
             </AvatarFallback>
           </Avatar>
           {/* {user?.profile_image || !!uploadedProfile ? (
@@ -316,7 +316,7 @@ const AccountSettings = () => {
                 <p className="font-semibold">{ACCOUNT_SETTINGS.username}</p>
                 <Input
                   id="username-input-settings"
-                  className="truncate bg-background-main"
+                  className="truncate bg-message-bar-main text-sm focus:shadow-inputFieldFocused"
                   name="username"
                   type="text"
                   placeholder="Username"
@@ -330,7 +330,7 @@ const AccountSettings = () => {
                 <p className="font-semibold">{ACCOUNT_SETTINGS.email}</p>
                 <Input
                   id="email-input-settings"
-                  className="bg-background-main"
+                  className="bg-message-bar-main text-sm focus:shadow-inputFieldFocused"
                   disabled
                   name="email"
                   value={user?.email}
@@ -353,7 +353,7 @@ const AccountSettings = () => {
                     name="oldPassword"
                     type={isShowOldPassword ? 'text' : 'password'}
                     placeholder="Current Password"
-                    className="bg-background-main pr-9"
+                    className="bg-message-bar-main pr-9 text-sm focus:shadow-inputFieldFocused"
                   />
                   <div
                     onClick={() => setIsShowOldPassword((prev) => !prev)}
@@ -377,7 +377,7 @@ const AccountSettings = () => {
                     name="password"
                     type={isShowPassword ? 'text' : 'password'}
                     placeholder={ACCOUNT_SETTINGS.placeHolders.password}
-                    className="bg-background-main pr-9"
+                    className="bg-message-bar-main pr-9 text-sm focus:shadow-inputFieldFocused"
                   />
                   <div
                     onClick={() => setIsShowPassword((prev) => !prev)}
@@ -419,7 +419,7 @@ const AccountSettings = () => {
                     name="confirmPassword"
                     type={isShowConfirmPassword ? 'text' : 'password'}
                     placeholder={ACCOUNT_SETTINGS.placeHolders.confirmPassword}
-                    className="bg-background-main pr-9"
+                    className="bg-message-bar-main pr-9 text-sm focus:shadow-inputFieldFocused"
                   />
                   <div
                     onClick={() => setIsShowConfirmPassword((prev) => !prev)}

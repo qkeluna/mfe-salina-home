@@ -75,7 +75,7 @@
     --color-background-translated: 251 250 248;
     --color-button-new-chat: var(--color-button-secondary);
     --color-message-bar-files: var(--color-lighter-gray);
-    --color-message-bar-main: var(--color-neutral-cream);
+    --color-message-bar-main: var(--color-background-neutral);
     --color-accent-main: var(--color-brand-primary);
     --color-user-chat: 228 228 231;
     --color-card-main: var(--color-neutral-card);
@@ -95,6 +95,7 @@
     --opacity-disabled-main: 0.25;
     --color-card-button: var(--color-background-neutral);
     --color-popup-menu: 249 249 249;
+    --color-card-hover: var(--color-button-tertiary-hover);
 
     /* icon */
     --color-icon-main: 1 1 11;
@@ -157,7 +158,7 @@
     --color-background-translated: 57 57 55;
     --color-button-new-chat: var(--color-brand-primary);
     --color-message-bar-files: 57 57 55;
-    --color-message-bar-main: 57 57 55;
+    --color-message-bar-main: 48 50 53;
     --color-accent-main: var(--color-brand-primary);
     --color-user-chat: 57 57 55;
     --color-card-main: 32 32 32; /* 57 57 55 */
@@ -177,6 +178,7 @@
     --opacity-disabled-main: 1;
     --color-card-button: 58 58 58;
     --color-popup-menu: 53 53 53;
+    --color-card-hover: 32 32 32;
 
     /* icon */
     --color-icon-main: var(--color-neutral-white);
@@ -222,6 +224,8 @@
       0px 0px 6px 0px rgba(0, 0, 0, 0.04), 0px 2px 4px 0px rgba(0, 0, 0, 0.06);
     --shadow-pop-up-default: 0px 4px 20px 0px rgba(0, 0, 0, 0.01),
       0px -1px 20px 0px rgba(0, 0, 0, 0.15);
+    --shadow-inputfield-focused: 0px 12px 24px 0px rgba(0, 0, 0, 0.02),
+      0px 0px 6px 0px rgba(0, 0, 0, 0.04), 0px 2px 4px 0px rgba(0, 0, 0, 0.06);
 
     /* scrollbar */
     --scrollbar-color: rgba(121, 121, 123, 1);
