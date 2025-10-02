@@ -125,6 +125,7 @@ module.exports = {
         'disabled-main':
           'rgb(var(--color-disabled-main) / var(--opacity-disabled-main))',
         'card-button': 'rgb(var(--color-card-button) / <alpha-value>)',
+        'popup-menu': 'rgb(var(--color-popup-menu) / <alpha-value>)',
 
         // button
         'button-tertiary-hover':

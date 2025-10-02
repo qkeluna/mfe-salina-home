@@ -94,6 +94,7 @@
     --color-disabled-main: 224 80 68;
     --opacity-disabled-main: 0.25;
     --color-card-button: var(--color-background-neutral);
+    --color-popup-menu: 249 249 249;
 
     /* icon */
     --color-icon-main: 1 1 11;
@@ -175,6 +176,7 @@
     --color-disabled-main: 90 92 96;
     --opacity-disabled-main: 1;
     --color-card-button: 58 58 58;
+    --color-popup-menu: 53 53 53;
 
     /* icon */
     --color-icon-main: var(--color-neutral-white);
