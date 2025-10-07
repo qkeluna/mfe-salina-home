@@ -10,12 +10,8 @@ import { uploadFileTypeChecker } from '@/lib/helpers/stringHelpers';
 import { cn } from '@/lib/utils';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { memo, useEffect, useMemo, useRef } from 'react';
-import AudioVisualizer from './AudioVisualizer';
+import AudioVisualizer3D from './AudioVisualizer3D';
 import VideoJSContainer from './VideoJSContainer';
-
-interface Props {
-  isPip?: boolean;
-}
 
 /**
  * Render a video upload player that handles audio and video playback.
@@ -23,7 +19,7 @@ interface Props {
  *
  * @param {boolean} isPip - Indicates whether to enable Picture-in-Picture mode.
  */
-const VideoUploadPlayer = memo(({ isPip = false }: Props) => {
+const VideoUploadPlayer = memo(() => {
   const videoContainerRef = useRef<HTMLDivElement | null>(null);
 
   const { videoLink, videoDetails } = transcribeStore([
@@ -115,16 +111,12 @@ const VideoUploadPlayer = memo(({ isPip = false }: Props) => {
   return (
     <div
       ref={videoContainerRef}
-      className="relative isolate h-full w-full rounded-lg bg-nav-main"
-    >
-      {isAudioFile && (
-        <AudioVisualizer
-          className={cn(
-            'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2',
-            isPip && 'hidden',
-          )}
-        />
+      className={cn(
+        'relative isolate h-full w-full overflow-hidden rounded-lg bg-nav-main',
+        isAudioFile && 'rounded-none',
       )}
+    >
+      {isAudioFile && <AudioVisualizer3D className="absolute inset-0" />}
 
       {memoizedVideoLink}
     </div>
