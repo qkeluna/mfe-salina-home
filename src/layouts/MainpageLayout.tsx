@@ -25,31 +25,22 @@ import { mainLang } from '@/lib/lang/mainLang';
 import { ILayout } from '@/lib/typings/ILayout';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
+import { motion } from 'framer-motion';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { AUTH_ROUTES } from '@/routings/publicRoutes';
 import '@/styles/scrollbar.css';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { AiFillInfoCircle } from 'react-icons/ai';
 import { useLocation } from 'react-router-dom';
 
 const MainpageLayout = ({ className, children }: ILayout) => {
   const parentRef = useRef<HTMLDivElement | null>(null);
   const { pathname } = useLocation();
-  const isTranscription =
-    pathname.includes('/transcription') || pathname.includes('/video');
-  const isDocumentChatView = pathname.includes('/document');
-  const isFilesRoute = pathname.includes('/files');
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
   const isInEmbedAgentRoute = pathname.includes('/agent/embed');
-  const isInEmbedAgentCustomizePage = pathname === '/agents/embed/instruct-bot';
-  const isInEmbedChatRoute = pathname === '/embed/chat';
-  const isNotes = pathname.includes('/notes');
-  const isInChatHomeRoute = pathname === '/chats/home';
-  const isInConnectRoute = pathname === MAIN_ROUTES.CONNECT;
-  const isInChatPage = pathname === '/chat';
-  const isLearn = pathname.includes('/learn');
-  const isInVideoShare = pathname === '/video/shared';
 
   const { removeUser, removeSalinaToken } = useAuthStore();
   const {
@@ -65,25 +56,23 @@ const MainpageLayout = ({ className, children }: ILayout) => {
   ]);
   const { theme } = useTheme();
 
+  // Handle header visibility when sidebar state changes
+  useEffect(() => {
+    if (isSidebarOpen) {
+      setIsHeaderVisible(true);
+    }
+  }, [isSidebarOpen]);
+
+  // Handle initial load to prevent animation on mount
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsInitialLoad(false);
+    }, 100); // Small delay to ensure store is hydrated
+    return () => clearTimeout(timer);
+  }, []);
+
   const minutes = 30;
   const milliseconds = minutes * 60 * 1000;
-
-  const chat = 'bg-nav-main w-full overflow-y-auto rounded-lg p-1';
-  const chatHome = 'bg-nav-main overflow-hidden w-full rounded-lg p-2';
-  const agents = 'h-screen grid grid-cols-1 w-full overflow-hidden';
-  const defaultClass = `overflow-y-auto h-[calc(100vh)] overflow-hidden w-full p-2 pl-0 ${!isDocumentChatView && 'flex flex-col bg-nav-main'}`;
-
-  const handleClassName = () => {
-    return isInChatPage &&
-      !pathname.includes('/agents') &&
-      !pathname.includes('/home')
-      ? chat
-      : isInChatHomeRoute || isInConnectRoute
-        ? chatHome
-        : pathname.includes('/agents')
-          ? agents
-          : defaultClass;
-  };
 
   const handleOnLogout = () => {
     removeUser();
@@ -112,7 +101,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
         <div
           ref={parentRef}
           className={cn(
-            'bg-background-home flex w-full flex-col !overflow-hidden',
+            'flex w-full flex-col !overflow-hidden bg-nav-main',
             className,
           )}
         >
@@ -125,63 +114,77 @@ const MainpageLayout = ({ className, children }: ILayout) => {
               'flex h-screen items-start justify-start', // has banner h-[calc(100svh-1rem)]
             )}
           >
-            <div
+            <motion.div
               className={cn(
-                'hidden h-full cursor-pointer select-none flex-col items-center bg-nav-main pb-6 min-[850px]:flex',
+                'hidden h-full cursor-pointer select-none flex-col bg-nav-main pb-6 min-[850px]:flex',
                 theme !== 'light' && 'border-stroke-card/50',
               )}
+              animate={{
+                width: isSidebarOpen ? 200 : 48,
+              }}
+              transition={{
+                duration: isInitialLoad ? 0 : 0.3,
+                ease: [0.4, 0, 0.2, 1],
+              }}
             >
               <div
                 className={cn(
-                  'mb-1 mt-3 flex items-center gap-3',
-                  isSidebarOpen && 'w-[200px] pl-[.9rem]',
+                  'mb-1 mt-3 flex items-center justify-start gap-3 pl-[.9rem]',
+                  isSidebarOpen && 'w-[200px]',
                 )}
               >
                 <Button
                   variant="ghost"
-                  className="w-fit p-0 hover:bg-transparent"
+                  className="z-10 w-fit p-0 hover:bg-transparent"
                   onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                   icon={
                     <SidebarToggle className="size-[1.2rem] text-text-paragraph" />
                   }
                 />
 
-                {isSidebarOpen && (
-                  <div className="flex flex-shrink-0 items-center gap-2">
-                    <a
-                      href={MAIN_ROUTES.HOME}
-                      className="flex-shrink-0"
-                      aria-label="Salina Logo"
-                    >
-                      <SalinaLogoWIthName className="h-[1.5rem] flex-shrink-0" />
-                    </a>
-                    <p className="text-xxs text-text-paragraph opacity-50">
-                      {CONFIG.APP_VERSION.replace('-alpha', '')}
-                    </p>
-                  </div>
-                )}
+                <motion.div
+                  className={cn(
+                    'flex flex-shrink-0 items-center gap-2',
+                    !isHeaderVisible && 'hidden',
+                  )}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={
+                    isSidebarOpen
+                      ? { opacity: 1, x: 0 }
+                      : { opacity: 0, x: -20 }
+                  }
+                  transition={{
+                    delay: 0,
+                    duration: isSidebarOpen ? 0.3 : 0.2,
+                    ease: isSidebarOpen ? 'easeOut' : 'easeInOut',
+                  }}
+                  onAnimationComplete={() => {
+                    if (!isSidebarOpen) {
+                      setIsHeaderVisible(false);
+                    }
+                  }}
+                >
+                  <a
+                    href={MAIN_ROUTES.HOME}
+                    className="flex-shrink-0"
+                    aria-label="Salina Logo"
+                  >
+                    <SalinaLogoWIthName className="h-[1.5rem] flex-shrink-0" />
+                  </a>
+                  <p className="text-xxs text-text-paragraph opacity-50">
+                    {CONFIG.APP_VERSION.replace('-alpha', '')}
+                  </p>
+                </motion.div>
               </div>
 
               <Sidebar isSidebarOpen={isSidebarOpen} />
-            </div>
+            </motion.div>
 
-            <div className="flex w-full flex-col rounded-lg">
+            <div className="flex w-full flex-col">
               {/* Contents */}
               <div
                 className={cn(
-                  `${handleClassName()}`,
-                  isTranscription &&
-                    'h-[calc(100svh)] overflow-hidden rounded-none bg-transparent',
-                  isLearn && 'h-[calc(100vh-78px)] rounded-none bg-red-500/0',
-                  isFilesRoute && 'm-0 h-[calc(100vh)] w-full rounded-none',
-                  isInEmbedChatRoute && 'rounded-none bg-transparent',
-                  isNotes && 'h-[calc(100vh - 100px)] m-0 w-full rounded-none',
-                  isInVideoShare &&
-                    'mx-0 mt-0 h-[calc(100svh-3rem)] w-[100%] bg-input-and-foreground-main',
-                  isInEmbedAgentCustomizePage &&
-                    'mx-0 mt-0 h-[calc(100svh-3.5rem)] w-[100%] bg-background-100',
-                  isDocumentChatView &&
-                    'h-[calc(100svh)] w-full overflow-hidden',
+                  'h-[calc(100svh)] overflow-hidden rounded-none bg-nav-main pr-[.3rem] pt-[.2rem]',
                 )}
               >
                 {children}
@@ -206,7 +209,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
               <AlertDialogFooter>
                 <Button
                   id="logout-button-main"
-                  className="border-none bg-card-button text-text-paragraph hover:bg-hover-collection-card hover:text-text-paragraph"
+                  className="border-none bg-card-button text-text-paragraph hover:bg-hover-collection-card"
                   variant="outline"
                   onClick={handleOnLogout}
                 >

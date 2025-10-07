@@ -19,6 +19,7 @@ import { ChatBubbleIcon, Feedback, File } from '@/assets/icons';
 import FolderLibrary from '@/assets/icons/FolderLibrary';
 import PlusWithCircle from '@/assets/icons/PlusWithCirle';
 import { useTheme } from '@/providers/ThemeProvider';
+import { motion } from 'framer-motion';
 import TooltipWrapper from '../Wrappers/TooltipWrapper';
 import {
   ProfileSidebarItem,
@@ -136,15 +137,10 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
   return (
     <div
       className={cn(
-        'mt-3 flex h-full w-full flex-1 cursor-default flex-col items-center justify-between gap-4 px-2',
+        'mt-3 flex h-full w-full flex-1 cursor-default flex-col items-start justify-between gap-4 px-2',
       )}
     >
-      <div
-        className={cn(
-          'flex w-full flex-1 flex-col gap-2',
-          !isSidebarOpen && 'items-center',
-        )}
-      >
+      <div className={cn('flex w-full flex-1 flex-col gap-2')}>
         {sidebarItems.map((item, index) => {
           return (
             <TooltipWrapper
@@ -177,11 +173,22 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
                           )}
                         >
                           {item.child.dropdownTrigger}
-                          {isSidebarOpen && (
-                            <span className="ml-1 text-xs font-normal text-icon-main">
-                              {item.label}
-                            </span>
-                          )}
+                          <motion.span
+                            className="ml-1 truncate text-xs font-normal text-icon-main"
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={
+                              isSidebarOpen
+                                ? { opacity: 1, x: 0 }
+                                : { opacity: 0, x: -20 }
+                            }
+                            transition={{
+                              delay: isSidebarOpen ? index * 0.08 : 0,
+                              duration: isSidebarOpen ? 0.3 : 0.2,
+                              ease: isSidebarOpen ? 'easeOut' : 'easeInOut',
+                            }}
+                          >
+                            {item.label}
+                          </motion.span>
                         </p>
                       }
                       dropdownContent={item.child.dropdownContent}
@@ -189,16 +196,24 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
                   </div>
                 ) : (
                   <>
-                    <div className={cn('p-1')}>{item.icon}</div>
+                    <div className="p-1">{item.icon}</div>
 
-                    <span
-                      className={cn(
-                        'text-xs font-normal text-icon-main',
-                        !isSidebarOpen && 'hidden',
-                      )}
+                    <motion.span
+                      className="truncate text-xs font-normal text-icon-main"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={
+                        isSidebarOpen
+                          ? { opacity: 1, x: 0 }
+                          : { opacity: 0, x: -20 }
+                      }
+                      transition={{
+                        delay: isSidebarOpen ? index * 0.08 : 0,
+                        duration: isSidebarOpen ? 0.3 : 0.2,
+                        ease: isSidebarOpen ? 'easeOut' : 'easeInOut',
+                      }}
                     >
                       {item.label}
-                    </span>
+                    </motion.span>
                   </>
                 )}
               </div>
@@ -215,7 +230,7 @@ const Sidebar = ({ isSidebarOpen }: Props) => {
           )}
         >
           <span
-            className={`m-0 text-center text-xxs text-icon-main/40 ${
+            className={`m-0 truncate text-center text-xxs text-icon-main/40 ${
               isSidebarOpen ? 'mt-0 text-left' : ''
             }`}
           >
