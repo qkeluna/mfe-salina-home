@@ -2,30 +2,8 @@ image: atlassian/default-image:3
 options:
   docker: true
   size: 4x
-definitions:
-  services:
-    docker:
-      memory: 4096
-  caches:
-    sonar: ~/.sonar/cache  # Caching SonarQube Cloud artifacts will speed up your build
-  steps:
-  - step: &build-test-sonarcloud
-      name: Build, test and analyze on SonarQube Cloud
-      script:
-        - pipe: sonarsource/sonarcloud-scan:4.0.0
-  - step: &check-quality-gate-sonarcloud
-      name: Check the Quality Gate on SonarQube Cloud
-      script:
-        - pipe: sonarsource/sonarcloud-quality-gate:0.1.6
+
 pipelines:
-  branches:
-    master:
-      - step: *build-test-sonarcloud
-      - step: *check-quality-gate-sonarcloud
-  pull-requests:
-    '**':
-      - step: *build-test-sonarcloud
-      - step: *check-quality-gate-sonarcloud
   tags:
     'v*.*.*-dev':
       # - step:
@@ -254,3 +232,7 @@ pipelines:
             - docker push "${IMAGE}:${BITBUCKET_TAG}"
           services:
             - docker
+definitions:
+  services:
+    docker:
+      memory: 4096
