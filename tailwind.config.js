@@ -110,6 +110,7 @@ module.exports = {
           'rgb(var(--color-input-custom-textarea) / <alpha-value>)',
         'nav-main': 'rgb(var(--color-nav-main) / <alpha-value>)',
         'home-card': 'rgb(var(--color-home-card) / <alpha-value>)',
+        'home-field': 'rgb(var(--color-home-field) / <alpha-value>)',
         'message-bar-files':
           'rgb(var(--color-message-bar-files) / <alpha-value>)',
         'message-bar-main':
@@ -121,6 +122,11 @@ module.exports = {
         'skeleton-main': 'rgb(var(--color-skeleton-main) / <alpha-value>)',
         'note-card': 'rgb(var(--color-note-card) / <alpha-value>)',
         'tooltip-main': 'rgb(var(--color-tooltip-main) / <alpha-value>)',
+        'disabled-main':
+          'rgb(var(--color-disabled-main) / var(--opacity-disabled-main))',
+        'card-button': 'rgb(var(--color-card-button) / <alpha-value>)',
+        'popup-menu': 'rgb(var(--color-popup-menu) / <alpha-value>)',
+        'card-hover': 'rgb(var(--color-card-hover) / <alpha-value>)',
 
         // button
         'button-tertiary-hover':
@@ -138,6 +144,7 @@ module.exports = {
           'rgb(var(--color-stroke-public-nav) / <alpha-value>)',
         'stroke-auth-nav': 'rgb(var(--color-stroke-auth-nav) / <alpha-value>)',
         'stroke-card': 'rgb(var(--color-stroke-card) / <alpha-value>)',
+        'stroke-divider': 'rgb(var(--color-stroke-divider) / 0.8)',
 
         // text
         'placeholder-main':
@@ -165,6 +172,11 @@ module.exports = {
           'rgb(var(--color-hover-source-option) / <alpha-value>)',
         'hover-button-chat':
           'rgb(var(--color-hover-button-chat) / <alpha-value>)',
+        'hover-home-dropdown':
+          'rgb(var(--color-hover-home-dropdown) / <alpha-value>)',
+        'hover-tooltip': 'rgb(var(--color-hover-tooltip) / <alpha-value>)',
+        'hover-collection-card':
+          'rgb(var(--color-hover-collection-card) / <alpha-value>)',
 
         // shadow
         'shadow-main': 'rgb(var(--color-shadow-main) / <alpha-value>)',
@@ -187,9 +199,14 @@ module.exports = {
         messageBar: `0px 7px 16px 0px rgb(var(--color-shadow-main) / 0.02),
         0px 30px 30px 0px rgb(var(--color-shadow-main) / 0.02),
         0px 67px 40px 0px rgb(var(--color-shadow-main) / 0.01)`,
-        messageBarFocused: `0px 7px 16px 0px rgb(var(--color-shadow-main) / 0.04),
-        0px 30px 30px 0px rgb(var(--color-shadow-main) / 0.04),
-        0px 67px 40px 0px rgb(var(--color-shadow-main) / 0.02)`,
+        messageBarDefault: `0px 0px 15px 0px rgb(var(--color-shadow-main) / 0.15)`,
+        inputFocused: `0px 12px 24px 0px rgb(var(--color-shadow-main) / 0.02),
+        0px 0px 6px 0px rgb(var(--color-shadow-main) / 0.04),
+        0px 2px 4px 0px rgb(var(--color-shadow-main) / 0.06)`,
+        inputFieldFocused: `var(--shadow-inputfield-focused)`,
+        messageBarHovered: `var(--shadow-message-bar-hovered)`,
+        messageBarFocused: `var(--shadow-message-bar-focused)`,
+        popUpDefault: `var(--shadow-pop-up-default)`,
       },
 
       screens: {

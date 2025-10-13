@@ -6,16 +6,16 @@ const Page1 = () => {
   // const { theme } = useTheme();
 
   return (
-    <div className="flex flex-col items-center justify-center w-full gap-6">
+    <div className="flex w-full flex-col items-center justify-center gap-6">
       <PersonOnBoard className="fixed bottom-0 left-0 text-icon-main" />
 
       <div className="space-y-2 text-center">
         <div className="gap-y-0">
-          <p className="text-icon-main font-bold text-2xl">
+          <p className="text-2xl font-bold text-icon-main">
             {ONBOARDING.FirstPage.Heading1}
           </p>
 
-          <p className="text-icon-main font-bold text-2xl">
+          <p className="text-2xl font-bold text-icon-main">
             {ONBOARDING.FirstPage.Heading2}
           </p>
         </div>

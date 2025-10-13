@@ -30,8 +30,8 @@ const SelectedVideo = ({
   reset,
 }: Props) => {
   return (
-    <div className="w-full rounded-md mb-2 p-4 border border-stroke-card  relative bg-background-main text-text-paragraph">
-      <Flex variant="betweenCentered" className="gap-2 items-start">
+    <div className="relative mb-2 w-full rounded-md border border-stroke-card bg-background-main p-4 text-text-paragraph">
+      <Flex variant="betweenCentered" className="items-start gap-2">
         <div className="w-11/12">
           <a
             href={vidInfo.blobLink}
@@ -41,7 +41,7 @@ const SelectedVideo = ({
           >
             <BodyText
               level={4}
-              className="font-semibold truncate w-full group-hover:underline mb-1"
+              className="mb-1 w-full truncate font-semibold group-hover:underline"
             >
               {/* {ellipseText(vidInfo.title, 35)} */}
               {vidInfo.title}
@@ -51,7 +51,7 @@ const SelectedVideo = ({
         </div>
         <CircledClose
           className={cn(
-            'w-4 cursor-pointer hover:fill-red-400 duration-300 transition-colors fill-text-paragraph',
+            'w-4 cursor-pointer fill-text-paragraph transition-colors duration-300 hover:fill-red-400',
             (isLoading || isUploadingFile) && 'pointer-events-none opacity-50',
           )}
           onClick={() => {
@@ -63,7 +63,7 @@ const SelectedVideo = ({
         />
       </Flex>
       {isResumable && (
-        <div className="w-full flex flex-col mt-[10px]">
+        <div className="mt-[10px] flex w-full flex-col">
           <span className="text-[12px]">Transcoding</span>
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
             <ProgressBar
@@ -78,7 +78,7 @@ const SelectedVideo = ({
         </div>
       )}
       {isModal && (
-        <div className="w-full flex flex-col mt-2">
+        <div className="mt-2 flex w-full flex-col">
           {isResumable && <span className="text-[12px]">Uploading</span>}
           <div className="flex items-center justify-between gap-2 text-text-paragraph">
             <ProgressBar

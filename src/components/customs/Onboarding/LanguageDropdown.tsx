@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 import { CheckCircle } from '@/assets/icons';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { allLanguage } from '@/lib/static/languages';
@@ -26,6 +27,7 @@ const LanguageDropdown = () => {
   const groupedByFirstLetter = sortedLanguages.reduce(
     (result, language) => {
       const firstLetter = language.label.charAt(0).toUpperCase();
+      // eslint-disable-next-line no-param-reassign
       result[firstLetter] = [...(result[firstLetter] || []), language];
       return result;
     },
@@ -42,7 +44,6 @@ const LanguageDropdown = () => {
     { length: calculateColumns() },
     () => [],
   );
-  
 
   let columnIndex = 0;
   let languagesAdded = 0;
@@ -56,15 +57,16 @@ const LanguageDropdown = () => {
       } as RenderLanguageProps & { firstLetter: string; index: number };
 
       columnsArray[columnIndex].push(languageWithIndex);
-      languagesAdded++;
+      languagesAdded += 1;
 
       if (languagesAdded === 15) {
         languagesAdded = 0;
-        columnIndex++;
+        columnIndex += 1;
       }
     });
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-shadow
   return columnsArray.map((column, columnIndex) => (
     <div key={columnIndex} className="flex px-1">
       <div className="flex flex-col">
@@ -74,8 +76,9 @@ const LanguageDropdown = () => {
               id={`${language.value}-item-column`}
               key={language.value}
               className={cn(
-                'px-2 py-1 rounded-lg flex flex-row cursor-pointer text-sm w-[120px] focus:bg-hover-main',
-                selectedLanguage === language.label && 'bg-[#E8F3FF] text-black focus:text-black',
+                'flex w-[120px] cursor-pointer flex-row rounded-lg px-2 py-1 text-sm focus:bg-hover-main',
+                selectedLanguage === language.label &&
+                  'bg-[#E8F3FF] text-black focus:text-black',
               )}
               onClick={() => {
                 setSearchParams(
@@ -92,7 +95,7 @@ const LanguageDropdown = () => {
               {language.index === 0 && (
                 <span
                   className={cn(
-                    'pr-3 text-[#A4A39F] items-center font-bold w-[20px]',
+                    'w-[20px] items-center pr-3 font-bold text-[#A4A39F]',
                     theme === 'light' && 'text-[#27286D]',
                   )}
                 >
@@ -100,17 +103,17 @@ const LanguageDropdown = () => {
                 </span>
               )}
               {language.index > 0 && (
-                <span className="pr-3 invisible font-bold w-[20px]">
+                <span className="invisible w-[20px] pr-3 font-bold">
                   {language.firstLetter}
                 </span>
               )}
-              <div className="flex items-center justify-between w-[90px]">
+              <div className="flex w-[90px] items-center justify-between">
                 <span className="truncate">{language.label}</span>
                 {selectedLanguage === language.label && (
                   <div className="items-end">
                     <CheckCircle
                       checkColor="rgb(34 197 94)"
-                      className="w-4 text-green-500 ml-2 h-full "
+                      className="ml-2 h-full w-4 text-green-500"
                     />
                   </div>
                 )}

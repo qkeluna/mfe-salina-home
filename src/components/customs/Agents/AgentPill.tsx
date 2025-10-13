@@ -72,7 +72,7 @@ const AgentPill = ({
   const handleSelectAgent = (
     chatId: string,
     agent_name: string,
-    file_id?: string[]
+    file_id?: string[],
   ) => {
     setIsProcessing(true);
 
@@ -102,7 +102,7 @@ const AgentPill = ({
           setBotResponse({ isDone: true });
           console.error(error);
         },
-      }
+      },
     );
   };
 
@@ -118,7 +118,7 @@ const AgentPill = ({
       handleSelectAgent(
         currentChatId,
         agent.agent_name,
-        currentFileId ? [currentFileId] : undefined
+        currentFileId ? [currentFileId] : undefined,
       );
       // setSelectedAgent(agent.agent_name);
     }
@@ -129,7 +129,7 @@ const AgentPill = ({
       agent.agent_type === 'instruct_bot' ? 'instruct-bot' : 'chat-bot';
 
     navigate(
-      `/agents/${agentType}?agent=${agent._id}&thread=${agent.chat_thread_id}`
+      `/agents/${agentType}?agent=${agent._id}&thread=${agent.chat_thread_id}`,
     );
   };
 
@@ -148,14 +148,14 @@ const AgentPill = ({
           variant="outline"
           key={agent._id}
           className={cn(
-            `group hover:bg-hover-main bg-background-main cursor-pointer rounded-full border border-solid border-stroke-card py-2 px-4 text-xs font-semibold m-1 text-[#0E1629] ${
+            `group m-1 cursor-pointer rounded-full border border-solid border-stroke-card bg-background-main px-4 py-2 text-xs font-semibold text-[#0E1629] hover:bg-hover-main ${
               agent.agent_name === selectedAgent && 'bg-[#e6eff5]'
             }`,
             theme !== 'light' &&
               'text-text-paragraph hover:text-text-paragraph',
             theme !== 'light' &&
               agent.agent_name === selectedAgent &&
-              'bg-home-card'
+              'bg-home-card',
           )}
           onClick={() => {
             if (isInChatWithVideo) {
@@ -171,13 +171,13 @@ const AgentPill = ({
             <div className="flex items-center gap-2" onClick={handleOnClick}>
               <Avatar className="h-5 w-5 group-hover:hidden">
                 <AvatarImage src={agent.avatar as string} />
-                <AvatarFallback className="flex items-center justify-center bg-white w-full border">
+                <AvatarFallback className="flex w-full items-center justify-center border bg-white">
                   {getInitials(agent.agent_name)}
                 </AvatarFallback>
               </Avatar>
               <LucideEdit3
                 className={cn(
-                  'hidden opacity-0 h-5 w-5 scale-75 group-hover:opacity-100 group-hover:inline-block transition-opacity m-0 p-0'
+                  'm-0 hidden h-5 w-5 scale-75 p-0 opacity-0 transition-opacity group-hover:inline-block group-hover:opacity-100',
                 )}
                 height={14}
                 onClick={handleEdit}
@@ -193,23 +193,23 @@ const AgentPill = ({
         </Button>
       </HoverCardTrigger>
       <HoverCardContent
-        className="z-50 w-[168px] p-2 bg-black bg-opacity-80 flex flex-col items-start justify-start gap-2 text-white rounded-sm shadow-md"
+        className="z-50 flex w-[168px] flex-col items-start justify-start gap-2 rounded-sm bg-black bg-opacity-80 p-2 text-white shadow-md"
         align="start"
       >
-        <SubHeading level={6} className="font-bold truncate w-full">
+        <SubHeading level={6} className="w-full truncate font-bold">
           {agent.agent_name}
         </SubHeading>
         <span className="text-xxs font-medium">{agent.agent_description}</span>
-        <div className="flex items-center justify-between gap-3 w-full">
+        <div className="flex w-full items-center justify-between gap-3">
           <div className="flex items-center gap-1">
             <Rocket width={12} height={12} />
-            <span className="font-medium text-xxs">
+            <span className="text-xxs font-medium">
               {abbreviateNumber(agent.agent_share_count)} missions
             </span>
           </div>
           <div className="flex items-center gap-1">
             <ThumbsUp width={12} height={12} />
-            <span className="font-medium text-xxs">
+            <span className="text-xxs font-medium">
               {abbreviateNumber(agent.agent_likes_count)} likes
             </span>
           </div>

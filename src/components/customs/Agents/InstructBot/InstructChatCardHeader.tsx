@@ -91,7 +91,7 @@ const InstructChatCardHeader = ({
             </span>
           </HoverCardTrigger>
           <HoverCardContent
-            className="flex px-2 py-1 w-fit lg:hidden"
+            className="flex w-fit px-2 py-1 lg:hidden"
             align="center"
           >
             <p>{formatTimeAgoCompact(chat.date_created)}</p>
@@ -109,15 +109,15 @@ const InstructChatCardHeader = ({
             id="edit-button-instruct"
             onClick={onClickEdit}
             variant="ghost"
-            className="rounded-full py-0 px-2.5 hover:bg-hover-main"
+            className="rounded-full px-2.5 py-0 hover:bg-hover-main"
             disabled={
               (cardContent === '' && isEditClicked) || cardContent.trim() === ''
             }
             icon={
               isEditClicked ? (
-                <FaCheck className="w-4 h-4 text-text-paragraph" />
+                <FaCheck className="h-4 w-4 text-text-paragraph" />
               ) : (
-                <PencilOutlined className="w-4 h-4 text-text-paragraph" />
+                <PencilOutlined className="h-4 w-4 text-text-paragraph" />
               )
             }
           />
@@ -128,14 +128,14 @@ const InstructChatCardHeader = ({
             id="copy-button-instruct"
             onClick={() => copyText(chat.content!)}
             variant="ghost"
-            className="rounded-full py-0 px-2.5 hover:bg-hover-main"
-            icon={<CopyWithAi className="w-4 h-4 text-text-paragraph" />}
+            className="rounded-full px-2.5 py-0 hover:bg-hover-main"
+            icon={<CopyWithAi className="h-4 w-4 text-text-paragraph" />}
           />
         </TooltipWrapper>
 
         <TooltipWrapper content="Pin" side="bottom">
           <span
-            className="cursor-pointer w-[27px] flex justify-center"
+            className="flex w-[27px] cursor-pointer justify-center"
             onClick={pinChatOnClick}
           >
             <StarFilledIcon
@@ -155,8 +155,8 @@ const InstructChatCardHeader = ({
             }}
             disabled={isDeleteLoading}
             variant="ghost"
-            className="rounded-full py-0 px-2.5 hover:bg-hover-main"
-            icon={<DeleteOutlined className="w-4 h-4 text-text-paragraph" />}
+            className="rounded-full px-2.5 py-0 hover:bg-hover-main"
+            icon={<DeleteOutlined className="h-4 w-4 text-text-paragraph" />}
           />
         </TooltipWrapper>
       </Flex>

@@ -18,25 +18,25 @@ import {
 
 export const videoType: any = {
   dailymotion: (
-    <Dailymotion className="aspect-square w-full -mt-3 fill-slate-800" />
+    <Dailymotion className="-mt-3 aspect-square w-full fill-slate-800" />
   ),
-  facebook: <Facebook className="aspect-square w-full -mt-2 fill-[#4064AD] " />,
-  mixcloud: <MixCloud className="aspect-square w-full -mt-2 fill-[#000]" />,
+  facebook: <Facebook className="-mt-2 aspect-square w-full fill-[#4064AD]" />,
+  mixcloud: <MixCloud className="-mt-2 aspect-square w-full fill-[#000]" />,
   soundcloud: (
-    <SoundCloud className="aspect-square w-full -mt-2 fill-[#FF5602] " />
+    <SoundCloud className="-mt-2 aspect-square w-full fill-[#FF5602]" />
   ),
-  twitch: <Twitch className="aspect-square w-full -mt-2 fill-[#A96FFF]" />,
-  vimeo: <Vimeo className="aspect-square w-full -mt-2 fill-[#15D5FF]" />,
-  wistia: <Wistia className="aspect-square w-full -mt-2 fill-[#1D64EF]" />,
+  twitch: <Twitch className="-mt-2 aspect-square w-full fill-[#A96FFF]" />,
+  vimeo: <Vimeo className="-mt-2 aspect-square w-full fill-[#15D5FF]" />,
+  wistia: <Wistia className="-mt-2 aspect-square w-full fill-[#1D64EF]" />,
   youtube: (
-    <YouTube className="aspect-square w-full -mt-2 p-0 fill-[#FF0000]" />
+    <YouTube className="-mt-2 aspect-square w-full fill-[#FF0000] p-0" />
   ),
-  music: <YouTube className="aspect-square w-full -mt-2 fill-[#FF0000]" />,
+  music: <YouTube className="-mt-2 aspect-square w-full fill-[#FF0000]" />,
   audio: <Audio3 className="w-full" />,
   // audio: <Audio3 className="w-full mr-2 aspect-auto text-[#9747FF]" />,
-  video: <Video className="aspect-square w-full -mt-2 text-[#DD2025] " />,
-  tunein: <Tunein className="aspect-square w-full -mt-2 fill-slate-800" />,
-  bbc: <BBC className="aspect-square w-full -mt-2 fill-slate-800" />,
-  spreaker: <Spreaker className="aspect-square w-full -mt-2 fill-yellow-400" />,
+  video: <Video className="-mt-2 aspect-square w-full text-[#DD2025]" />,
+  tunein: <Tunein className="-mt-2 aspect-square w-full fill-slate-800" />,
+  bbc: <BBC className="-mt-2 aspect-square w-full fill-slate-800" />,
+  spreaker: <Spreaker className="-mt-2 aspect-square w-full fill-yellow-400" />,
   file: <File width={40} height={40} className="text-[#3090FB]" />,
 };

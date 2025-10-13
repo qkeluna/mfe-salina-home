@@ -77,8 +77,8 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="rounded-md bg-card-main shadow-md w-[25rem] h-auto p-[1.563rem] select-none">
-      <div className="flex flex-col items-center justify-center gap-2 mb-4">
+    <div className="h-auto w-[25rem] select-none rounded-md bg-card-main p-[1.563rem] shadow-md">
+      <div className="mb-4 flex flex-col items-center justify-center gap-2">
         <Heading className="font-bold text-black" level={4}>
           {authLang.forgotPass.heading}
         </Heading>
@@ -109,7 +109,7 @@ const ForgotPassword = () => {
             id="forgot-pass-button"
             loading={isLoading}
             disabled={isObjectTrue(validate) || isLoading}
-            className="bg-primary-500 w-full px-4 py-1 my-3 h-8"
+            className="my-3 h-8 w-full bg-primary-500 px-4 py-1"
           >
             {authLang.forgotPass.type}
           </Button>
@@ -117,9 +117,9 @@ const ForgotPassword = () => {
             id="back-to-login-button-forgot"
             variant="outline"
             className={cn(
-              ' w-full px-4 py-1 h-8 font-semibold text-sm bg-text-main hover:bg-text-main/80 text-background-main',
+              'h-8 w-full bg-text-main px-4 py-1 text-sm font-semibold text-background-main hover:bg-text-main/80',
               theme === 'light' &&
-                'bg-transparent hover:bg-hover-main text-text-paragraph',
+                'bg-transparent text-text-paragraph hover:bg-hover-main',
             )}
             onClick={() => navigate(AUTH_ROUTES.LOGIN)}
           >

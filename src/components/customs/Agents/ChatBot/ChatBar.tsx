@@ -261,7 +261,7 @@ const ChatBar = ({
   return (
     <Flex
       className={cn(
-        'bg-nav-main w-full p-4 rounded-md flex-col gap-2',
+        'w-full flex-col gap-2 rounded-md bg-nav-main p-4',
         theme === 'light' && 'bg-gray-200',
       )}
     >
@@ -270,7 +270,7 @@ const ChatBar = ({
           id="close-files-button-chatbar"
           title={fileList[0].name}
           variant="outline"
-          className="flex items-center h-6 gap-1 px-2 py-1 text-xs font-medium bg-background-main"
+          className="flex h-6 items-center gap-1 bg-background-main px-2 py-1 text-xs font-medium"
           // onClick={() => handleClick()} // This line is commented out, make sure handleClick is defined
           icon={
             <CloseCircleOutlined
@@ -291,14 +291,14 @@ const ChatBar = ({
       ) : null}
       <Flex
         variant="centered"
-        className="gap-2 px-3 rounded-md bg-input-and-foreground-main"
+        className="gap-2 rounded-md bg-input-and-foreground-main px-3"
       >
         {/* <div className="ml-2 cursor-pointer">
           <ClearContext />
         </div> */}
         <button
           id="context-clear-button-chatbar"
-          className={`bg-transparent duration-200 transition ${
+          className={`bg-transparent transition duration-200 ${
             (!user.is_user_verified || chat.botIsTyping || isClearingContext) &&
             'opacity-50'
           }`}
@@ -328,7 +328,7 @@ const ChatBar = ({
           maxLength={54000}
           rows={1}
           placeholder={homeLang.placeholders.searchBar}
-          className="py-4 px-2 rounded-md text-start w-full m-0 resize-none scrollbar text-text-paragraph placeholder-placeholder-main bg-input-and-foreground-main focus:ring-0 focus-visible:ring-0 text-[16px] md:text-sm"
+          className="scrollbar m-0 w-full resize-none rounded-md bg-input-and-foreground-main px-2 py-4 text-start text-[16px] text-text-paragraph placeholder-placeholder-main focus:ring-0 focus-visible:ring-0 md:text-sm"
           style={{
             overflowY: 'hidden',
             fontFamily: 'Inter',
@@ -351,12 +351,12 @@ const ChatBar = ({
           disabled={
             chat.botIsTyping || message.trim() === '' || progressLoading
           }
-          className="w-10 h-10 rounded-full bg-icon-main hover:bg-icon-main/80"
+          className="h-10 w-10 rounded-full bg-icon-main hover:bg-icon-main/80"
         >
           {chat.botIsTyping ? (
             <div className="-ml-1.5">
               <AnimatedLoader
-                className="max-md:h-[24px] max-md:w-[24px] text-text-paragraph"
+                className="text-text-paragraph max-md:h-[24px] max-md:w-[24px]"
                 width="21"
                 height="21"
               />
@@ -379,7 +379,7 @@ const ChatBar = ({
                 id="attachments-button-chatroom"
                 variant="outline"
                 icon={<FiX className="rotate-45" size={16} />}
-                className="flex items-center h-full gap-1 px-2 py-1 text-xs font-medium bg-background-main hover:bg-hover-card hover:text-text-paragraph"
+                className="flex h-full items-center gap-1 bg-background-main px-2 py-1 text-xs font-medium hover:bg-hover-card hover:text-text-paragraph"
               >
                 {/* Media */}
               </Button>
@@ -444,7 +444,7 @@ const ChatBar = ({
         open={addMyFilesModalOpen}
         onOpenChange={(open) => setAddMyFilesModalOpen(open)}
       >
-        <DialogContent className="max-w-6xl px-0 pb-0 max-h-[90vh] border-stroke-card">
+        <DialogContent className="max-h-[90vh] max-w-6xl border-stroke-card px-0 pb-0">
           <AddMyFilesModal refetch={refetchChatroom} isInAgents />
         </DialogContent>
       </Dialog>

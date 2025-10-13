@@ -109,8 +109,8 @@ const AccountVerify = () => {
   }, [isLoading, isSuccess, isError, token]);
 
   return (
-    <div className="rounded-md bg-card-main shadow-md w-[25rem] h-auto p-[1.563rem] select-none">
-      <div className="flex justify-center gap-4 m-2">
+    <div className="h-auto w-[25rem] select-none rounded-md bg-card-main p-[1.563rem] shadow-md">
+      <div className="m-2 flex justify-center gap-4">
         {renderIcon(content.status)}
       </div>
       <div className="flex flex-col items-center justify-center gap-2">

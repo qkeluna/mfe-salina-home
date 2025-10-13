@@ -11,7 +11,7 @@ const Audio4 = ({
 }: Props) => {
   return (
     <svg
-      className={cn('w-[2rem] aspect-square', className)}
+      className={cn('aspect-square w-[2rem]', className)}
       viewBox="0 0 16 16"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

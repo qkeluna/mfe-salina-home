@@ -7,7 +7,7 @@ type GenericFileIconProps = {
 const GenericFileIcon = ({ className }: GenericFileIconProps) => {
   return (
     <svg
-      className={cn('w-[1rem] aspect-square', className)}
+      className={cn('aspect-square w-[1rem]', className)}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"

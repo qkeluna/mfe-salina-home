@@ -35,6 +35,7 @@ export { default as SalinaBot } from './SalinaBot';
 export { default as AvatarPlaceholder } from './AvatarPlaceholder';
 export { default as YouTubeCartoon } from './YouTubeCartoon';
 export { default as ThreeVerticalDots } from './ThreeVerticalDots';
+export { default as ThreeHorizontalDots } from './ThreeHorizontalDots';
 export { default as FilesCartoon } from './FilesCartoon';
 export { default as Buboy } from './Buboy';
 export { default as Dailymotion } from './Dailymotion';

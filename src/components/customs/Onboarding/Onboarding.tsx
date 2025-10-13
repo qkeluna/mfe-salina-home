@@ -90,7 +90,7 @@ const Onboarding = () => {
               {ONBOARDING.PAGES[0].page}
             </div>
           )}
-          <div className="flex justify-center items-center mt-6 space-x-4">
+          <div className="mt-6 flex items-center justify-center space-x-4">
             <Button
               id="skip-button-onboarding"
               variant="outline"

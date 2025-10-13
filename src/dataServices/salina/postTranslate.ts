@@ -22,7 +22,7 @@ const userTranslateRequestService = () => {
   };
 
   const userTranslateDocsRequest = async (
-    payload: IDocumentsTranslateRequest
+    payload: IDocumentsTranslateRequest,
   ) => {
     const transformedPayload = transformPayload(payload);
     const response = await POST<IDocumentsTranslateResponse>({

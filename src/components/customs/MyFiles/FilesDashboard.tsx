@@ -38,8 +38,8 @@ const FilesDashboard = ({ isModal }: FilesDashboardProps) => {
           {folder.hasFolders && (
             <p
               className={cn(
-                'font-medium text-xl mb-3 text-text-paragraph',
-                isModal && 'text-base'
+                'mb-3 text-xl font-medium text-text-paragraph',
+                isModal && 'text-base',
               )}
             >
               Files

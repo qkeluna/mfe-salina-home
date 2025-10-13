@@ -8,6 +8,7 @@ import { useUploadVideoFileService } from '@/dataServices/salina';
 import { errorLang } from '@/lib/lang/errorLang';
 import { toastLang } from '@/lib/lang/toastLang';
 import { vadLang } from '@/lib/lang/vadLang';
+import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { useEffect, useRef, useState } from 'react';
@@ -19,6 +20,7 @@ interface LanguageConfigurationModalProps {
   fileType: string;
   fileSize: number;
   currentProjectId: string;
+  file?: UploadedFileProps;
 }
 
 const LanguageConfigurationModal = ({
@@ -26,6 +28,7 @@ const LanguageConfigurationModal = ({
   fileType,
   fileSize,
   currentProjectId,
+  file,
 }: LanguageConfigurationModalProps) => {
   const { videoDetails } = transcribeStore(['videoDetails']);
   const { pushToVAD, getVADProgress } = useUploadVideoFileService();
@@ -48,6 +51,31 @@ const LanguageConfigurationModal = ({
       retry: false,
     },
   );
+
+  const serializableFile = file
+    ? {
+        type: file.type,
+        duration: file.duration,
+        title: file.title,
+        to_be_summarized: file.to_be_summarized,
+        id: file.id,
+        done: file.done,
+        processId: file.processId,
+        fileId: file.fileId,
+        chatroomId: file.chatroomId,
+        currentStatus: file.currentStatus,
+        project_id: file.project_id,
+        ...(file.type === 'video' &&
+          'blobLink' in file &&
+          file.file && {
+            fileName: file.file.name,
+            fileSize: file.file.size,
+            fileType: file.file.type,
+            lastModified: file.file.lastModified,
+            blobLink: file.blobLink,
+          }),
+      }
+    : null;
 
   const handlePushToVAD = async () => {
     if (!videoDetails?.file_url?.converted) {
@@ -93,6 +121,7 @@ const LanguageConfigurationModal = ({
   // Handle successful progress updates
   useEffect(() => {
     if (vadProgressData?.data?.progress_percentage === 100) {
+      sessionStorage.setItem('file', JSON.stringify(serializableFile));
       window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
     } else if (vadProgressData?.data?.progress_percentage) {
       const newProgress = vadProgressData.data.progress_percentage;
@@ -146,8 +175,8 @@ const LanguageConfigurationModal = ({
   }, [isErrorVADProgress, vadProgressData, queryEnabled]);
 
   return (
-    <div className="p-6 flex flex-col items-center justify-center gap-6 text-text-paragraph">
-      <h2 className="font-semibold text-2xl">Language Configuration</h2>
+    <div className="flex flex-col items-center justify-center gap-6 p-6 text-text-paragraph">
+      <h2 className="text-2xl font-semibold">Language Configuration</h2>
 
       <div className="h-[282px] w-full">
         <VideoUploadPlayer key={videoDetails?._id} />
@@ -155,14 +184,14 @@ const LanguageConfigurationModal = ({
 
       {/* Language Dropdown */}
       <div className="flex w-full flex-col justify-start gap-3 text-placeholder-dark">
-        <div className="flex w-full justify-between items-start">
-          <h3 className="font-semibold text-lg">
+        <div className="flex w-full items-start justify-between">
+          <h3 className="text-lg font-semibold">
             {isMultilingual ? vadLang.multi.title : vadLang.single.title}
           </h3>
 
           <Switch
             className={cn(
-              'mt-1 w-11 h-[22px] data-[state=unchecked]:bg-[#333333] p-[3px]',
+              'mt-1 h-[22px] w-11 p-[3px] data-[state=unchecked]:bg-[#333333]',
               isMultilingual && 'data-[state=checked]:bg-accent-main',
             )}
             disabled={isLoadingPushToVAD || isLoadingVADProgress}

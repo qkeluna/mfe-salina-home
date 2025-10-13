@@ -75,7 +75,7 @@
     --color-background-translated: 251 250 248;
     --color-button-new-chat: var(--color-button-secondary);
     --color-message-bar-files: var(--color-lighter-gray);
-    --color-message-bar-main: var(--color-neutral-cream);
+    --color-message-bar-main: var(--color-background-neutral);
     --color-accent-main: var(--color-brand-primary);
     --color-user-chat: 228 228 231;
     --color-card-main: var(--color-neutral-card);
@@ -84,12 +84,18 @@
     --color-input-custom-textarea: var(--color-neutral-white);
     --color-nav-main: var(--color-background-neutral);
     --color-home-card: var(--color-background-neutral);
+    --color-home-field: var(--color-background-neutral);
     --color-language-dropdown-nav: 231 239 245;
     --color-single-folder: var(--color-lighter-gray);
     --color-code-block: 43 43 43;
     --color-skeleton-main: 232 232 232;
     --color-note-card: var(--color-neutral-card);
     --color-tooltip-main: var(--color-neutral-tooltip);
+    --color-disabled-main: 224 80 68;
+    --opacity-disabled-main: 0.25;
+    --color-card-button: var(--color-background-neutral);
+    --color-popup-menu: 249 249 249;
+    --color-card-hover: var(--color-button-tertiary-hover);
 
     /* icon */
     --color-icon-main: 1 1 11;
@@ -102,6 +108,7 @@
     --color-stroke-public-nav: 226 232 240;
     --color-stroke-auth-nav: 228 228 231;
     --color-stroke-card: 228 228 231;
+    --color-stroke-divider: 237 237 237;
 
     /* text */
     --color-placeholder-main: var(--color-mid-gray);
@@ -121,11 +128,22 @@
     --color-hover-card: var(--color-neutral-white);
     --color-hover-collection-modal: 246 248 252;
     --color-hover-source-option: var(--color-button-tertiary-hover);
-    --color-hover-button-chat: var(--color-lighter-gray);
+    --color-hover-button-chat: var(--color-neutral-white);
+    --color-hover-home-dropdown: 235 234 233;
+    --color-hover-tooltip: var(--color-background-neutral);
+    --color-hover-collection-card: 235 234 233;
 
     /* shadow */
     --color-shadow-main: 0 0 0;
     --radius: 0.5rem;
+    --shadow-message-bar-hovered: 0px 7px 16px 0px rgba(0, 0, 0, 0.04),
+      0px 30px 30px 0px rgba(0, 0, 0, 0.03),
+      0px 67px 40px 0px rgba(0, 0, 0, 0.01);
+    --shadow-message-bar-focused: 0px 7px 16px 0px rgba(0, 0, 0, 0.04),
+      0px 30px 30px 0px rgba(0, 0, 0, 0.03),
+      0px 67px 40px 0px rgba(0, 0, 0, 0.01);
+    --shadow-pop-up-default: 0px 4px 10px 0px rgba(0, 0, 0, 0.05),
+      0px -1px 10px 0px rgba(0, 0, 0, 0.05);
 
     /* scrollbar */
     --scrollbar-color: rgba(228, 228, 231, 1);
@@ -135,12 +153,12 @@
   /* Dark Mode Colors */
   html.dark {
     /* background */
-    --color-background-main: 43 42 39; /* 32 32 32 */
+    --color-background-main: 38 38 38; /* 32 32 32 */ /* 43 42 39 */
     --color-background-home-agents: 38 37 35;
     --color-background-translated: 57 57 55;
     --color-button-new-chat: var(--color-brand-primary);
     --color-message-bar-files: 57 57 55;
-    --color-message-bar-main: 57 57 55;
+    --color-message-bar-main: 48 50 53;
     --color-accent-main: var(--color-brand-primary);
     --color-user-chat: 57 57 55;
     --color-card-main: 32 32 32; /* 57 57 55 */
@@ -149,12 +167,18 @@
     --color-input-custom-textarea: 43 42 39;
     --color-nav-main: 32 32 32;
     --color-home-card: 32 32 32; /* 57 57 55 */
+    --color-home-field: 48 50 53;
     --color-language-dropdown-nav: 57 57 55;
     --color-single-folder: 57 57 55;
     --color-code-block: 57 57 55;
     --color-skeleton-main: 50 50 48;
     --color-note-card: 57 57 55;
     --color-tooltip-main: 43 42 39;
+    --color-disabled-main: 90 92 96;
+    --opacity-disabled-main: 1;
+    --color-card-button: 58 58 58;
+    --color-popup-menu: 53 53 53;
+    --color-card-hover: 32 32 32;
 
     /* icon */
     --color-icon-main: var(--color-neutral-white);
@@ -167,6 +191,7 @@
     --color-stroke-public-nav: 108 106 96;
     --color-stroke-auth-nav: 0 0 0;
     --color-stroke-card: 108 106 96;
+    --color-stroke-divider: 142 142 147;
 
     /* text */
     --color-placeholder-main: 164 163 159;
@@ -185,10 +210,22 @@
     --color-hover-card: 44 44 43;
     --color-hover-collection-modal: 45 45 45;
     --color-hover-source-option: 45 45 45;
-    --color-hover-button-chat: 43 42 39;
+    --color-hover-button-chat: 38 40 44;
+    --color-hover-home-dropdown: 38 40 44;
+    --color-hover-tooltip: 38 40 44;
+    --color-hover-collection-card: 53 53 53;
 
     /* shadow */
     --color-shadow-main: 0 0 0;
+    --shadow-message-bar-hovered: 0px 6px 12px 0px rgba(0, 0, 0, 0.08),
+      0px 2px 4px 0px rgba(0, 0, 0, 0.15),
+      0px 0px 8px 0px rgba(206, 206, 206, 0.06);
+    --shadow-message-bar-focused: 0px 12px 24px 0px rgba(0, 0, 0, 0.02),
+      0px 0px 6px 0px rgba(0, 0, 0, 0.04), 0px 2px 4px 0px rgba(0, 0, 0, 0.06);
+    --shadow-pop-up-default: 0px 4px 20px 0px rgba(0, 0, 0, 0.01),
+      0px -1px 20px 0px rgba(0, 0, 0, 0.15);
+    --shadow-inputfield-focused: 0px 12px 24px 0px rgba(0, 0, 0, 0.02),
+      0px 0px 6px 0px rgba(0, 0, 0, 0.04), 0px 2px 4px 0px rgba(0, 0, 0, 0.06);
 
     /* scrollbar */
     --scrollbar-color: rgba(121, 121, 123, 1);

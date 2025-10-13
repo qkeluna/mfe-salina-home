@@ -125,7 +125,7 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
           <Button
             id="chat-with-notes-button-modal"
             variant="ghost"
-            className="rounded-full py-0 px-2.5 hover:bg-hover-main"
+            className="rounded-full px-2.5 py-0 hover:bg-hover-main"
             icon={<ChatBubbleIcon className="size-4 stroke-text-paragraph" />}
             disabled={isCreateChatroomLoading || disabled}
           />
@@ -133,10 +133,10 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
       </TooltipWrapper>
 
       <DropdownMenuContent
-        className="px-0 ml-4 overflow-hidden w-52"
+        className="ml-4 w-52 overflow-hidden px-0"
         align="start"
       >
-        <DropdownMenuGroup className="space-y-3.5 mb-2">
+        <DropdownMenuGroup className="mb-2 space-y-3.5">
           <DropdownMenuLabel>
             <SearchBar2 className="relative w-full font-normal" />
           </DropdownMenuLabel>
@@ -145,21 +145,21 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
             onClick={() => {
               handleCreateChatroom();
             }}
-            className="mx-2 text-xs font-medium bg-nav-main hover:bg-hover-main rounded-md cursor-pointer text-text-paragraph"
+            className="mx-2 cursor-pointer rounded-md bg-nav-main text-xs font-medium text-text-paragraph hover:bg-hover-main"
           >
-            <Plus color="black" className="w-4 h-4 mr-2" /> New Chat
+            <Plus color="black" className="mr-2 h-4 w-4" /> New Chat
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator className="bg-gray-500" />
-        <div className="pt-3 max-h-[260px] scrollbar rounded-md focus:bg-transparent px-2 space-y-3 flex flex-col">
+        <div className="scrollbar flex max-h-[260px] flex-col space-y-3 rounded-md px-2 pt-3 focus:bg-transparent">
           {chatRoomMemo?.length === 0 && (
-            <p className="pb-2 text-xs text-center text-textPrimary-400">
+            <p className="pb-2 text-center text-xs text-textPrimary-400">
               Nothing to see here.
             </p>
           )}
           {chatRoomMemo?.map((item) => (
             <div
-              className="w-full hover:bg-hover-main duration-300 rounded-md cursor-pointer px-2 py-0.5"
+              className="w-full cursor-pointer rounded-md px-2 py-0.5 duration-300 hover:bg-hover-main"
               key={`room-${item._id}`}
               onClick={() => {
                 handleAddToChatroom(item._id);
@@ -183,7 +183,7 @@ const PasteToChatModal = ({ content, disabled }: Props) => {
             </div>
           ))}
           {hasNextPage && (
-            <div ref={bottomRef} className="h-10 pb-2 w-full">
+            <div ref={bottomRef} className="h-10 w-full pb-2">
               <SkeletonComponent width="100%" height={32} />
             </div>
           )}

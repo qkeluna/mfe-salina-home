@@ -215,11 +215,11 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
   return (
     <div
       className={cn(
-        'grid grid-cols-1 bg-background-main text-text-paragraph flex-shrink-0 h-[calc(100vh-3.7rem)]',
+        'grid h-[calc(100vh-3.7rem)] flex-shrink-0 grid-cols-1 bg-background-main text-text-paragraph',
         !isModal && agents.length > 0
           ? agents[0].agent_type === 'chat_bot'
             ? 'h-full w-[400px] rounded-md'
-            : 'max-w-[280px] pb-2 rounded-lg'
+            : 'max-w-[280px] rounded-lg pb-2'
           : '',
         isModal && agents.length > 0
           ? agents[0].agent_type === 'chat_bot'
@@ -227,18 +227,18 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
             : 'h-[calc(100vh-200px)] rounded-none'
           : '',
         isModal &&
-          'xl:w-[380px] w-[300px] h-full rounded-r-md border-l border-stroke-card',
+          'h-full w-[300px] rounded-r-md border-l border-stroke-card xl:w-[380px]',
       )}
     >
-      <div className="p-4 overflow-x-hidden overflow-y-auto scrollbar">
+      <div className="scrollbar overflow-y-auto overflow-x-hidden p-4">
         {isAgentsLoading ? (
-          <div className="w-full h-full overflow-y-hidden">
+          <div className="h-full w-full overflow-y-hidden">
             <AgentModuleSkeleton />
           </div>
         ) : (
           <div className="flex flex-col gap-2">
-            <div className="flex items-center w-full gap-3">
-              <Avatar className="flex-shrink-0 w-10 h-10">
+            <div className="flex w-full items-center gap-3">
+              <Avatar className="h-10 w-10 flex-shrink-0">
                 <span className="inner-shadow-avatar">
                   <AvatarImage
                     src={
@@ -252,18 +252,18 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                     className="rounded-full"
                   />
                 </span>
-                <AvatarFallback className="flex items-center justify-center w-10 h-10 bg-background-main border rounded-full border-black/30">
+                <AvatarFallback className="flex h-10 w-10 items-center justify-center rounded-full border border-black/30 bg-background-main">
                   <Icon icon="svg-spinners:3-dots-fade" />
                 </AvatarFallback>
               </Avatar>
 
               <div className="grid w-full space-y-1">
-                <p className="text-base font-semibold truncate">
+                <p className="truncate text-base font-semibold">
                   {agents.length > 0 ? agents[0].agent_name : ''}
                 </p>
 
                 {agents.length > 0 && agents[0].created_by && (
-                  <p className="flex w-full gap-2 text-xs font-normal truncate">
+                  <p className="flex w-full gap-2 truncate text-xs font-normal">
                     By {agents[0].created_by}
                   </p>
                 )}
@@ -272,12 +272,12 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
               <div>
                 <p
                   className={cn(
-                    'text-xs border px-3 py-0.5 w-fit rounded-md',
+                    'w-fit rounded-md border px-3 py-0.5 text-xs',
                     agents.length > 0
                       ? agents[0].agent_type === 'chat_bot' ||
                         hide === 'chatbot'
-                        ? 'text-[#7D29D1] border-[#7D29D1] bg-[#F1E6FC]'
-                        : 'text-[#1462EC] border-[#1462EC] bg-[#E6ECFC]'
+                        ? 'border-[#7D29D1] bg-[#F1E6FC] text-[#7D29D1]'
+                        : 'border-[#1462EC] bg-[#E6ECFC] text-[#1462EC]'
                       : '',
                   )}
                 >
@@ -292,7 +292,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
 
             <p
               title={agents.length > 0 ? agents[0].agent_description : ''}
-              className="text-xs break-words h-fit line-clamp-5"
+              className="line-clamp-5 h-fit break-words text-xs"
             >
               {agents.length > 0 ? agents[0].agent_description : ''}
             </p>
@@ -318,7 +318,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       id="remove-agent-button-chat"
                       variant="outline"
                       size="sm"
-                      className={`bg-background-main border-stroke-card hover:bg-hover-main hover:text-text-paragraph ${
+                      className={`border-stroke-card bg-background-main hover:bg-hover-main hover:text-text-paragraph ${
                         user?._id ===
                           (agents.length > 0 ? agents[0].user_id : '') &&
                         'hidden'
@@ -338,7 +338,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       variant="outline"
                       size="sm"
                       className={cn(
-                        'bg-background-main border-stroke-card hover:bg-hover-main hover:text-text-paragraph',
+                        'border-stroke-card bg-background-main hover:bg-hover-main hover:text-text-paragraph',
                         user?._id ===
                           (agents.length > 0 ? agents[0].user_id : '') &&
                           'hidden',
@@ -356,7 +356,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                     id="add-agent-button-chat"
                     variant="outline"
                     size="sm"
-                    className={`bg-background-main border-stroke-card hover:bg-hover-main hover:text-text-paragraph ${
+                    className={`border-stroke-card bg-background-main hover:bg-hover-main hover:text-text-paragraph ${
                       user?._id ===
                         (agents.length > 0 ? agents[0].user_id : '') && 'hidden'
                     }`}
@@ -379,7 +379,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   <DropdownMenuTrigger
                     id="share-dropdown-agentchat"
                     className={cn(
-                      'flex items-center border-stroke-card border justify-center bg-background-main hover:bg-hover-main px-3 py-[7px] shadow-sm font-medium text-text-main text-xs duration-300 rounded-md',
+                      'flex items-center justify-center rounded-md border border-stroke-card bg-background-main px-3 py-[7px] text-xs font-medium text-text-main shadow-sm duration-300 hover:bg-hover-main',
                       !agents[0].share_id && 'hidden',
                     )}
                   >
@@ -475,7 +475,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                         `${MAIN_ROUTES.AGENTS.EMBED_INSTRUCT_BOT_CUSTOMIZE}?agentId=${agents[0]._id}`,
                       );
                     }}
-                    className="duration-300 bg-button-new-chat hover:bg-button-new-chat/80"
+                    className="bg-button-new-chat duration-300 hover:bg-button-new-chat/80"
                   >
                     <p className="flex items-center gap-2">
                       <FaCode size={15} />
@@ -494,18 +494,18 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
             {agents.length > 0 ? (
               agents[0].agent_type === 'chat_bot' || hide === 'chat_bot' ? (
                 <Tabs defaultValue="links" className="w-full rounded-md">
-                  <TabsList className="p-1 mb-4 text-sm font-medium bg-single-folder rounded-md w-fit">
+                  <TabsList className="mb-4 w-fit rounded-md bg-single-folder p-1 text-sm font-medium">
                     <TabsTrigger
                       id="links-tab-agentchat"
                       value="links"
-                      className="data-[state=active]:bg-input-field rounded-md py-1 px-3 data-[state=inactive]:text-placeholder-main"
+                      className="rounded-md px-3 py-1 data-[state=active]:bg-input-field data-[state=inactive]:text-placeholder-main"
                     >
                       Links
                     </TabsTrigger>
                     <TabsTrigger
                       id="files-tab-agentchat"
                       value="files"
-                      className="data-[state=active]:bg-input-field rounded-md py-1 px-3 data-[state=inactive]:text-placeholder-main"
+                      className="rounded-md px-3 py-1 data-[state=active]:bg-input-field data-[state=inactive]:text-placeholder-main"
                     >
                       Files
                     </TabsTrigger>
@@ -515,15 +515,15 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       <div className="space-y-3">
                         {agents[0].is_public === true && agents[0].share_id && (
                           <div className="space-y-1">
-                            <Flex className="items-center h-full space-x-2">
-                              <p className="w-auto p-2 text-xs truncate bg-background-main border rounded-md border-stroke-card">
+                            <Flex className="h-full items-center space-x-2">
+                              <p className="w-auto truncate rounded-md border border-stroke-card bg-background-main p-2 text-xs">
                                 {`${window.location.origin}/my-agents/shared?agents=${agents[0].agent_type}&agentId=${agents[0]._id}`}
                               </p>
                               <Button
                                 id="copy-link-button-chat"
                                 variant="outline"
                                 size="sm"
-                                className="bg-accent-main hover:bg-accent-main/80 text-white hover:text-white"
+                                className="bg-accent-main text-white hover:bg-accent-main/80 hover:text-white"
                                 disabled={isShareLoading}
                                 onClick={() => {
                                   handleShareButtonClick({
@@ -540,7 +540,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                         )}
                       </div>
 
-                      <div className="w-full pt-4 space-y-2">
+                      <div className="w-full space-y-2 pt-4">
                         <p className="text-base font-semibold">Overview</p>
                         <div className="grid gap-3 xl:grid-cols-2">
                           <AgentModuleCard
@@ -572,7 +572,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                           />
                           <AgentModuleCard
                             title="Likes"
-                            icon={<Like className="text-base w-6 h-6" />}
+                            icon={<Like className="h-6 w-6 text-base" />}
                             count={
                               abbreviateNumber(
                                 agents[0].agent_total_likes,
@@ -594,7 +594,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                           {filesDataMemo.map((files) => (
                             <div
                               key={files._id}
-                              className="flex flex-col w-full gap-4 mb-4"
+                              className="mb-4 flex w-full flex-col gap-4"
                             >
                               {files?.file_details.length > 0 ? (
                                 files.file_details.map((file) => (
@@ -634,20 +634,20 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                   </TabsContent>
                 </Tabs>
               ) : (
-                <div className="w-full rounded-md ">
+                <div className="w-full rounded-md">
                   <div className="space-y-3">
                     {agents[0].is_public === true && (
                       <div className="space-y-1">
                         <p className="text-xs font-semibold">Share link</p>
-                        <Flex className="items-center h-full space-x-2">
-                          <p className="w-full p-2 pr-3 text-xs truncate bg-background-main border-2 rounded-md border-stroke-card">
+                        <Flex className="h-full items-center space-x-2">
+                          <p className="w-full truncate rounded-md border-2 border-stroke-card bg-background-main p-2 pr-3 text-xs">
                             {`${window.location.origin}/shared?agent=${agents[0].agent_type}&chatThreadId=${chatBotFile.chatThreadId || agents[0].chat_thread_id}`}
                           </p>
                           <Button
                             id="copy-public-link-button-chat"
                             variant="outline"
                             size="sm"
-                            className="bg-background-main border-stroke-card hover:bg-hover-main hover:text-text-paragraph"
+                            className="border-stroke-card bg-background-main hover:bg-hover-main hover:text-text-paragraph"
                             disabled={isShareLoading}
                             onClick={() => {
                               handleShareButtonClick({
@@ -663,7 +663,7 @@ const AgentModule = ({ agents, isAgentsLoading, isModal }: Props) => {
                       </div>
                     )}
                   </div>
-                  <div className="w-full pt-3 space-y-2 ">
+                  <div className="w-full space-y-2 pt-3">
                     <p className="text-sm font-semibold">Overview</p>
                     <div className="grid grid-cols-1 gap-2">
                       <AgentModuleCard

@@ -32,6 +32,6 @@ export const useLogStore = create<LogStoreState>()(
       partialize: (state) => ({
         logsParameter: state.logsParameter,
       }),
-    }
-  )
+    },
+  ),
 );

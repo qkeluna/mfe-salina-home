@@ -340,11 +340,11 @@ const Login = () => {
   return (
     <div
       className={cn(
-        'rounded-md bg-card-main shadow-md w-[25rem] h-auto p-[1.563rem] select-none',
+        'h-auto w-[25rem] select-none rounded-md bg-card-main p-[1.563rem] shadow-md',
         isShared && 'shadow-none',
       )}
     >
-      <div className="flex flex-col items-center justify-center gap-2 mb-4 w-full">
+      <div className="mb-4 flex w-full flex-col items-center justify-center gap-2">
         <Heading className="font-bold text-text-paragraph" level={4}>
           {authLang.login.heading}
         </Heading>
@@ -354,7 +354,7 @@ const Login = () => {
       </div>
 
       <form ref={formRef} onChange={debounceHandler} onSubmit={handleLogin}>
-        <div className="w-full mb-4">
+        <div className="mb-4 w-full">
           <Input
             className="bg-input-and-foreground-main text-text-paragraph"
             id="email"
@@ -387,7 +387,7 @@ const Login = () => {
             />
             <label
               htmlFor="remember"
-              className="text-sm text-text-paragraph font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+              className="cursor-pointer text-sm font-medium leading-none text-text-paragraph peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
             >
               {authLang.login.remember}
             </label>
@@ -399,7 +399,7 @@ const Login = () => {
             //   window.location.href.includes('ai-beta') && 'hidden',
             // )}
           >
-            <span className="text-sm text-text-paragraph cursor-pointer font-semibold">
+            <span className="cursor-pointer text-sm font-semibold text-text-paragraph">
               {authLang.login.forgotPass}
             </span>
           </Link>
@@ -411,7 +411,7 @@ const Login = () => {
           loading={isLoading}
           disabled={isObjectTrue(validate) || isLoading}
           className={cn(
-            'w-full px-4 py-1 my-3 h-8 bg-text-main hover:bg-text-main/80 text-background-main',
+            'my-3 h-8 w-full bg-text-main px-4 py-1 text-background-main hover:bg-text-main/80',
             !isObjectTrue(validate) &&
               theme !== 'light' &&
               'bg-accent-main text-white',
@@ -420,17 +420,17 @@ const Login = () => {
           {authLang.login.type}
         </Button>
       </form>
-      <p className="text-xs text-text-paragraph text-center mx-5">
+      <p className="mx-5 text-center text-xs text-text-paragraph">
         {authLang.login.agreement}{' '}
         <span
-          className="text-primary-500 font-bold cursor-pointer"
+          className="cursor-pointer font-bold text-primary-500"
           onClick={() => navigate(`${PUBLIC_ROUTES.TERMS_OF_SERVICE}`)}
         >
           {authLang.register.termsService}
         </span>{' '}
         and{' '}
         <span
-          className="text-primary-500 font-bold cursor-pointer"
+          className="cursor-pointer font-bold text-primary-500"
           onClick={() => navigate(`${PUBLIC_ROUTES.PRIVACY_POLICY}`)}
         >
           {authLang.register.privacy}
@@ -441,7 +441,7 @@ const Login = () => {
         variant="outline"
         disabled={isRegisterLoading || isLoading}
         className={cn(
-          'w-full px-4 py-1 h-8 mb-1 mt-3 border border-solid border-stroke-main hover:bg-hover-main text-text-paragraph hover:text-text-paragraph/80',
+          'mb-1 mt-3 h-8 w-full border border-solid border-stroke-main px-4 py-1 text-text-paragraph hover:bg-hover-main hover:text-text-paragraph/80',
           // window.location.href.includes('ai-beta') && 'hidden',
         )}
         onClick={() => handleOnSignInWithGoogle()}
@@ -460,10 +460,10 @@ const Login = () => {
         id="register-button-login"
         variant="outline"
         className={cn(
-          'w-full px-4 py-1 h-8 font-semibold text-sm mt-3 bg-text-main hover:bg-text-main/80 text-background-main',
+          'mt-3 h-8 w-full bg-text-main px-4 py-1 text-sm font-semibold text-background-main hover:bg-text-main/80',
           // window.location.href.includes('ai-beta') && 'hidden',
           theme === 'light' &&
-            'bg-transparent hover:bg-hover-main text-text-paragraph',
+            'bg-transparent text-text-paragraph hover:bg-hover-main',
         )}
         onClick={() => {
           if (isShared) {

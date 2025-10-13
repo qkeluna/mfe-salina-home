@@ -9,6 +9,7 @@ import {
 import Input from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useProjectService } from '@/dataServices/bebot/project';
+import { cn } from '@/lib/utils';
 import { useState, type ChangeEvent } from 'react';
 
 interface CreateProjectModalProps {
@@ -28,6 +29,9 @@ const CreateProjectModal = ({
   const [projectDescription, setProjectDescription] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const [isInputFocused, setIsInputFocused] = useState(false);
+  const [isTextareaFocused, setIsTextareaFocused] = useState(false);
 
   const { useCreateProject } = useProjectService();
   const createProjectMutation = useCreateProject();
@@ -70,9 +74,9 @@ const CreateProjectModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="border-stroke-card w-[60rem] p-6 max-w-[40rem]">
+      <DialogContent className="w-[60rem] max-w-[35rem] border-stroke-card p-6">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-semibold text-text-paragraph">
+          <DialogTitle className="text-xl font-semibold text-text-paragraph">
             Create a project
           </DialogTitle>
         </DialogHeader>
@@ -87,7 +91,7 @@ const CreateProjectModal = ({
         >
           {errorMessage && (
             <div
-              className="mb-4 p-3 text-sm text-red-500 bg-red-50 rounded-md"
+              className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-500"
               role="alert"
             >
               {errorMessage}
@@ -96,7 +100,7 @@ const CreateProjectModal = ({
           <div className="space-y-1">
             <label
               htmlFor="project-name"
-              className="text-sm text-text-paragraph block font-medium"
+              className="block text-xs font-medium text-text-paragraph"
               id="project-name-label"
             >
               What are you working on?
@@ -107,7 +111,13 @@ const CreateProjectModal = ({
               placeholder="Name of your project"
               value={projectName}
               onChange={handleNameChange}
-              className="bg-input-and-foreground-main text-text-paragraph focus:border-[#EBEAE9] focus-visible:ring-0 focus-visible:border-2"
+              onFocus={() => setIsInputFocused(true)}
+              onBlur={() => setIsInputFocused(false)}
+              className={cn(
+                'border-none bg-home-field text-sm text-text-paragraph focus-visible:ring-0',
+                isInputFocused && 'shadow-inputFocused',
+                'hover:shadow-inputFocused',
+              )}
               aria-required="true"
               aria-invalid={!!errorMessage}
               aria-describedby={errorMessage ? 'project-error' : undefined}
@@ -117,7 +127,7 @@ const CreateProjectModal = ({
           <div className="mt-4 space-y-2">
             <label
               htmlFor="project-description"
-              className="text-sm text-text-paragraph block font-medium"
+              className="block text-xs font-medium text-text-paragraph"
               id="project-description-label"
             >
               What are you trying to achieve?
@@ -128,17 +138,23 @@ const CreateProjectModal = ({
               placeholder="Describe your project, goals, subject, etc..."
               value={projectDescription}
               onChange={handleDescriptionChange}
-              className="min-h-[100px] bg-input-and-foreground-main text-text-paragraph focus:border-[#EBEAE9] focus-visible:ring-0 focus-visible:border-2 resize-none"
+              onFocus={() => setIsTextareaFocused(true)}
+              onBlur={() => setIsTextareaFocused(false)}
+              className={cn(
+                'min-h-[100px] resize-none border-none bg-home-field text-sm text-text-paragraph focus-visible:ring-0',
+                isTextareaFocused && 'shadow-inputFocused',
+                'hover:shadow-inputFocused',
+              )}
               aria-labelledby="project-description-label"
             />
           </div>
 
-          <div className="flex justify-end gap-2 mt-4">
+          <div className="mt-4 flex justify-end gap-2">
             <Button
               type="button"
               variant="outline"
               onClick={onClose}
-              className="bg-input-and-foreground-main border-stroke-main hover:bg-hover-main"
+              className="border-none bg-nav-main hover:bg-hover-dropdown"
               disabled={isSubmitting}
             >
               Cancel
@@ -146,7 +162,7 @@ const CreateProjectModal = ({
             <Button
               type="submit"
               disabled={!projectName.trim() || isSubmitting}
-              className="bg-[#E53535] text-white hover:bg-[#E53535]/90 disabled:bg-[#E53535]/50"
+              className="text-white hover:text-white"
             >
               {isSubmitting ? 'Creating...' : 'Create Project'}
             </Button>

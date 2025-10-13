@@ -23,7 +23,7 @@ const SearchBar2 = ({ className }: SearchbarProps) => {
           prevParams.set('ai-query', value);
           return prevParams;
         },
-        { replace: true }
+        { replace: true },
       );
 
       return;
@@ -34,7 +34,7 @@ const SearchBar2 = ({ className }: SearchbarProps) => {
         prevParams.delete('ai-query');
         return prevParams;
       },
-      { replace: true }
+      { replace: true },
     );
   };
 
@@ -50,7 +50,7 @@ const SearchBar2 = ({ className }: SearchbarProps) => {
     <Input
       id="search-input-search-bar"
       icon={
-        <SearchThinIcon className="w-[1.5rem] aspect-square text-text-paragraph" />
+        <SearchThinIcon className="aspect-square w-[1.5rem] text-text-paragraph" />
       }
       searchTextOffset="pl-[2.5rem]"
       defaultValue={queryValue!}

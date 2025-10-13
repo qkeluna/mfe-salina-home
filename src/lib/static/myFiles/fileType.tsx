@@ -48,34 +48,34 @@ export const getFileTypeIcon = (type: string) => {
   //   return <FilesCartoon className="w-full aspect-auto" />;
 
   if (youtubeFile.includes(type))
-    return <YouTubeCartoon className="w-full aspect-auto" />;
+    return <YouTubeCartoon className="aspect-auto w-full" />;
 
   if (twitchFile.includes(type))
-    return <Twitch className="w-full aspect-auto fill-[#A96FFF]" />;
+    return <Twitch className="aspect-auto w-full fill-[#A96FFF]" />;
 
   if (bbcFile.includes(type))
-    return <BBC className="w-full aspect-auto fill-slate-800" />;
+    return <BBC className="aspect-auto w-full fill-slate-800" />;
 
   if (soundcloudFile.includes(type))
-    return <SoundCloud className="w-full aspect-auto fill-[#FF5602] " />;
+    return <SoundCloud className="aspect-auto w-full fill-[#FF5602]" />;
 
   if (mixcloudFile.includes(type))
-    return <MixCloud className="w-full aspect-auto fill-[#000]" />;
+    return <MixCloud className="aspect-auto w-full fill-[#000]" />;
 
   if (facebookFile.includes(type))
-    return <Facebook className="w-full aspect-square fill-[#4064AD] " />;
+    return <Facebook className="aspect-square w-full fill-[#4064AD]" />;
 
   if (tuneinFile.includes(type))
-    return <Tunein className="w-full aspect-square fill-slate-800" />;
+    return <Tunein className="aspect-square w-full fill-slate-800" />;
 
   if (audioFile.includes(type))
     // return <FileAudio className="w-full aspect-auto text-[#9747FF]" />;
     return <Audio3 className="w-full" />;
 
   if (videoFile.includes(type))
-    return <Video2 className="w-full aspect-auto" />;
+    return <Video2 className="aspect-auto w-full" />;
 
-  return <Unknown className="w-full aspect-auto fill-slate-900" />;
+  return <Unknown className="aspect-auto w-full fill-slate-900" />;
 };
 
 export const getFileTypeIconForAttachment = (type: string) => {
@@ -85,12 +85,12 @@ export const getFileTypeIconForAttachment = (type: string) => {
   //   return <FilesCartoon className="w-full aspect-auto" />;
 
   if (youtubeFile.includes(type))
-    return <YouTube className="w-full aspect-square" />;
+    return <YouTube className="aspect-square w-full" />;
 
   if (audioFile.includes(type)) return <Audio3 className="w-full" />;
 
   if (videoFile.includes(type))
-    return <Video className="aspect-square w-full text-[#5000FF] " />;
+    return <Video className="aspect-square w-full text-[#5000FF]" />;
 
-  return <Unknown className="w-full aspect-auto fill-slate-900" />;
+  return <Unknown className="aspect-auto w-full fill-slate-900" />;
 };

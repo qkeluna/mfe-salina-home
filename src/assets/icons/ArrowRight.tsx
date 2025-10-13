@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 const ArrowRight = ({ className }: { className?: string }) => {
   return (
     <svg
-      className={cn('w-[1rem] aspect-square', className)}
+      className={cn('aspect-square w-[1rem]', className)}
       stroke="currentColor"
       fill="currentColor"
       strokeWidth="0"

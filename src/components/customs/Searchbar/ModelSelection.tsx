@@ -7,7 +7,7 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
+  // SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
@@ -48,19 +48,23 @@ const ModelSelection = () => {
         );
       }}
     >
-      <TooltipWrapper side="bottom" content="Select Model">
+      <TooltipWrapper
+        side="bottom"
+        content="Select Model"
+        tooltipContentProps={{ align: 'start' }}
+      >
         <SelectTrigger
           id="select-model-home"
-          className="w-fit h-8 px-1 bg-message-bar-main border-none focus:ring-0 shadow-none text-xs leading-[1.6] text-text-paragraph hover:bg-hover-button-chat"
+          className="h-8 w-fit border-none bg-home-field px-1 text-xs leading-[1.6] text-text-paragraph shadow-none hover:bg-hover-button-chat focus:ring-0"
           disabled={!!generateImage}
         >
           <SelectValue />
         </SelectTrigger>
       </TooltipWrapper>
 
-      <SelectContent className="max-h-[250px]">
+      <SelectContent className="max-h-[250px] p-2 shadow-popUpDefault">
         <SelectGroup className="group">
-          <SelectLabel>Select Model</SelectLabel>
+          {/* <SelectLabel>Select Model</SelectLabel> */}
           {chatModels?.map((item) => {
             return <ModelItem key={item._id} item={item} />;
           })}
@@ -89,21 +93,21 @@ export const ModelItem = ({ item }: { item: ChatRoomModelSchemaType }) => {
       <div className="flex items-center gap-2 text-xs">
         <p
           className={cn(
-            'rounded-full flex-shrink-0 bg-single-folder group-hover:bg-hover-card-main flex items-center justify-center p-0 ',
+            'group-hover:bg-hover-card-main flex flex-shrink-0 items-center justify-center rounded-full bg-single-folder p-0',
           )}
         >
           {item.svg_text && isSvgString(item.svg_text) ? (
             <SvgFromDatabase
               svgString={item.svg_text}
               className={cn(
-                'text-text-paragraph flex-shrink-0 size-[1.4rem] bg-single-folder rounded-full p-1',
+                'size-[1.4rem] flex-shrink-0 rounded-full bg-single-folder p-1 text-text-paragraph',
                 theme === 'light' && 'bg-[#F7F7F7]',
               )}
             />
           ) : (
             <AiFillThunderbolt
               className={cn(
-                'text-primary-500 flex-shrink-0 size-[1.4rem] bg-single-folder rounded-full p-1',
+                'size-[1.4rem] flex-shrink-0 rounded-full bg-single-folder p-1 text-primary-500',
                 theme === 'light' && 'bg-[#F7F7F7]',
               )}
             />

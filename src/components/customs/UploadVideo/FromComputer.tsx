@@ -424,7 +424,7 @@ const FromComputer = ({
           <div
             id="from-computer-div"
             className={cn(
-              'w-full mb-2 cursor-pointer rounded-lg border p-4 transition-colors hover:border-primary-500 border-stroke-card group',
+              'group mb-2 w-full cursor-pointer rounded-lg border border-stroke-card p-4 transition-colors hover:border-primary-500',
               dragging && 'border-primary-500',
               uploadFrom === '/chat' && 'p-1',
               canUploadDocuments && files.length > 0 && 'hidden',
@@ -501,11 +501,11 @@ const FromComputer = ({
       )}
 
       {fileUploadError && (
-        <div className="mt-4 mb-6 p-4 bg-[#F9DCDA] border border-[#DD2026] rounded-lg">
+        <div className="mb-6 mt-4 rounded-lg border border-[#DD2026] bg-[#F9DCDA] p-4">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="h-4 w-4 text-[#DD2026] mt-0.5 flex-shrink-0" />
-            <div className="flex-1 min-w-0">
-              <p className="text-sm text-[#DD2026] font-medium mb-1">
+            <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#DD2026]" />
+            <div className="min-w-0 flex-1">
+              <p className="mb-1 text-sm font-medium text-[#DD2026]">
                 {fileUploadError}
               </p>
             </div>
@@ -515,7 +515,7 @@ const FromComputer = ({
 
       {/* Use a Project */}
       {!!files.length && (
-        <div className="flex items-center justify-between gap-4 mt-4">
+        <div className="mt-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Popover
               open={isProjectPopoverOpen}
@@ -530,12 +530,13 @@ const FromComputer = ({
                     }
                     size="sm"
                     variant="outline"
-                    className="bg-input-and-foreground-main h-9 border-stroke-main focus:stroke-main text-text-paragraph rounded-md hover:bg-hover-main"
+                    disabled={loading}
+                    className="focus:stroke-main h-9 rounded-md border-stroke-main bg-input-and-foreground-main text-text-paragraph hover:bg-hover-main"
                   />
                 </PopoverTrigger>
               </TooltipWrapper>
               <PopoverContent
-                className="p-2 w-[240px] border mt-2 border-stroke-main rounded-lg bg-background-main"
+                className="mt-2 w-[240px] rounded-lg border border-stroke-main bg-background-main p-2"
                 side="bottom"
               >
                 <ProjectContent
@@ -552,7 +553,7 @@ const FromComputer = ({
             </Popover>
 
             {selectedProject && (
-              <div className="flex items-center gap-1 px-1 h-9 bg-icon-project border-2 border-icon-library rounded-lg">
+              <div className="flex h-9 items-center gap-1 rounded-lg border-2 border-icon-library bg-icon-project px-1">
                 <ProjectLibrary className="h-4 w-4 text-icon-library" />
                 <span className="text-sm text-icon-library">
                   {selectedProject.name}
@@ -577,7 +578,7 @@ const FromComputer = ({
             type="submit"
             loading={loading}
           >
-            {modalLang.uploadVideo.btn}
+            {loading ? 'Please wait...' : modalLang.uploadVideo.btn}
           </Button>
         </div>
       )}

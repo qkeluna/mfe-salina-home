@@ -261,16 +261,16 @@ const AccountSettings = () => {
   };
   // console.log(user);
   return (
-    <div className="bg-input-and-foreground-main rounded-lg p-4 sm:p-12 md:p-16 lg:p-20 w-full">
+    <div className="scrollbar w-full overflow-y-auto rounded-lg bg-background-main p-4 sm:p-12 md:p-16 lg:p-20">
       <div>
-        <Heading level={3} className="font-semibold mb-8">
+        <Heading level={3} className="mb-8 font-semibold">
           {ACCOUNT_SETTINGS.heading}
         </Heading>
 
-        <div className="w-[5rem] aspect-auto relative mb-[2rem] bg-red-500/0">
+        <div className="relative mb-[2rem] aspect-auto w-[5rem] bg-red-500/0">
           <label
             htmlFor="upload-avatar"
-            className="bg-black cursor-pointer z-10 rounded-full w-max p-[.5rem] absolute right-0 bottom-0 translate-x-[20%]"
+            className="absolute bottom-0 right-0 z-10 w-max translate-x-[20%] cursor-pointer rounded-full bg-black p-[.5rem]"
           >
             <Pen className="w-[.9rem]" />
             <input
@@ -282,14 +282,14 @@ const AccountSettings = () => {
               hidden
             />
           </label>
-          <Avatar className="w-full h-full !border-0">
+          <Avatar className="h-full w-full !border-0">
             <AvatarImage
-              className="object-cover "
+              className="object-cover"
               src={avatar}
               alt="user profile picture"
             />
             <AvatarFallback>
-              <ProfileAvatar className="w-full" />
+              <ProfileAvatar className="h-full w-full" />
             </AvatarFallback>
           </Avatar>
           {/* {user?.profile_image || !!uploadedProfile ? (
@@ -309,14 +309,14 @@ const AccountSettings = () => {
           onChange={debounceHandler}
           action=""
         >
-          <div className="grid gap-7 w-[min(40rem,_80%)] bg-red-500/0 text-text-paragraph">
+          <div className="grid w-[min(40rem,_80%)] gap-7 bg-red-500/0 text-text-paragraph">
             <div className="grid gap-4">
               {/* USERNAME */}
-              <div className="bg-red-500/0 flex flex-col gap-3">
+              <div className="flex flex-col gap-3 bg-red-500/0">
                 <p className="font-semibold">{ACCOUNT_SETTINGS.username}</p>
                 <Input
                   id="username-input-settings"
-                  className="truncate bg-background-main"
+                  className="truncate bg-message-bar-main text-sm focus:shadow-inputFieldFocused"
                   name="username"
                   type="text"
                   placeholder="Username"
@@ -326,11 +326,11 @@ const AccountSettings = () => {
               </div>
 
               {/* EMAIL */}
-              <div className="bg-red-500/0 flex flex-col gap-3">
+              <div className="flex flex-col gap-3 bg-red-500/0">
                 <p className="font-semibold">{ACCOUNT_SETTINGS.email}</p>
                 <Input
                   id="email-input-settings"
-                  className="bg-background-main"
+                  className="bg-message-bar-main text-sm focus:shadow-inputFieldFocused"
                   disabled
                   name="email"
                   value={user?.email}
@@ -353,11 +353,11 @@ const AccountSettings = () => {
                     name="oldPassword"
                     type={isShowOldPassword ? 'text' : 'password'}
                     placeholder="Current Password"
-                    className="pr-9 bg-background-main"
+                    className="bg-message-bar-main pr-9 text-sm focus:shadow-inputFieldFocused"
                   />
                   <div
                     onClick={() => setIsShowOldPassword((prev) => !prev)}
-                    className="absolute top-1/2 right-2 -translate-y-1/2"
+                    className="absolute right-2 top-1/2 -translate-y-1/2"
                   >
                     {isShowOldPassword ? (
                       <Eye className="w-5 cursor-pointer" />
@@ -370,18 +370,18 @@ const AccountSettings = () => {
               {/* PASSWORD */}
               <div className="flex flex-col gap-3">
                 <p className="font-semibold">{ACCOUNT_SETTINGS.password}</p>
-                <div className={`relative w-full `}>
+                <div className="relative w-full">
                   <Input
                     id="old-pass-input-settings"
                     disabled={user?.user_account_type === 'google'}
                     name="password"
                     type={isShowPassword ? 'text' : 'password'}
                     placeholder={ACCOUNT_SETTINGS.placeHolders.password}
-                    className="pr-9 bg-background-main"
+                    className="bg-message-bar-main pr-9 text-sm focus:shadow-inputFieldFocused"
                   />
                   <div
                     onClick={() => setIsShowPassword((prev) => !prev)}
-                    className="absolute top-1/2 right-2 -translate-y-1/2"
+                    className="absolute right-2 top-1/2 -translate-y-1/2"
                   >
                     {isShowPassword ? (
                       <Eye className="w-5 cursor-pointer" />
@@ -412,18 +412,18 @@ const AccountSettings = () => {
               {/* CONFIRM PASSWORD */}
               <div className="flex flex-col gap-3">
                 <p className="font-semibold">{ACCOUNT_SETTINGS.newPassword}</p>
-                <div className={`relative w-full  `}>
+                <div className="relative w-full">
                   <Input
                     id="confirm-pass-input-settings"
                     disabled={user?.user_account_type === 'google'}
                     name="confirmPassword"
                     type={isShowConfirmPassword ? 'text' : 'password'}
                     placeholder={ACCOUNT_SETTINGS.placeHolders.confirmPassword}
-                    className="pr-9 bg-background-main"
+                    className="bg-message-bar-main pr-9 text-sm focus:shadow-inputFieldFocused"
                   />
                   <div
                     onClick={() => setIsShowConfirmPassword((prev) => !prev)}
-                    className="absolute top-1/2 right-2 -translate-y-1/2"
+                    className="absolute right-2 top-1/2 -translate-y-1/2"
                   >
                     {isShowConfirmPassword ? (
                       <Eye className="w-5 cursor-pointer" />

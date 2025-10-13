@@ -4,9 +4,9 @@ import SkeletonThemeProvider from './SkeletonThemeProvider';
 const PopularAgentCardSkeleton = () => {
   return (
     <SkeletonThemeProvider>
-      <div className="border-stroke-card bg-card-main rounded-md p-4 cursor-pointer flex flex-col gap-4 border">
+      <div className="flex cursor-pointer flex-col gap-4 rounded-md border border-stroke-card bg-card-main p-4">
         {/* Avatar */}
-        <div className="flex justify-between items-center">
+        <div className="flex items-center justify-between">
           <Skeleton circle width={40} height={40} />
           <Skeleton circle width={24} height={24} />
         </div>
@@ -18,7 +18,7 @@ const PopularAgentCardSkeleton = () => {
         </div>
 
         {/* Stats and Badge */}
-        <div className="flex justify-between items-center">
+        <div className="flex items-center justify-between">
           <div className="flex gap-2">
             <Skeleton height={16} width={45} />
             <Skeleton height={16} width={45} />

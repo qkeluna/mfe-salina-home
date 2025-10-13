@@ -82,7 +82,7 @@ const PopularAgents = ({ sort }: Props) => {
       data-testid={`popular-agents-${sort}`}
       id={sort}
       ref={containerRef}
-      className="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-4 mb-3 transition-transform"
+      className="mb-3 grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-4 transition-transform"
     >
       {isLoading ? (
         Array.from({ length: numAgents }, (_, index) => (
@@ -101,7 +101,7 @@ const PopularAgents = ({ sort }: Props) => {
           />
         ))
       ) : (
-        <div className="flex items-center justify-center w-full">
+        <div className="flex w-full items-center justify-center">
           <span className="text-xs">No agents available</span>
         </div>
       )}

@@ -354,11 +354,11 @@ const CustomTextArea = ({
   }, [isSuccess, isValidationSuccess]);
 
   return (
-    <div className="flex flex-col justify-start mb-1 bg-input-custom-textarea border-t border-x border-stroke-main rounded-lg">
+    <div className="mb-1 flex flex-col justify-start rounded-lg border-x border-t border-stroke-main bg-input-custom-textarea">
       <div
         className={`${
           isAgentChat ? 'w-full' : 'w-full'
-        } relative flex items-center justify-center mt-3`}
+        } relative mt-3 flex items-center justify-center`}
       >
         <textarea
           id="query-area-home"
@@ -367,7 +367,7 @@ const CustomTextArea = ({
           tabIndex={0}
           rows={1}
           placeholder={placeholder || homeLang.placeholders.searchBar}
-          className="p-[10px] pl-4 pr-[95px] text-start w-full max-h-[130px] min-h-[55px] m-0 resize-none text-sm leading-[22px] text-text-paragraph placeholder-placeholder-main border-b border-stroke-main rounded-b-lg focus:ring-0 focus-visible:ring-0 scrollbar bg-input-custom-textarea"
+          className="scrollbar m-0 max-h-[130px] min-h-[55px] w-full resize-none rounded-b-lg border-b border-stroke-main bg-input-custom-textarea p-[10px] pl-4 pr-[95px] text-start text-sm leading-[22px] text-text-paragraph placeholder-placeholder-main focus:ring-0 focus-visible:ring-0"
           style={{
             overflowX: 'hidden',
             fontFamily: 'Inter',
@@ -454,12 +454,12 @@ const CustomTextArea = ({
               (isAgentChat && agentStatus !== 'Success')
             }
             className={cn(
-              'absolute bottom-3 p-0 rounded-full size-10 right-3 md:bottom-[0.95rem] md:p-2 bg-placeholder-dark opacity-20 hover:opacity-100 transition duration-200',
+              'absolute bottom-3 right-3 size-10 rounded-full bg-placeholder-dark p-0 opacity-20 transition duration-200 hover:opacity-100 md:bottom-[0.95rem] md:p-2',
             )}
           >
             {isLoading ? (
               <AnimatedLoader
-                className="max-md:h-[24px] max-md:w-[24px] text-text-paragraph"
+                className="text-text-paragraph max-md:h-[24px] max-md:w-[24px]"
                 width="16"
                 height="16"
               />

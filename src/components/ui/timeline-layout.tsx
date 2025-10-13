@@ -64,7 +64,7 @@ export const TimelineLayout = ({ items, isTimeline }: TimelineLayoutProps) => {
                 {(index === 0 ||
                   index === items.length - 2 ||
                   index === items.length - 1) && (
-                  <span className="size-4 -mt-1">{item.icon}</span>
+                  <span className="-mt-1 size-4">{item.icon}</span>
                 )}
                 <TimelineTitle
                   className={`${

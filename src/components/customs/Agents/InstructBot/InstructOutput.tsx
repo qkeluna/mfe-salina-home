@@ -23,8 +23,8 @@ const InstructOutput = () => {
         <Result
           className={`${
             chat.instruchPanelActive === 'result'
-              ? 'text-primary-500 stroke-primary-500 '
-              : 'text-black stroke-textPrimary-400'
+              ? 'stroke-primary-500 text-primary-500'
+              : 'stroke-textPrimary-400 text-black'
           } ${isLoading && 'pointer-events-none opacity-30'}`}
         />
       ),
@@ -40,8 +40,8 @@ const InstructOutput = () => {
         <WorkHistory
           className={`${
             chat.instruchPanelActive === 'history'
-              ? 'text-primary-500 stroke-primary-500 '
-              : 'text-black stroke-textPrimary-400'
+              ? 'stroke-primary-500 text-primary-500'
+              : 'stroke-textPrimary-400 text-black'
           }`}
         />
       ),
@@ -54,7 +54,7 @@ const InstructOutput = () => {
   ];
 
   return (
-    <Flex className="w-full h-auto flex-col gap-4 border-l border-stroke-card ">
+    <Flex className="h-auto w-full flex-col gap-4 border-l border-stroke-card">
       <div className="w-full border-b border-stroke-card">
         <NavBar activeState={chat.instruchPanelActive} navRoutes={navRoutes} />
       </div>

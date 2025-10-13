@@ -170,7 +170,7 @@ const UploadCardModal = ({
     const ffmpeg = ffmpegRef.current;
 
     ffmpeg.on('log', ({ message }) => {
-      console.log(message);
+      console.warn(message);
     });
 
     ffmpeg.on('progress', ({ progress }) => {
@@ -193,7 +193,7 @@ const UploadCardModal = ({
 
       setLoaded(true);
     } catch (error) {
-      console.log('FFmpeg load error:', error);
+      console.warn('FFmpeg load error:', error);
 
       if (retryCount < MAX_RETRIES) {
         load(retryCount + 1);
@@ -359,7 +359,7 @@ const UploadCardModal = ({
     handleChunkVideo(params.file, response.presigned_url, setchunckParts)
       .then((value) => {
         setprocessLabelTrigger('Transcoding and uploading video', false);
-        console.log('Chunking upload response', value);
+        console.warn('Chunking upload response', value);
         settotalChunkSize(value);
         setfileuploadstatus((prev) => ({
           ...prev,
@@ -387,7 +387,7 @@ const UploadCardModal = ({
         Math.max(minChunkSize, Math.ceil(params.videoBlob.size / divisor)),
       ); // was fixed to 10MB (10 * 1024 * 1024) chunks
 
-      // console.log('Request', CHUNK_SIZE);
+      // console.warn('Request', CHUNK_SIZE);
       await getUploadLinks({
         process_id: params.process_id,
         chunk_size: CHUNK_SIZE,
@@ -415,7 +415,7 @@ const UploadCardModal = ({
         });
     } catch (errors) {
       setprocessLabelTrigger('Verifying uploads', true);
-      console.log(errors);
+      console.warn(errors);
     }
   };
 
@@ -453,7 +453,7 @@ const UploadCardModal = ({
         .then((response) => {
           promisedUploadRequest(response.presigned_url[0], params.audioBlob)
             .then((res) => {
-              console.log(res);
+              console.warn(res);
               setfileuploadstatus((prev) => ({
                 ...prev,
                 audio: true,
@@ -467,7 +467,7 @@ const UploadCardModal = ({
           setprocessLabelTrigger('Uploading audio', true);
         });
     } catch (err) {
-      console.log(err);
+      console.warn(err);
     }
   };
 
@@ -498,7 +498,7 @@ const UploadCardModal = ({
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         blobToBase64(audioBlob).then((value: any) => {
-          console.log(value);
+          console.warn(value);
         });
 
         // audio file reader instance
@@ -540,7 +540,7 @@ const UploadCardModal = ({
         'output.mp3',
       ]);
       const fileData = await ffmpeg.readFile('output.mp3');
-      console.log('fileData', fileData);
+      console.warn('fileData', fileData);
       const data = new Uint8Array(fileData as ArrayBuffer);
       const audioBlob = new Blob([data.buffer], { type: 'audio/mp3' });
       const videoBlob = new Blob([file!], { type: file?.type || 'video/mp4' });
@@ -567,7 +567,7 @@ const UploadCardModal = ({
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         blobToBase64(audioBlob).then((value: any) => {
-          console.log(value);
+          console.warn(value);
         });
 
         // audio file reader instance
@@ -618,7 +618,7 @@ const UploadCardModal = ({
           });
       } catch (err) {
         setprocessLabelTrigger('Initializing process', true);
-        console.log(err);
+        console.warn(err);
       }
     }
   };
@@ -626,7 +626,7 @@ const UploadCardModal = ({
   // Function to handle form submission
   const submitHandler = (e: any) => {
     e.preventDefault();
-    console.log(e);
+    console.warn(e);
     // transcode video
 
     setLoading(true);
@@ -645,7 +645,7 @@ const UploadCardModal = ({
 
         // deleteFileAttachment(index);
       } catch (err) {
-        console.log(err);
+        console.warn(err);
       }
     }
   };
@@ -708,7 +708,7 @@ const UploadCardModal = ({
         },
         onError: async (err: any) => {
           setprocessLabelTrigger('Preparing your transcript', true);
-          console.log(err);
+          console.warn(err);
         },
       },
     );
@@ -717,7 +717,7 @@ const UploadCardModal = ({
   // Function to complete upload process
   const CompleteUploadProcess = async () => {
     setprocessLabelTrigger('Completing upload', false);
-    console.log('CHUNK PARTS: ', chunckParts);
+    console.warn('CHUNK PARTS: ', chunckParts);
     completeUploadRequest({
       upload_id: uploadId!,
       process_id: processId!,
@@ -756,14 +756,14 @@ const UploadCardModal = ({
       })
       .catch(async (err) => {
         setprocessLabelTrigger('Creating file', true);
-        console.log(err);
+        console.warn(err);
       });
   };
 
   // useEffect to load FFmpeg and handle termination
   useEffect(() => {
     if (!loaded) {
-      console.log('Loading ffmpeg');
+      console.warn('Loading ffmpeg');
       load(); // load ffmpeg
     }
 
@@ -776,7 +776,7 @@ const UploadCardModal = ({
   // useEffect to check cross-origin isolation
   useEffect(() => {
     crossOriginIsolationCheckerWorker.onmessage = (event) => {
-      console.log({ crossOriginIsolated: event.data });
+      console.warn({ crossOriginIsolated: event.data });
     };
   }, []);
 
@@ -817,7 +817,7 @@ const UploadCardModal = ({
   };
 
   return (
-    <div className="w-full py-4 px-4 pb-6 sm:px-6 xs:px-10 min-w-0">
+    <div className="xs:px-10 w-full min-w-0 px-4 py-4 pb-6 sm:px-6">
       {videoURL !== '' && (
         // eslint-disable-next-line jsx-a11y/media-has-caption
         <video
@@ -832,19 +832,19 @@ const UploadCardModal = ({
       )}
       {/* HEADINGS */}
       <div className="text-center">
-        <Heading level={3} className="text-center font-bold mb-2 text-[#000]">
+        <Heading level={3} className="mb-2 text-center font-bold text-[#000]">
           {modalLang.uploadFiles.heading}
         </Heading>
 
         <SubHeading
           level={3}
-          className="text-center mb-2 text-[#697586] font-medium"
+          className="mb-2 text-center font-medium text-[#697586]"
         >
           {modalLang.uploadVideo.subHeading}
         </SubHeading>
         <br />
         <div className="mt-3 space-y-[.1rem]">
-          <p className="text-[.77rem] text-[#697586CC] font-normal">
+          <p className="text-[.77rem] font-normal text-[#697586CC]">
             Please note that you can only upload 1 video at this time.
           </p>
         </div>
@@ -858,10 +858,10 @@ const UploadCardModal = ({
               <div
                 id="transcoder-input-file-upload"
                 className={cn(
-                  'flex flex-col items-center justify-center gap-3 w-full mb-2 cursor-pointer rounded-lg border border-dashed px-4 py-6 transition-colors hover:border-primary-500 border-gray-500 group',
+                  'group mb-2 flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-gray-500 px-4 py-6 transition-colors hover:border-primary-500',
                   dragging && 'border-primary-500',
-                  !loaded && 'opacity-[0.5] pointer-events-none',
-                  disabled && 'opacity-50 pointer-events-none',
+                  !loaded && 'pointer-events-none opacity-[0.5]',
+                  disabled && 'pointer-events-none opacity-50',
                 )}
                 onDragOver={(e) => dragOver(e, true)}
                 onDragLeave={(e) => dragOver(e, false)}
@@ -880,7 +880,7 @@ const UploadCardModal = ({
                   )}
                 />
 
-                <div className=" flex flex-col min-[365px]:flex-row items-center gap-1 font-medium text-text-paragraph text-base">
+                <div className="flex flex-col items-center gap-1 text-base font-medium text-text-paragraph min-[365px]:flex-row">
                   <span className="underline underline-offset-4">
                     Click to upload
                   </span>
@@ -889,7 +889,7 @@ const UploadCardModal = ({
 
                 <p
                   className={cn(
-                    'text-sm uppercase text-[#697586CC] w-[80%] break-words text-center',
+                    'w-[80%] break-words text-center text-sm uppercase text-[#697586CC]',
                     theme !== 'light' && 'text-placeholder-main',
                   )}
                 >
@@ -910,9 +910,9 @@ const UploadCardModal = ({
                 />
               </div>
             ) : (
-              <div className="w-full flex items-center justify-center h-[190px]">
+              <div className="flex h-[190px] w-full items-center justify-center">
                 {ffmpegError ? (
-                  <p className="font-bold text-red-500 text-xs">
+                  <p className="text-xs font-bold text-red-500">
                     Failed to load ffmpeg. Please try again.
                   </p>
                 ) : (
@@ -946,7 +946,7 @@ const UploadCardModal = ({
         ))}
 
         {!!error.length && (
-          <BodyText level={5} className="text-red-500 my-2 font-bold">
+          <BodyText level={5} className="my-2 font-bold text-red-500">
             {error}
           </BodyText>
         )}
@@ -960,7 +960,7 @@ const UploadCardModal = ({
               //   error === modalLang.uploadVideo.err.upload.exist) ||
               loading || uploadProgress > 0
             }
-            className="w-full mt-2 text-sm"
+            className="mt-2 w-full text-sm"
             type="submit"
             // loading={loading}
           >
@@ -972,7 +972,7 @@ const UploadCardModal = ({
             autoFocus
             id="video-upload-btn-video-file"
             disabled={!errorOccured}
-            className="w-full mt-2 text-sm"
+            className="mt-2 w-full text-sm"
             onClick={() => {
               if (currentError.timesRetried >= 3) {
                 reset();
@@ -992,7 +992,7 @@ const UploadCardModal = ({
           </Button>
         )}
         {!!files.length && (
-          <span className="mb-2 text-xxs flex items-center gap-1 my-2 text-text-paragraph">
+          <span className="my-2 mb-2 flex items-center gap-1 text-xxs text-text-paragraph">
             {seconds > 0 && (
               <>
                 <ClockIcon /> {minutes.toString().padStart(2, '0')}:

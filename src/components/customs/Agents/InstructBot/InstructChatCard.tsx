@@ -48,9 +48,9 @@ const InstructChatCard = ({ chat, refetch }: Props) => {
 
   return (
     <Flex
-      className={`border-stroke-card border max-w-[ ${
+      className={`max-w-[ border border-stroke-card ${
         chatStoreChat.instructChatActive ? '225px' : '550px'
-      }] w-full p-2 flex-col px-4 gap-2 rounded-md`}
+      }] w-full flex-col gap-2 rounded-md p-2 px-4`}
     >
       {/* Header */}
       <InstructChatCardHeader
@@ -61,13 +61,13 @@ const InstructChatCard = ({ chat, refetch }: Props) => {
       />
 
       {/* Content */}
-      <div className="text-sm break-words truncate w-full">
+      <div className="w-full truncate break-words text-sm">
         {isEdit ? (
           <div>
             <Textarea
               placeholder="Type anything..."
               id={`edit-instruct-chat-${chat.id || chat._id}`}
-              className="scrollbar bg-input-field w-full focus-visible:ring-transparent  h-56 resize-none"
+              className="scrollbar h-56 w-full resize-none bg-input-field focus-visible:ring-transparent"
               defaultValue={cardContent}
               onChange={(e) => setCardContent(e.target.value)}
               onKeyDown={(e: any) => {

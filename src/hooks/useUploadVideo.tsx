@@ -18,7 +18,7 @@ const useUploadVideo = () => {
     data: IUploadUrl,
     setProgressBar: any,
     setAbortUpload: any,
-    setVideoStatusMessage: any
+    setVideoStatusMessage: any,
   ) => {
     const parts: IPart[] = [];
     const CHUNK_SIZE = 10 * 1024 * 1024; // 10MB chunks
@@ -36,7 +36,7 @@ const useUploadVideo = () => {
             parts.push({ PartNumber: new_i, ETag: etag_value });
             currentChunk++;
             setProgressBar((currentChunk / totalChunks) * 100 - 5);
-          })
+          }),
         );
       }
 

@@ -10,9 +10,9 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio';
 //   SelectValue,
 // } from '@/components/ui/select';
 // import Wrench2 from '@/assets/icons/Wrench2';
-import { useEffect, useRef } from 'react';
 import { Textarea } from '@/components/ui/textarea';
 import useInstructBotStore from '@/zustand/stores/instructBotStore';
+import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { cn } from '@/lib/utils';
@@ -87,24 +87,24 @@ const InstructBotObjectives = ({
 
   if (objectiveInput.length === 0) {
     return (
-      <p className="text-text-paragraph text-sm flex justify-center items-center">
+      <p className="flex items-center justify-center text-sm text-text-paragraph">
         No Field Added Yet.
       </p>
     );
   }
 
   return (
-    <Flex className={`flex-col gap-4 pb-1 relative `}>
+    <Flex className="relative flex-col gap-4 pb-1">
       {objectiveInput?.map((input: any, index) => {
         return (
           <div
             key={`${input.key}${index}`}
-            className="flex flex-col gap-1  w-full"
+            className="flex w-full flex-col gap-1"
           >
-            <div className="flex justify-between w-full gap-1">
+            <div className="flex w-full justify-between gap-1">
               <Label
                 htmlFor="prompt"
-                className="w-full flex items-center pb-1 text-text-paragraph capitalize"
+                className="flex w-full items-center pb-1 capitalize text-text-paragraph"
               >
                 {input.key}
               </Label>
@@ -193,7 +193,7 @@ const InstructBotObjectives = ({
                   }}
                   placeholder="Enter input"
                   className={cn(
-                    'min-h-0 h-10 pr-10 resize-none overflow-y-hidden bg-background-main border-stroke-card text-text-paragraph',
+                    'h-10 min-h-0 resize-none overflow-y-hidden border-stroke-card bg-background-main pr-10 text-text-paragraph',
                     isEmbed && 'focus-visible:ring-0',
                   )}
                   // isAgent
@@ -259,7 +259,7 @@ const InstructBotObjectives = ({
                   }}
                   placeholder="Enter input"
                   className={cn(
-                    'min-h-0 h-10 pr-10 resize-none overflow-y-hidden bg-background-main border-stroke-card text-text-paragraph',
+                    'h-10 min-h-0 resize-none overflow-y-hidden border-stroke-card bg-background-main pr-10 text-text-paragraph',
                     isEmbed && 'focus-visible:ring-0',
                   )}
                   // isAgent
@@ -304,13 +304,13 @@ const InstructBotObjectives = ({
                 {input.value.map((option: any, optionIndex: number) => (
                   <div
                     key={`intruct-input-value-options=${optionIndex}`}
-                    className="flex items-center w-full"
+                    className="flex w-full items-center"
                   >
                     <RadioGroupItem value={option.value_name} />
-                    <div className="w-full mr-2">
+                    <div className="mr-2 w-full">
                       <Input
                         id={`input-${index}`}
-                        className="w-full border-none pointer-events-none shadow-none text-sm focus-visible:ring-transparent focus-visible:placeholder:text-secondary-500 focus-visible:placeholder:font-semibold  rounded-md px-2 py-2 placeholder:border-stroke-card "
+                        className="pointer-events-none w-full rounded-md border-none px-2 py-2 text-sm shadow-none placeholder:border-stroke-card focus-visible:ring-transparent focus-visible:placeholder:font-semibold focus-visible:placeholder:text-secondary-500"
                         value={option.value_name as string}
                         contentEditable={false}
                         maxLength={90}

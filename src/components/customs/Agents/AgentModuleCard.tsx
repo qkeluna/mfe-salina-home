@@ -17,16 +17,16 @@ const AgentModuleCard = ({ title, count, icon }: Props) => {
   return (
     <Flex
       variant="centered"
-      className="bg-card-main py-1 px-2 rounded-md justify-between"
+      className="justify-between rounded-md bg-card-main px-2 py-1"
     >
-      <div className="flex w-full items-center justify-between px-2 py-2 gap-1">
-        <p className="text-sm flex items-center justify-center gap-2 font-normal text-placeholder-dark">
+      <div className="flex w-full items-center justify-between gap-1 px-2 py-2">
+        <p className="flex items-center justify-center gap-2 text-sm font-normal text-placeholder-dark">
           <IconContext.Provider value={iconContextValue}>
             {typeof icon === 'function' ? React.createElement(icon) : icon}
           </IconContext.Provider>
           {title}
         </p>
-        <p className="font-bold text-xl">
+        <p className="text-xl font-bold">
           <AnimatedCounter target={count} />
         </p>
       </div>

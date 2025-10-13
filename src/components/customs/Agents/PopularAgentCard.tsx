@@ -126,14 +126,14 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
   return (
     <div
       className={cn(
-        'w-auto flex flex-col shadow-none hover:shadow-lg duration-500 bg-card-main hover:bg-card-main rounded-md p-4 gap-4 cursor-pointer',
+        'flex w-auto cursor-pointer flex-col gap-4 rounded-md bg-card-main p-4 shadow-none duration-500 hover:bg-card-main hover:shadow-lg',
         className,
       )}
       key={items.title.toLowerCase()}
     >
       <Flex variant="betweenCentered">
         <div>
-          <Avatar className="h-10 w-10 ">
+          <Avatar className="h-10 w-10">
             <span className="inner-shadow-avatar">
               <AvatarImage
                 src={
@@ -143,10 +143,10 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
                 }
               />
             </span>
-            <AvatarFallback className="flex items-center justify-center w-full bg-white border border-black/30">
+            <AvatarFallback className="flex w-full items-center justify-center border border-black/30 bg-white">
               <Icon
                 icon="svg-spinners:3-dots-fade"
-                className="text-text-paragraph text-base"
+                className="text-base text-text-paragraph"
               />
             </AvatarFallback>
           </Avatar>
@@ -158,7 +158,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
             variant="ghost"
             size="icon"
             className={cn(
-              'flex items-center justify-center rounded-full duration-500 hover:bg-gray-400 bg-gray-200',
+              'flex items-center justify-center rounded-full bg-gray-200 duration-500 hover:bg-gray-400',
               user?._id === items.user_id && 'hidden',
             )}
             onClick={() =>
@@ -169,7 +169,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
             }
             disabled={isCheckingList}
           >
-            <MinusCircledIcon className="w-[24px]  h-[24px] text-red-500" />
+            <MinusCircledIcon className="h-[24px] w-[24px] text-red-500" />
           </Button>
         ) : (
           <Button
@@ -190,45 +190,45 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
             disabled={isCheckingList}
           >
             <TooltipWrapper side="bottom" content="Add to list">
-              <PlusCircledIcon className="w-[24px] h-[24px] text-text-paragraph" />
+              <PlusCircledIcon className="h-[24px] w-[24px] text-text-paragraph" />
             </TooltipWrapper>
           </Button>
         )}
       </Flex>
       <div
-        className="flex flex-col bg-red-500/0 items-start justify-start pt-2 gap-2 h-full w-full"
+        className="flex h-full w-full flex-col items-start justify-start gap-2 bg-red-500/0 pt-2"
         onClick={handleAgentClicked}
       >
-        <Heading level={6} className="font-semibold w-full">
-          <p title={items.title} className="truncate w-auto">
+        <Heading level={6} className="w-full font-semibold">
+          <p title={items.title} className="w-auto truncate">
             {items.title}
           </p>
         </Heading>
-        <SubHeading className="font-normal line-clamp-2 break-words text-xs bg-red-500/0 w-full h-full pb-1">
+        <SubHeading className="line-clamp-2 h-full w-full break-words bg-red-500/0 pb-1 text-xs font-normal">
           <HoverCard>
             <HoverCardTrigger>
               <p className="">{items.description}</p>
             </HoverCardTrigger>
             <HoverCardContent
               align="start"
-              className="max-w-96 h-fit px-2 py-1 text-xs font-normal bg-tooltip-main"
+              className="h-fit max-w-96 bg-tooltip-main px-2 py-1 text-xs font-normal"
             >
               {items.description}
             </HoverCardContent>
           </HoverCard>
         </SubHeading>
 
-        <div className="flex items-center gap-1 justify-between w-full h-full bg-red-500/0">
-          <Flex className="gap-3 w-full text-xs font-normal text-placeholder-dark">
+        <div className="flex h-full w-full items-center justify-between gap-1 bg-red-500/0">
+          <Flex className="w-full gap-3 text-xs font-normal text-placeholder-dark">
             <div className="flex items-end gap-1">
               <Rocket width={15} height={15} />
-              <span className="font-medium flex leading-none text-xs">
+              <span className="flex text-xs font-medium leading-none">
                 {abbreviateNumber(items.agent_total_mission)}
               </span>
             </div>
             <div className="flex items-end gap-1">
               <ThumbsUp width={15} height={15} />
-              <span className="font-medium text-xs leading-none">
+              <span className="text-xs font-medium leading-none">
                 {abbreviateNumber(items.agent_total_likes)}
               </span>
             </div>
@@ -237,12 +237,12 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
                 <HoverCardTrigger>
                   <LuUser2 size={15} className="flex-shrink-0" />
                 </HoverCardTrigger>
-                <HoverCardContent className="w-fit h-fit px-2 py-1 text-xs font-normal">
+                <HoverCardContent className="h-fit w-fit px-2 py-1 text-xs font-normal">
                   {ellipseText(items.created_by, 40)}
                 </HoverCardContent>
               </HoverCard>
 
-              <span className="font-medium text-xs leading-none">
+              <span className="text-xs font-medium leading-none">
                 {ellipseText(items.created_by, 17)}
               </span>
             </div>
@@ -253,7 +253,7 @@ const PopularAgentCard = ({ onClick, className, items, refetch }: Props) => {
               items.agent_type === 'chat_bot'
                 ? 'bg-[#F1E6FC] text-[#7D29D1] hover:bg-[#F1E6FC]'
                 : 'bg-[#E6ECFC] text-[#1462EC] hover:bg-[#E6ECFC]'
-            } p-2 py-1 rounded-md capitalize text-xs font-normal`}
+            } rounded-md p-2 py-1 text-xs font-normal capitalize`}
           >
             {items.agent_type.split('_')?.[0]}
           </div>

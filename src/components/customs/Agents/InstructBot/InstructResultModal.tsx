@@ -41,12 +41,12 @@ const InstructResultModal = () => {
   return (
     <div
       ref={parentRef}
-      className=" h-[calc(100vh-275px)] w-full overflow-auto scrollbar"
+      className="scrollbar h-[calc(100vh-275px)] w-full overflow-auto"
     >
       {buboyResponse.length > 0 || chat.buboyBotIsTyping ? (
-        <Flex className="bg-background-main rounded-md w-auto">
+        <Flex className="w-auto rounded-md bg-background-main">
           {buboyResponse.length > 0 ? (
-            <div className="rounded-md border border-stroke-card px-4 py-2 flex flex-col gap-2 w-full">
+            <div className="flex w-full flex-col gap-2 rounded-md border border-stroke-card px-4 py-2">
               <Flex variant="betweenCentered">
                 <Flex variant="startCentered" className="h-full gap-2">
                   <ClockIcon className="w-4 text-icon-main" />
@@ -62,14 +62,14 @@ const InstructResultModal = () => {
                       id="copy-button-instruct"
                       onClick={() => copyText(buboyResponse)}
                       variant="ghost"
-                      className="rounded-full py-0 px-2.5 hover:bg-hover-main hover:text-text-paragraph"
-                      icon={<CopyWithAi className="w-4 h-4" />}
+                      className="rounded-full px-2.5 py-0 hover:bg-hover-main hover:text-text-paragraph"
+                      icon={<CopyWithAi className="h-4 w-4" />}
                       disabled={chat.buboyBotIsTyping}
                     />
                   </TooltipWrapper>
                 </Flex>
               </Flex>
-              <div className="text-sm break-words truncate w-full">
+              <div className="w-full truncate break-words text-sm">
                 <ReactMarkdown
                   children={buboyResponse}
                   remarkPlugins={[remarkGfm]}
@@ -80,17 +80,17 @@ const InstructResultModal = () => {
               </div>
             </div>
           ) : (
-            <div className="h-[2rem] bg-red-500/0 w-full flex justify-center items-center">
+            <div className="flex h-[2rem] w-full items-center justify-center bg-red-500/0">
               <LazyLoader />
             </div>
           )}
         </Flex>
       ) : (
-        <Flex className="flex-1 bg-background-main p-2 flex-col px-4 rounded-md w-full relative min-h-[200px] justify-center items-center">
+        <Flex className="relative min-h-[200px] w-full flex-1 flex-col items-center justify-center rounded-md bg-background-main p-2 px-4">
           <Heading level={5} className="font-bold">
             No Results yet!
           </Heading>
-          <SubHeading level={6} className="text-text-paragraph text-center">
+          <SubHeading level={6} className="text-center text-text-paragraph">
             Click on Generate to start generating results
           </SubHeading>
         </Flex>

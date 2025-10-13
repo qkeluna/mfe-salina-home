@@ -12,10 +12,10 @@ const UploadFile = () => {
     'none',
   );
   return (
-    <div className="w-full py-4 px-4 pb-6 sm:px-6 xs:px-10 min-w-0">
+    <div className="xs:px-10 w-full min-w-0 px-4 py-4 pb-6 sm:px-6">
       {/* HEADINGS */}
       <div className="text-center">
-        <Heading level={3} className="text-center font-bold mb-2">
+        <Heading level={3} className="mb-2 text-center font-bold">
           Attach File
         </Heading>
 

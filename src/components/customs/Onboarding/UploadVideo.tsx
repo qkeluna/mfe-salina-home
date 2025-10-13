@@ -256,6 +256,7 @@ const UploadVideo = () => {
   );
 
   function blobToBase64(blob: any) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     return new Promise((resolve, _) => {
       const reader = new FileReader();
       reader.onloadend = () => resolve(reader.result);
@@ -383,6 +384,7 @@ const UploadVideo = () => {
         decodedToken,
       });
 
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       blobToBase64(audioBlob).then((_: any) => {
         // if (window.opener) {
         //   window.opener.postMessage(JSON.stringify({ audio: value }), "*");
@@ -488,7 +490,7 @@ const UploadVideo = () => {
 
   useEffect(() => {
     crossOriginIsolationCheckerWorker.onmessage = (event) => {
-      console.log({ crossOriginIsolated: event.data });
+      console.warn({ crossOriginIsolated: event.data });
     };
   }, []);
 
@@ -654,14 +656,14 @@ const UploadVideo = () => {
   // If you want to set it to state after some operation
 
   return (
-    <div className="flex flex-col items-start w-full h-full min-w-0 gap-8 px-4 py-4 pb-6 sm:px-6 xs:px-10">
+    <div className="xs:px-10 flex h-full w-full min-w-0 flex-col items-start gap-8 px-4 py-4 pb-6 sm:px-6">
       {fromChat && (
         <Button
           variant="ghost"
           icon={
-            <Back className="w-4 h-4 text-text-paragraph hover:text-text-paragraph" />
+            <Back className="h-4 w-4 text-text-paragraph hover:text-text-paragraph" />
           }
-          className="h-8 px-2 py-1 -ml-2 sm:-ml-4 text-text-paragraph text-md hover:text-text-paragraph hover:bg-hover-main"
+          className="text-md -ml-2 h-8 px-2 py-1 text-text-paragraph hover:bg-hover-main hover:text-text-paragraph sm:-ml-4"
           childClass="gap-5"
           onClick={() => {
             if (CONFIG.SALINA_API_URL) {
@@ -683,7 +685,7 @@ const UploadVideo = () => {
         </Button>
       )}
 
-      <div className="flex items-center justify-center w-full h-full min-w-0 gap-8 px-4 py-4 pb-6 sm:px-6 xs:px-10">
+      <div className="xs:px-10 flex h-full w-full min-w-0 items-center justify-center gap-8 px-4 py-4 pb-6 sm:px-6">
         {videoURL !== '' && (
           <video
             ref={videoRef}
@@ -697,17 +699,17 @@ const UploadVideo = () => {
             <track kind="captions" src="" label="English" />
           </video>
         )}
-        <div className="w-full max-w-none md:max-w-[700px] h-auto border border-solid border-stroke-card bg-card-main rounded-lg flex flex-col items-center justify-center p-6">
+        <div className="flex h-auto w-full max-w-none flex-col items-center justify-center rounded-lg border border-solid border-stroke-card bg-card-main p-6 md:max-w-[700px]">
           <div className="text-center">
             <Heading
               level={3}
-              className="mb-2 font-bold text-center text-text-paragraph"
+              className="mb-2 text-center font-bold text-text-paragraph"
             >
               Upload Video
             </Heading>
             <SubHeading
               level={3}
-              className="mb-2 font-medium text-center text-text-paragraph"
+              className="mb-2 text-center font-medium text-text-paragraph"
             >
               We support most languages and video formats
             </SubHeading>
@@ -717,7 +719,7 @@ const UploadVideo = () => {
             <div className="mt-3 space-y-[.1rem]">
               <p
                 className={cn(
-                  'text-[.77rem] text-[#697586CC] font-normal',
+                  'text-[.77rem] font-normal text-[#697586CC]',
                   theme !== 'light' && 'text-placeholder-main',
                 )}
               >
@@ -736,7 +738,7 @@ const UploadVideo = () => {
                     <div
                       id="transcoder-input-file-upload"
                       className={cn(
-                        'flex flex-col items-center justify-center gap-3 w-full mb-2 cursor-pointer rounded-lg border border-dashed px-4 py-6 transition-colors hover:border-primary-500 border-gray-500 group',
+                        'group mb-2 flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-gray-500 px-4 py-6 transition-colors hover:border-primary-500',
                         dragging && 'border-primary-500',
                         !loaded && 'opacity-[0.5]',
                       )}
@@ -751,7 +753,7 @@ const UploadVideo = () => {
                         )}
                       />
 
-                      <div className=" flex flex-col min-[365px]:flex-row items-center gap-1 font-medium text-text-paragraph text-base">
+                      <div className="flex flex-col items-center gap-1 text-base font-medium text-text-paragraph min-[365px]:flex-row">
                         <span className="underline underline-offset-4">
                           Click to upload
                         </span>
@@ -760,7 +762,7 @@ const UploadVideo = () => {
 
                       <p
                         className={cn(
-                          'text-sm uppercase text-[#697586CC] w-[80%] break-words text-center',
+                          'w-[80%] break-words text-center text-sm uppercase text-[#697586CC]',
                           theme !== 'light' && 'text-placeholder-main',
                         )}
                       >
@@ -781,7 +783,7 @@ const UploadVideo = () => {
                       />
                     </div>
                   ) : (
-                    <div className="w-full flex items-center justify-center h-[190px]">
+                    <div className="flex h-[190px] w-full items-center justify-center">
                       <motion.div
                         className="opacity-[0.5]"
                         animate={{
@@ -800,10 +802,10 @@ const UploadVideo = () => {
               )}
 
               {files.length === 0 && video.validLinks.length === 0 && (
-                <Flex variant="centered" className="hidden gap-4 my-8">
-                  <div className="border-t flex-1 border-[#CBD5E1]" />
+                <Flex variant="centered" className="my-8 hidden gap-4">
+                  <div className="flex-1 border-t border-[#CBD5E1]" />
                   <BodyText level={4}>OR</BodyText>
-                  <div className="border-t flex-1 border-[#CBD5E1]" />
+                  <div className="flex-1 border-t border-[#CBD5E1]" />
                 </Flex>
               )}
 
@@ -831,7 +833,7 @@ const UploadVideo = () => {
                     //   error === modalLang.uploadVideo.err.upload.exist) ||
                     loading || progress > 0
                   }
-                  className="w-full mt-2"
+                  className="mt-2 w-full"
                   type="submit"
                   // loading={loading}
                 >
@@ -839,7 +841,7 @@ const UploadVideo = () => {
                 </Button>
               )}
               {!!files.length && (
-                <span className="flex items-center gap-1 my-2 mb-2 text-xxs text-text-paragraph">
+                <span className="my-2 mb-2 flex items-center gap-1 text-xxs text-text-paragraph">
                   {seconds > 0 && (
                     <>
                       <ClockIcon /> {minutes.toString().padStart(2, '0')}:
@@ -851,7 +853,7 @@ const UploadVideo = () => {
             </form>
           )}
 
-          <div className="w-full  flex-col max-w-[570px] hidden">
+          <div className="hidden w-full max-w-[570px] flex-col">
             {files.length === 0 && (
               <FromLink
                 setActiveMode={setActiveMode}
@@ -863,7 +865,7 @@ const UploadVideo = () => {
               />
             )}
             {video.validLinks.length !== 0 && (
-              <span className="flex items-center gap-1 my-2 mb-2 text-xxs">
+              <span className="my-2 mb-2 flex items-center gap-1 text-xxs">
                 {seconds > 0 && (
                   <>
                     <ClockIcon /> {minutes.toString().padStart(2, '0')}:
@@ -888,7 +890,7 @@ const UploadVideo = () => {
           })} */}
         </div>
         {!user?.salina_walkthrough && (
-          <div className="w-full max-w-none md:max-w-[470px] border border-solid border-stroke-card bg-card-main rounded-lg p-4">
+          <div className="w-full max-w-none rounded-lg border border-solid border-stroke-card bg-card-main p-4 md:max-w-[470px]">
             <SampleVideoUploadCard />
           </div>
         )}

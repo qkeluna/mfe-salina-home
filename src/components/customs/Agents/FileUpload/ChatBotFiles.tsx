@@ -67,7 +67,7 @@ const ChatBotFiles = ({
     }
   };
   return (
-    <div className="flex items-center w-full gap-2">
+    <div className="flex w-full items-center gap-2">
       <Checkbox
         disabled={isLoading}
         className="bg-white data-[state=checked]:bg-[#32D291]"

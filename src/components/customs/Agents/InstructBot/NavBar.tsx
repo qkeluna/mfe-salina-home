@@ -71,7 +71,7 @@ const NavBar = ({ navRoutes, activeState }: Props) => {
               // className={`gap-2 cursor-pointer w-fit rounded-md ${activeClass(
               //   route,
               // )} py-1.5 px-3`}
-              className="cursor-pointer relative px-1"
+              className="relative cursor-pointer px-1"
             >
               {/* <Flex
                 variant="centered"
@@ -88,7 +88,7 @@ const NavBar = ({ navRoutes, activeState }: Props) => {
               </span>
 
               {activeState === route.key && (
-                <div className="absolute -bottom-[10px] w-full h-[2px] bg-accent-main" />
+                <div className="absolute -bottom-[10px] h-[2px] w-full bg-accent-main" />
               )}
             </Flex>
           </div>

@@ -46,7 +46,7 @@ const HorizontalScrollContainer: React.FC<HorizontalScrollContainerProps> = ({
           scrollContainerRef.current.style.cursor = 'grab';
         }
       },
-      { once: true }
+      { once: true },
     );
   };
 
@@ -144,7 +144,7 @@ const HorizontalScrollContainer: React.FC<HorizontalScrollContainerProps> = ({
         <button
           onClick={handleNextMove}
           type="button"
-          className="absolute right-1 translate-x-1/2 bg-white rounded-full z-10 top-[31%] border border-gray -translate-y-1/2"
+          className="border-gray absolute right-1 top-[31%] z-10 -translate-y-1/2 translate-x-1/2 rounded-full border bg-white"
         >
           <Chevron className="aspect-square w-[2rem] rotate-180" />
         </button>
@@ -155,7 +155,7 @@ const HorizontalScrollContainer: React.FC<HorizontalScrollContainerProps> = ({
           // onClick={handleNextMove}
           onClick={handlePrevMove}
           type="button"
-          className="absolute left-1 -translate-x-1/2 bg-white rounded-full z-10 top-[31%] border border-gray -translate-y-1/2"
+          className="border-gray absolute left-1 top-[31%] z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border bg-white"
         >
           <Chevron className="aspect-square w-[2rem]" />
         </button>

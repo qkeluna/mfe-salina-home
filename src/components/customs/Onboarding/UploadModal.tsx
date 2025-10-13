@@ -31,24 +31,24 @@ const UploadModal = () => {
   };
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex h-full flex-col">
       {/* Modal Title and Subtitle */}
-      <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-text-paragraph mb-1">
+      <div className="mb-8 text-center">
+        <h2 className="mb-1 text-2xl font-bold text-text-paragraph">
           Upload Your Video or Try a Sample
         </h2>
-        <p className="sm:text-[16px] xl:text-[18px] text-text-paragraph/80">
+        <p className="text-text-paragraph/80 sm:text-[16px] xl:text-[18px]">
           Showcase your content by uploading a video,
         </p>
-        <p className="sm:text-[16px] xl:text-[18px] text-text-paragraph/80">
+        <p className="text-text-paragraph/80 sm:text-[16px] xl:text-[18px]">
           or see how it works with one of our samples.
         </p>
       </div>
       {/* Cards Layout */}
-      <div className="flex-1 flex xl:flex-row flex-col gap-4 w-full">
+      <div className="flex w-full flex-1 flex-col gap-4 xl:flex-row">
         <div
-          className={`xl:flex-[2] w-full min-h-[361px] h-full bg-card-main border border-stroke-card rounded-lg p-4 flex items-center justify-center shadow-sm ${
-            activeCard === 'sample' ? 'opacity-50 pointer-events-none' : ''
+          className={`flex h-full min-h-[361px] w-full items-center justify-center rounded-lg border border-stroke-card bg-card-main p-4 shadow-sm xl:flex-[2] ${
+            activeCard === 'sample' ? 'pointer-events-none opacity-50' : ''
           }`}
         >
           <UploadTranscoderCard
@@ -59,8 +59,8 @@ const UploadModal = () => {
         </div>
         {/* Right Card: Sample Video */}
         <div
-          className={`xl:flex-[1] w-full min-h-[361px] h-full bg-card-main border border-stroke-card rounded-lg p-4 flex flex-col items-center justify-center shadow-sm ${
-            activeCard === 'upload' ? 'opacity-50 pointer-events-none' : ''
+          className={`flex h-full min-h-[361px] w-full flex-col items-center justify-center rounded-lg border border-stroke-card bg-card-main p-4 shadow-sm xl:flex-[1] ${
+            activeCard === 'upload' ? 'pointer-events-none opacity-50' : ''
           }`}
         >
           <SampleVideoUploadCard
@@ -81,7 +81,7 @@ const UploadModal = () => {
             setUser(updatedUser);
             closeModal();
           }}
-          className="min-w-[120px] my-5"
+          className="my-5 min-w-[120px]"
         >
           Cancel
         </Button>

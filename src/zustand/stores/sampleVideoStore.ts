@@ -7,7 +7,7 @@ type SampleVideoStoreType = {
 };
 
 export const sampleVideoStore = create<SampleVideoStoreType>((set) => ({
-  selectedLanguage: "",
+  selectedLanguage: '',
   setSelectedLanguage: (selected) => set({ selectedLanguage: selected }),
 }));
 

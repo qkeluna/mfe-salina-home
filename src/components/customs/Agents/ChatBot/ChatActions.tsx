@@ -70,7 +70,7 @@ const ChatActions = ({
         });
       }
     } catch (error) {
-      console.log(error);
+      console.warn(error);
     } finally {
       setIsLoading(false);
     }
@@ -81,12 +81,12 @@ const ChatActions = ({
   }, [location]);
 
   return (
-    <div className={`flex ${className} gap-2 mt-4`} key={chatId}>
+    <div className={`flex ${className} mt-4 gap-2`} key={chatId}>
       <TooltipWrapper side="bottom" content="Share">
         <Button
           id="share-button-agent"
           variant="ghost"
-          className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
+          className="flex h-5 w-5 items-center justify-center p-0 hover:bg-stroke-main"
           onClick={() => {
             if (!user.is_user_verified) {
               setModalConfig({
@@ -99,7 +99,7 @@ const ChatActions = ({
             }
           }}
         >
-          <AiOutlineShareAlt className="text-icon-main text-base" />
+          <AiOutlineShareAlt className="text-base text-icon-main" />
         </Button>
       </TooltipWrapper>
 
@@ -107,10 +107,10 @@ const ChatActions = ({
         <Button
           id="share-ai-button-agent"
           variant="ghost"
-          className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
+          className="flex h-5 w-5 items-center justify-center p-0 hover:bg-stroke-main"
           onClick={() => copyText(innerText || '')}
         >
-          <ShareWithAi className="text-icon-main text-base size-4" />
+          <ShareWithAi className="size-4 text-base text-icon-main" />
         </Button>
       </TooltipWrapper>
 
@@ -119,11 +119,11 @@ const ChatActions = ({
           <Button
             id="delete-button-agent"
             variant="ghost"
-            className="h-5 w-5 p-0 flex items-center justify-center hover:bg-stroke-main"
+            className="flex h-5 w-5 items-center justify-center p-0 hover:bg-stroke-main"
             onClick={handleDeleteChat}
             disabled={isLoading || selectedChatIds.length > 0}
           >
-            <DeleteOutlined className="size-4 text-icon-main text-base" />
+            <DeleteOutlined className="size-4 text-base text-icon-main" />
           </Button>
         )}
       </TooltipWrapper>
