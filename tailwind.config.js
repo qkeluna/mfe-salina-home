@@ -158,6 +158,7 @@ module.exports = {
           'rgb(var(--color-text-transcript-header) / <alpha-value>)',
         'text-transcript-header-active':
           'rgb(var(--color-text-transcript-header-active) / <alpha-value>)',
+        'text-inverted': 'rgb(var(--color-text-inverted) / <alpha-value>)',
 
         // hover
         'hover-main': 'rgb(var(--color-hover-main) / <alpha-value>)',
