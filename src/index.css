@@ -91,8 +91,8 @@
     --color-skeleton-main: 232 232 232;
     --color-note-card: var(--color-neutral-card);
     --color-tooltip-main: var(--color-neutral-tooltip);
-    --color-disabled-main: 224 80 68;
-    --opacity-disabled-main: 0.25;
+    --color-disabled-main: 196 196 196;
+    --opacity-disabled-main: 1;
     --color-card-button: var(--color-background-neutral);
     --color-popup-menu: 249 249 249;
     --color-card-hover: var(--color-button-tertiary-hover);
@@ -119,6 +119,7 @@
     --color-text-transcript-header: 0 0 0;
     --color-text-transcript-header-active: var(--color-brand-primary);
     --color-text-language-dropdown: 39 40 109;
+    --color-text-inverted: 250 250 250;
 
     /* hover */
     --color-hover-main: var(--color-background-neutral);
@@ -174,7 +175,7 @@
     --color-skeleton-main: 50 50 48;
     --color-note-card: 57 57 55;
     --color-tooltip-main: 43 42 39;
-    --color-disabled-main: 90 92 96;
+    --color-disabled-main: 196 196 196;
     --opacity-disabled-main: 1;
     --color-card-button: 58 58 58;
     --color-popup-menu: 53 53 53;
@@ -201,6 +202,7 @@
     --color-text-paragraph: 250 250 250;
     --color-text-transcript-header: 123 123 128;
     --color-text-transcript-header-active: 250 250 250;
+    --color-text-inverted: 0 0 0;
 
     /* hover */
     --color-hover-main: 108 106 96;
