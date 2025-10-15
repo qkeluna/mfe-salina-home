@@ -451,7 +451,7 @@ const AccountSettings = () => {
                 updatingDetails ||
                 isLoadingChangePassword
               }
-              className="justify-self-start"
+              className="justify-self-start bg-icon-main text-text-inverted disabled:bg-disabled-main disabled:text-white"
             >
               Save Changes
             </Button>
