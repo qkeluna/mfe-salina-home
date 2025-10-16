@@ -182,7 +182,9 @@ const MainpageLayout = ({ className, children }: ILayout) => {
 
             <div className="flex w-full flex-col">
               {/* Contents */}
-              <div className={cn('main-container h-[calc(100vh-16px)]')}>
+              <div
+                className={cn('main-container scrollbar h-[calc(100vh-16px)]')}
+              >
                 {children}
                 <Toaster />
               </div>
