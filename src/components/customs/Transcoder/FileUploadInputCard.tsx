@@ -72,7 +72,7 @@ const FileUploadInputCard = ({
         >
           {type === 'media'
             ? 'AAC, AVI, FLAC, FLV, M4A, M4V, MOV, MP3, MP4, OGG, OGV, WAV, WEBM, WMV'
-            : 'PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX'}
+            : 'PDF, DOCX, XLSX, PPTX'}
         </p>
       </div>
 

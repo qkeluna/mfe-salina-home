@@ -261,7 +261,7 @@ const AccountSettings = () => {
   };
   // console.log(user);
   return (
-    <div className="scrollbar w-full overflow-y-auto rounded-lg bg-background-main p-4 sm:p-12 md:p-16 lg:p-20">
+    <div className="scrollbar h-full w-full overflow-y-auto rounded-lg bg-background-main p-4 sm:p-12 md:p-16 lg:p-20">
       <div>
         <Heading level={3} className="mb-8 font-semibold">
           {ACCOUNT_SETTINGS.heading}

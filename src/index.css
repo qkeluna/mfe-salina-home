@@ -278,3 +278,10 @@
 .active-word {
   background-color: #e05044;
 }
+
+.main-container {
+  background: rgb(var(--color-background-main));
+  border-radius: 8px;
+  /* margin-right: 1rem; */
+  margin: 8px 8px 8px 0;
+}

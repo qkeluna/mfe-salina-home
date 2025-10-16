@@ -25,13 +25,13 @@ import { mainLang } from '@/lib/lang/mainLang';
 import { ILayout } from '@/lib/typings/ILayout';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
-import { motion } from 'framer-motion';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { AUTH_ROUTES } from '@/routings/publicRoutes';
 import '@/styles/scrollbar.css';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
-import { useRef, useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { AiFillInfoCircle } from 'react-icons/ai';
 import { useLocation } from 'react-router-dom';
 
@@ -182,11 +182,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
 
             <div className="flex w-full flex-col">
               {/* Contents */}
-              <div
-                className={cn(
-                  'h-[calc(100svh)] overflow-hidden rounded-none bg-nav-main pr-[.3rem] pt-[.2rem]',
-                )}
-              >
+              <div className={cn('main-container h-[calc(100vh-16px)]')}>
                 {children}
                 <Toaster />
               </div>
