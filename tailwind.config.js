@@ -127,6 +127,7 @@ module.exports = {
         'card-button': 'rgb(var(--color-card-button) / <alpha-value>)',
         'popup-menu': 'rgb(var(--color-popup-menu) / <alpha-value>)',
         'card-hover': 'rgb(var(--color-card-hover) / <alpha-value>)',
+        'single-file': 'rgb(var(--color-single-file) / <alpha-value>)',
 
         // button
         'button-tertiary-hover':

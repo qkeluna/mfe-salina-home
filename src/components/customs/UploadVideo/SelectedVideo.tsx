@@ -30,7 +30,7 @@ const SelectedVideo = ({
   reset,
 }: Props) => {
   return (
-    <div className="relative mb-2 w-full rounded-md border border-stroke-card bg-background-main p-4 text-text-paragraph">
+    <div className="relative mb-2 w-full rounded-md bg-single-file p-4 text-text-paragraph">
       <Flex variant="betweenCentered" className="items-start gap-2">
         <div className="w-11/12">
           <a
@@ -51,7 +51,7 @@ const SelectedVideo = ({
         </div>
         <CircledClose
           className={cn(
-            'w-4 cursor-pointer fill-text-paragraph transition-colors duration-300 hover:fill-red-400',
+            'w-4 cursor-pointer fill-text-paragraph transition-colors duration-300 hover:scale-110 hover:fill-red-400',
             (isLoading || isUploadingFile) && 'pointer-events-none opacity-50',
           )}
           onClick={() => {

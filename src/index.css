@@ -96,6 +96,7 @@
     --color-card-button: var(--color-background-neutral);
     --color-popup-menu: 249 249 249;
     --color-card-hover: var(--color-button-tertiary-hover);
+    --color-single-file: var(--color-neutral-card);
 
     /* icon */
     --color-icon-main: 1 1 11;
@@ -180,6 +181,7 @@
     --color-card-button: 58 58 58;
     --color-popup-menu: 53 53 53;
     --color-card-hover: 32 32 32;
+    --color-single-file: 47 47 47;
 
     /* icon */
     --color-icon-main: var(--color-neutral-white);
