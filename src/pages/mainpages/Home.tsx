@@ -19,7 +19,14 @@ import getUserDetails from '@/dataServices/salina/getUserDetails';
 import useUpload from '@/hooks/useUpload';
 import { ellipseText } from '@/lib/helpers/ellipseText';
 // import { MAIN_ROUTES } from '@/routings/mainRoutes';
+import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
+import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
+import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
+import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
+import { CHROME_WEBSTORE_URL, MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
+import { cn } from '@/lib/utils';
 import '@/styles/scrollbar.css';
+import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
 import { useFileStore } from '@/zustand/stores/fileStore';
@@ -28,13 +35,6 @@ import { useOnboardingStore } from '@/zustand/stores/onboardingStore';
 import { useUploadStore } from '@/zustand/stores/uploadStore';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { useEffect, useRef } from 'react';
-import ResumableUploadCardModal from '@/components/customs/Transcoder/ResumableUploadCardModal';
-import UploadTranscoderCard from '@/components/customs/Transcoder/UploadTranscoderCard';
-import UploadVideo from '@/components/customs/UploadVideo/UploadVideo';
-import { terminateAllActiveTranscoder } from '@/core/services/TranscoderRegistry';
-import { CHROME_WEBSTORE_URL, MAXIMUM_FILES_UPLOADS } from '@/lib/constants';
-import { cn } from '@/lib/utils';
-import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const Home = () => {
@@ -90,7 +90,8 @@ const Home = () => {
       setModalConfig({
         modalOpen: true,
         modalChildren: <Onboarding />,
-        modalClass: 'w-[min(100%,38rem)] p-10 overflow-hidden',
+        modalClass:
+          'w-[min(100%,38rem)] p-10 overflow-hidden bg-onboarding-background',
       });
     }
   }, [onBoardingValues, userDetailsResponse]);

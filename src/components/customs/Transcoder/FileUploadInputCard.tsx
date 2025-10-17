@@ -14,6 +14,7 @@ interface FileUploadInputCardProps {
   isFfmpegLoaded?: boolean;
   multipleFiles?: boolean;
   uploadFrom?: '/chat' | '/home';
+  isOnboarding?: boolean;
 }
 
 const FileUploadInputCard = ({
@@ -26,6 +27,7 @@ const FileUploadInputCard = ({
   isFfmpegLoaded,
   multipleFiles,
   uploadFrom,
+  isOnboarding = false,
 }: FileUploadInputCardProps) => {
   const { theme } = useTheme();
   const { handleSelectFile } = useUpload();
@@ -40,6 +42,7 @@ const FileUploadInputCard = ({
         type === 'media' &&
           !isFfmpegLoaded &&
           'pointer-events-none opacity-[0.5]',
+        isOnboarding && 'h-full',
       )}
       style={
         {

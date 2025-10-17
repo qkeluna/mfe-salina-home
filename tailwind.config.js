@@ -128,6 +128,11 @@ module.exports = {
         'popup-menu': 'rgb(var(--color-popup-menu) / <alpha-value>)',
         'card-hover': 'rgb(var(--color-card-hover) / <alpha-value>)',
         'single-file': 'rgb(var(--color-single-file) / <alpha-value>)',
+        'onboarding-background':
+          'rgb(var(--color-onboarding-background) / <alpha-value>)',
+        'onboarding-card': 'rgb(var(--color-onboarding-card) / <alpha-value>)',
+        'audio-visualizer':
+          'rgb(var(--color-audio-visualizer) / <alpha-value>)',
 
         // button
         'button-tertiary-hover':
@@ -138,6 +143,7 @@ module.exports = {
         'info-circle': 'rgb(var(--color-info-circle) / <alpha-value>)',
         'icon-library': 'rgb(var(--color-icon-library) / <alpha-value>)',
         'icon-project': 'rgb(var(--color-icon-project) / <alpha-value>)',
+        'icon-switch': 'rgb(var(--color-icon-switch) / <alpha-value>)',
 
         // stroke
         'stroke-main': 'rgb(var(--color-stroke-main) / <alpha-value>)',
@@ -160,6 +166,7 @@ module.exports = {
         'text-transcript-header-active':
           'rgb(var(--color-text-transcript-header-active) / <alpha-value>)',
         'text-inverted': 'rgb(var(--color-text-inverted) / <alpha-value>)',
+        'text-onboarding': 'rgb(var(--color-text-onboarding) / <alpha-value>)',
 
         // hover
         'hover-main': 'rgb(var(--color-hover-main) / <alpha-value>)',

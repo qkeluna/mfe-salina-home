@@ -28,6 +28,7 @@ import { transcoderLang } from '@/lib/lang/transcoderLang';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useProjectStore } from '@/zustand/stores/projectStore';
@@ -73,6 +74,8 @@ interface Props {
   callBackFunc?: () => void;
   disabled?: boolean;
   onReset?: () => void;
+  isOnboarding?: boolean;
+  activeCard?: 'upload' | 'sample' | null;
 }
 
 interface ICurrentError {
@@ -88,10 +91,17 @@ interface ITranscoderError {
   timestamp: Date;
 }
 
-const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
+const UploadTranscoderCard = ({
+  disabled,
+  callBackFunc,
+  onReset,
+  isOnboarding = false,
+  activeCard,
+}: Props) => {
   const { minutes, seconds, start, reset, pause } = useStopwatch();
   const { reset: resetAppEvents } = useAppEvents(['reset']);
   const { hash } = useLocation();
+  const { theme } = useTheme();
 
   const { closeModal, setModalConfig } = useMainStore([
     'closeModal',
@@ -293,7 +303,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
               resetAppEvents();
               setOpenLanguageConfigurationModal(false);
             },
-            modalClass: 'w-full max-w-[570px]',
+            modalClass: 'w-full max-w-[570px] bg-onboarding-background',
           });
         });
       });
@@ -730,7 +740,14 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
   }, []);
 
   return (
-    <div className="xs:px-10 w-full min-w-0 px-4 py-4 pb-6 sm:px-6">
+    <div
+      className={cn(
+        'w-full min-w-0',
+        (!isOnboarding || activeCard === 'upload') &&
+          'xs:px-10 px-4 py-4 pb-6 sm:px-6',
+        isOnboarding && activeCard !== 'upload' && 'h-full',
+      )}
+    >
       {videoURL !== '' && (
         // eslint-disable-next-line jsx-a11y/media-has-caption
         <video
@@ -744,29 +761,34 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
         />
       )}
       {/* HEADINGS */}
-      <div className="text-center">
-        <Heading
-          level={2}
-          className="!lg:text-2xl mb-2 pt-0 text-center !text-2xl font-semibold leading-[1.4] sm:pt-12 md:pt-12 lg:pt-0"
-        >
-          {modalLang.uploadFiles.heading}
-        </Heading>
+      {!isOnboarding && (
+        <div className="text-center">
+          <Heading
+            level={2}
+            className="!lg:text-2xl mb-2 pt-0 text-center !text-2xl font-semibold leading-[1.4] sm:pt-12 md:pt-12 lg:pt-0"
+          >
+            {modalLang.uploadFiles.heading}
+          </Heading>
 
-        <div className="flex flex-col items-center justify-center">
-          <p className="text-xs font-normal text-placeholder-dark">
-            {modalLang.uploadVideo.subSubHeading1}
-          </p>
-          <p className="text-xs font-normal text-placeholder-dark">
-            {modalLang.uploadVideo.subSubHeading2}
-          </p>
+          <div className="flex flex-col items-center justify-center">
+            <p className="text-xs font-normal text-placeholder-dark">
+              {modalLang.uploadVideo.subSubHeading1}
+            </p>
+            <p className="text-xs font-normal text-placeholder-dark">
+              {modalLang.uploadVideo.subSubHeading2}
+            </p>
+          </div>
+          <br />
         </div>
-        <br />
-      </div>
+      )}
 
       {/* UPLOAD FROM COMPUTER */}
-      <form onSubmit={submitHandler}>
+      <form
+        onSubmit={submitHandler}
+        className={cn('', isOnboarding && 'h-full')}
+      >
         {files.length === 0 && (
-          <label>
+          <label className={cn('', isOnboarding && 'h-full')}>
             {isFfmpedLoaded ? (
               <FileUploadInputCard
                 isDragging={isDragging}
@@ -776,6 +798,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                 dragOver={dragOver}
                 dropHandler={dropHandler}
                 type="media"
+                isOnboarding={isOnboarding}
               />
             ) : (
               <div className="flex h-[190px] w-full items-center justify-center">
@@ -811,6 +834,7 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
             isModal
             progress={transcodingProgress}
             reset={onReset}
+            activeCard={activeCard}
           />
         ))}
 
@@ -886,12 +910,15 @@ const UploadTranscoderCard = ({ disabled, callBackFunc, onReset }: Props) => {
                       }
                       size="sm"
                       variant="outline"
-                      className="focus:stroke-main h-9 rounded-md border-stroke-main bg-input-and-foreground-main text-text-paragraph hover:bg-hover-main"
+                      className={cn(
+                        'focus:stroke-main h-9 rounded-md border-none bg-single-folder text-text-paragraph hover:bg-hover-main',
+                        theme !== 'light' && 'bg-[#333333]',
+                      )}
                     />
                   </PopoverTrigger>
                 </TooltipWrapper>
                 <PopoverContent
-                  className="mt-2 w-[240px] rounded-lg border border-stroke-main bg-background-main p-2"
+                  className="mt-2 w-[240px] rounded-lg border-none bg-home-field p-2"
                   side="bottom"
                 >
                   <ProjectContent

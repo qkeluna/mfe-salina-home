@@ -16,6 +16,7 @@ interface Props {
   isResumable?: boolean;
   transcodeProgress?: number;
   reset?: () => void;
+  activeCard?: 'upload' | 'sample' | null;
 }
 
 const SelectedVideo = ({
@@ -28,6 +29,7 @@ const SelectedVideo = ({
   isResumable,
   transcodeProgress,
   reset,
+  activeCard,
 }: Props) => {
   return (
     <div className="relative mb-2 w-full rounded-md bg-single-file p-4 text-text-paragraph">
@@ -41,7 +43,10 @@ const SelectedVideo = ({
           >
             <BodyText
               level={4}
-              className="mb-1 w-full truncate font-semibold group-hover:underline"
+              className={cn(
+                'mb-1 w-full truncate font-semibold group-hover:underline',
+                activeCard === 'upload' && 'w-[75%]',
+              )}
             >
               {/* {ellipseText(vidInfo.title, 35)} */}
               {vidInfo.title}
