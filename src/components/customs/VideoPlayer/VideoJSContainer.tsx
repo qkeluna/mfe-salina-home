@@ -13,15 +13,7 @@ const VideoJSContainer = ({ url }: VideoJSContainerProps) => {
     'videoCurrentTime',
   ]);
 
-  // const videoOptions = useMemo(() => {
-  //   return useVideojsOption({ url: url! });
-  // }, [url]);
-
   const videoOptions = useVideojsOption({ url: url! });
-
-  // const videoOptions = useCallback(()   => {
-  //   return useVideojsOption({ url: url! });
-  // }, [url]);
 
   const handlePlayerReady = (player: videojs.VideoJsPlayer) => {
     setVideoJSPlayerRef(player);
@@ -30,7 +22,6 @@ const VideoJSContainer = ({ url }: VideoJSContainerProps) => {
 
   return (
     <div className="size-full rounded-lg">
-      {/* <h1>My Video Player</h1> */}
       <VideoPlayer options={videoOptions} onReady={handlePlayerReady} />
     </div>
   );

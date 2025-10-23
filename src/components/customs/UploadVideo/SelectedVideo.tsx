@@ -1,4 +1,5 @@
 import CircledClose from '@/assets/icons/CircledClose';
+import { bytesToMB } from '@/lib/helpers/numberFormat';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { cn } from '@/lib/utils';
 import ProgressBar from '../ProgressBar/ProgressBar';
@@ -52,7 +53,10 @@ const SelectedVideo = ({
               {vidInfo.title}
             </BodyText>
           </a>
-          <BodyText level={5}>{vidInfo.duration}</BodyText>
+          <BodyText level={5}>
+            {vidInfo.duration}{' '}
+            {vidInfo.type !== 'file' && `• ${bytesToMB(vidInfo.file.size)}MB`}
+          </BodyText>
         </div>
         <CircledClose
           className={cn(

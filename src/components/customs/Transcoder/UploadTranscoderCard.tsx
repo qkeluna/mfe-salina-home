@@ -46,6 +46,7 @@ import { FiX } from 'react-icons/fi';
 import { LuLoader2 } from 'react-icons/lu';
 import { useLocation } from 'react-router-dom';
 import { useStopwatch } from 'react-timer-hook';
+import AnimatedText from '../AnimatedLoader/AnimatedText';
 import ProjectContent from '../Searchbar/ProjectContent';
 import BodyText from '../Typography/BodyText';
 import Heading from '../Typography/Heading';
@@ -181,6 +182,11 @@ const UploadTranscoderCard = ({
   // Enhanced error state
   const [transcoderError, setTranscoderError] =
     useState<ITranscoderError | null>(null);
+
+  const [extractedDuration, setExtractedDuration] = useState<number | null>(
+    null,
+  );
+  const [isConvertingVideo, setIsConvertingVideo] = useState(false);
 
   const setStatusFn = ({
     success,
@@ -500,41 +506,90 @@ const UploadTranscoderCard = ({
     }
   };
 
+  // Extract video duration using the Transcoder service
+  const extractDuration = async (file: File): Promise<number> => {
+    try {
+      const duration = await ResumableUpload.extractDuration(file);
+      setExtractedDuration(duration);
+      return duration;
+    } catch (error) {
+      console.error('Error extracting duration:', error);
+      return 0;
+    }
+  };
+
   const createProcessID_Resumable = async () => {
-    if (videoRef.current) {
-      const fileType = files[0].type;
+    if (!files.length) {
+      setError('No file selected');
+      return;
+    }
 
-      let blobFile: Blob | null = null;
+    const fileType = files[0].type;
+    let blobFile: Blob | null = null;
+    let duration = extractedDuration || 0;
 
-      if (fileType === 'video') {
-        const { file } = files[0];
-        blobFile = new Blob([file!], {
-          type: fileType || file?.type || 'video/mp4',
-        });
-      }
-      setIsTranscoding(true);
-
-      setStatusFn({
-        success: true,
-        message: 'Initializing process',
+    if (fileType === 'video' && files[0].file) {
+      const { file } = files[0];
+      blobFile = new Blob([file], {
+        type: fileType || file.type || 'video/mp4',
       });
 
-      try {
-        const response = await createProcessId({
-          file_size: blobFile?.size || 0,
-          transcription_name: videoRef.current.title,
-          duration_in_seconds: videoRef.current.duration,
-        });
-
-        const { process_id } = response;
-        handleTranscoding({ processId: process_id });
-      } catch (err) {
-        pause();
-        setStatusFn({
-          success: false,
-          message: 'Failed to create process id',
-        });
+      if (!duration || duration <= 0) {
+        try {
+          setStatusFn({
+            success: true,
+            message: 'Initializing process',
+          });
+          duration = await extractDuration(file);
+          setExtractedDuration(duration);
+        } catch (error) {
+          const errorMessage =
+            error instanceof Error
+              ? error.message
+              : 'Failed to extract video metadata';
+          setStatusFn({
+            success: false,
+            message: 'Failed to create process id',
+          });
+          setError(errorMessage);
+          return;
+        }
       }
+    }
+
+    // Validate duration before proceeding
+    if (!duration || duration <= 0 || Number.isNaN(duration)) {
+      setStatusFn({
+        success: false,
+        message: 'Failed to create process id',
+      });
+      setError('Invalid video duration. Please try another file.');
+      return;
+    }
+
+    setIsTranscoding(true);
+
+    setStatusFn({
+      success: true,
+      message: 'Initializing process',
+    });
+
+    try {
+      const response = await createProcessId({
+        file_size: blobFile?.size || 0,
+        transcription_name: files[0].title || 'transcription',
+        duration_in_seconds: duration,
+      });
+
+      const { process_id } = response;
+      await handleTranscoding({ processId: process_id });
+    } catch (err) {
+      pause();
+      setStatusFn({
+        success: false,
+        message: 'Failed to create process id',
+      });
+      setIsTranscoding(false);
     }
   };
 
@@ -562,69 +617,146 @@ const UploadTranscoderCard = ({
     // }));
   };
 
+  const handleVideoConversion = async (file: File): Promise<Uint8Array> => {
+    try {
+      const convertedData = await ResumableUpload.convertToMp4(
+        file,
+        (progress: number) => {
+          console.warn(`Conversion progress: ${Math.round(progress * 100)}%`);
+        },
+      );
+      return convertedData;
+    } catch (error) {
+      console.error('Conversion failed:', error);
+      throw error;
+    }
+  };
+
   // Function to handle video file upload
   // eslint-disable-next-line @typescript-eslint/no-shadow
-  const handleVideoFileUpload = (file: File) => {
+  const handleVideoFileUpload = async (file: File) => {
     handleReset();
-
     setUploadVideo({ file });
 
-    if (
-      file.name.includes('.flv') ||
-      file.name.includes('.avi') ||
-      file.name.includes('.wmv')
-    ) {
-      const newVid: UploadedFileProps = {
-        title: file.name,
-        id: Math.random() * 999,
-        blobLink: '',
-        duration: '',
-        type: 'video',
-        file,
-      };
-      // * uncomment the bottom line and comment the top line if you want to
-      // * make multiple upload.
-      setFiles((prev) => [...prev, newVid]);
+    let processedFile = file;
+    let processDuration: number | null = null;
+
+    const fileExtension = file.name.split('.').pop()?.toLowerCase() || '';
+
+    // check if the file extension should be converted to mp4
+    if (modalLang.uploadVideo.convertFormats.includes(fileExtension)) {
+      try {
+        setStatusFn({
+          success: true,
+          message: 'Initializing process',
+        });
+
+        start();
+        setIsConvertingVideo(true);
+
+        processDuration = await extractDuration(file);
+        setExtractedDuration(processDuration);
+
+        const convertedData = await handleVideoConversion(file);
+
+        // create a Blob from the Uint8Array then create a File from the Blob
+        const convertedBlob = new Blob([new Uint8Array(convertedData)], {
+          type: 'video/mp4',
+        });
+        const newFileName = file.name.replace(/\.[^/.]+$/, '.mp4');
+        processedFile = new File([convertedBlob], newFileName, {
+          type: 'video/mp4',
+        });
+
+        if (!processedFile || processedFile.size === 0) {
+          throw new Error('Conversion produced invalid file');
+        }
+
+        setUploadVideo({ file: processedFile });
+
+        const downloadUrl = URL.createObjectURL(processedFile);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = processedFile.name || 'converted-video.mp4';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(downloadUrl);
+
+        seTtranscodingProgress(0);
+        setIsTranscoding(false);
+        setIsConvertingVideo(false);
+
+        reset(undefined, false);
+      } catch (error) {
+        const errorMessage =
+          error instanceof Error
+            ? error.message
+            : 'Failed to process video file';
+        setError(errorMessage);
+        setStatusFn({
+          success: false,
+          message: 'Failed to create process id',
+        });
+
+        seTtranscodingProgress(0);
+        setIsTranscoding(false);
+        setIsConvertingVideo(false);
+
+        reset(undefined, false);
+        return;
+      }
+    }
+
+    // Validate duration
+    let videoDuration = processDuration;
+
+    if (!videoDuration) {
+      const videoUrl = URL.createObjectURL(processedFile);
+      const video = document.createElement('video');
+      video.src = videoUrl;
+
+      await new Promise<void>((resolve) => {
+        video.onloadedmetadata = () => {
+          videoDuration = video.duration;
+          URL.revokeObjectURL(videoUrl);
+          resolve();
+        };
+        video.onerror = () => {
+          URL.revokeObjectURL(videoUrl);
+          resolve();
+        };
+      });
+    }
+
+    if (!videoDuration || videoDuration < 30) {
+      setError(
+        'Please ensure that the video duration is a minimum of 30 seconds or longer.',
+      );
       return;
     }
 
-    const videoUrl = URL.createObjectURL(file);
-
-    const video = document.createElement('video');
-    video.src = videoUrl;
-
-    // eslint-disable-next-line consistent-return
-    video.onloadedmetadata = () => {
-      const { duration } = video;
-
-      if (duration === Infinity || Number.isNaN(duration)) {
-        return setError('Invalid video file.');
-      }
-
-      if (video.duration < 30) {
-        return setError(
-          'Please ensure that the video duration is a minimum of 30 seconds or longer.',
-        );
-      }
-
-      const newVid: UploadedFileProps = {
-        title: file.name,
-        id: Math.random() * 999,
-        blobLink: videoUrl,
-        duration: secondsToDuration(duration),
-        file,
-        type: 'video',
-      };
-
-      //   if (isInMyFiles || isInHomeCard) {
-      //     newVid.to_be_summarized = true;
-      //   }
-
-      // setFiles([newVid]);
-      // * uncomment the bottom line and comment the top line if you want to
-      // * make multiple upload.
-      setFiles((prev) => [...prev, newVid]);
+    // Create video entry with processed file
+    const videoUrl = URL.createObjectURL(processedFile);
+    const newVid: UploadedFileProps = {
+      title: processedFile.name,
+      id: Math.random() * 999,
+      blobLink: videoUrl,
+      duration: secondsToDuration(videoDuration),
+      file: processedFile,
+      type: 'video',
     };
+
+    setFiles((prev) => [...prev, newVid]);
+    setError('');
+
+    setStatusFn({
+      success: true,
+      message: '',
+    });
+
+    seTtranscodingProgress(0);
+    setIsTranscoding(false);
   };
 
   // Function to check file before upload
@@ -693,6 +825,7 @@ const UploadTranscoderCard = ({
     setFiles(filtered);
     setError('');
     setTranscoderError(null);
+    setExtractedDuration(null);
 
     seTtranscodingProgress(0);
     setIsTranscoding(false);
@@ -793,7 +926,7 @@ const UploadTranscoderCard = ({
               <FileUploadInputCard
                 isDragging={isDragging}
                 isFfmpegLoaded={isFfmpedLoaded}
-                disabled={disabled}
+                disabled={disabled || isConvertingVideo}
                 changeEvent={changeEvent}
                 dragOver={dragOver}
                 dropHandler={dropHandler}
@@ -849,14 +982,18 @@ const UploadTranscoderCard = ({
               {' - '}
             </p>
 
-            <span
-              className={cn(
-                'text-[.7rem]',
-                !currentStatus?.success && 'text-red-500',
-              )}
-            >
-              {currentStatus?.message}
-            </span>
+            {isConvertingVideo ? (
+              <AnimatedText />
+            ) : (
+              <span
+                className={cn(
+                  'text-[.7rem]',
+                  !currentStatus?.success && 'text-red-500',
+                )}
+              >
+                {currentStatus?.message}
+              </span>
+            )}
           </div>
         )}
 

@@ -100,7 +100,7 @@ export const videoFileTypeChecker = (name: string) => {
 
 export const fileTypeChecker = (name: string) => {
   const splitName = name.split('.');
-  const type = splitName[splitName.length - 1];
+  const type = splitName[splitName.length - 1].toLocaleLowerCase();
 
   const fileList = modalLang.uploadFiles.validFiles.toLowerCase().split(', ');
 
