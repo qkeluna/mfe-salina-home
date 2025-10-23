@@ -37,6 +37,8 @@ const AccountSettings = () => {
   const [isShowConfirmPassword, setIsShowConfirmPassword] = useState(false);
   const [isShowOldPassword, setIsShowOldPassword] = useState(false);
   const [passwordsMatch, setPasswordsMatch] = useState(true);
+  const [isSameAsCurrentPassword, setIsSameAsCurrentPassword] = useState(false);
+  const [hasTypedConfirmPassword, setHasTypedConfirmPassword] = useState(false);
   const [uploadedProfile, setUploadedProfile] = useState<Object | null>(null);
 
   // State for avatar image URL
@@ -77,6 +79,7 @@ const AccountSettings = () => {
     password: false,
     hasProfileUploaded: false,
     isPasswordMatch: false,
+    isSameAsCurrentPassword: false,
   });
 
   // Function to reset the form
@@ -89,23 +92,26 @@ const AccountSettings = () => {
     setIsShowConfirmPassword(false);
     setIsShowOldPassword(false);
     setUploadedProfile(null);
+    setHasTypedConfirmPassword(false);
 
     setValidate({
       username: false,
       password: false,
       hasProfileUploaded: false,
       isPasswordMatch: false,
+      isSameAsCurrentPassword: false,
     });
   };
 
   const validateFormValues = () => {
     // setPasswordsMatch(true);
 
-    const { password, username, confirmPassword } = formRef?.current;
+    const { password, username, confirmPassword, oldPassword } =
+      formRef?.current;
     const passwordValue = password.value.trim();
     const userNameValue = username.value.trim();
     const confirmPasswordValue = confirmPassword.value.trim();
-    // const oldPasswordValue = oldPassword?.value?.trim();
+    const oldPasswordValue = oldPassword?.value?.trim();
 
     setValidate({
       ...validate,
@@ -133,14 +139,25 @@ const AccountSettings = () => {
       // Check if passwords match
       const doPasswordsMatch = confirmPasswordValue === passwordValue;
 
+      // Check if new password is same as current password
+      const isSameAsCurrent =
+        oldPasswordValue && passwordValue === oldPasswordValue;
+
+      // Track if user has typed in confirm password field
+      if (confirmPasswordValue.length > 0) {
+        setHasTypedConfirmPassword(true);
+      }
+
       setValidate({
         ...validate,
         username: false,
         hasProfileUploaded: false,
         password: !!passwordValue && isPasswordValid,
+        isSameAsCurrentPassword: isSameAsCurrent,
       });
 
       setPasswordsMatch(doPasswordsMatch);
+      setIsSameAsCurrentPassword(isSameAsCurrent);
     }
   };
 
@@ -159,6 +176,12 @@ const AccountSettings = () => {
 
     if (passwordValue !== confirmPasswordValue) {
       setPasswordsMatch(false);
+      return;
+    }
+
+    // Check if new password is same as current password
+    if (oldPasswordValue && passwordValue === oldPasswordValue) {
+      setIsSameAsCurrentPassword(true);
       return;
     }
 
@@ -398,14 +421,15 @@ const AccountSettings = () => {
                     inputName="password"
                     parentClassName="grid !mb-0 gap-1 !text-red-500"
                   />
-                  {!passwordsMatch && (
-                    <BodyText
-                      level={5}
-                      className="!mb-0 whitespace-pre-line p-1 text-xs font-semibold leading-normal !text-red-500"
-                    >
-                      {errorLang.dontMatch}
-                    </BodyText>
-                  )}
+                  {!!formRef?.current?.password?.value?.length &&
+                    isSameAsCurrentPassword && (
+                      <BodyText
+                        level={5}
+                        className="!mb-0 whitespace-pre-line p-1 text-xs font-semibold leading-normal !text-red-500"
+                      >
+                        Password must be different from the Current Password
+                      </BodyText>
+                    )}
                 </div>
               </div>
 
@@ -432,14 +456,16 @@ const AccountSettings = () => {
                     )}
                   </div>
                 </div>
-                {/* {!passwordsMatch && (
-                  <BodyText
-                    level={5}
-                    className="!mb-0 whitespace-pre-line p-1 text-xs font-semibold leading-normal text-red-500"
-                  >
-                    {errorLang.dontMatch}
-                  </BodyText>
-                )} */}
+                {!!formRef?.current?.confirmPassword?.value?.length &&
+                  !passwordsMatch &&
+                  hasTypedConfirmPassword && (
+                    <BodyText
+                      level={5}
+                      className="!mb-0 whitespace-pre-line p-1 text-xs font-semibold leading-normal !text-red-500"
+                    >
+                      {errorLang.dontMatch}
+                    </BodyText>
+                  )}
               </div>
             </div>
 
@@ -449,7 +475,9 @@ const AccountSettings = () => {
               disabled={
                 !isSomeObjectTrue(validate) ||
                 updatingDetails ||
-                isLoadingChangePassword
+                isLoadingChangePassword ||
+                isSameAsCurrentPassword ||
+                !passwordsMatch
               }
               className="justify-self-start bg-icon-main text-text-inverted disabled:bg-disabled-main disabled:text-white"
             >
