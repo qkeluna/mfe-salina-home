@@ -26,7 +26,7 @@ export const modalLang = {
     },
     btn: 'Upload',
     validating: 'Validating',
-    convertFormats: ['avi', 'flv', 'wmv', 'webm'],
+    convertFormats: ['avi', 'flv', 'wmv'],
   },
 
   uploadFiles: {

@@ -674,14 +674,15 @@ const UploadTranscoderCard = ({
 
         setUploadVideo({ file: processedFile });
 
-        const downloadUrl = URL.createObjectURL(processedFile);
-        const a = document.createElement('a');
-        a.href = downloadUrl;
-        a.download = processedFile.name || 'converted-video.mp4';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(downloadUrl);
+        // uncomment to test download the converted video
+        // const downloadUrl = URL.createObjectURL(processedFile);
+        // const a = document.createElement('a');
+        // a.href = downloadUrl;
+        // a.download = processedFile.name || 'converted-video.mp4';
+        // document.body.appendChild(a);
+        // a.click();
+        // document.body.removeChild(a);
+        // URL.revokeObjectURL(downloadUrl);
 
         seTtranscodingProgress(0);
         setIsTranscoding(false);
@@ -805,6 +806,8 @@ const UploadTranscoderCard = ({
 
   // Function to handle change event
   const changeEvent = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTranscoderError(null); // always reset the error after file upload
+
     e.preventDefault();
 
     const filesFromInput: any = e.target.files;
@@ -837,6 +840,7 @@ const UploadTranscoderCard = ({
 
     ResumableUpload.terminate(false);
     setIsFfmpedLoaded(false);
+    setTranscoderError(null);
     abortApiCall();
 
     setTimeout(() => {

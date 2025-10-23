@@ -1,3 +1,4 @@
+import { modalLang } from '@/lib/lang/modalLang';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { Transcoder, TranscoderStatus } from '../viewmodel/Transcoder';
@@ -282,15 +283,8 @@ class TranscoderVModel implements Transcoder {
     try {
       // Determine input file name based on file type
       const fileName = file.name.toLowerCase();
-      inputFileName = 'input.mp4'; // Default
-
-      if (fileName.includes('.flv')) {
-        inputFileName = 'input.flv';
-      } else if (fileName.includes('.avi')) {
-        inputFileName = 'input.avi';
-      } else if (fileName.includes('.wmv')) {
-        inputFileName = 'input.wmv';
-      }
+      const fileExtension = fileName.split('.').pop()?.toLowerCase() || '';
+      inputFileName = `input.${fileExtension}`;
 
       // Write file to FFmpeg virtual filesystem
       await this.ffmpeg.writeFile(inputFileName, await fetchFile(file));
@@ -374,8 +368,8 @@ class TranscoderVModel implements Transcoder {
       }
 
       const fileName = file.name.toLowerCase();
-      const supportedFormats = ['.flv', '.avi', '.wmv'];
-      const fileExtension = fileName.substring(fileName.lastIndexOf('.'));
+      const supportedFormats = modalLang.uploadVideo.convertFormats;
+      const fileExtension = fileName.split('.').pop()?.toLowerCase() || '';
 
       // Validate that it's a supported format
       if (!supportedFormats.includes(fileExtension)) {
