@@ -191,7 +191,7 @@ const LanguageConfigurationModal = ({
 
           <Switch
             className={cn(
-              'mt-1 h-[22px] w-11 p-[3px] data-[state=unchecked]:bg-[#333333]',
+              '!data-[state=unchecked]:bg-icon-switch mt-1 h-[22px] w-11 p-[3px]',
               isMultilingual && 'data-[state=checked]:bg-accent-main',
             )}
             disabled={isLoadingPushToVAD || isLoadingVADProgress}

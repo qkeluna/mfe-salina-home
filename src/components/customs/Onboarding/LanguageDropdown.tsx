@@ -76,9 +76,12 @@ const LanguageDropdown = () => {
               id={`${language.value}-item-column`}
               key={language.value}
               className={cn(
-                'flex w-[120px] cursor-pointer flex-row rounded-lg px-2 py-1 text-sm focus:bg-hover-main',
+                'flex w-[120px] cursor-pointer flex-row rounded-lg px-2 py-1 text-sm focus:bg-card-hover',
                 selectedLanguage === language.label &&
-                  'bg-[#E8F3FF] text-black focus:text-black',
+                  'bg-[#E8F3FF] text-black focus:bg-[#E8F3FF] focus:text-black',
+                selectedLanguage === language.label &&
+                  theme === 'dark' &&
+                  'bg-card-hover text-white focus:bg-card-hover focus:text-white',
               )}
               onClick={() => {
                 setSearchParams(
@@ -93,12 +96,7 @@ const LanguageDropdown = () => {
               }} // selectedPlatform
             >
               {language.index === 0 && (
-                <span
-                  className={cn(
-                    'w-[20px] items-center pr-3 font-bold text-[#A4A39F]',
-                    theme === 'light' && 'text-[#27286D]',
-                  )}
-                >
+                <span className="w-[20px] items-center pr-3 font-bold text-[#E05044]">
                   {language.firstLetter}
                 </span>
               )}

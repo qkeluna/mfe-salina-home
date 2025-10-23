@@ -9,15 +9,7 @@ import { ArrowDownHalfTriangle } from '@/assets/icons';
 import PodcastThumbnail from '@/assets/onboarding/PodcastThumbnail.jpg';
 import useOnboardingVideoService from '@/dataServices/salina/onboardingVideo';
 import { useSampleVideoStore } from '@/zustand/stores/sampleVideoStore';
-import { Dot } from 'lucide-react';
 import { useState } from 'react';
-// import {
-//   LanguageDropdown,
-//   persistAudioBase64IDB,
-//   persistVideoBase64IDB,
-// } from './LanguageDropdown';
-// import { useCreateVideoChatService } from '@/dataServices/salina';
-// import { IPushAudioToSieve } from '@/lib/typings/ISalina';
 import { cn } from '@/lib/utils';
 import { useSearchParams } from 'react-router-dom';
 import { LanguageDropdown } from './LanguageDropdown';
@@ -34,7 +26,6 @@ const SampleVideoUploadCard = ({
   onSampleComplete,
 }: Props) => {
   const [, setImageError] = useState(false);
-  // const [searchParams] = useSearchParams();
   const { selectedLanguage } = useSampleVideoStore(['selectedLanguage']);
   const { onboardingVideo } = useOnboardingVideoService();
   const { data: onboardingVideoDetails, isLoading: onboardingVideoLoading } =
@@ -74,7 +65,7 @@ const SampleVideoUploadCard = ({
       <p className="text-xl font-semibold text-text-paragraph md:text-2xl">
         Try a sample video
       </p>
-      <div className="min-[1000 px]:flex-wrap flex w-full flex-col flex-nowrap items-center gap-4 rounded-lg border border-solid border-stroke-card bg-background-main sm:flex-row">
+      <div className="min-[1000 px]:flex-wrap flex w-full flex-col flex-nowrap items-center gap-4 rounded-lg bg-onboarding-background sm:flex-row">
         {/* {onboardingVideoLoading || imageError ? (
           <ThumbnailGenerator
             videoUrl="https://www.youtube.com/embed/cS5hCD-CddY"
@@ -93,11 +84,13 @@ const SampleVideoUploadCard = ({
           {/* {onboardingVideoLoading ? (
             <Skeleton className="w-full h-16" />
           ) : ( */}
-          <p className="font-semibold text-text-paragraph">Podcast Show.mp4</p>
-          <div className="flex w-full items-center text-xs text-text-paragraph">
+          <p className="text-base font-semibold text-text-paragraph">
+            Podcast Show.mp4
+          </p>
+          <div className="flex w-full items-center text-xs text-text-onboarding">
             {/* <p>{onboardingVideoDetails?.file_size} MB</p> */}
             <p className="w-fit">93.3 MB</p>
-            <Dot className="size-8" />
+            <span className="px-1">•</span>
             <p className="w-fit">
               {/* {secondsToDuration(onboardingVideoDetails?.length_duration!)}{' '} */}
               3 mins 5 sec
@@ -118,7 +111,7 @@ const SampleVideoUploadCard = ({
                 buttonVariants({
                   variant: 'outline',
                   className:
-                    'w-full border-stroke-card bg-background-main text-text-paragraph hover:bg-hover-card hover:text-text-paragraph',
+                    'w-full border-none bg-card-button hover:bg-hover-collection-card hover:text-text-paragraph',
                 }),
                 'flex items-center justify-between gap-2',
                 isDisabled && 'pointer-events-none opacity-50',
@@ -129,7 +122,7 @@ const SampleVideoUploadCard = ({
             </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="language-dropdown flex w-full translate-x-4 bg-background-main"
+            className="language-dropdown flex w-full translate-x-4 bg-audio-visualizer"
             align="end"
             side="bottom"
           >

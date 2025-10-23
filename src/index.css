@@ -96,12 +96,17 @@
     --color-card-button: var(--color-background-neutral);
     --color-popup-menu: 249 249 249;
     --color-card-hover: var(--color-button-tertiary-hover);
+    --color-single-file: var(--color-neutral-card);
+    --color-onboarding-background: var(--color-neutral-white);
+    --color-onboarding-card: var(--color-neutral-card);
+    --color-audio-visualizer: var(--color-neutral-white);
 
     /* icon */
     --color-icon-main: 1 1 11;
     --color-info-circle: 3 49 89;
     --color-icon-library: 44 132 219;
     --color-icon-project: 230 243 255;
+    --color-icon-switch: 1 1 11;
 
     /* stroke */
     --color-stroke-main: var(--color-neutral-stroke);
@@ -120,6 +125,7 @@
     --color-text-transcript-header-active: var(--color-brand-primary);
     --color-text-language-dropdown: 39 40 109;
     --color-text-inverted: 250 250 250;
+    --color-text-onboarding: 1 1 11;
 
     /* hover */
     --color-hover-main: var(--color-background-neutral);
@@ -180,12 +186,17 @@
     --color-card-button: 58 58 58;
     --color-popup-menu: 53 53 53;
     --color-card-hover: 32 32 32;
+    --color-single-file: 47 47 47;
+    --color-onboarding-background: var(--color-button-secondary);
+    --color-onboarding-card: 38 38 38;
+    --color-audio-visualizer: 58 58 58;
 
     /* icon */
     --color-icon-main: var(--color-neutral-white);
     --color-info-circle: 5 84 153;
     --color-icon-library: 44 132 219;
     --color-icon-project: 230 243 255;
+    --color-icon-switch: 51 51 51;
 
     /* stroke */
     --color-stroke-main: 108 106 96;
@@ -203,6 +214,7 @@
     --color-text-transcript-header: 123 123 128;
     --color-text-transcript-header-active: 250 250 250;
     --color-text-inverted: 0 0 0;
+    --color-text-onboarding: 229 229 234;
 
     /* hover */
     --color-hover-main: 108 106 96;
@@ -275,4 +287,11 @@
 
 .active-word {
   background-color: #e05044;
+}
+
+.main-container {
+  background: rgb(var(--color-background-main));
+  border-radius: 8px;
+  /* margin-right: 1rem; */
+  margin: 8px 8px 8px 0;
 }

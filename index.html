@@ -41,21 +41,6 @@
 
   <body>
     <div id="root" class="loader"></div>
-    <!-- <div id="root"></div>
-    <script>
-      const root = document.getElementById('root');
-
-      if (root && !root.hasChildNodes() && root.innerHTML.trim() === '') {
-        fetch('/home/loader-main.html')
-        .then((response) => response.text())
-        .then((html) => {
-          root.innerHTML = html;
-          })
-          .catch((error) => {
-            console.error('Error fetching the HTML:', error);
-          });
-      }
-    </script> -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

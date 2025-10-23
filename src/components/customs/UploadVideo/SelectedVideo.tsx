@@ -1,4 +1,5 @@
 import CircledClose from '@/assets/icons/CircledClose';
+import { bytesToMB } from '@/lib/helpers/numberFormat';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { cn } from '@/lib/utils';
 import ProgressBar from '../ProgressBar/ProgressBar';
@@ -16,6 +17,7 @@ interface Props {
   isResumable?: boolean;
   transcodeProgress?: number;
   reset?: () => void;
+  activeCard?: 'upload' | 'sample' | null;
 }
 
 const SelectedVideo = ({
@@ -28,9 +30,10 @@ const SelectedVideo = ({
   isResumable,
   transcodeProgress,
   reset,
+  activeCard,
 }: Props) => {
   return (
-    <div className="relative mb-2 w-full rounded-md border border-stroke-card bg-background-main p-4 text-text-paragraph">
+    <div className="relative mb-2 w-full rounded-md bg-single-file p-4 text-text-paragraph">
       <Flex variant="betweenCentered" className="items-start gap-2">
         <div className="w-11/12">
           <a
@@ -41,17 +44,23 @@ const SelectedVideo = ({
           >
             <BodyText
               level={4}
-              className="mb-1 w-full truncate font-semibold group-hover:underline"
+              className={cn(
+                'mb-1 w-full truncate font-semibold group-hover:underline',
+                activeCard === 'upload' && 'w-[75%]',
+              )}
             >
               {/* {ellipseText(vidInfo.title, 35)} */}
               {vidInfo.title}
             </BodyText>
           </a>
-          <BodyText level={5}>{vidInfo.duration}</BodyText>
+          <BodyText level={5}>
+            {vidInfo.duration}{' '}
+            {vidInfo.type !== 'file' && `• ${bytesToMB(vidInfo.file.size)}MB`}
+          </BodyText>
         </div>
         <CircledClose
           className={cn(
-            'w-4 cursor-pointer fill-text-paragraph transition-colors duration-300 hover:fill-red-400',
+            'w-4 cursor-pointer fill-text-paragraph transition-colors duration-300 hover:scale-110 hover:fill-red-400',
             (isLoading || isUploadingFile) && 'pointer-events-none opacity-50',
           )}
           onClick={() => {
