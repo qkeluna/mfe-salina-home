@@ -25,6 +25,7 @@ import { homeLang } from '@/lib/lang/homeLang';
 import { cn } from '@/lib/utils';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
+import { useCriticalOperationsStore } from '@/zustand/stores/criticalOperationsStore';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
@@ -66,6 +67,7 @@ const MessageBar = () => {
     setUploadFileOpenInMessageBar,
     uploadFileOpenInMessageBar,
   } = useFileStore();
+  const { addOperation, removeOperation } = useCriticalOperationsStore();
   const { reset } = useAppEvents(['reset']);
   const { logsParameter: geoInfo } = useLogStore();
 
@@ -232,10 +234,34 @@ const MessageBar = () => {
   const handleSend = async () => {
     if (isCreatingChatroom || isFileUploading) return;
 
-    if (fileList.length > 0) {
-      await handleUpload(fileList);
-    } else if (query.trim()) {
-      await handleCreateChatroom();
+    const operationId = `message-${Date.now()}`;
+
+    try {
+      addOperation({
+        id: operationId,
+        type: 'sending_message',
+        description: 'Sending message',
+        startedAt: Date.now(),
+        abortHandler: () => {
+          setQuery('');
+          setIsTyping(false);
+          sessionStorage.removeItem('query');
+        },
+      });
+
+      if (fileList.length > 0) {
+        await handleUpload(fileList);
+      } else if (query.trim()) {
+        await handleCreateChatroom();
+      }
+    } catch (error: any) {
+      toast({
+        title: 'Error sending message',
+        description: error.response?.data.message || errorLang.tryAgain,
+        variant: 'destructive',
+      });
+    } finally {
+      removeOperation(operationId);
     }
 
     setQuery('');

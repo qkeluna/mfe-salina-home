@@ -34,6 +34,7 @@ import { useChatBotResponseStore } from '@/zustand/stores/chatBotResponse';
 import { useChatroomStore } from '@/zustand/stores/chatRoomStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
 import { useChatWithVideo } from '@/zustand/stores/chatWithVideo';
+import { useCriticalOperationsStore } from '@/zustand/stores/criticalOperationsStore';
 import { useFileStore } from '@/zustand/stores/fileStore';
 import { useLogStore } from '@/zustand/stores/logStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
@@ -137,6 +138,7 @@ const FromComputer = ({
     'setShowPip',
     'setIsVideoPlaying',
   ]);
+  const { addOperation, removeOperation } = useCriticalOperationsStore();
 
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
   const [error, setError] = useState<string>('');
@@ -174,7 +176,7 @@ const FromComputer = ({
     setSelectedProject({ id: projectId, name: projectName });
   };
 
-  const handleUpload = async (file: File[]) => {
+  const handleUpload = async (file: File[], operationId: string) => {
     try {
       const response = await uploadMutation({
         file_upload: file,
@@ -207,6 +209,7 @@ const FromComputer = ({
       setSelectedPlatform('bebot');
       setShowFilesSidebar(false);
       setIsFileUploadLoading(false);
+      removeOperation(operationId);
 
       window.location.href = `${window.location.origin}${MAIN_ROUTES.DOCUMENT.VIEW}/${MAIN_ROUTES.DOCUMENT.CHAT}?fileId=${response.data.files[0].file_id}&rid=${roomId}`;
       closeModal();
@@ -226,7 +229,9 @@ const FromComputer = ({
       setTimeout(() => {
         setFileUploadError('');
       }, 1500);
+
       console.error(err);
+      removeOperation(operationId);
     }
   };
 
@@ -305,15 +310,30 @@ const FromComputer = ({
     resetChatWithVideo();
     resetState();
     resetZustandBotResponseValue();
-    // setDownloadInProgress(true);
     setShowPip(false);
 
     setSelectedSearchSource(undefined);
     setIsVideoPlaying(false);
-    // setVideoPlayer({
-    //   ...videoPlayer,
-    //   videoIsPlaying: false,
-    // });
+
+    const operationId = `upload-${Date.now()}`;
+
+    addOperation({
+      id: operationId,
+      type: 'file_upload',
+      description: 'Uploading files',
+      startedAt: Date.now(),
+      uploadId: operationId,
+      abortHandler: async () => {
+        setIsUploadingFile(false);
+        setIsVideoAttaching(false);
+        setIsFileAttaching(false);
+        setUploadVideoModalOpen(false);
+        setUploadFileModalOpen(false);
+        setSelectedSearchSource(undefined);
+        setShowFilesSidebar(false);
+        setCurrentRoomId(undefined);
+      },
+    });
 
     if (isInHome && !isInHomeCard) {
       setBotResponse({ isDone: false });
@@ -322,22 +342,18 @@ const FromComputer = ({
       setVideoLink('');
 
       if (files[0].type === 'file' && canUploadDocuments && !selectedAgent) {
-        handleUpload([files[0].file]);
+        handleUpload([files[0].file], operationId);
       }
     }
 
     if (isInHomeCard) {
       if (files[0].type === 'link') return;
 
-      // uploadVideoFile(files[0].file);
       setUploadToApp({ UploadedFiles: files });
       closeModal();
       setOpenUploadVideoModal(true);
       setIsUploadingFile(true);
     }
-
-    // * asd go to fileUpload tsx
-    // console.log(files);
 
     if (isInMyFiles) {
       // setFilesFromComputer(files);
@@ -367,9 +383,7 @@ const FromComputer = ({
     if (uploadVideoModalOpen) {
       if (files[0].type === 'file') return;
 
-      // console.log(files);
       setSelectedPlatform('salina');
-      // uploadVideoFile(files[0].file);
       setUploadToApp({
         UploadedFiles: files,
       });

@@ -10,6 +10,7 @@ import { toastLang } from '@/lib/lang/toastLang';
 import { vadLang } from '@/lib/lang/vadLang';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
+import { useCriticalOperationsStore } from '@/zustand/stores/criticalOperationsStore';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation } from 'react-query';
@@ -31,6 +32,8 @@ const LanguageConfigurationModal = ({
   file,
 }: LanguageConfigurationModalProps) => {
   const { videoDetails } = transcribeStore(['videoDetails']);
+  const { addOperation, removeOperation } = useCriticalOperationsStore();
+
   const { pushToVAD, getVADProgress } = useUploadVideoFileService();
   const { mutateAsync: pushToVADMutation, isLoading: isLoadingPushToVAD } =
     useMutation(pushToVAD);
@@ -88,6 +91,19 @@ const LanguageConfigurationModal = ({
       return;
     }
 
+    const operationId = `vad-${process_id}`;
+    addOperation({
+      id: operationId,
+      type: 'vad_progress',
+      description: 'VAD analysis in progress',
+      startedAt: Date.now(),
+      processId: process_id,
+      abortHandler: async () => {
+        setQueryEnabled(false);
+        setIsLoadingVADProgress(false);
+      },
+    });
+
     try {
       // Reset ALL state when starting new process
       setMaxRetriesReached(false);
@@ -115,12 +131,15 @@ const LanguageConfigurationModal = ({
 
       setIsLoadingVADProgress(false);
       setQueryEnabled(false);
+      removeOperation(operationId);
     }
   };
 
   // Handle successful progress updates
   useEffect(() => {
     if (vadProgressData?.data?.progress_percentage === 100) {
+      removeOperation(`vad-${process_id}`);
+
       sessionStorage.setItem('file', JSON.stringify(serializableFile));
       window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
     } else if (vadProgressData?.data?.progress_percentage) {
