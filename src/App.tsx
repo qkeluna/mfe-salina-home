@@ -24,6 +24,7 @@ import { useAgentListStore } from './zustand/stores/agentStore';
 import { useAuthStore } from './zustand/stores/authStore';
 import { useMainStore } from './zustand/stores/mainStore';
 import { shareStore } from './zustand/stores/shareStore';
+import { BeforeUnloadManager } from './providers';
 
 const App = () => {
   const { modalConfig, closeModal, share, setShare, openSourceModal } =
@@ -64,6 +65,7 @@ const App = () => {
 
   return (
     <Provider>
+      <BeforeUnloadManager />
       <BrowserRouter>
         <Routes>
           <Route path="*" element={renderRoutes()} />

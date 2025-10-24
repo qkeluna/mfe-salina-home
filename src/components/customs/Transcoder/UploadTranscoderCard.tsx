@@ -30,6 +30,7 @@ import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/providers/ThemeProvider';
 import { useAppEvents } from '@/zustand/stores/AppEvents';
+import { useCriticalOperationsStore } from '@/zustand/stores/criticalOperationsStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { useProjectStore } from '@/zustand/stores/projectStore';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
@@ -104,6 +105,7 @@ const UploadTranscoderCard = ({
   const { hash } = useLocation();
   const { theme } = useTheme();
 
+  const { addOperation, removeOperation } = useCriticalOperationsStore();
   const { closeModal, setModalConfig } = useMainStore([
     'closeModal',
     'setModalConfig',
@@ -237,6 +239,7 @@ const UploadTranscoderCard = ({
     audioBlob: Blob;
     decodedToken?: string;
     fileName: string;
+    operationId?: string;
   }) => {
     try {
       if (abortBooleanRef.current) {
@@ -288,6 +291,10 @@ const UploadTranscoderCard = ({
 
           await getUserVideoInfo({ _id: params.process_id });
 
+          if (params.operationId) {
+            removeOperation(params.operationId);
+          }
+
           setOpenLanguageConfigurationModal(true);
 
           setModalConfig({
@@ -320,6 +327,10 @@ const UploadTranscoderCard = ({
         description: err.response?.data.message || errorLang.tryAgain,
         duration: 3000,
       });
+
+      if (params.operationId) {
+        removeOperation(params.operationId);
+      }
     }
   };
 
@@ -397,7 +408,13 @@ const UploadTranscoderCard = ({
   };
 
   // Enhanced transcoding with better error handling
-  const handleTranscoding = async ({ processId }: { processId: string }) => {
+  const handleTranscoding = async ({
+    processId,
+    operationId,
+  }: {
+    processId: string;
+    operationId?: string;
+  }) => {
     try {
       setStatusFn({
         success: true,
@@ -433,6 +450,7 @@ const UploadTranscoderCard = ({
             audioBlob,
             // decodedToken: user.token,
             fileName: files[0].title || '',
+            operationId,
           });
           seTtranscodingProgress(100);
           return;
@@ -458,6 +476,7 @@ const UploadTranscoderCard = ({
             audioBlob,
             // decodedToken: user.token,
             fileName: files[0].title || '',
+            operationId,
           });
 
           const newAudioBlob = new Blob([audioFile], { type: 'audio/webm' });
@@ -495,6 +514,10 @@ const UploadTranscoderCard = ({
             message: 'Failed to upload audio',
           });
           setIsTranscoding(false);
+
+          if (operationId) {
+            removeOperation(operationId);
+          }
           throw transcodingError;
         }
       }
@@ -503,6 +526,10 @@ const UploadTranscoderCard = ({
         success: false,
         message: 'Failed to upload audio',
       });
+
+      if (operationId) {
+        removeOperation(operationId);
+      }
     }
   };
 
@@ -519,10 +546,22 @@ const UploadTranscoderCard = ({
   };
 
   const createProcessID_Resumable = async () => {
+    const operationId = `transcode-${Date.now()}`;
+
     if (!files.length) {
       setError('No file selected');
       return;
     }
+
+    addOperation({
+      id: operationId,
+      type: 'transcoding',
+      description: 'Transcoding video',
+      startedAt: Date.now(),
+      abortHandler: async () => {
+        await abortApiCall();
+      },
+    });
 
     const fileType = files[0].type;
     let blobFile: Blob | null = null;
@@ -552,6 +591,7 @@ const UploadTranscoderCard = ({
             message: 'Failed to create process id',
           });
           setError(errorMessage);
+          removeOperation(operationId);
           return;
         }
       }
@@ -564,6 +604,7 @@ const UploadTranscoderCard = ({
         message: 'Failed to create process id',
       });
       setError('Invalid video duration. Please try another file.');
+      removeOperation(operationId);
       return;
     }
 
@@ -582,7 +623,10 @@ const UploadTranscoderCard = ({
       });
 
       const { process_id } = response;
-      await handleTranscoding({ processId: process_id });
+      await handleTranscoding({
+        processId: process_id,
+        operationId,
+      });
     } catch (err) {
       pause();
       setStatusFn({
@@ -590,6 +634,7 @@ const UploadTranscoderCard = ({
         message: 'Failed to create process id',
       });
       setIsTranscoding(false);
+      removeOperation(operationId);
     }
   };
 
