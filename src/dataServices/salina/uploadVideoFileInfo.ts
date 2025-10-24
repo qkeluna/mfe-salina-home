@@ -129,7 +129,7 @@ const useUploadVideoFileService = () => {
       ['vad_progress', process_id],
       () => getVADProgressDao({ process_id }),
       {
-        refetchInterval: 900,
+        refetchInterval: 3000,
         enabled: refetch && !!process_id,
         retry,
       },
