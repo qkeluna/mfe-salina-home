@@ -119,7 +119,10 @@ const LanguageConfigurationModal = ({
 
       if (response.success) {
         setIsLoadingVADProgress(true);
-        setQueryEnabled(true);
+
+        setTimeout(() => {
+          setQueryEnabled(true);
+        }, 3000);
       }
     } catch (error: any) {
       toast({
