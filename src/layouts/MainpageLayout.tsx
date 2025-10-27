@@ -29,6 +29,7 @@ import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { AUTH_ROUTES } from '@/routings/publicRoutes';
 import '@/styles/scrollbar.css';
 import { useAuthStore } from '@/zustand/stores/authStore';
+import { useCriticalOperationsStore } from '@/zustand/stores/criticalOperationsStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
@@ -43,6 +44,7 @@ const MainpageLayout = ({ className, children }: ILayout) => {
   const isInEmbedAgentRoute = pathname.includes('/agent/embed');
 
   const { removeUser, removeSalinaToken } = useAuthStore();
+  const { clearAll } = useCriticalOperationsStore();
   const {
     isInactiveModalOpen,
     setIsInactiveModalOpen,
@@ -77,12 +79,15 @@ const MainpageLayout = ({ className, children }: ILayout) => {
   const handleOnLogout = () => {
     removeUser();
     removeSalinaToken();
+    clearAll();
     window.location.reload();
     window.location.href = AUTH_ROUTES.LOGIN;
     setIsInactiveModalOpen(false);
   };
 
   useIdleTimeout(milliseconds, () => {
+    clearAll();
+
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     setIsInactiveModalOpen(true);
     window.postMessage({ event: 'logout', reason: 'idle_timeout' }, '*'); // trigger extension logout
