@@ -7,6 +7,7 @@ import { ls } from '@/lib/ls';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/zustand/stores/authStore';
 import { useChatStore } from '@/zustand/stores/chatStore';
+import { useCriticalOperationsStore } from '@/zustand/stores/criticalOperationsStore';
 import { useFolderStore } from '@/zustand/stores/folderStore';
 import { useMainStore } from '@/zustand/stores/mainStore';
 import { transcribeStore } from '@/zustand/stores/transcribeStore';
@@ -37,11 +38,11 @@ const Modal = ({
   const { updateUserDetails } = updateUserDetailService();
   const { mutateAsync: userDetailsMutation } = useMutation(updateUserDetails);
   const { user: userDetails, setUser: setUserDetails } = useAuthStore();
+  const { clearAll } = useCriticalOperationsStore();
   const { modalConfig } = useMainStore(['modalConfig']);
   const { openLanguageConfigurationModal } = transcribeStore([
     'openLanguageConfigurationModal',
   ]);
-
   const { isUploadingFile, isVideoAttaching } = useChatStore([
     'isUploadingFile',
     'isVideoAttaching',
@@ -107,6 +108,8 @@ const Modal = ({
               const updatedUser = { ...userDetails, salina_walkthrough: true };
               setUserDetails(updatedUser);
             }
+
+            clearAll();
             closeModal();
           }}
           className={cn(
