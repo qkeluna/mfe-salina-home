@@ -4,6 +4,7 @@ import {
   AccountSettings,
   Home,
   PrivacyPolicy,
+  ReleaseNotes,
   TermsOfService,
 } from '@/pages/mainpages';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
@@ -22,10 +23,7 @@ const PrivateRoutes = () => {
           element={<AccountSettings />}
         />
         <Route path={MAIN_ROUTES.CREDITS} element={<UnderConstruction />} />
-        <Route
-          path={MAIN_ROUTES.RELEASE_NOTES}
-          element={<UnderConstruction />}
-        />
+        <Route path={MAIN_ROUTES.RELEASE_NOTES} element={<ReleaseNotes />} />
         <Route
           path={PUBLIC_ROUTES.PRIVACY_POLICY}
           element={<PrivacyPolicy />}

@@ -5,15 +5,23 @@ import SkeletonThemeProvider from '../customs/Skeletons/SkeletonThemeProvider';
 type Props = {
   height?: number | string;
   width?: number | string;
+  count?: number;
 } & React.HTMLAttributes<HTMLDivElement>;
 
-const SkeletonComponent = ({ className, height, width, ...props }: Props) => {
+const SkeletonComponent = ({
+  className,
+  height,
+  width,
+  count,
+  ...props
+}: Props) => {
   return (
     <SkeletonThemeProvider>
       <Skeleton
         className={cn('', className)}
         height={height}
         width={width}
+        count={count}
         {...props}
       />
     </SkeletonThemeProvider>
