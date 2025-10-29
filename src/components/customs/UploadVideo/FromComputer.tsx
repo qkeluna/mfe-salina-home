@@ -143,7 +143,6 @@ const FromComputer = ({
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
   const [error, setError] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
-  const [dragging] = useState<boolean>(false);
 
   const location = useLocation();
   const { pathname } = location;
@@ -153,6 +152,7 @@ const FromComputer = ({
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
   const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+  const [isDragging, setDragging] = useState(false);
 
   // Add infinite projects fetching
   const { useGetInfiniteProjects } = useProjectService();
@@ -396,6 +396,25 @@ const FromComputer = ({
     setLoading(true);
   };
 
+  /**
+   * This will handle the drop event of the file.
+   *
+   * @param {DragEvent<HTMLDivElement>} e - accept the drag event
+   * @returns {void} This function does not return a value. It either sets an error message or initiates the upload process.
+   */
+  const dropHandler = (e: any) => {
+    e.preventDefault();
+    const filesFromDrop = Array.from(e.dataTransfer.files);
+    // max files = 1
+    filesFromDrop.slice(0, 1).map((file: any) => uploadChecker(file));
+  };
+
+  // Function to handle drag over
+  const dragOver = (e: React.DragEvent<HTMLDivElement>, isOver: boolean) => {
+    e.preventDefault();
+    setDragging(isOver);
+  };
+
   const acceptedInputFiles = () => {
     let acceptedFiles = '';
 
@@ -425,12 +444,12 @@ const FromComputer = ({
       <label className={cn('', isVerifyingLink && 'pointer-events-none')}>
         {canUploadDocuments && files.length === 0 ? (
           <FileUploadInputCard
-            isDragging={dragging}
+            isDragging={isDragging}
             isFfmpegLoaded={false}
             disabled={false}
             changeEvent={changeEvent}
-            dragOver={() => {}}
-            dropHandler={() => {}}
+            dragOver={dragOver}
+            dropHandler={dropHandler}
             type="document"
             uploadFrom={uploadFrom}
           />
@@ -439,7 +458,7 @@ const FromComputer = ({
             id="from-computer-div"
             className={cn(
               'group mb-2 w-full cursor-pointer rounded-lg border border-stroke-card p-4 transition-colors hover:border-primary-500',
-              dragging && 'border-primary-500',
+              isDragging && 'border-primary-500',
               uploadFrom === '/chat' && 'p-1',
               canUploadDocuments && files.length > 0 && 'hidden',
             )}
