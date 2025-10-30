@@ -210,6 +210,9 @@ export const BEBOT = {
     UPDATE: `${CONFIG.BEBOT_API_URL_V2}/project/update`,
     DELETE: `${CONFIG.BEBOT_API_URL_V2}/project/delete`,
   },
+  RELEASE_NOTES: {
+    GET: `${CONFIG.BEBOT_API_URL_V2}/release-notes/`,
+  },
 };
 
 export const SALINA = {

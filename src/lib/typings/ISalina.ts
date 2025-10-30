@@ -276,3 +276,53 @@ export type IVADAnalysisResponse = {
   message: string;
   data: IVADAnalysisData;
 };
+
+export type IReleaseNoteExtra = {
+  [key: string]: any;
+};
+
+export type ReleaseNote = {
+  _id: string;
+  version: string;
+  type: string;
+  categories: {
+    features: string[];
+    improvements: string[];
+    bug_fixes: string[];
+    security: string[];
+  };
+  created_at: string;
+  updated_at: string;
+  extra: IReleaseNoteExtra; // dynamic extra fields
+};
+
+export type IReleaseNotesResponse = {
+  success: boolean;
+  server_response: string;
+  data: ReleaseNote[];
+  metadata: {
+    total: number;
+    count: number;
+    per_page: number;
+    current_page: number;
+    total_pages: number;
+  };
+};
+
+export type ICreateReleaseNotePayload = {
+  version: string;
+  type: string;
+  categories: {
+    features: string[] | undefined;
+    improvements: string[] | undefined;
+    bug_fixes: string[] | undefined;
+    security: string[] | undefined;
+  };
+  extra?: IReleaseNoteExtra;
+};
+
+export interface IEditReleaseNoteModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  releaseNote: any;
+}

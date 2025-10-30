@@ -142,9 +142,13 @@ const LanguageConfigurationModal = ({
   useEffect(() => {
     if (vadProgressData?.data?.progress_percentage === 100) {
       removeOperation(`vad-${process_id}`);
+      setVadProgress(100);
 
       sessionStorage.setItem('file', JSON.stringify(serializableFile));
-      window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
+
+      setTimeout(() => {
+        window.location.href = `${window.location.origin}/transcriptions/transcription?processId=${process_id}&tmpFileId=${123}&fileType=${fileType}&fileSize=${fileSize}${currentProjectId ? `&projectId=${currentProjectId}` : ''}`;
+      }, 1000);
     } else if (vadProgressData?.data?.progress_percentage) {
       const newProgress = vadProgressData.data.progress_percentage;
       if (newProgress > vadProgress && newProgress <= 100) {
@@ -254,7 +258,7 @@ const LanguageConfigurationModal = ({
       >
         {isLoadingVADProgress &&
         !maxRetriesReached &&
-        vadProgress < 100 &&
+        vadProgress <= 100 &&
         vadProgressData?.data?.message
           ? `${vadProgress}% - ${vadProgressData?.data?.message}...`
           : 'Transcribe'}

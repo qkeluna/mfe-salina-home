@@ -23,7 +23,7 @@ export const MAIN_ROUTES = {
   NOTES: '/notes',
   CONNECT: '/connect',
   ACCOUNT_SETTINGS: '/home/account/settings',
-  RELEASE_NOTES: '/release-notes',
+  RELEASE_NOTES: '/home/release-notes',
   CREDITS: '/account/credits',
   AGENTS: {
     MY_AGENTS: '/my-agents',

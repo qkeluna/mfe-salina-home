@@ -27,6 +27,7 @@ import { modalLang } from '@/lib/lang/modalLang';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { useAgentListStore } from '@/zustand/stores/agentStore';
 import { useAuthStore } from '@/zustand/stores/authStore';
@@ -143,8 +144,8 @@ const FromComputer = ({
   const [files, setFiles] = useState<Array<UploadedFileProps>>([]);
   const [error, setError] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
-  const [dragging] = useState<boolean>(false);
 
+  const { theme } = useTheme();
   const location = useLocation();
   const { pathname } = location;
   const isInMyFiles = pathname === '/files';
@@ -153,6 +154,7 @@ const FromComputer = ({
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isProjectPopoverOpen, setIsProjectPopoverOpen] = useState(false);
   const [localSelectedProject, setLocalSelectedProject] = useState<string>('');
+  const [isDragging, setDragging] = useState(false);
 
   // Add infinite projects fetching
   const { useGetInfiniteProjects } = useProjectService();
@@ -396,6 +398,25 @@ const FromComputer = ({
     setLoading(true);
   };
 
+  /**
+   * This will handle the drop event of the file.
+   *
+   * @param {DragEvent<HTMLDivElement>} e - accept the drag event
+   * @returns {void} This function does not return a value. It either sets an error message or initiates the upload process.
+   */
+  const dropHandler = (e: any) => {
+    e.preventDefault();
+    const filesFromDrop = Array.from(e.dataTransfer.files);
+    // max files = 1
+    filesFromDrop.slice(0, 1).map((file: any) => uploadChecker(file));
+  };
+
+  // Function to handle drag over
+  const dragOver = (e: React.DragEvent<HTMLDivElement>, isOver: boolean) => {
+    e.preventDefault();
+    setDragging(isOver);
+  };
+
   const acceptedInputFiles = () => {
     let acceptedFiles = '';
 
@@ -425,12 +446,12 @@ const FromComputer = ({
       <label className={cn('', isVerifyingLink && 'pointer-events-none')}>
         {canUploadDocuments && files.length === 0 ? (
           <FileUploadInputCard
-            isDragging={dragging}
+            isDragging={isDragging}
             isFfmpegLoaded={false}
             disabled={false}
             changeEvent={changeEvent}
-            dragOver={() => {}}
-            dropHandler={() => {}}
+            dragOver={dragOver}
+            dropHandler={dropHandler}
             type="document"
             uploadFrom={uploadFrom}
           />
@@ -439,7 +460,7 @@ const FromComputer = ({
             id="from-computer-div"
             className={cn(
               'group mb-2 w-full cursor-pointer rounded-lg border border-stroke-card p-4 transition-colors hover:border-primary-500',
-              dragging && 'border-primary-500',
+              isDragging && 'border-primary-500',
               uploadFrom === '/chat' && 'p-1',
               canUploadDocuments && files.length > 0 && 'hidden',
             )}
@@ -545,12 +566,15 @@ const FromComputer = ({
                     size="sm"
                     variant="outline"
                     disabled={loading}
-                    className="focus:stroke-main h-9 rounded-md border-stroke-main bg-input-and-foreground-main text-text-paragraph hover:bg-hover-main"
+                    className={cn(
+                      'focus:stroke-main h-9 rounded-md border-none bg-single-folder text-text-paragraph hover:bg-hover-main',
+                      theme !== 'light' && 'bg-[#333333]',
+                    )}
                   />
                 </PopoverTrigger>
               </TooltipWrapper>
               <PopoverContent
-                className="mt-2 w-[240px] rounded-lg border border-stroke-main bg-background-main p-2"
+                className="mt-2 w-[240px] rounded-lg border-none bg-home-field p-2"
                 side="bottom"
               >
                 <ProjectContent

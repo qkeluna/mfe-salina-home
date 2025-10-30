@@ -6,15 +6,19 @@ export interface TextareaProps
   extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   isAgent?: boolean;
   inputs?: number;
+  parentDivClassName?: string;
 }
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, isAgent, inputs, maxLength, ...props }, ref) => {
+  (
+    { className, parentDivClassName, isAgent, inputs, maxLength, ...props },
+    ref,
+  ) => {
     return (
-      <div className="relative">
+      <div className={cn('relative', parentDivClassName)}>
         <textarea
           className={cn(
-            'flex h-auto min-h-[60px] w-full rounded-md border border-stroke-card bg-background-main px-3 py-2 text-sm shadow-sm transition duration-300 placeholder:text-textPrimary-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-slate-950 disabled:cursor-not-allowed disabled:opacity-50',
+            'flex h-auto min-h-[60px] w-full rounded-md bg-message-bar-main px-3 py-2 text-sm shadow-sm transition duration-300 placeholder:text-textPrimary-400 focus:shadow-inputFieldFocused focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-placeholder-main/80 disabled:cursor-not-allowed disabled:opacity-50',
             className,
           )}
           maxLength={maxLength}
