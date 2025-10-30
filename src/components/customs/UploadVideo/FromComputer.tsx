@@ -27,6 +27,7 @@ import { modalLang } from '@/lib/lang/modalLang';
 import { IVid } from '@/lib/typings/ILinkUpload';
 import { UploadedFileProps } from '@/lib/typings/IUpload';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/providers/ThemeProvider';
 import { MAIN_ROUTES } from '@/routings/mainRoutes';
 import { useAgentListStore } from '@/zustand/stores/agentStore';
 import { useAuthStore } from '@/zustand/stores/authStore';
@@ -144,6 +145,7 @@ const FromComputer = ({
   const [error, setError] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
 
+  const { theme } = useTheme();
   const location = useLocation();
   const { pathname } = location;
   const isInMyFiles = pathname === '/files';
@@ -564,12 +566,15 @@ const FromComputer = ({
                     size="sm"
                     variant="outline"
                     disabled={loading}
-                    className="focus:stroke-main h-9 rounded-md border-stroke-main bg-input-and-foreground-main text-text-paragraph hover:bg-hover-main"
+                    className={cn(
+                      'focus:stroke-main h-9 rounded-md border-none bg-single-folder text-text-paragraph hover:bg-hover-main',
+                      theme !== 'light' && 'bg-[#333333]',
+                    )}
                   />
                 </PopoverTrigger>
               </TooltipWrapper>
               <PopoverContent
-                className="mt-2 w-[240px] rounded-lg border border-stroke-main bg-background-main p-2"
+                className="mt-2 w-[240px] rounded-lg border-none bg-home-field p-2"
                 side="bottom"
               >
                 <ProjectContent
